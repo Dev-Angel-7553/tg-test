@@ -1,0 +1,9 @@
+diff --git a/l-/promote.css b/l-/promote.css
+@@ -6547,6 +6547,7 @@ a.pr-popup-account:hover {
+   margin: 0;
+ }
+ 
++
+ .pr-summary-badges:empty,
+ .pr-summary-badges .js-rp-chip-wrap:empty,
+ .pr-summary-links:empty {
