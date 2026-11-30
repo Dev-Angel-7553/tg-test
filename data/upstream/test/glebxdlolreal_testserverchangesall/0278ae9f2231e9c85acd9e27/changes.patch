@@ -1,0 +1,11 @@
+diff --git a/l-/promote.css b/l-/promote.css
+@@ -6607,3 +6607,9 @@ a.pr-popup-account:hover {
+   padding-left: 6px;
+   padding-right: 6px;
+ }
++
++/* even vertical rhythm inside the Manage Suspension dialog */
++.pr-layer-suspension .pr-popup-edit-form > .pr-summary-muted {
++  display: block;
++  margin: 0 0 16px;
++}
