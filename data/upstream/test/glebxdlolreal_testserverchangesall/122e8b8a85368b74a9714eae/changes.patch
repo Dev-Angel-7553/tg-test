@@ -1,0 +1,10 @@
+diff --git a/l-/promote.css b/l-/promote.css
+@@ -6485,6 +6485,8 @@ a.pr-popup-account:hover {
+ .pr-summary-card dd {
+   min-width: 0;
+   margin: 0;
++  font-size: 14px;
++  line-height: 20px;
+ }
+ 
+ .pr-summary-facts > div + div {
