@@ -1,0 +1,26 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:d3d1ed0c9243ed936d6764345c720d3e5db15d51:web:test",
+  "files": [
+    {
+      "additions": 0,
+      "deletions": 6,
+      "filename": "a-/promote.css",
+      "status": "modified"
+    },
+    {
+      "additions": 5,
+      "deletions": 0,
+      "filename": "a-/promote.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-01T15:13:15Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "d3d1ed0c9243ed936d6764345c720d3e5db15d51",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/d3d1ed0c9243ed936d6764345c720d3e5db15d51"
+  }
+}
