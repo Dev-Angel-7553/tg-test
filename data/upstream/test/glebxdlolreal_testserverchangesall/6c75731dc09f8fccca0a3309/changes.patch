@@ -1,0 +1,270 @@
+diff --git a/a-/botfather.html b/a-/botfather.html
+@@ -54,7 +54,7 @@
+ <script src="/js/json5.min.js?1"></script>
+ <script src="/js/botfather.js?70"></script>
+ 
+-    <script>ajInit({"version":578,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":578,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/botfather')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/a-/games.js b/a-/games.js
+@@ -53,7 +53,7 @@
+   // Telegram apps will implement this logic to add service params (e.g. tgShareScoreUrl) to game URL
+   function urlAppendHashParams(url, addHash) {
+     // url looks like 'https://game.com/path?query=1#hash'
+-    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf_long_hash123')
++    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf2_long_hash123')
+ 
+     var ind = url.indexOf('#');
+     if (ind < 0) {
+diff --git a/a-/premiumbot.html b/a-/premiumbot.html
+@@ -43,7 +43,7 @@
+ <script src="/js/premiumbot-fx.js?6"></script>
+ <script src="/js/premiumbot.js?12"></script>
+ 
+-    <script>ajInit({"version":474,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":474,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/premiumbot')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/a-/stickers.html b/a-/stickers.html
+@@ -45,7 +45,7 @@
+ <script src="/js/tchart.js?32"></script>
+ <script src="/js/health.js?37"></script>
+ 
+-    <script>ajInit({"version":652,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":652,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/stickers')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/a-/telegram-web-app-beta.js b/a-/telegram-web-app-beta.js
+@@ -104,7 +104,7 @@
+   // Telegram apps will implement this logic to add service params (e.g. tgShareScoreUrl) to game URL
+   function urlAppendHashParams(url, addHash) {
+     // url looks like 'https://game.com/path?query=1#hash'
+-    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf_long_hash123')
++    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf2_long_hash123')
+ 
+     var ind = url.indexOf('#');
+     if (ind < 0) {
+diff --git a/a-/telegram-web-app.js b/a-/telegram-web-app.js
+@@ -104,7 +104,7 @@
+   // Telegram apps will implement this logic to add service params (e.g. tgShareScoreUrl) to game URL
+   function urlAppendHashParams(url, addHash) {
+     // url looks like 'https://game.com/path?query=1#hash'
+-    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf_long_hash123')
++    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf2_long_hash123')
+ 
+     var ind = url.indexOf('#');
+     if (ind < 0) {
+diff --git a/b-/games.js b/b-/games.js
+@@ -53,7 +53,7 @@
+   // Telegram apps will implement this logic to add service params (e.g. tgShareScoreUrl) to game URL
+   function urlAppendHashParams(url, addHash) {
+     // url looks like 'https://game.com/path?query=1#hash'
+-    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf_long_hash123')
++    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf2_long_hash123')
+ 
+     var ind = url.indexOf('#');
+     if (ind < 0) {
+diff --git a/b-/telegram-web-app-beta.js b/b-/telegram-web-app-beta.js
+@@ -104,7 +104,7 @@
+   // Telegram apps will implement this logic to add service params (e.g. tgShareScoreUrl) to game URL
+   function urlAppendHashParams(url, addHash) {
+     // url looks like 'https://game.com/path?query=1#hash'
+-    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf_long_hash123')
++    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf2_long_hash123')
+ 
+     var ind = url.indexOf('#');
+     if (ind < 0) {
+diff --git a/b-/telegram-web-app.js b/b-/telegram-web-app.js
+@@ -104,7 +104,7 @@
+   // Telegram apps will implement this logic to add service params (e.g. tgShareScoreUrl) to game URL
+   function urlAppendHashParams(url, addHash) {
+     // url looks like 'https://game.com/path?query=1#hash'
+-    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf_long_hash123')
++    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf2_long_hash123')
+ 
+     var ind = url.indexOf('#');
+     if (ind < 0) {
+diff --git a/i-/botfather.html b/i-/botfather.html
+@@ -54,7 +54,7 @@
+ <script src="/js/json5.min.js?1"></script>
+ <script src="/js/botfather.js?70"></script>
+ 
+-    <script>ajInit({"version":578,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":578,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/botfather')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/i-/games.js b/i-/games.js
+@@ -53,7 +53,7 @@
+   // Telegram apps will implement this logic to add service params (e.g. tgShareScoreUrl) to game URL
+   function urlAppendHashParams(url, addHash) {
+     // url looks like 'https://game.com/path?query=1#hash'
+-    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf_long_hash123')
++    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf2_long_hash123')
+ 
+     var ind = url.indexOf('#');
+     if (ind < 0) {
+diff --git a/i-/premiumbot.html b/i-/premiumbot.html
+@@ -43,7 +43,7 @@
+ <script src="/js/premiumbot-fx.js?6"></script>
+ <script src="/js/premiumbot.js?12"></script>
+ 
+-    <script>ajInit({"version":474,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":474,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/premiumbot')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/i-/stickers.html b/i-/stickers.html
+@@ -45,7 +45,7 @@
+ <script src="/js/tchart.js?32"></script>
+ <script src="/js/health.js?37"></script>
+ 
+-    <script>ajInit({"version":652,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":652,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/stickers')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/i-/telegram-web-app-beta.js b/i-/telegram-web-app-beta.js
+@@ -104,7 +104,7 @@
+   // Telegram apps will implement this logic to add service params (e.g. tgShareScoreUrl) to game URL
+   function urlAppendHashParams(url, addHash) {
+     // url looks like 'https://game.com/path?query=1#hash'
+-    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf_long_hash123')
++    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf2_long_hash123')
+ 
+     var ind = url.indexOf('#');
+     if (ind < 0) {
+diff --git a/i-/telegram-web-app.js b/i-/telegram-web-app.js
+@@ -104,7 +104,7 @@
+   // Telegram apps will implement this logic to add service params (e.g. tgShareScoreUrl) to game URL
+   function urlAppendHashParams(url, addHash) {
+     // url looks like 'https://game.com/path?query=1#hash'
+-    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf_long_hash123')
++    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf2_long_hash123')
+ 
+     var ind = url.indexOf('#');
+     if (ind < 0) {
+diff --git a/l-/botfather.html b/l-/botfather.html
+@@ -54,7 +54,7 @@
+ <script src="/js/json5.min.js?1"></script>
+ <script src="/js/botfather.js?70"></script>
+ 
+-    <script>ajInit({"version":578,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":578,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/botfather')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/l-/games.js b/l-/games.js
+@@ -53,7 +53,7 @@
+   // Telegram apps will implement this logic to add service params (e.g. tgShareScoreUrl) to game URL
+   function urlAppendHashParams(url, addHash) {
+     // url looks like 'https://game.com/path?query=1#hash'
+-    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf_long_hash123')
++    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf2_long_hash123')
+ 
+     var ind = url.indexOf('#');
+     if (ind < 0) {
+diff --git a/l-/premiumbot.html b/l-/premiumbot.html
+@@ -43,7 +43,7 @@
+ <script src="/js/premiumbot-fx.js?6"></script>
+ <script src="/js/premiumbot.js?12"></script>
+ 
+-    <script>ajInit({"version":474,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":474,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/premiumbot')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/l-/stickers.html b/l-/stickers.html
+@@ -45,7 +45,7 @@
+ <script src="/js/tchart.min.js?32"></script>
+ <script src="/js/health.js?37"></script>
+ 
+-    <script>ajInit({"version":652,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":652,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/stickers')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/l-/telegram-web-app-beta.js b/l-/telegram-web-app-beta.js
+@@ -104,7 +104,7 @@
+   // Telegram apps will implement this logic to add service params (e.g. tgShareScoreUrl) to game URL
+   function urlAppendHashParams(url, addHash) {
+     // url looks like 'https://game.com/path?query=1#hash'
+-    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf_long_hash123')
++    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf2_long_hash123')
+ 
+     var ind = url.indexOf('#');
+     if (ind < 0) {
+diff --git a/l-/telegram-web-app.js b/l-/telegram-web-app.js
+@@ -104,7 +104,7 @@
+   // Telegram apps will implement this logic to add service params (e.g. tgShareScoreUrl) to game URL
+   function urlAppendHashParams(url, addHash) {
+     // url looks like 'https://game.com/path?query=1#hash'
+-    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf_long_hash123')
++    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf2_long_hash123')
+ 
+     var ind = url.indexOf('#');
+     if (ind < 0) {
+diff --git a/y-/botfather.html b/y-/botfather.html
+@@ -54,7 +54,7 @@
+ <script src="/js/json5.min.js?1"></script>
+ <script src="/js/botfather.js?70"></script>
+ 
+-    <script>ajInit({"version":578,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":578,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/botfather')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/y-/games.js b/y-/games.js
+@@ -53,7 +53,7 @@
+   // Telegram apps will implement this logic to add service params (e.g. tgShareScoreUrl) to game URL
+   function urlAppendHashParams(url, addHash) {
+     // url looks like 'https://game.com/path?query=1#hash'
+-    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf_long_hash123')
++    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf2_long_hash123')
+ 
+     var ind = url.indexOf('#');
+     if (ind < 0) {
+diff --git a/y-/premiumbot.html b/y-/premiumbot.html
+@@ -43,7 +43,7 @@
+ <script src="/js/premiumbot-fx.js?6"></script>
+ <script src="/js/premiumbot.js?12"></script>
+ 
+-    <script>ajInit({"version":474,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":474,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/premiumbot')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/y-/stickers.html b/y-/stickers.html
+@@ -45,7 +45,7 @@
+ <script src="/js/tchart.js?32"></script>
+ <script src="/js/health.js?37"></script>
+ 
+-    <script>ajInit({"version":652,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":652,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/stickers')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/y-/telegram-web-app-beta.js b/y-/telegram-web-app-beta.js
+@@ -104,7 +104,7 @@
+   // Telegram apps will implement this logic to add service params (e.g. tgShareScoreUrl) to game URL
+   function urlAppendHashParams(url, addHash) {
+     // url looks like 'https://game.com/path?query=1#hash'
+-    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf_long_hash123')
++    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf2_long_hash123')
+ 
+     var ind = url.indexOf('#');
+     if (ind < 0) {
+diff --git a/y-/telegram-web-app.js b/y-/telegram-web-app.js
+@@ -104,7 +104,7 @@
+   // Telegram apps will implement this logic to add service params (e.g. tgShareScoreUrl) to game URL
+   function urlAppendHashParams(url, addHash) {
+     // url looks like 'https://game.com/path?query=1#hash'
+-    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf_long_hash123')
++    // addHash looks like 'tgShareScoreUrl=' + encodeURIComponent('tgb://share_game_score?hash=xieworld_vf2_long_hash123')
+ 
+     var ind = url.indexOf('#');
+     if (ind < 0) {
