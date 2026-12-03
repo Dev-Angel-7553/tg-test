@@ -1,0 +1,86 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:694447347e864933e38aa32114e0795d220e92cb:web:test",
+  "files": [
+    {
+      "additions": 28,
+      "deletions": 0,
+      "filename": "b-/health.js",
+      "status": "modified"
+    },
+    {
+      "additions": 275,
+      "deletions": 124,
+      "filename": "b-/premiumbot-3d.js",
+      "status": "modified"
+    },
+    {
+      "additions": 16,
+      "deletions": 23,
+      "filename": "b-/premiumbot-base.css",
+      "status": "modified"
+    },
+    {
+      "additions": 157,
+      "deletions": 156,
+      "filename": "b-/premiumbot-components.css",
+      "status": "modified"
+    },
+    {
+      "additions": 303,
+      "deletions": 405,
+      "filename": "b-/premiumbot-fx.css",
+      "status": "modified"
+    },
+    {
+      "additions": 588,
+      "deletions": 544,
+      "filename": "b-/premiumbot-fx.js",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 15,
+      "filename": "b-/premiumbot-lottie.js",
+      "status": "modified"
+    },
+    {
+      "additions": 31,
+      "deletions": 112,
+      "filename": "b-/premiumbot-screens-commerce.css",
+      "status": "modified"
+    },
+    {
+      "additions": 21,
+      "deletions": 78,
+      "filename": "b-/premiumbot-screens-subscription.css",
+      "status": "modified"
+    },
+    {
+      "additions": 59,
+      "deletions": 89,
+      "filename": "b-/premiumbot-tokens.css",
+      "status": "modified"
+    },
+    {
+      "additions": 193,
+      "deletions": 301,
+      "filename": "b-/premiumbot.css",
+      "status": "modified"
+    },
+    {
+      "additions": 729,
+      "deletions": 298,
+      "filename": "b-/premiumbot.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-03T23:49:18Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "694447347e864933e38aa32114e0795d220e92cb",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/694447347e864933e38aa32114e0795d220e92cb"
+  }
+}
