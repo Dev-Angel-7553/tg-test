@@ -1,0 +1,20 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:cf2cac5fdf9f6934543d5a6e41185caddbacee84:web:test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "a-/botfather.css",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-03T15:19:57Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "cf2cac5fdf9f6934543d5a6e41185caddbacee84",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/cf2cac5fdf9f6934543d5a6e41185caddbacee84"
+  }
+}
