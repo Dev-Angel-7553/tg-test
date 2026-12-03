@@ -1,0 +1,20 @@
+{
+  "category": "other",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:a43dae61aaff28435b387988d48bff18aaff0bac:other:test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 0,
+      "filename": "a-/cloud-capabilities.json",
+      "status": "added"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-03T23:04:51Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "a43dae61aaff28435b387988d48bff18aaff0bac",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/a43dae61aaff28435b387988d48bff18aaff0bac"
+  }
+}
