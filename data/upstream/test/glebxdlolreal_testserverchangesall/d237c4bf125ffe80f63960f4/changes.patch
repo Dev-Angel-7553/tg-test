@@ -1,0 +1,27 @@
+diff --git a/a-/botfather.css b/a-/botfather.css
+@@ -2998,6 +2998,10 @@ section {display:flex;flex-direction:column;align-items:center;justify-content:c
+   transition-behavior: allow-discrete;
+ }
+ 
++.tm-schedule-disabled {
++  opacity: 0.5;
++}
++
+ .tm-console {
+   display: flex;
+   flex-direction: column;
+diff --git a/a-/botfather.js b/a-/botfather.js
+@@ -3402,7 +3402,12 @@ var BotSchedule = {
+   getInputJson() {
+     if (!BotSchedule.guarded) return Aj.state.scheduleInputJson || '{}';
+     var editable = BotSchedule.guarded.getEditable().trim();
+-    return editable ? '{' + editable + '}' : '{}';
++    if (!editable) return '{}';
++    try {
++      return JSON.stringify(JSON5.parse('{' + editable + '}'));
++    } catch (e) {
++      return '{' + editable + '}';
++    }
+   },
+ 
+   getParams() {
