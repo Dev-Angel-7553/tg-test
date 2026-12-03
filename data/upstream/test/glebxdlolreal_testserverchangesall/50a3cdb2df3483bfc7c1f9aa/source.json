@@ -1,0 +1,20 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:a9c484981cc73ab8fe0b6662b07359ab564629f9:web:test",
+  "files": [
+    {
+      "additions": 28,
+      "deletions": 0,
+      "filename": "y-/health.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-03T20:33:57Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "a9c484981cc73ab8fe0b6662b07359ab564629f9",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/a9c484981cc73ab8fe0b6662b07359ab564629f9"
+  }
+}
