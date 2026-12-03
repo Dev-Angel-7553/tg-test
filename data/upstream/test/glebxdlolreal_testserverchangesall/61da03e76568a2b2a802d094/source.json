@@ -1,0 +1,110 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:5883b372872439b7f4bf854eb5434fed290c915a:web:test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 0,
+      "filename": "b-/auction.js",
+      "status": "modified"
+    },
+    {
+      "additions": 249,
+      "deletions": 0,
+      "filename": "b-/promote.css",
+      "status": "modified"
+    },
+    {
+      "additions": 15,
+      "deletions": 1,
+      "filename": "b-/promote.js",
+      "status": "modified"
+    },
+    {
+      "additions": 631,
+      "deletions": 447,
+      "filename": "b-/tonconnect-ui.min.js",
+      "status": "modified"
+    },
+    {
+      "additions": 275,
+      "deletions": 124,
+      "filename": "i-/premiumbot-3d.js",
+      "status": "modified"
+    },
+    {
+      "additions": 16,
+      "deletions": 23,
+      "filename": "i-/premiumbot-base.css",
+      "status": "modified"
+    },
+    {
+      "additions": 157,
+      "deletions": 156,
+      "filename": "i-/premiumbot-components.css",
+      "status": "modified"
+    },
+    {
+      "additions": 303,
+      "deletions": 405,
+      "filename": "i-/premiumbot-fx.css",
+      "status": "modified"
+    },
+    {
+      "additions": 588,
+      "deletions": 544,
+      "filename": "i-/premiumbot-fx.js",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 15,
+      "filename": "i-/premiumbot-lottie.js",
+      "status": "modified"
+    },
+    {
+      "additions": 31,
+      "deletions": 112,
+      "filename": "i-/premiumbot-screens-commerce.css",
+      "status": "modified"
+    },
+    {
+      "additions": 21,
+      "deletions": 78,
+      "filename": "i-/premiumbot-screens-subscription.css",
+      "status": "modified"
+    },
+    {
+      "additions": 59,
+      "deletions": 89,
+      "filename": "i-/premiumbot-tokens.css",
+      "status": "modified"
+    },
+    {
+      "additions": 193,
+      "deletions": 301,
+      "filename": "i-/premiumbot.css",
+      "status": "modified"
+    },
+    {
+      "additions": 11,
+      "deletions": 11,
+      "filename": "i-/premiumbot.html",
+      "status": "modified"
+    },
+    {
+      "additions": 729,
+      "deletions": 298,
+      "filename": "i-/premiumbot.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-03T18:29:20Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "5883b372872439b7f4bf854eb5434fed290c915a",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/5883b372872439b7f4bf854eb5434fed290c915a"
+  }
+}
