@@ -1,0 +1,12 @@
+diff --git a/i-/auction.js b/i-/auction.js
+@@ -932,6 +932,7 @@ var Wallet = {
+           uiPreferences: {
+             theme: 'DARK',
+             borderRadius: 's',
++            isCompact: true,
+             colorsSet: {
+               'DARK': {
+                 accent: '#4db2ff',
+diff --git a/i-/tonconnect-ui.min.js b/i-/tonconnect-ui.min.js
+# Patch unavailable from source; see source.json for status.
+
