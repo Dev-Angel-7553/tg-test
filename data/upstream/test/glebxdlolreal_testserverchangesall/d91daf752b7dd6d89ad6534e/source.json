@@ -1,0 +1,56 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:483e012ace329c91127245070bdc0d58d20a9563:web:test",
+  "files": [
+    {
+      "additions": 29,
+      "deletions": 5,
+      "filename": "b-/premiumbot-3d.js",
+      "status": "modified"
+    },
+    {
+      "additions": 26,
+      "deletions": 0,
+      "filename": "b-/premiumbot-components.css",
+      "status": "modified"
+    },
+    {
+      "additions": 58,
+      "deletions": 12,
+      "filename": "b-/premiumbot-fx.css",
+      "status": "modified"
+    },
+    {
+      "additions": 61,
+      "deletions": 7,
+      "filename": "b-/premiumbot-fx.js",
+      "status": "modified"
+    },
+    {
+      "additions": 3,
+      "deletions": 2,
+      "filename": "b-/premiumbot-screens-subscription.css",
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "b-/premiumbot.css",
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "b-/premiumbot.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-04T12:55:05Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "483e012ace329c91127245070bdc0d58d20a9563",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/483e012ace329c91127245070bdc0d58d20a9563"
+  }
+}
