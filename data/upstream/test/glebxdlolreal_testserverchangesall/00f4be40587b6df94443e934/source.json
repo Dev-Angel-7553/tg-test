@@ -1,0 +1,20 @@
+{
+  "category": "server",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:474db60930bd9e4e562231a6efecbeeb11f9f969:server:test",
+  "files": [
+    {
+      "additions": 10,
+      "deletions": 2,
+      "filename": "help.getAppConfig.json",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-04T14:57:51Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "474db60930bd9e4e562231a6efecbeeb11f9f969",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/474db60930bd9e4e562231a6efecbeeb11f9f969"
+  }
+}
