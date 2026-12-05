@@ -1,0 +1,26 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:9753ebe6d845ec68d8c14a541a9a0b02529b16aa:web:test",
+  "files": [
+    {
+      "additions": 36,
+      "deletions": 0,
+      "filename": "l-/forms.css",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 0,
+      "filename": "l-/turnstile.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-05T19:48:04Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "9753ebe6d845ec68d8c14a541a9a0b02529b16aa",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/9753ebe6d845ec68d8c14a541a9a0b02529b16aa"
+  }
+}
