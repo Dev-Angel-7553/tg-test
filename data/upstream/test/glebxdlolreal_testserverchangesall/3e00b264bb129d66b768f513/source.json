@@ -1,0 +1,20 @@
+{
+  "category": "other",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:4a8517e51a2c6ced6f8e61b3a4122305634b969b:other:test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "l-/tonconnect-ui.min.js.map",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-05T01:22:59Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "4a8517e51a2c6ced6f8e61b3a4122305634b969b",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/4a8517e51a2c6ced6f8e61b3a4122305634b969b"
+  }
+}
