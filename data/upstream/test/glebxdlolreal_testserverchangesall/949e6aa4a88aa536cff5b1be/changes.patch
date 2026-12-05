@@ -1,0 +1,8 @@
+diff --git a/l-/forms.css b/l-/forms.css
+@@ -1,5 +1,5 @@
+ .support-form-dialog {
+-  max-width: 936px;
++  max-width: 719px;
+   margin-right: auto;
+   margin-left: auto;
+ }
