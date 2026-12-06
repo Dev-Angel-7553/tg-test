@@ -1,0 +1,38 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:59a415b554fa27a8222c69a52022a86827654346:web:test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "a-/dsareport.css",
+      "status": "modified"
+    },
+    {
+      "additions": 121,
+      "deletions": 0,
+      "filename": "a-/forms.css",
+      "status": "added"
+    },
+    {
+      "additions": 693,
+      "deletions": 0,
+      "filename": "a-/forms.js",
+      "status": "added"
+    },
+    {
+      "additions": 319,
+      "deletions": 0,
+      "filename": "a-/turnstile.js",
+      "status": "added"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-06T15:24:24Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "59a415b554fa27a8222c69a52022a86827654346",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/59a415b554fa27a8222c69a52022a86827654346"
+  }
+}
