@@ -1,0 +1,55 @@
+diff --git a/y-/premiumbot.html b/y-/premiumbot.html
+@@ -41,9 +41,9 @@
+ <script src="/js/premiumbot-lottie.js?6"></script>
+ <script src="/js/premiumbot-3d.js?11"></script>
+ <script src="/js/premiumbot-fx.js?9"></script>
+-<script src="/js/premiumbot.js?15"></script>
++<script src="/js/premiumbot.js?16"></script>
+ 
+-    <script>ajInit({"version":502,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":503,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/premiumbot')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/y-/premiumbot.js b/y-/premiumbot.js
+@@ -560,12 +560,24 @@ window.PremiumApp = window.PremiumApp || (function() {
+     return true;
+   }
+ 
++  // Funnel telemetry, best effort: it never blocks or disturbs the payment flow.
++  function logInvoice(flow, status) {
++    if (!window.Aj || !Aj.apiRequest) {
++      return;
++    }
++    try {
++      Aj.apiRequest('logInvoice', {flow: flow, status: status}, function() {});
++    } catch (error) {}
++  }
++
+   function openInvoice(url, resultFlow, button) {
+     var app = webApp();
+     if (!app || !url) {
+       return;
+     }
++    var flow = resultFlow || inferResultFlow();
+     if (!app.isVersionAtLeast('6.1') || unanswered[url]) {
++      logInvoice(flow, 'open');
+       app.openTelegramLink(url);
+       return;
+     }
+@@ -590,6 +602,7 @@ window.PremiumApp = window.PremiumApp || (function() {
+     if (app.platform === 'ios') {
+       document.addEventListener('pointerdown', noteInvoiceTap, true);
+     }
++    logInvoice(flow, 'open');
+     try {
+       app.openInvoice(url, function(status) {
+         delete unanswered[url];
+@@ -604,6 +617,7 @@ window.PremiumApp = window.PremiumApp || (function() {
+         if (status !== 'paid' && status !== 'failed' && status !== 'cancelled') {
+           status = 'pending';
+         }
++        logInvoice(flow, status);
+         if (status === 'paid') {
+           hapticNotify('success');
+           openPage('/premiumbot/result/paid/' + (resultFlow || 'premium'));
