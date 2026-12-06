@@ -1,0 +1,20 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:ec5b3d1de50887a955602091b47dc4e8413b2e3c:web:test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "i-/dsareport.css",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-06T15:30:53Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "ec5b3d1de50887a955602091b47dc4e8413b2e3c",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/ec5b3d1de50887a955602091b47dc4e8413b2e3c"
+  }
+}
