@@ -1,0 +1,149 @@
+diff --git a/i-/premiumbot.js b/i-/premiumbot.js
+@@ -572,6 +572,8 @@ window.PremiumApp = window.PremiumApp || (function() {
+ 
+   var curAllowsToWritePM = null;
+   var writeAccessPromise = false;
++  var writeAccessTimer = 0;
++  var WRITE_ACCESS_TIMEOUT_MS = 60000;
+ 
+   function getAllowsToWritePM() {
+     if (curAllowsToWritePM === null) {
+@@ -583,6 +585,15 @@ window.PremiumApp = window.PremiumApp || (function() {
+     return curAllowsToWritePM;
+   }
+ 
++  function finishWriteAccess(resolve, granted) {
++    if (writeAccessTimer) {
++      clearTimeout(writeAccessTimer);
++      writeAccessTimer = 0;
++    }
++    writeAccessPromise = false;
++    resolve(!!granted);
++  }
++
+   function requestToWritePM() {
+     var app = webApp();
+     if (!app || getAllowsToWritePM()) {
+@@ -591,17 +602,23 @@ window.PremiumApp = window.PremiumApp || (function() {
+     if (writeAccessPromise) {
+       return writeAccessPromise;
+     }
+-    if (!app.requestWriteAccess) {
++    if (!app.isVersionAtLeast('6.9') || typeof app.requestWriteAccess !== 'function') {
+       return Promise.resolve(false);
+     }
+     writeAccessPromise = new Promise(function(resolve) {
+-      app.requestWriteAccess(function(granted) {
+-        writeAccessPromise = false;
+-        if (granted) {
+-          curAllowsToWritePM = true;
+-        }
+-        resolve(!!granted);
+-      });
++      writeAccessTimer = setTimeout(function() {
++        finishWriteAccess(resolve, false);
++      }, WRITE_ACCESS_TIMEOUT_MS);
++      try {
++        app.requestWriteAccess(function(granted) {
++          if (granted) {
++            curAllowsToWritePM = true;
++          }
++          finishWriteAccess(resolve, granted);
++        });
++      } catch (error) {
++        finishWriteAccess(resolve, false);
++      }
+     });
+     return writeAccessPromise;
+   }
+@@ -611,20 +628,27 @@ window.PremiumApp = window.PremiumApp || (function() {
+     if (!app || !url) {
+       return;
+     }
++    var flow = resultFlow || inferResultFlow();
++    if (!app.isVersionAtLeast('6.1') || unanswered[url]) {
++      logInvoice(flow, 'open');
++      app.openTelegramLink(url);
++      return;
++    }
+     if (!getAllowsToWritePM()) {
++      if (!app.isVersionAtLeast('6.9') || typeof app.requestWriteAccess !== 'function') {
++        logInvoice(flow, 'open');
++        app.openTelegramLink(url);
++        return;
++      }
+       requestToWritePM().then(function(granted) {
+         if (granted) {
+           openInvoice(url, resultFlow, button);
++        } else if (!invoiceFallback(button)) {
++          showBanner(scriptText('pm-required'));
+         }
+       });
+       return;
+     }
+-    var flow = resultFlow || inferResultFlow();
+-    if (!app.isVersionAtLeast('6.1') || unanswered[url]) {
+-      logInvoice(flow, 'open');
+-      app.openTelegramLink(url);
+-      return;
+-    }
+     if (invoice) {
+       if (invoice.url === url) {
+         return;
+diff --git a/l-/premiumbot.js b/l-/premiumbot.js
+@@ -570,11 +570,55 @@ window.PremiumApp = window.PremiumApp || (function() {
+     } catch (error) {}
+   }
+ 
++  var curAllowsToWritePM = null;
++  var writeAccessPromise = false;
++
++  function getAllowsToWritePM() {
++    if (curAllowsToWritePM === null) {
++      var app = webApp();
++      curAllowsToWritePM = app && app.initDataUnsafe && app.initDataUnsafe.user
++        ? !!app.initDataUnsafe.user.allows_write_to_pm
++        : false;
++    }
++    return curAllowsToWritePM;
++  }
++
++  function requestToWritePM() {
++    var app = webApp();
++    if (!app || getAllowsToWritePM()) {
++      return Promise.resolve(true);
++    }
++    if (writeAccessPromise) {
++      return writeAccessPromise;
++    }
++    if (!app.requestWriteAccess) {
++      return Promise.resolve(false);
++    }
++    writeAccessPromise = new Promise(function(resolve) {
++      app.requestWriteAccess(function(granted) {
++        writeAccessPromise = false;
++        if (granted) {
++          curAllowsToWritePM = true;
++        }
++        resolve(!!granted);
++      });
++    });
++    return writeAccessPromise;
++  }
++
+   function openInvoice(url, resultFlow, button) {
+     var app = webApp();
+     if (!app || !url) {
+       return;
+     }
++    if (!getAllowsToWritePM()) {
++      requestToWritePM().then(function(granted) {
++        if (granted) {
++          openInvoice(url, resultFlow, button);
++        }
++      });
++      return;
++    }
+     var flow = resultFlow || inferResultFlow();
+     if (!app.isVersionAtLeast('6.1') || unanswered[url]) {
+       logInvoice(flow, 'open');
