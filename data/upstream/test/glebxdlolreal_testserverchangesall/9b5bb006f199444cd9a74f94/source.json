@@ -1,0 +1,26 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:3bd033ddfcc7fa8ffb24c73e927ea304a800f855:web:test",
+  "files": [
+    {
+      "additions": 39,
+      "deletions": 0,
+      "filename": "b-/forms.css",
+      "status": "modified"
+    },
+    {
+      "additions": 30,
+      "deletions": 8,
+      "filename": "b-/health.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-07T17:24:32Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "3bd033ddfcc7fa8ffb24c73e927ea304a800f855",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/3bd033ddfcc7fa8ffb24c73e927ea304a800f855"
+  }
+}
