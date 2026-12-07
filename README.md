@@ -7,6 +7,6 @@ Tracking changes to public Telegram resources in the **Test** environment.
 
 Snapshots cover websites, translations, gifts, API configuration and client release information. See commits for individual changes. Observations may precede announcements and do not confirm feature availability.
 
-## Supplementary source changes
+## Change archive
 
-Selected upstream diffs are saved as our observation commits under `data/upstream/`. Each entry contains `changes.patch` and `source.json` with the original repository and commit. This is a change archive, not a full source mirror.
+Each recorded change includes a readable patch and technical metadata for verification. See the commit history for details.
