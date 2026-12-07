@@ -1,0 +1,94 @@
+diff --git a/a-/botfather.html b/a-/botfather.html
+@@ -35,7 +35,7 @@
+     <div id="aj_content">    <div class="tm-auth-expired">Session expired.<br/>Restart the app to continue.</div></div>
+     <script src="//a-telegram.stel.com/js/jquery.min.js?1"></script>
+     <script src="//a-telegram.stel.com/js/bootstrap.min.js"></script>
+-    <script src="//a-telegram.stel.com/js/main-aj.js?76"></script>
++    <script src="//a-telegram.stel.com/js/main-aj.js?77"></script>
+     <script src="/js/telegram-web-app.js?65"></script>
+ <script src="/js/webapp-common.js?6"></script>
+ <script src="/js/jquery-ui.min.js?1"></script>
+@@ -54,7 +54,7 @@
+ <script src="/js/json5.min.js?1"></script>
+ <script src="/js/botfather.js?71"></script>
+ 
+-    <script>ajInit({"version":580,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":581,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/botfather')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/a-/main-aj.js b/a-/main-aj.js
+@@ -118,7 +118,7 @@ function ajInit(options) {
+         withCredentials: true
+       },
+       success: function(result) {
+-        if (result._dlog) {
++        if (result && result._dlog) {
+           $('#dlog').append(result._dlog);
+         }
+         onSuccess && onSuccess(result);
+@@ -165,7 +165,7 @@ function ajInit(options) {
+         onProgress && onProgress(0, 1);
+       },
+       success: function(result) {
+-        if (result._dlog) {
++        if (result && result._dlog) {
+           $('#dlog').append(result._dlog);
+         }
+         onSuccess && onSuccess(result);
+@@ -425,7 +425,7 @@ function ajInit(options) {
+           }
+         }
+       }
+-      if (result._dlog) {
++      if (result && result._dlog) {
+         $('#dlog').html(result._dlog);
+       }
+       if (push_state || !Aj._useScrollHack) {
+@@ -461,7 +461,7 @@ function ajInit(options) {
+       if (result.s) {
+         $.extend(Aj.state, result.s);
+       }
+-      if (result._dlog) {
++      if (result && result._dlog) {
+         $('#dlog').html(result._dlog);
+       }
+       Aj.layer = $('<div class="popup-container hide" id="layer-popup-container"></div>');
+diff --git a/a-/premiumbot.html b/a-/premiumbot.html
+@@ -35,15 +35,15 @@
+     <div id="aj_content">    <div class="tm-auth-expired"></div></div>
+     <script src="//a-telegram.stel.com/js/jquery.min.js?1"></script>
+     <script src="//a-telegram.stel.com/js/bootstrap.min.js"></script>
+-    <script src="//a-telegram.stel.com/js/main-aj.js?76"></script>
++    <script src="//a-telegram.stel.com/js/main-aj.js?77"></script>
+     <script src="/js/telegram-web-app.js?65"></script>
+ <script src="/js/webapp-common.js?6"></script>
+ <script src="/js/premiumbot-lottie.js?6"></script>
+ <script src="/js/premiumbot-3d.js?11"></script>
+ <script src="/js/premiumbot-fx.js?9"></script>
+ <script src="/js/premiumbot.js?16"></script>
+ 
+-    <script>ajInit({"version":503,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":504,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/premiumbot')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/a-/stickers.html b/a-/stickers.html
+@@ -33,7 +33,7 @@
+     <div id="aj_content">    <div class="tm-auth-expired">Session expired.<br/>Restart the app to continue.</div></div>
+     <script src="//a-telegram.stel.com/js/jquery.min.js?1"></script>
+     <script src="//a-telegram.stel.com/js/bootstrap.min.js"></script>
+-    <script src="//a-telegram.stel.com/js/main-aj.js?76"></script>
++    <script src="//a-telegram.stel.com/js/main-aj.js?77"></script>
+     <script src="/js/telegram-web-app.js?65"></script>
+ <script src="/js/webapp-common.js?6"></script>
+ <script src="/js/jquery-ui.min.js?1"></script>
+@@ -45,7 +45,7 @@
+ <script src="/js/tchart.js?32"></script>
+ <script src="/js/health.js?37"></script>
+ 
+-    <script>ajInit({"version":652,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":653,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/stickers')
+ </script>
+     <script>Aj.pageLoaded();</script>
