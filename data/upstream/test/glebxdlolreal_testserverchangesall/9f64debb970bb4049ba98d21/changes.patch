@@ -1,0 +1,39 @@
+diff --git a/i-/premiumbot.html b/i-/premiumbot.html
+@@ -41,9 +41,9 @@
+ <script src="/js/premiumbot-lottie.js?6"></script>
+ <script src="/js/premiumbot-3d.js?11"></script>
+ <script src="/js/premiumbot-fx.js?9"></script>
+-<script src="/js/premiumbot.js?20"></script>
++<script src="/js/premiumbot.js?21"></script>
+ 
+-    <script>ajInit({"version":507,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":508,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/premiumbot')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/i-/premiumbot.js b/i-/premiumbot.js
+@@ -2782,6 +2782,9 @@ window.PremiumApp = window.PremiumApp || (function() {
+     cleanup();
+     var app = webApp();
+     if (!getAllowsToWritePM() && app.isVersionAtLeast('6.9') && typeof app.requestWriteAccess === 'function') {
++      bind('.js-request-pm', 'click', function() {
++        requestToWritePM();
++      });
+       requestToWritePM().then(function(granted) {
+         if (granted) {
+           window.location.reload();
+diff --git a/l-/forms.js b/l-/forms.js
+@@ -544,7 +544,13 @@ Forms.Dialog = {
+       }
+       $comments.appendTo($commentsWrap);
+       Forms.Dialog.updateOptions($comments);
++      var previous_prompt_id = Forms.Dialog.promptMsgId;
+       Forms.Dialog.syncPrompt($comments, result.replace);
++      if (Forms.options.promptBinding &&
++          previous_prompt_id &&
++          Forms.Dialog.promptMsgId !== previous_prompt_id) {
++        $commentsWrap.find('.bt-comment[data-comment-id="' + previous_prompt_id + '"]').attr('data-dialog-answered', '1');
++      }
+       Forms.options.renderMessageExtensions($commentsWrap, result);
+       var $appended_comments = $comments.filter('.bt-comment').add($comments.find('.bt-comment'));
+       if ($appended_comments.length) {
