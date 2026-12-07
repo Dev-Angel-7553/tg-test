@@ -1,0 +1,32 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:be588572ca62d09b875f27b5fb5ad51f247471a8:web:test",
+  "files": [
+    {
+      "additions": 23,
+      "deletions": 1,
+      "filename": "i-/auction.js",
+      "status": "modified"
+    },
+    {
+      "additions": 8,
+      "deletions": 30,
+      "filename": "i-/health.js",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "l-/premiumbot.html",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-07T22:40:36Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "be588572ca62d09b875f27b5fb5ad51f247471a8",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/be588572ca62d09b875f27b5fb5ad51f247471a8"
+  }
+}
