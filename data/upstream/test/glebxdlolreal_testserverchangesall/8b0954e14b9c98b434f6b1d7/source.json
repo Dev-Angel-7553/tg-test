@@ -1,0 +1,26 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:4e1bb65a292fea2029d2fd511b9258c038e2bcff:web:test",
+  "files": [
+    {
+      "additions": 30,
+      "deletions": 8,
+      "filename": "y-/health.js",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "y-/stickers.html",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-07T12:17:30Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "4e1bb65a292fea2029d2fd511b9258c038e2bcff",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/4e1bb65a292fea2029d2fd511b9258c038e2bcff"
+  }
+}
