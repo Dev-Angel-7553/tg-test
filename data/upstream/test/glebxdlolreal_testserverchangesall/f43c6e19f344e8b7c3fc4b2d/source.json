@@ -1,0 +1,26 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:149517ba496130a6de439f2ae82483b2140dbe39:web:test",
+  "files": [
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "i-/premiumbot.html",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "i-/premiumbot.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-07T23:25:34Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "149517ba496130a6de439f2ae82483b2140dbe39",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/149517ba496130a6de439f2ae82483b2140dbe39"
+  }
+}
