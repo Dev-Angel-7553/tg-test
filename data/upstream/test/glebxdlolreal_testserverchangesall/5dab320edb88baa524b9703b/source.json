@@ -1,0 +1,26 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:1525eb4dfb2adc5b38abb4dbf68cd303fde807e6:web:test",
+  "files": [
+    {
+      "additions": 194,
+      "deletions": 0,
+      "filename": "y-/forms.css",
+      "status": "modified"
+    },
+    {
+      "additions": 17,
+      "deletions": 6,
+      "filename": "y-/forms.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-07T23:42:37Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "1525eb4dfb2adc5b38abb4dbf68cd303fde807e6",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/1525eb4dfb2adc5b38abb4dbf68cd303fde807e6"
+  }
+}
