@@ -1,0 +1,373 @@
+diff --git a/i-/auction.js b/i-/auction.js
+@@ -931,29 +931,7 @@ var Wallet = {
+           enableAndroidBackHandler: false,
+           uiPreferences: {
+             theme: 'DARK',
+-            borderRadius: 's',
+-            isCompact: true,
+-            colorsSet: {
+-              'DARK': {
+-                accent: '#4db2ff',
+-                background: {
+-                  primary: '#1a2026',
+-                  qr: '#fff',
+-                  tint: '#242e38'
+-                },
+-                connectButton: {
+-                  background: '#248bda',
+-                  foreground: '#fff'
+-                },
+-                icon: {
+-                  error: '#ff5863',
+-                },
+-                text: {
+-                  primary: '#fff',
+-                  secondary: '#8794a1'
+-                }
+-              }
+-            }
++            isCompact: true
+           }
+         });
+         tonConnectUI.setConnectRequestParameters({
+diff --git a/i-/health.js b/i-/health.js
+@@ -68,11 +68,22 @@ function fetchGraph(id, tokenData, retry) {
+   });
+ }
+ 
+-function fyUsageLoadPartial() {
++function fyUsageLoadPartial(retry) {
+   var wrap = document.getElementById('fy_usage_partial_wrap');
+-  if (!wrap) {
++  if (wrap === null) {
+     return;
+   }
++  retry = typeof retry === 'number' ? retry : 0;
++  var status = function (cls, text) {
++    wrap.innerHTML = '';
++    var el = document.createElement('div');
++    el.className = cls;
++    el.textContent = text;
++    wrap.appendChild(el);
++  };
++  if (retry === 0) {
++    status('text-muted', 'Loading feed usage...');
++  }
+   var basePath = window.basePath || '';
+   fetch(basePath + '/for_you_usage', {
+     method: 'post',
+@@ -82,17 +93,28 @@ function fyUsageLoadPartial() {
+     body: 'app=' + encodeURIComponent(wrap.getAttribute('data-app') || 0) +
+       '&country=' + encodeURIComponent(wrap.getAttribute('data-country') || 0)
+   }).then(function (response) {
++    if (response.ok === false) {
++      throw new Error('status ' + response.status);
++    }
+     return response.json();
+   }).then(function (data) {
+-    if (!data || !data.html) {
++    if (data && data.html) {
++      wrap.innerHTML = data.html;
++      if (data.js) {
++        var script = document.createElement('script');
++        script.text = data.js;
++        document.body.appendChild(script);
++      }
+       return;
+     }
+-    wrap.innerHTML = data.html;
+-    if (data.js) {
+-      var script = document.createElement('script');
+-      script.text = data.js;
+-      document.body.appendChild(script);
++    throw new Error('empty answer');
++  }).catch(function (e) {
++    if (retry >= 6) {
++      status('text-danger', 'Feed usage did not load (' + e.message + '). Reload the page to try again.');
++      return;
+     }
++    status('text-muted', 'Feed usage did not load (' + e.message + '), retrying ' + (retry + 1) + ' of 6...');
++    setTimeout(function () { fyUsageLoadPartial(retry + 1); }, 10000);
+   });
+ }
+ 
+diff --git a/i-/premiumbot.html b/i-/premiumbot.html
+@@ -41,9 +41,9 @@
+ <script src="/js/premiumbot-lottie.js?6"></script>
+ <script src="/js/premiumbot-3d.js?11"></script>
+ <script src="/js/premiumbot-fx.js?9"></script>
+-<script src="/js/premiumbot.js?18"></script>
++<script src="/js/premiumbot.js?19"></script>
+ 
+-    <script>ajInit({"version":505,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":506,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/premiumbot')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/i-/premiumbot.js b/i-/premiumbot.js
+@@ -2780,11 +2780,20 @@ window.PremiumApp = window.PremiumApp || (function() {
+ 
+   function init() {
+     cleanup();
++    var app = webApp();
++    if (!getAllowsToWritePM() && app.isVersionAtLeast('6.9') && typeof app.requestWriteAccess === 'function') {
++      requestToWritePM().then(function(granted) {
++        if (granted) {
++          // The permission shell never asked the premium service for data before permission.
++          // Now that it exists, reload with authorization established.
++          window.location.reload();
++        }
++      });
++      return;
++    }
+     loaderPlain();
+     applyBridgeClasses();
+-    var app = webApp();
+     var i;
+-
+     var from = navArrived;
+     navArrived = null;
+ 
+diff --git a/l-/forms.css b/l-/forms.css
+@@ -12,6 +12,97 @@
+   line-height: 1.5;
+ }
+ 
++.support-form-start-over {
++  display: flex;
++  justify-content: flex-end;
++  min-height: 34px;
++  margin-bottom: 12px;
++}
++
++.support-form-start-over-toggle {
++  display: inline-flex;
++  align-items: center;
++  gap: 7px;
++  padding: 6px 8px;
++  border: 0;
++  border-radius: 6px;
++  background: transparent;
++  color: #707070;
++  cursor: pointer;
++  font-family: inherit;
++  font-size: 14px;
++  line-height: 20px;
++}
++
++.support-form-start-over-toggle:hover,
++.support-form-start-over-toggle:focus {
++  outline: none;
++  background: rgba(0, 136, 204, .08);
++  color: #0088cc;
++  box-shadow: 0 0 0 2px rgba(0, 136, 204, .08);
++  text-decoration: none;
++}
++
++.support-form-start-over-toggle:disabled {
++  cursor: default;
++  opacity: .55;
++}
++
++.support-form-start-over-icon {
++  display: inline-block;
++  flex: none;
++  vertical-align: -3px;
++}
++
++.support-form-start-over-confirm {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  justify-content: flex-end;
++  gap: 8px;
++}
++
++.support-form-start-over-confirm .btn {
++  margin: 0;
++}
++
++.support-form-start-over-confirm .btn-default {
++  border: 1px solid rgba(0, 0, 0, .14);
++  background: transparent;
++  color: #0088cc;
++}
++
++.support-form-start-over-confirm .btn-default:hover,
++.support-form-start-over-confirm .btn-default:focus {
++  border-color: rgba(0, 136, 204, .4);
++  background: rgba(0, 136, 204, .08);
++  color: #0088cc;
++}
++
++html[data-theme="dark"] .support-form-start-over-toggle {
++  color: #aaa;
++}
++
++html[data-theme="dark"] .support-form-start-over-toggle:hover,
++html[data-theme="dark"] .support-form-start-over-toggle:focus {
++  background: rgba(80, 180, 255, .12);
++  color: #80c8ff;
++  box-shadow: 0 0 0 2px rgba(80, 180, 255, .08);
++}
++
++html[data-theme="dark"] .support-form-start-over-confirm .btn-default {
++  border-color: #555;
++  background: transparent;
++  color: #80c8ff;
++}
++
++html[data-theme="dark"] .support-form-start-over-confirm .btn-default:hover,
++html[data-theme="dark"] .support-form-start-over-confirm .btn-default:focus {
++  border-color: #777;
++  background: rgba(80, 180, 255, .12);
++  color: #a3d8ff;
++}
++
+ .support-form-dialog .bt-comment {
+   font-size: 15px;
+   line-height: 1.5;
+diff --git a/l-/forms.js b/l-/forms.js
+@@ -555,26 +555,31 @@ Forms.Dialog = {
+   eInitDialog: function(e) {
+     e.preventDefault();
+     var $button = $(this);
+-    if ($button.data('refreshRequired')) {
++    var $dialog = $button.closest('.bt-dialog');
++    var $controls = $dialog.find('.bt-init-dialog-btn, .js-support-start-over-toggle, .js-support-start-over-cancel');
++    if ($dialog.data('restartRefreshRequired')) {
+       Forms.Dialog.showTransportError(false);
+       return false;
+     }
+     var init_hash = $button.attr(Forms.options.initHashAttr || 'data-init-hash');
+-    if ($button.prop('disabled')) {
++    if ($dialog.data('restartSubmitting') || $button.prop('disabled')) {
+       return false;
+     }
+-    $button.prop('disabled', true);
++    $dialog.data('restartSubmitting', true);
++    $controls.prop('disabled', true);
+     Forms.apiRequest('initDialog', {
+       init_hash: init_hash
+     }, function(result) {
+-      $button.prop('disabled', false);
++      $dialog.data('restartSubmitting', false);
++      $controls.prop('disabled', false);
+       if (result.error) {
+         return showAlert(result.error);
+       }
+       location.reload();
+     }, function() {
+-      $button.data('refreshRequired', true);
+-      $button.prop('disabled', false);
++      $dialog.data('restartSubmitting', false);
++      $dialog.data('restartRefreshRequired', true);
++      $controls.prop('disabled', false);
+       Forms.Dialog.showTransportError(false);
+     });
+     return false;
+diff --git a/y-/premiumbot.html b/y-/premiumbot.html
+@@ -41,9 +41,9 @@
+ <script src="/js/premiumbot-lottie.js?6"></script>
+ <script src="/js/premiumbot-3d.js?11"></script>
+ <script src="/js/premiumbot-fx.js?9"></script>
+-<script src="/js/premiumbot.js?17"></script>
++<script src="/js/premiumbot.js?18"></script>
+ 
+-    <script>ajInit({"version":504,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":505,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+     <script id="aj_script">TWebApp.init('/premiumbot')
+ </script>
+     <script>Aj.pageLoaded();</script>
+diff --git a/y-/premiumbot.js b/y-/premiumbot.js
+@@ -572,6 +572,8 @@ window.PremiumApp = window.PremiumApp || (function() {
+ 
+   var curAllowsToWritePM = null;
+   var writeAccessPromise = false;
++  var writeAccessTimer = 0;
++  var WRITE_ACCESS_TIMEOUT_MS = 60000;
+ 
+   function getAllowsToWritePM() {
+     if (curAllowsToWritePM === null) {
+@@ -583,6 +585,15 @@ window.PremiumApp = window.PremiumApp || (function() {
+     return curAllowsToWritePM;
+   }
+ 
++  function finishWriteAccess(resolve, granted) {
++    if (writeAccessTimer) {
++      clearTimeout(writeAccessTimer);
++      writeAccessTimer = 0;
++    }
++    writeAccessPromise = false;
++    resolve(!!granted);
++  }
++
+   function requestToWritePM() {
+     var app = webApp();
+     if (!app || getAllowsToWritePM()) {
+@@ -591,17 +602,23 @@ window.PremiumApp = window.PremiumApp || (function() {
+     if (writeAccessPromise) {
+       return writeAccessPromise;
+     }
+-    if (!app.requestWriteAccess) {
++    if (!app.isVersionAtLeast('6.9') || typeof app.requestWriteAccess !== 'function') {
+       return Promise.resolve(false);
+     }
+     writeAccessPromise = new Promise(function(resolve) {
+-      app.requestWriteAccess(function(granted) {
+-        writeAccessPromise = false;
+-        if (granted) {
+-          curAllowsToWritePM = true;
+-        }
+-        resolve(!!granted);
+-      });
++      writeAccessTimer = setTimeout(function() {
++        finishWriteAccess(resolve, false);
++      }, WRITE_ACCESS_TIMEOUT_MS);
++      try {
++        app.requestWriteAccess(function(granted) {
++          if (granted) {
++            curAllowsToWritePM = true;
++          }
++          finishWriteAccess(resolve, granted);
++        });
++      } catch (error) {
++        finishWriteAccess(resolve, false);
++      }
+     });
+     return writeAccessPromise;
+   }
+@@ -611,20 +628,27 @@ window.PremiumApp = window.PremiumApp || (function() {
+     if (!app || !url) {
+       return;
+     }
++    var flow = resultFlow || inferResultFlow();
++    if (!app.isVersionAtLeast('6.1') || unanswered[url]) {
++      logInvoice(flow, 'open');
++      app.openTelegramLink(url);
++      return;
++    }
+     if (!getAllowsToWritePM()) {
++      if (!app.isVersionAtLeast('6.9') || typeof app.requestWriteAccess !== 'function') {
++        logInvoice(flow, 'open');
++        app.openTelegramLink(url);
++        return;
++      }
+       requestToWritePM().then(function(granted) {
+         if (granted) {
+           openInvoice(url, resultFlow, button);
++        } else if (!invoiceFallback(button)) {
++          showBanner(scriptText('pm-required'));
+         }
+       });
+       return;
+     }
+-    var flow = resultFlow || inferResultFlow();
+-    if (!app.isVersionAtLeast('6.1') || unanswered[url]) {
+-      logInvoice(flow, 'open');
+-      app.openTelegramLink(url);
+-      return;
+-    }
+     if (invoice) {
+       if (invoice.url === url) {
+         return;
