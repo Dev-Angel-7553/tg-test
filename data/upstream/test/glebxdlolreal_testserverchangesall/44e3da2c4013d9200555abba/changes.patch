@@ -1,0 +1,46 @@
+diff --git a/l-/auction.js b/l-/auction.js
+@@ -931,29 +931,7 @@ var Wallet = {
+           enableAndroidBackHandler: false,
+           uiPreferences: {
+             theme: 'DARK',
+-            borderRadius: 's',
+-            isCompact: true,
+-            colorsSet: {
+-              'DARK': {
+-                accent: '#4db2ff',
+-                background: {
+-                  primary: '#1a2026',
+-                  qr: '#fff',
+-                  tint: '#242e38'
+-                },
+-                connectButton: {
+-                  background: '#248bda',
+-                  foreground: '#fff'
+-                },
+-                icon: {
+-                  error: '#ff5863',
+-                },
+-                text: {
+-                  primary: '#fff',
+-                  secondary: '#8794a1'
+-                }
+-              }
+-            }
++            isCompact: true
+           }
+         });
+         tonConnectUI.setConnectRequestParameters({
+diff --git a/l-/forms.css b/l-/forms.css
+@@ -135,6 +135,12 @@ html[data-theme="dark"] .turnstile-loading-spinner {
+   line-height: 22px;
+ }
+ 
++.bt-dialog .cd-dialog-priority-wallet-actions {
++  display: flex;
++  align-items: center;
++  gap: 8px;
++}
++
+ .bt-dialog .cd-dialog-priority-status {
+   margin-top: 10px;
+   color: #707070;
