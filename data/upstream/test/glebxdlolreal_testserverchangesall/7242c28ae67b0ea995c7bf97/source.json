@@ -1,0 +1,20 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:3003b12abafd3408c2a9fe6d98d9069537fe4e7f:web:test",
+  "files": [
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "l-/stickers.html",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-07T13:44:32Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "3003b12abafd3408c2a9fe6d98d9069537fe4e7f",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/3003b12abafd3408c2a9fe6d98d9069537fe4e7f"
+  }
+}
