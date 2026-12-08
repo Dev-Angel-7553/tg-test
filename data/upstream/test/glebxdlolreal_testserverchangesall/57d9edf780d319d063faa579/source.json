@@ -1,0 +1,20 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:77ab06a0527993efa6eff875d95c6007f5b14d22:web:test",
+  "files": [
+    {
+      "additions": 2,
+      "deletions": 1,
+      "filename": "l-/forms.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-08T09:25:22Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "77ab06a0527993efa6eff875d95c6007f5b14d22",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/77ab06a0527993efa6eff875d95c6007f5b14d22"
+  }
+}
