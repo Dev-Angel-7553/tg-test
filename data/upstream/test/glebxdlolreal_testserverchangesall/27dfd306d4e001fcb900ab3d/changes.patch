@@ -1,0 +1,672 @@
+diff --git a/b-/forms.css b/b-/forms.css
+@@ -4,6 +4,30 @@
+   margin-left: auto;
+ }
+ 
++.bt-dialog .cd-comment-input-wrap,
++.bt-dialog .cd-input-field {
++  min-width: 0;
++}
++
++.bt-dialog .cd-comment-input {
++  box-sizing: border-box;
++  width: 100%;
++  max-width: 100%;
++  min-width: 0;
++  overflow-wrap: anywhere;
++  word-break: break-word;
++  white-space: pre-wrap;
++}
++
++.bt-dialog input.cd-comment-input {
++  white-space: normal;
++}
++
++.bt-dialog textarea.cd-comment-input {
++  min-height: 88px;
++  resize: vertical;
++}
++
+ .bt-dialog.support-form-dialog {
+   --native-font: 'Roboto', sans-serif;
+   max-width: 600px;
+@@ -12,14 +36,14 @@
+   line-height: 1.5;
+ }
+ 
+-.support-form-start-over {
++.bt-start-over {
+   position: fixed;
+   z-index: 900;
+   top: 64px;
+   right: 20px;
+ }
+ 
+-.support-form-start-over-toggle {
++.bt-start-over-toggle {
+   display: inline-flex;
+   align-items: center;
+   gap: 7px;
+@@ -39,27 +63,27 @@
+   backdrop-filter: blur(12px);
+ }
+ 
+-.support-form-start-over-toggle:hover,
+-.support-form-start-over-toggle:focus {
++.bt-start-over-toggle:hover,
++.bt-start-over-toggle:focus {
+   outline: none;
+   background: rgba(255, 255, 255, .98);
+   color: #0088cc;
+   box-shadow: 0 2px 12px rgba(0, 136, 204, .12);
+   text-decoration: none;
+ }
+ 
+-.support-form-start-over-toggle:disabled {
++.bt-start-over-toggle:disabled {
+   cursor: default;
+   opacity: .55;
+ }
+ 
+-.support-form-start-over-icon {
++.bt-start-over-icon {
+   display: inline-block;
+   flex: none;
+   vertical-align: -3px;
+ }
+ 
+-.support-form-start-over-confirm {
++.bt-start-over-confirm {
+   position: absolute;
+   top: 0;
+   right: 0;
+@@ -82,7 +106,7 @@
+   backdrop-filter: blur(12px);
+ }
+ 
+-.support-form-start-over-confirm button.btn {
++.bt-start-over-confirm button.btn {
+   margin: 0;
+   padding: 4px 8px;
+   border: 0;
+@@ -96,112 +120,112 @@
+   white-space: nowrap;
+ }
+ 
+-.support-form-start-over-confirm .btn-primary,
+-.support-form-start-over-confirm .btn-primary:hover,
+-.support-form-start-over-confirm .btn-primary:focus {
++.bt-start-over-confirm .btn-primary,
++.bt-start-over-confirm .btn-primary:hover,
++.bt-start-over-confirm .btn-primary:focus {
+   border: 0;
+   background: rgba(217, 83, 79, .1);
+   color: #d9534f;
+   box-shadow: none;
+ }
+ 
+-.support-form-start-over-confirm .support-form-start-over-icon {
++.bt-start-over-confirm .bt-start-over-icon {
+   margin-right: 7px;
+ }
+ 
+-.support-form-start-over-confirm .btn-default {
++.bt-start-over-confirm .btn-default {
+   border: 0;
+   background: transparent;
+   color: #707070;
+ }
+ 
+-.support-form-start-over-confirm .btn-default:hover,
+-.support-form-start-over-confirm .btn-default:focus {
++.bt-start-over-confirm .btn-default:hover,
++.bt-start-over-confirm .btn-default:focus {
+   background: rgba(0, 136, 204, .16);
+   color: #0088cc;
+ }
+ 
+-.support-form-start-over-confirm .btn-primary:hover,
+-.support-form-start-over-confirm .btn-primary:focus {
++.bt-start-over-confirm .btn-primary:hover,
++.bt-start-over-confirm .btn-primary:focus {
+   background: rgba(217, 83, 79, .16);
+   color: #d9534f;
+ }
+ 
+-.support-form-start-over.is-confirming .support-form-start-over-toggle {
++.bt-start-over.is-confirming .bt-start-over-toggle {
+   opacity: 0;
+   visibility: hidden;
+   pointer-events: none;
+   transition: opacity .14s ease, visibility 0s linear .14s;
+ }
+ 
+-.support-form-start-over.is-confirming .support-form-start-over-confirm {
++.bt-start-over.is-confirming .bt-start-over-confirm {
+   clip-path: inset(0 0 0 0 round 8px);
+   opacity: 1;
+   visibility: visible;
+   pointer-events: auto;
+   transition: clip-path .24s cubic-bezier(.22, 1, .36, 1), opacity .12s ease, visibility 0s;
+ }
+ 
+-html[data-theme="dark"] .support-form-start-over-toggle {
++html[data-theme="dark"] .bt-start-over-toggle {
+   border-color: var(--d-border);
+   background: var(--d-surface);
+   box-shadow: 0 2px 12px rgba(0, 0, 0, .2);
+   color: var(--d-accent-bright);
+ }
+ 
+-html[data-theme="dark"] .support-form-start-over-toggle:hover,
+-html[data-theme="dark"] .support-form-start-over-toggle:focus {
++html[data-theme="dark"] .bt-start-over-toggle:hover,
++html[data-theme="dark"] .bt-start-over-toggle:focus {
+   background: var(--d-accent-soft);
+   color: var(--d-accent-bright);
+   box-shadow: 0 2px 12px rgba(0, 0, 0, .2);
+ }
+ 
+-html[data-theme="dark"] .support-form-start-over-confirm {
++html[data-theme="dark"] .bt-start-over-confirm {
+   border-color: var(--d-border);
+   background: var(--d-surface);
+   box-shadow: 0 2px 12px rgba(0, 0, 0, .2);
+ }
+ 
+-html[data-theme="dark"] .support-form-start-over-confirm button.btn,
+-html[data-theme="dark"] .support-form-start-over-confirm .btn-default {
++html[data-theme="dark"] .bt-start-over-confirm button.btn,
++html[data-theme="dark"] .bt-start-over-confirm .btn-default {
+   border: 0;
+   background: transparent;
+   color: var(--d-text-muted);
+ }
+ 
+-html[data-theme="dark"] .support-form-start-over-confirm .btn-primary,
+-html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:hover,
+-html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:focus {
++html[data-theme="dark"] .bt-start-over-confirm .btn-primary,
++html[data-theme="dark"] .bt-start-over-confirm .btn-primary:hover,
++html[data-theme="dark"] .bt-start-over-confirm .btn-primary:focus {
+   border: 0;
+   background: rgba(239, 154, 154, .1);
+   color: #ef9a9a;
+   box-shadow: none;
+ }
+ 
+-html[data-theme="dark"] .support-form-start-over-confirm .btn-default:hover,
+-html[data-theme="dark"] .support-form-start-over-confirm .btn-default:focus {
++html[data-theme="dark"] .bt-start-over-confirm .btn-default:hover,
++html[data-theme="dark"] .bt-start-over-confirm .btn-default:focus {
+   background: color-mix(in srgb, var(--d-accent) 24%, transparent);
+   color: var(--d-accent-bright);
+ }
+ 
+-html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:hover,
+-html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:focus {
++html[data-theme="dark"] .bt-start-over-confirm .btn-primary:hover,
++html[data-theme="dark"] .bt-start-over-confirm .btn-primary:focus {
+   background: rgba(239, 154, 154, .18);
+   color: #ef9a9a;
+ }
+ 
+ @media (max-width: 600px) {
+-  .support-form-start-over {
++  .bt-start-over {
+     top: 56px;
+     right: 8px;
+   }
+ }
+ 
+ @media (prefers-reduced-motion: reduce) {
+-  .support-form-start-over-toggle,
+-  .support-form-start-over-confirm,
+-  .support-form-start-over.is-confirming .support-form-start-over-toggle,
+-  .support-form-start-over.is-confirming .support-form-start-over-confirm {
++  .bt-start-over-toggle,
++  .bt-start-over-confirm,
++  .bt-start-over.is-confirming .bt-start-over-toggle,
++  .bt-start-over.is-confirming .bt-start-over-confirm {
+     transition: none;
+   }
+ }
+diff --git a/b-/forms.js b/b-/forms.js
+@@ -1,7 +1,9 @@
+ var Forms = {
+   options: {
+     promptBinding: false,
+-    renderMessageExtensions: function(root, result) {}
++    renderMessageExtensions: function(root, result) {},
++    startOver: false,
++    inputModes: {}
+   },
+   configure: function(options) {
+     Forms.options = $.extend({}, Forms.options, options || {});
+@@ -479,11 +481,89 @@ Forms.Dialog = {
+     $($cont).on('paste.curPage', '.cd-comment-form', Forms.Upload.eFilePaste);
+     $($cont).on('change.curPage', '.cd-dialog-options .radio', Forms.Dialog.eSelectOption);
+     Forms.Dialog.syncPrompt();
++    Forms.Dialog.StartOver.init($cont);
++    Forms.Dialog.StartOver.update($cont);
+   },
+-  syncPrompt: function($comments, replace) {
+-    if (!Forms.options.promptBinding) {
++  StartOver: {
++    init: function($dialog) {
++      if (!Forms.options.startOver) {
++        return;
++      }
++      $dialog.on('click.curPage', '.js-start-over-toggle', function(e) {
++        e.preventDefault();
++        var $actions = $(this).closest('.js-start-over');
++        if ($actions.hasClass('is-confirming') || $(this).prop('disabled')) {
++          return;
++        }
++        $actions.addClass('is-confirming');
++        $actions.find('.js-start-over-toggle').attr('aria-expanded', 'true');
++        $actions.find('.js-start-over-confirm').attr('aria-hidden', 'false');
++        $actions.find('.js-start-over-cancel').focus();
++      });
++      $dialog.on('click.curPage', '.js-start-over-cancel', function(e) {
++        e.preventDefault();
++        if ($(this).prop('disabled')) {
++          return;
++        }
++        var $actions = $(this).closest('.js-start-over');
++        $actions.removeClass('is-confirming');
++        $actions.find('.js-start-over-confirm').attr('aria-hidden', 'true');
++        $actions.find('.js-start-over-toggle').attr('aria-expanded', 'false').focus();
++      });
++    },
++    update: function(root) {
++      if (!Forms.options.startOver) {
++        return;
++      }
++      var $dialog = $(root).closest('.bt-dialog');
++      var has_answer = $dialog.find('.bt-comment[data-dialog-answered="1"]').length > 0;
++      $dialog.find('.js-start-over').toggleClass('hide', !has_answer);
++    }
++  },
++  updateTextInput: function(input_mode) {
++    var definitions = Forms.options.inputModes;
++    var definition = Object.prototype.hasOwnProperty.call(definitions, input_mode) ? definitions[input_mode] : false;
++    if (!definition) {
++      input_mode = '';
++    }
++    var $field = $('.cd-comment-form .cd-comment-input');
++    var current_mode = $field.attr('data-input-mode') || '';
++    if (!$field.length || current_mode === input_mode) {
++      return;
++    }
++    var value = $field.value();
++    var placeholder = $field.attr('data-placeholder') || $field.attr('placeholder') || '';
++    if ($field.is('[contenteditable]')) {
++      $field.destroyTextarea();
++    }
++    if (input_mode) {
++      var $input = $(document.createElement(definition.tag));
++      $input.attr($.extend({}, definition.attributes, {
++        'class': 'input form-control cd-form-control cd-comment-input',
++        'data-name': 'text',
++        'data-input-mode': input_mode,
++        'data-placeholder': placeholder,
++        placeholder: placeholder,
++        dir: 'auto'
++      }));
++      $field.replaceWith($input);
++      $input.defaultValue('').value(value);
+       return;
+     }
++    var $text = $('<div>', {
++      'class': 'input form-control cd-form-control cd-comment-input empty',
++      'data-name': 'text',
++      'data-input-mode': '',
++      'data-value': '',
++      'data-placeholder': placeholder,
++      contenteditable: 'true',
++      dir: 'auto'
++    });
++    $field.replaceWith($text);
++    $text.initTextarea();
++    $text.value(value);
++  },
++  syncPrompt: function($comments, replace) {
+     var $prompt;
+     if ($comments) {
+       $prompt = $comments.filter('.bt-comment[data-dialog-prompt="1"]').add($comments.find('.bt-comment[data-dialog-prompt="1"]'));
+@@ -530,6 +610,7 @@ Forms.Dialog = {
+       return;
+     }
+     $('.cd-comment-form').toggleClass('hide', !result.need_text_reply);
++    Forms.Dialog.updateTextInput(result.input_mode || '');
+     $('.cd-comment-input-wrap').toggleClass('with-attach', !!result.need_file_reply);
+     $('.bt-restart-form').toggleClass('hide', !result.need_restart);
+     if (result.messages_html) {
+@@ -546,11 +627,11 @@ Forms.Dialog = {
+       Forms.Dialog.updateOptions($comments);
+       var previous_prompt_id = Forms.Dialog.promptMsgId;
+       Forms.Dialog.syncPrompt($comments, result.replace);
+-      if (Forms.options.promptBinding &&
+-          previous_prompt_id &&
++      if (previous_prompt_id &&
+           Forms.Dialog.promptMsgId !== previous_prompt_id) {
+         $commentsWrap.find('.bt-comment[data-comment-id="' + previous_prompt_id + '"]').attr('data-dialog-answered', '1');
+       }
++      Forms.Dialog.StartOver.update($commentsWrap);
+       Forms.options.renderMessageExtensions($commentsWrap, result);
+       var $appended_comments = $comments.filter('.bt-comment').add($comments.find('.bt-comment'));
+       if ($appended_comments.length) {
+@@ -562,7 +643,7 @@ Forms.Dialog = {
+     e.preventDefault();
+     var $button = $(this);
+     var $dialog = $button.closest('.bt-dialog');
+-    var $controls = $dialog.find('.bt-init-dialog-btn, .js-support-start-over-toggle, .js-support-start-over-cancel');
++    var $controls = $dialog.find('.bt-init-dialog-btn, .js-start-over-toggle, .js-start-over-cancel');
+     if ($dialog.data('restartRefreshRequired')) {
+       Forms.Dialog.showTransportError(false);
+       return false;
+diff --git a/b-/promote.css b/b-/promote.css
+@@ -6862,3 +6862,15 @@ a.pr-popup-account:hover {
+ .pr-preview-ad-news-wrap .pr-preview-ad-news-toggle {
+   z-index: 2;
+ }
++
++.js-fiat-hosted-frame {
++  width: 100%;
++  height: 65vh;
++  min-height: 420px;
++  border: 1px solid var(--border-color);
++  border-radius: 8px;
++  background: #fff;
++}
++.js-fiat-payment-frame {
++  margin-top: 16px;
++}
+diff --git a/b-/promote.js b/b-/promote.js
+@@ -3044,6 +3044,285 @@ var Account = {
+     $form.data('disabled', true);
+     Aj.apiRequest('incrStarsBudget', params, onSuccess);
+     return false;
++  },
++  initAddFiatPopup: function() {
++    var cont = Aj.layer;
++    Aj.onLayerLoad(function(layerState) {
++      var payment = layerState.fiatPayment = {
++        busy: false,
++        stopped: false,
++        timer: false,
++        methods: [],
++        frame: false,
++        frameOrigin: '',
++        messageListener: false,
++        orderId: '',
++        attemptId: '',
++        ownerId: $('.js-fiat-payment-form', cont).field('owner_id').value()
++      };
++      cont.on('submit.curLayer', '.js-fiat-payment-form', Account.eFiatCreateOrder);
++      cont.on('click.curLayer', '.js-fiat-create', Account.eFiatCreateOrder);
++      cont.on('click.curLayer', '.js-fiat-payment-method', function() {
++        Account.fiatOpenMethod($(this).attr('data-method'));
++        return false;
++      });
++      payment.messageListener = function(event) {
++        Account.fiatHostedMessage(event);
++      };
++      window.addEventListener('message', payment.messageListener);
++      try {
++        var saved = JSON.parse(localStorage.getItem('adsFiatPayment_' + payment.ownerId) || 'false');
++        if (saved && saved.orderId && saved.attemptId) {
++          payment.orderId = saved.orderId;
++          payment.attemptId = saved.attemptId;
++          $('.js-fiat-payment-form', cont).hide();
++          $('.js-fiat-payment-flow', cont).prop('hidden', false);
++          Account.fiatStatus();
++        }
++      } catch (e) {}
++    });
++    Aj.onLayerUnload(function(layerState) {
++      var payment = layerState.fiatPayment;
++      if (!payment) return;
++      payment.stopped = true;
++      clearTimeout(payment.timer);
++      window.removeEventListener('message', payment.messageListener);
++      if (payment.frame) payment.frame.remove();
++      cont.off('submit.curLayer', '.js-fiat-payment-form', Account.eFiatCreateOrder);
++      cont.off('click.curLayer', '.js-fiat-create', Account.eFiatCreateOrder);
++    });
++  },
++  fiatNonce: function() {
++    var bytes = new Uint8Array(16);
++    if (window.crypto && window.crypto.getRandomValues) {
++      window.crypto.getRandomValues(bytes);
++    } else {
++      for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
++    }
++    return Array.prototype.map.call(bytes, function(byte) {
++      return ('0' + byte.toString(16)).slice(-2);
++    }).join('');
++  },
++  fiatText: function(text) {
++    $('.js-fiat-payment-status', Aj.layer).text(text);
++  },
++  fiatApi: function(method, params, onSuccess) {
++    var payment = Aj.layerState.fiatPayment;
++    if (!payment || payment.stopped || payment.busy) return;
++    payment.busy = true;
++    Aj.apiRequest(method, params, function(result) {
++      payment.busy = false;
++      if (payment.stopped) return;
++      if (result.error && !result.ok) {
++        Account.fiatText(result.error);
++        Account.fiatFlushHostedCredentials();
++        return;
++      }
++      onSuccess(result);
++      Account.fiatFlushHostedCredentials();
++    });
++  },
++  fiatSave: function() {
++    var payment = Aj.layerState.fiatPayment;
++    try {
++      localStorage.setItem('adsFiatPayment_' + payment.ownerId, JSON.stringify({
++        orderId: payment.orderId,
++        attemptId: payment.attemptId
++      }));
++    } catch (e) {}
++  },
++  fiatUpdate: function(result) {
++    var payment = Aj.layerState.fiatPayment;
++    payment.orderId = result.order_id;
++    payment.attemptId = result.attempt_id || payment.attemptId;
++    Account.fiatSave();
++    $('.js-fiat-payment-form', Aj.layer).hide();
++    $('.js-fiat-payment-flow', Aj.layer).prop('hidden', false);
++    if (result.status === 'form_ready') {
++      Account.fiatText('Choose a payment method.');
++      Account.fiatMethods(result.hosted_methods || []);
++    } else if (result.status === 'form_pending' || result.status === 'created') {
++      Account.fiatText('Preparing the secure checkout…');
++      Account.fiatPoll();
++    } else if (result.status === 'verification_required') {
++      Account.fiatText('Complete bank verification. The balance will update after confirmation.');
++      Account.fiatOpenFrame(result.verification_url);
++      Account.fiatPoll();
++    } else if (result.status === 'failed' || result.status === 'expired' || result.status === 'settlement_conflict') {
++      Account.fiatText('Payment was not completed. You can retry with the same locked amount.');
++      Account.fiatRetry();
++    } else if (result.status === 'credited') {
++      Account.fiatText('Payment completed. Gram has been credited to your balance.');
++      Account.fiatCloseFrame();
++      $('.js-fiat-payment-methods', Aj.layer).empty();
++      $('<div class="popup-button submit-form-btn js-fiat-payment-method"></div>')
++        .attr('data-method', 'new_order')
++        .text('Make another top-up')
++        .appendTo($('.js-fiat-payment-methods', Aj.layer));
++    } else {
++      Account.fiatText('Payment is being confirmed. You can close this window and return later.');
++      Account.fiatPoll();
++    }
++    if (result.error) {
++      Account.fiatText(result.error);
++    }
++  },
++  fiatMethods: function(methods) {
++    var payment = Aj.layerState.fiatPayment;
++    payment.methods = methods;
++    var box = $('.js-fiat-payment-methods', Aj.layer).empty();
++    methods.forEach(function(method) {
++      $('<div class="popup-button submit-form-btn js-fiat-payment-method"></div>')
++        .attr('data-method', method.key)
++        .text(method.title)
++        .appendTo(box);
++    });
++  },
++  fiatRetry: function() {
++    Account.fiatCloseFrame();
++    var box = $('.js-fiat-payment-methods', Aj.layer).empty();
++    $('<div class="popup-button submit-form-btn js-fiat-payment-method"></div>')
++      .attr('data-method', 'retry')
++      .text('Try again')
++      .appendTo(box);
++  },
++  fiatOpenMethod: function(key) {
++    var payment = Aj.layerState.fiatPayment;
++    if (payment.busy) return;
++    if (key === 'new_order') {
++      payment.orderId = '';
++      payment.attemptId = '';
++      Account.fiatCloseFrame();
++      $('.js-fiat-payment-methods', Aj.layer).empty();
++      $('.js-fiat-payment-flow', Aj.layer).prop('hidden', true);
++      $('.js-fiat-payment-form', Aj.layer).show();
++      try {
++        localStorage.removeItem('adsFiatPayment_' + payment.ownerId);
++      } catch (e) {}
++      return;
++    }
++    if (key === 'retry') {
++      Account.fiatApi('createPaymentAttempt', {
++        order_id: payment.orderId,
++        nonce: Account.fiatNonce()
++      }, function(result) {
++        Account.fiatUpdate(result);
++        Account.fiatForm();
++      });
++      return;
++    }
++    var method = false;
++    payment.methods.forEach(function(candidate) {
++      if (candidate.key === key) method = candidate;
++    });
++    if (method) Account.fiatOpenFrame(method.checkout_url);
++  },
++  fiatOpenFrame: function(url) {
++    var payment = Aj.layerState.fiatPayment;
++    var parsed;
++    try {
++      parsed = new URL(url);
++      if (parsed.protocol !== 'https:') return;
++    } catch (e) {
++      return;
++    }
++    Account.fiatCloseFrame();
++    payment.frameOrigin = parsed.origin;
++    payment.frame = $('<iframe class="js-fiat-hosted-frame"></iframe>').attr({
++      src: url,
++      title: 'Secure payment',
++      allow: 'payment',
++      sandbox: 'allow-forms allow-scripts allow-modals allow-same-origin'
++    });
++    $('.js-fiat-payment-frame', Aj.layer).empty().append(payment.frame);
++  },
++  fiatCloseFrame: function() {
++    var payment = Aj.layerState.fiatPayment;
++    if (payment.frame) payment.frame.remove();
++    payment.frame = false;
++    payment.frameOrigin = '';
++    payment.pendingCredentials = false;
++    $('.js-fiat-payment-frame', Aj.layer).empty();
++  },
++  fiatHostedMessage: function(event) {
++    var payment = Aj.layerState.fiatPayment;
++    if (!payment || !payment.frame || event.source !== payment.frame[0].contentWindow || event.origin !== payment.frameOrigin) return;
++    var raw = event.data;
++    if (typeof raw === 'string') {
++      if (raw.length > 32768) return;
++      try {
++        raw = JSON.parse(raw);
++      } catch (e) {
++        return;
++      }
++    }
++    if (!raw || raw.eventType !== 'payment_form_submit' || !raw.eventData || !raw.eventData.credentials) return;
++    try {
++      if (JSON.stringify(raw).length > 32768) return;
++    } catch (e) {
++      return;
++    }
++    var credentials = raw.eventData.credentials;
++    if (credentials.type !== 'card' || typeof credentials.token !== 'string' || credentials.token.length < 4 || credentials.token.length > 512) return;
++    payment.pendingCredentials = {
++      order_id: payment.orderId,
++      attempt_id: payment.attemptId,
++      credentials: {
++        type: 'card',
++        token: credentials.token
++      }
++    };
++    Account.fiatFlushHostedCredentials();
++  },
++  fiatFlushHostedCredentials: function() {
++    var payment = Aj.layerState.fiatPayment;
++    if (!payment || !payment.pendingCredentials || payment.busy) return;
++    var pending = payment.pendingCredentials;
++    payment.pendingCredentials = false;
++    Account.fiatApi('submitPaymentCredentials', pending, function(result) {
++      Account.fiatCloseFrame();
++      Account.fiatUpdate(result);
++    });
++  },
++  fiatForm: function() {
++    var payment = Aj.layerState.fiatPayment;
++    Account.fiatApi('getPaymentForm', {
++      order_id: payment.orderId,
++      attempt_id: payment.attemptId
++    }, Account.fiatUpdate);
++  },
++  fiatStatus: function() {
++    var payment = Aj.layerState.fiatPayment;
++    Account.fiatApi('getPaymentStatus', {
++      order_id: payment.orderId,
++      attempt_id: payment.attemptId
++    }, Account.fiatUpdate);
++  },
++  fiatPoll: function() {
++    var payment = Aj.layerState.fiatPayment;
++    clearTimeout(payment.timer);
++    if (payment.stopped) return;
++    payment.timer = setTimeout(Account.fiatStatus, 1500);
++  },
++  eFiatCreateOrder: function(e) {
++    e.preventDefault();
++    var payment = Aj.layerState.fiatPayment;
++    var form = $('.js-fiat-payment-form', Aj.layer);
++    var amount = Number(form.field('amount_usd').value());
++    if (!isFinite(amount) || amount < 0.1 || amount > 10000) {
++      Account.fiatText('Enter an amount between 0.10 and 10000.00 USD.');
++      return false;
++    }
++    payment.ownerId = form.field('owner_id').value();
++    Account.fiatApi('createPaymentOrder', {
++      owner_id: payment.ownerId,
++      amount_minor: Math.round(amount * 100),
++      nonce: Account.fiatNonce()
++    }, function(result) {
++      Account.fiatUpdate(result);
++      Account.fiatForm();
++    });
++    return false;
+   }
+ };
+ 

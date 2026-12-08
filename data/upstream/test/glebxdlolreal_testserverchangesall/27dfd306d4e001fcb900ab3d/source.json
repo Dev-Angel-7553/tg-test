@@ -1,0 +1,38 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:04aa443069332a556c8d37583656f8b43dd2e0e0:web:test",
+  "files": [
+    {
+      "additions": 61,
+      "deletions": 37,
+      "filename": "b-/forms.css",
+      "status": "modified"
+    },
+    {
+      "additions": 87,
+      "deletions": 6,
+      "filename": "b-/forms.js",
+      "status": "modified"
+    },
+    {
+      "additions": 12,
+      "deletions": 0,
+      "filename": "b-/promote.css",
+      "status": "modified"
+    },
+    {
+      "additions": 279,
+      "deletions": 0,
+      "filename": "b-/promote.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-08T19:22:36Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "04aa443069332a556c8d37583656f8b43dd2e0e0",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/04aa443069332a556c8d37583656f8b43dd2e0e0"
+  }
+}
