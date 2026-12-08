@@ -1,0 +1,383 @@
+diff --git a/b-/auction.js b/b-/auction.js
+@@ -931,29 +931,7 @@ var Wallet = {
+           enableAndroidBackHandler: false,
+           uiPreferences: {
+             theme: 'DARK',
+-            borderRadius: 's',
+-            isCompact: true,
+-            colorsSet: {
+-              'DARK': {
+-                accent: '#4db2ff',
+-                background: {
+-                  primary: '#1a2026',
+-                  qr: '#fff',
+-                  tint: '#242e38'
+-                },
+-                connectButton: {
+-                  background: '#248bda',
+-                  foreground: '#fff'
+-                },
+-                icon: {
+-                  error: '#ff5863',
+-                },
+-                text: {
+-                  primary: '#fff',
+-                  secondary: '#8794a1'
+-                }
+-              }
+-            }
++            isCompact: true
+           }
+         });
+         tonConnectUI.setConnectRequestParameters({
+diff --git a/b-/forms.css b/b-/forms.css
+@@ -12,6 +12,200 @@
+   line-height: 1.5;
+ }
+ 
++.support-form-start-over {
++  position: fixed;
++  z-index: 900;
++  top: 64px;
++  right: 20px;
++}
++
++.support-form-start-over-toggle {
++  display: inline-flex;
++  align-items: center;
++  gap: 7px;
++  padding: 6px 9px;
++  border: 1px solid rgba(0, 0, 0, .06);
++  border-radius: 7px;
++  background: rgba(255, 255, 255, .9);
++  box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
++  color: #0088cc;
++  cursor: pointer;
++  font-family: inherit;
++  font-size: 14px;
++  line-height: 20px;
++  opacity: 1;
++  transition: opacity .14s ease, visibility 0s, background-color .15s ease, color .15s ease;
++  -webkit-backdrop-filter: blur(12px);
++  backdrop-filter: blur(12px);
++}
++
++.support-form-start-over-toggle:hover,
++.support-form-start-over-toggle:focus {
++  outline: none;
++  background: rgba(255, 255, 255, .98);
++  color: #0088cc;
++  box-shadow: 0 2px 12px rgba(0, 136, 204, .12);
++  text-decoration: none;
++}
++
++.support-form-start-over-toggle:disabled {
++  cursor: default;
++  opacity: .55;
++}
++
++.support-form-start-over-icon {
++  display: inline-block;
++  flex: none;
++  vertical-align: -3px;
++}
++
++.support-form-start-over-confirm {
++  position: absolute;
++  top: 0;
++  right: 0;
++  display: flex;
++  align-items: center;
++  gap: 4px;
++  box-sizing: border-box;
++  height: 34px;
++  padding: 3px;
++  border: 1px solid rgba(0, 0, 0, .06);
++  border-radius: 8px;
++  background: rgba(255, 255, 255, .94);
++  box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
++  clip-path: inset(0 0 0 100% round 8px);
++  opacity: 0;
++  visibility: hidden;
++  pointer-events: none;
++  transition: clip-path .24s cubic-bezier(.22, 1, .36, 1), opacity .12s ease, visibility 0s linear .24s;
++  -webkit-backdrop-filter: blur(12px);
++  backdrop-filter: blur(12px);
++}
++
++.support-form-start-over-confirm button.btn {
++  margin: 0;
++  padding: 4px 8px;
++  border: 0;
++  border-radius: 5px;
++  background: transparent;
++  box-shadow: none;
++  color: #707070;
++  font-size: 13px;
++  font-weight: 400;
++  line-height: 18px;
++  white-space: nowrap;
++}
++
++.support-form-start-over-confirm .btn-primary,
++.support-form-start-over-confirm .btn-primary:hover,
++.support-form-start-over-confirm .btn-primary:focus {
++  border: 0;
++  background: rgba(217, 83, 79, .1);
++  color: #d9534f;
++  box-shadow: none;
++}
++
++.support-form-start-over-confirm .support-form-start-over-icon {
++  margin-right: 7px;
++}
++
++.support-form-start-over-confirm .btn-default {
++  border: 0;
++  background: transparent;
++  color: #707070;
++}
++
++.support-form-start-over-confirm .btn-default:hover,
++.support-form-start-over-confirm .btn-default:focus {
++  background: rgba(0, 136, 204, .16);
++  color: #0088cc;
++}
++
++.support-form-start-over-confirm .btn-primary:hover,
++.support-form-start-over-confirm .btn-primary:focus {
++  background: rgba(217, 83, 79, .16);
++  color: #d9534f;
++}
++
++.support-form-start-over.is-confirming .support-form-start-over-toggle {
++  opacity: 0;
++  visibility: hidden;
++  pointer-events: none;
++  transition: opacity .14s ease, visibility 0s linear .14s;
++}
++
++.support-form-start-over.is-confirming .support-form-start-over-confirm {
++  clip-path: inset(0 0 0 0 round 8px);
++  opacity: 1;
++  visibility: visible;
++  pointer-events: auto;
++  transition: clip-path .24s cubic-bezier(.22, 1, .36, 1), opacity .12s ease, visibility 0s;
++}
++
++html[data-theme="dark"] .support-form-start-over-toggle {
++  border-color: var(--d-border);
++  background: var(--d-surface);
++  box-shadow: 0 2px 12px rgba(0, 0, 0, .2);
++  color: var(--d-accent-bright);
++}
++
++html[data-theme="dark"] .support-form-start-over-toggle:hover,
++html[data-theme="dark"] .support-form-start-over-toggle:focus {
++  background: var(--d-accent-soft);
++  color: var(--d-accent-bright);
++  box-shadow: 0 2px 12px rgba(0, 0, 0, .2);
++}
++
++html[data-theme="dark"] .support-form-start-over-confirm {
++  border-color: var(--d-border);
++  background: var(--d-surface);
++  box-shadow: 0 2px 12px rgba(0, 0, 0, .2);
++}
++
++html[data-theme="dark"] .support-form-start-over-confirm button.btn,
++html[data-theme="dark"] .support-form-start-over-confirm .btn-default {
++  border: 0;
++  background: transparent;
++  color: var(--d-text-muted);
++}
++
++html[data-theme="dark"] .support-form-start-over-confirm .btn-primary,
++html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:hover,
++html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:focus {
++  border: 0;
++  background: rgba(239, 154, 154, .1);
++  color: #ef9a9a;
++  box-shadow: none;
++}
++
++html[data-theme="dark"] .support-form-start-over-confirm .btn-default:hover,
++html[data-theme="dark"] .support-form-start-over-confirm .btn-default:focus {
++  background: color-mix(in srgb, var(--d-accent) 24%, transparent);
++  color: var(--d-accent-bright);
++}
++
++html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:hover,
++html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:focus {
++  background: rgba(239, 154, 154, .18);
++  color: #ef9a9a;
++}
++
++@media (max-width: 600px) {
++  .support-form-start-over {
++    top: 56px;
++    right: 8px;
++  }
++}
++
++@media (prefers-reduced-motion: reduce) {
++  .support-form-start-over-toggle,
++  .support-form-start-over-confirm,
++  .support-form-start-over.is-confirming .support-form-start-over-toggle,
++  .support-form-start-over.is-confirming .support-form-start-over-confirm {
++    transition: none;
++  }
++}
++
+ .support-form-dialog .bt-comment {
+   font-size: 15px;
+   line-height: 1.5;
+@@ -135,6 +329,12 @@ html[data-theme="dark"] .turnstile-loading-spinner {
+   line-height: 22px;
+ }
+ 
++.bt-dialog .cd-dialog-priority-wallet-actions {
++  display: flex;
++  align-items: center;
++  gap: 8px;
++}
++
+ .bt-dialog .cd-dialog-priority-status {
+   margin-top: 10px;
+   color: #707070;
+diff --git a/b-/forms.js b/b-/forms.js
+@@ -544,7 +544,13 @@ Forms.Dialog = {
+       }
+       $comments.appendTo($commentsWrap);
+       Forms.Dialog.updateOptions($comments);
++      var previous_prompt_id = Forms.Dialog.promptMsgId;
+       Forms.Dialog.syncPrompt($comments, result.replace);
++      if (Forms.options.promptBinding &&
++          previous_prompt_id &&
++          Forms.Dialog.promptMsgId !== previous_prompt_id) {
++        $commentsWrap.find('.bt-comment[data-comment-id="' + previous_prompt_id + '"]').attr('data-dialog-answered', '1');
++      }
+       Forms.options.renderMessageExtensions($commentsWrap, result);
+       var $appended_comments = $comments.filter('.bt-comment').add($comments.find('.bt-comment'));
+       if ($appended_comments.length) {
+@@ -555,26 +561,31 @@ Forms.Dialog = {
+   eInitDialog: function(e) {
+     e.preventDefault();
+     var $button = $(this);
+-    if ($button.data('refreshRequired')) {
++    var $dialog = $button.closest('.bt-dialog');
++    var $controls = $dialog.find('.bt-init-dialog-btn, .js-support-start-over-toggle, .js-support-start-over-cancel');
++    if ($dialog.data('restartRefreshRequired')) {
+       Forms.Dialog.showTransportError(false);
+       return false;
+     }
+     var init_hash = $button.attr(Forms.options.initHashAttr || 'data-init-hash');
+-    if ($button.prop('disabled')) {
++    if ($dialog.data('restartSubmitting') || $button.prop('disabled')) {
+       return false;
+     }
+-    $button.prop('disabled', true);
++    $dialog.data('restartSubmitting', true);
++    $controls.prop('disabled', true);
+     Forms.apiRequest('initDialog', {
+       init_hash: init_hash
+     }, function(result) {
+-      $button.prop('disabled', false);
+       if (result.error) {
++        $dialog.data('restartSubmitting', false);
++        $controls.prop('disabled', false);
+         return showAlert(result.error);
+       }
+       location.reload();
+     }, function() {
+-      $button.data('refreshRequired', true);
+-      $button.prop('disabled', false);
++      $dialog.data('restartSubmitting', false);
++      $dialog.data('restartRefreshRequired', true);
++      $controls.prop('disabled', false);
+       Forms.Dialog.showTransportError(false);
+     });
+     return false;
+diff --git a/b-/premiumbot.js b/b-/premiumbot.js
+@@ -570,6 +570,59 @@ window.PremiumApp = window.PremiumApp || (function() {
+     } catch (error) {}
+   }
+ 
++  var curAllowsToWritePM = null;
++  var writeAccessPromise = false;
++  var writeAccessTimer = 0;
++  var WRITE_ACCESS_TIMEOUT_MS = 60000;
++
++  function getAllowsToWritePM() {
++    if (curAllowsToWritePM === null) {
++      var app = webApp();
++      curAllowsToWritePM = app && app.initDataUnsafe && app.initDataUnsafe.user
++        ? !!app.initDataUnsafe.user.allows_write_to_pm
++        : false;
++    }
++    return curAllowsToWritePM;
++  }
++
++  function finishWriteAccess(resolve, granted) {
++    if (writeAccessTimer) {
++      clearTimeout(writeAccessTimer);
++      writeAccessTimer = 0;
++    }
++    writeAccessPromise = false;
++    resolve(!!granted);
++  }
++
++  function requestToWritePM() {
++    var app = webApp();
++    if (!app || getAllowsToWritePM()) {
++      return Promise.resolve(true);
++    }
++    if (writeAccessPromise) {
++      return writeAccessPromise;
++    }
++    if (!app.isVersionAtLeast('6.9') || typeof app.requestWriteAccess !== 'function') {
++      return Promise.resolve(false);
++    }
++    writeAccessPromise = new Promise(function(resolve) {
++      writeAccessTimer = setTimeout(function() {
++        finishWriteAccess(resolve, false);
++      }, WRITE_ACCESS_TIMEOUT_MS);
++      try {
++        app.requestWriteAccess(function(granted) {
++          if (granted) {
++            curAllowsToWritePM = true;
++          }
++          finishWriteAccess(resolve, granted);
++        });
++      } catch (error) {
++        finishWriteAccess(resolve, false);
++      }
++    });
++    return writeAccessPromise;
++  }
++
+   function openInvoice(url, resultFlow, button) {
+     var app = webApp();
+     if (!app || !url) {
+@@ -581,6 +634,21 @@ window.PremiumApp = window.PremiumApp || (function() {
+       app.openTelegramLink(url);
+       return;
+     }
++    if (!getAllowsToWritePM()) {
++      if (!app.isVersionAtLeast('6.9') || typeof app.requestWriteAccess !== 'function') {
++        logInvoice(flow, 'open');
++        app.openTelegramLink(url);
++        return;
++      }
++      requestToWritePM().then(function(granted) {
++        if (granted) {
++          openInvoice(url, resultFlow, button);
++        } else if (!invoiceFallback(button)) {
++          showBanner(scriptText('pm-required'));
++        }
++      });
++      return;
++    }
+     if (invoice) {
+       if (invoice.url === url) {
+         return;
