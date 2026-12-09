@@ -1,0 +1,38 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:ca402eadd2dc687c501bdafbdcedf8b7c2e92b52:web:test",
+  "files": [
+    {
+      "additions": 48,
+      "deletions": 5,
+      "filename": "i-/forms.js",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 4,
+      "filename": "i-/main-aj.js",
+      "status": "modified"
+    },
+    {
+      "additions": 8,
+      "deletions": 0,
+      "filename": "i-/promote.css",
+      "status": "modified"
+    },
+    {
+      "additions": 145,
+      "deletions": 13,
+      "filename": "i-/promote.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-09T23:07:53Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "ca402eadd2dc687c501bdafbdcedf8b7c2e92b52",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/ca402eadd2dc687c501bdafbdcedf8b7c2e92b52"
+  }
+}
