@@ -1,0 +1,44 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:9499100bd2ca749bde7154159161ccb100e5d6d5:web:test",
+  "files": [
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "a-/botfather.html",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 4,
+      "filename": "a-/main-aj.js",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "a-/premiumbot.html",
+      "status": "modified"
+    },
+    {
+      "additions": 102,
+      "deletions": 0,
+      "filename": "a-/promote.js",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "a-/stickers.html",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-09T12:44:12Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "9499100bd2ca749bde7154159161ccb100e5d6d5",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/9499100bd2ca749bde7154159161ccb100e5d6d5"
+  }
+}
