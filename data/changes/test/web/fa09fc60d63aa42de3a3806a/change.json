@@ -1,0 +1,15 @@
+{
+  "category": "web",
+  "change_date": "2026-12-01T16:00:27Z",
+  "change_id": "fa09fc60d63aa42de3a3806a",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 7,
+      "filename": "a-/promote.css",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

@@ -1,0 +1,57 @@
+{
+  "category": "web",
+  "change_date": "2026-12-04T13:50:59Z",
+  "change_id": "86ec7a4d5525c90fdf711d00",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 29,
+      "deletions": 5,
+      "filename": "i-/premiumbot-3d.js",
+      "status": "modified"
+    },
+    {
+      "additions": 26,
+      "deletions": 0,
+      "filename": "i-/premiumbot-components.css",
+      "status": "modified"
+    },
+    {
+      "additions": 58,
+      "deletions": 12,
+      "filename": "i-/premiumbot-fx.css",
+      "status": "modified"
+    },
+    {
+      "additions": 61,
+      "deletions": 7,
+      "filename": "i-/premiumbot-fx.js",
+      "status": "modified"
+    },
+    {
+      "additions": 3,
+      "deletions": 2,
+      "filename": "i-/premiumbot-screens-subscription.css",
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "i-/premiumbot.css",
+      "status": "modified"
+    },
+    {
+      "additions": 8,
+      "deletions": 8,
+      "filename": "i-/premiumbot.html",
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "i-/premiumbot.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

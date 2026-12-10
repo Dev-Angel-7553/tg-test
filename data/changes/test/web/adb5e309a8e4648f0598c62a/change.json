@@ -1,0 +1,51 @@
+{
+  "category": "web",
+  "change_date": "2026-12-09T13:48:12Z",
+  "change_id": "adb5e309a8e4648f0598c62a",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 23,
+      "filename": "a-/auction.js",
+      "status": "modified"
+    },
+    {
+      "additions": 224,
+      "deletions": 0,
+      "filename": "a-/forms.css",
+      "status": "modified"
+    },
+    {
+      "additions": 144,
+      "deletions": 9,
+      "filename": "a-/forms.js",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 4,
+      "filename": "a-/main-aj.js",
+      "status": "modified"
+    },
+    {
+      "additions": 68,
+      "deletions": 0,
+      "filename": "a-/premiumbot.js",
+      "status": "modified"
+    },
+    {
+      "additions": 13,
+      "deletions": 1,
+      "filename": "a-/promote.css",
+      "status": "modified"
+    },
+    {
+      "additions": 381,
+      "deletions": 0,
+      "filename": "a-/promote.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

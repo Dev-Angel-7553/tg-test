@@ -1,0 +1,87 @@
+{
+  "category": "web",
+  "change_date": "2026-12-06T17:35:52Z",
+  "change_id": "ec655df381988f6bed0e613a",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 59,
+      "filename": "i-/botfather.css",
+      "status": "modified"
+    },
+    {
+      "additions": 3,
+      "deletions": 3,
+      "filename": "i-/botfather.html",
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "deletions": 315,
+      "filename": "i-/botfather.js",
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "i-/dsareport.css",
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "deletions": 28,
+      "filename": "i-/health.js",
+      "status": "modified"
+    },
+    {
+      "additions": 5,
+      "deletions": 29,
+      "filename": "i-/premiumbot-3d.js",
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "deletions": 26,
+      "filename": "i-/premiumbot-components.css",
+      "status": "modified"
+    },
+    {
+      "additions": 12,
+      "deletions": 58,
+      "filename": "i-/premiumbot-fx.css",
+      "status": "modified"
+    },
+    {
+      "additions": 7,
+      "deletions": 61,
+      "filename": "i-/premiumbot-fx.js",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 3,
+      "filename": "i-/premiumbot-screens-subscription.css",
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "i-/premiumbot.css",
+      "status": "modified"
+    },
+    {
+      "additions": 8,
+      "deletions": 8,
+      "filename": "i-/premiumbot.html",
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "deletions": 15,
+      "filename": "i-/premiumbot.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

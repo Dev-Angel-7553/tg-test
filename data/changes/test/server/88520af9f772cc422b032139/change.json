@@ -1,0 +1,15 @@
+{
+  "category": "server",
+  "change_date": "2026-12-01T22:44:19Z",
+  "change_id": "88520af9f772cc422b032139",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 18,
+      "deletions": 18,
+      "filename": "aicompose.getTones.json",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

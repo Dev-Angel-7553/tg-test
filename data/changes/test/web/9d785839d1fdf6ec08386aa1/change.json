@@ -1,0 +1,45 @@
+{
+  "category": "web",
+  "change_date": "2026-12-06T15:37:03Z",
+  "change_id": "9d785839d1fdf6ec08386aa1",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 59,
+      "filename": "i-/botfather.css",
+      "status": "modified"
+    },
+    {
+      "additions": 3,
+      "deletions": 3,
+      "filename": "i-/botfather.html",
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "deletions": 315,
+      "filename": "i-/botfather.js",
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "deletions": 28,
+      "filename": "i-/health.js",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "i-/premiumbot.html",
+      "status": "modified"
+    },
+    {
+      "additions": 14,
+      "deletions": 0,
+      "filename": "i-/premiumbot.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

@@ -1,0 +1,45 @@
+{
+  "category": "web",
+  "change_date": "2026-11-23T19:11:52Z",
+  "change_id": "0c82fe572399d88daa469a6e",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 33,
+      "deletions": 5,
+      "filename": "i-/bugtracker-app.css",
+      "status": "modified"
+    },
+    {
+      "additions": 14,
+      "deletions": 1,
+      "filename": "i-/bugtracker-dark.css",
+      "status": "modified"
+    },
+    {
+      "additions": 48,
+      "deletions": 5,
+      "filename": "i-/bugtracker.css",
+      "status": "modified"
+    },
+    {
+      "additions": 10,
+      "deletions": 5,
+      "filename": "i-/my-telegram.css",
+      "status": "modified"
+    },
+    {
+      "additions": 60,
+      "deletions": 2,
+      "filename": "i-/my-telegram.js",
+      "status": "modified"
+    },
+    {
+      "additions": 3,
+      "deletions": 3,
+      "filename": "i-/translations.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

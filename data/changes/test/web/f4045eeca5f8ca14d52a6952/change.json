@@ -1,0 +1,21 @@
+{
+  "category": "web",
+  "change_date": "2026-11-25T14:32:44Z",
+  "change_id": "f4045eeca5f8ca14d52a6952",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 32,
+      "deletions": 2,
+      "filename": "l-/auction.js",
+      "status": "modified"
+    },
+    {
+      "additions": 11,
+      "deletions": 11,
+      "filename": "l-/premiumbot.html",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

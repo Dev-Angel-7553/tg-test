@@ -1,0 +1,27 @@
+{
+  "category": "web",
+  "change_date": "2026-11-17T14:16:49Z",
+  "change_id": "3fb674e0259bbc38a68df4c5",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 33,
+      "deletions": 5,
+      "filename": "l-/bugtracker-app.css",
+      "status": "modified"
+    },
+    {
+      "additions": 14,
+      "deletions": 1,
+      "filename": "l-/bugtracker-dark.css",
+      "status": "modified"
+    },
+    {
+      "additions": 48,
+      "deletions": 5,
+      "filename": "l-/bugtracker.css",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

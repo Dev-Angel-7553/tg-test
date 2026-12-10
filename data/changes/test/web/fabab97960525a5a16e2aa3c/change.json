@@ -1,0 +1,27 @@
+{
+  "category": "web",
+  "change_date": "2026-11-23T23:22:54Z",
+  "change_id": "fabab97960525a5a16e2aa3c",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 83,
+      "deletions": 36,
+      "filename": "y-/premiumbot-lottie.js",
+      "status": "modified"
+    },
+    {
+      "additions": 162,
+      "deletions": 463,
+      "filename": "y-/premiumbot.css",
+      "status": "modified"
+    },
+    {
+      "additions": 1204,
+      "deletions": 181,
+      "filename": "y-/premiumbot.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

@@ -1,0 +1,21 @@
+{
+  "category": "web",
+  "change_date": "2026-12-05T19:48:04Z",
+  "change_id": "053d39bfcb1f4650e63a9191",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 36,
+      "deletions": 0,
+      "filename": "l-/forms.css",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 0,
+      "filename": "l-/turnstile.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

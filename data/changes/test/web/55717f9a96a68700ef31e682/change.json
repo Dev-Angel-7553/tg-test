@@ -1,0 +1,51 @@
+{
+  "category": "web",
+  "change_date": "2026-12-08T14:30:28Z",
+  "change_id": "55717f9a96a68700ef31e682",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 23,
+      "filename": "i-/auction.js",
+      "status": "modified"
+    },
+    {
+      "additions": 263,
+      "deletions": 0,
+      "filename": "i-/forms.css",
+      "status": "modified"
+    },
+    {
+      "additions": 101,
+      "deletions": 9,
+      "filename": "i-/forms.js",
+      "status": "modified"
+    },
+    {
+      "additions": 30,
+      "deletions": 8,
+      "filename": "i-/health.js",
+      "status": "modified"
+    },
+    {
+      "additions": 12,
+      "deletions": 0,
+      "filename": "i-/promote.css",
+      "status": "modified"
+    },
+    {
+      "additions": 276,
+      "deletions": 0,
+      "filename": "i-/promote.js",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "i-/stickers.html",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

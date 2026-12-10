@@ -1,0 +1,27 @@
+{
+  "category": "web",
+  "change_date": "2026-12-07T22:40:36Z",
+  "change_id": "b0d6488a9119a578e9fab0e3",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 23,
+      "deletions": 1,
+      "filename": "i-/auction.js",
+      "status": "modified"
+    },
+    {
+      "additions": 8,
+      "deletions": 30,
+      "filename": "i-/health.js",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "l-/premiumbot.html",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

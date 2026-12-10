@@ -1,0 +1,21 @@
+{
+  "category": "web",
+  "change_date": "2026-12-08T08:50:34Z",
+  "change_id": "58293f21be757afb5c513c40",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 37,
+      "deletions": 37,
+      "filename": "l-/forms.css",
+      "status": "modified"
+    },
+    {
+      "additions": 46,
+      "deletions": 9,
+      "filename": "l-/forms.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

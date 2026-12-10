@@ -1,0 +1,33 @@
+{
+  "category": "web",
+  "change_date": "2026-12-08T01:28:54Z",
+  "change_id": "111d68145e7c6724e36a2282",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 23,
+      "filename": "b-/auction.js",
+      "status": "modified"
+    },
+    {
+      "additions": 200,
+      "deletions": 0,
+      "filename": "b-/forms.css",
+      "status": "modified"
+    },
+    {
+      "additions": 17,
+      "deletions": 6,
+      "filename": "b-/forms.js",
+      "status": "modified"
+    },
+    {
+      "additions": 68,
+      "deletions": 0,
+      "filename": "b-/premiumbot.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

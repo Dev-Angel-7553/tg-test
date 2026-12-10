@@ -1,0 +1,15 @@
+{
+  "category": "web",
+  "change_date": "2026-11-18T01:22:46Z",
+  "change_id": "02c0f18fc21daa1cc399531b",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 3,
+      "deletions": 3,
+      "filename": "i-/premiumbot.html",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

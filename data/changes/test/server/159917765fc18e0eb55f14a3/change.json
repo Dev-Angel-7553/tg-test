@@ -1,0 +1,15 @@
+{
+  "category": "server",
+  "change_date": "2026-11-17T12:04:35Z",
+  "change_id": "159917765fc18e0eb55f14a3",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 18,
+      "deletions": 18,
+      "filename": "help.getAppConfig.json",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

@@ -1,0 +1,15 @@
+{
+  "category": "server",
+  "change_date": "2026-11-30T16:18:54Z",
+  "change_id": "d9a32fe20b64c78f793fbd7f",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 24,
+      "deletions": 0,
+      "filename": "messages.getVoipModels.json",
+      "status": "added"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

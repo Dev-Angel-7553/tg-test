@@ -1,0 +1,21 @@
+{
+  "category": "other",
+  "change_date": "2026-11-24T09:34:02Z",
+  "change_id": "f6f83a714895bf87709d089f",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/grain.png",
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/tile-backdrop.png",
+      "status": "added"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

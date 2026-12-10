@@ -1,0 +1,15 @@
+{
+  "category": "other",
+  "change_date": "2026-12-08T16:59:27Z",
+  "change_id": "c0158e0e132a0d59e36330b4",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "l-/tonconnect-ui.min.js.map",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

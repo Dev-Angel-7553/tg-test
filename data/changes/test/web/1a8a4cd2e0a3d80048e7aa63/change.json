@@ -1,0 +1,21 @@
+{
+  "category": "web",
+  "change_date": "2026-12-08T08:44:21Z",
+  "change_id": "1a8a4cd2e0a3d80048e7aa63",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 0,
+      "deletions": 1,
+      "filename": "l-/forms.js",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "l-/premiumbot.html",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

@@ -1,0 +1,21 @@
+{
+  "category": "web",
+  "change_date": "2026-12-03T12:46:52Z",
+  "change_id": "25c9d2f1b86bdb8edec13cc6",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 0,
+      "filename": "i-/auction.js",
+      "status": "modified"
+    },
+    {
+      "additions": 631,
+      "deletions": 447,
+      "filename": "i-/tonconnect-ui.min.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

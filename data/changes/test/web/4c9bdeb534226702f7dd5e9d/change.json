@@ -1,0 +1,33 @@
+{
+  "category": "web",
+  "change_date": "2026-12-06T15:24:24Z",
+  "change_id": "4c9bdeb534226702f7dd5e9d",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "a-/dsareport.css",
+      "status": "modified"
+    },
+    {
+      "additions": 121,
+      "deletions": 0,
+      "filename": "a-/forms.css",
+      "status": "added"
+    },
+    {
+      "additions": 693,
+      "deletions": 0,
+      "filename": "a-/forms.js",
+      "status": "added"
+    },
+    {
+      "additions": 319,
+      "deletions": 0,
+      "filename": "a-/turnstile.js",
+      "status": "added"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

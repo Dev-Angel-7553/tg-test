@@ -1,0 +1,21 @@
+{
+  "category": "web",
+  "change_date": "2026-11-24T22:01:50Z",
+  "change_id": "441f697ea030d0a71966d63c",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 8,
+      "deletions": 0,
+      "filename": "i-/premiumbot.css",
+      "status": "modified"
+    },
+    {
+      "additions": 62,
+      "deletions": 8,
+      "filename": "i-/premiumbot.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

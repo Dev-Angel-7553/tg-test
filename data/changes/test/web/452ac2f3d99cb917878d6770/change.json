@@ -1,0 +1,27 @@
+{
+  "category": "web",
+  "change_date": "2026-12-10T10:20:43Z",
+  "change_id": "452ac2f3d99cb917878d6770",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 7,
+      "deletions": 1,
+      "filename": "a-/health.js",
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "a-/promote.css",
+      "status": "modified"
+    },
+    {
+      "additions": 7,
+      "deletions": 56,
+      "filename": "a-/promote.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

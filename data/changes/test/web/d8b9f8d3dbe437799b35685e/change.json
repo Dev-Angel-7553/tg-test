@@ -1,0 +1,15 @@
+{
+  "category": "web",
+  "change_date": "2026-12-08T14:37:03Z",
+  "change_id": "d8b9f8d3dbe437799b35685e",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 6,
+      "deletions": 3,
+      "filename": "y-/promote.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

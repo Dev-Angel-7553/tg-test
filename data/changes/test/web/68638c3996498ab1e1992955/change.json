@@ -1,0 +1,75 @@
+{
+  "category": "web",
+  "change_date": "2026-11-24T01:53:56Z",
+  "change_id": "68638c3996498ab1e1992955",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 1220,
+      "deletions": 0,
+      "filename": "b-/premiumbot-3d.js",
+      "status": "added"
+    },
+    {
+      "additions": 219,
+      "deletions": 0,
+      "filename": "b-/premiumbot-base.css",
+      "status": "added"
+    },
+    {
+      "additions": 1795,
+      "deletions": 0,
+      "filename": "b-/premiumbot-components.css",
+      "status": "added"
+    },
+    {
+      "additions": 1413,
+      "deletions": 0,
+      "filename": "b-/premiumbot-fx.css",
+      "status": "added"
+    },
+    {
+      "additions": 2104,
+      "deletions": 0,
+      "filename": "b-/premiumbot-fx.js",
+      "status": "added"
+    },
+    {
+      "additions": 83,
+      "deletions": 36,
+      "filename": "b-/premiumbot-lottie.js",
+      "status": "modified"
+    },
+    {
+      "additions": 467,
+      "deletions": 0,
+      "filename": "b-/premiumbot-screens-commerce.css",
+      "status": "added"
+    },
+    {
+      "additions": 599,
+      "deletions": 0,
+      "filename": "b-/premiumbot-screens-subscription.css",
+      "status": "added"
+    },
+    {
+      "additions": 730,
+      "deletions": 0,
+      "filename": "b-/premiumbot-tokens.css",
+      "status": "added"
+    },
+    {
+      "additions": 162,
+      "deletions": 463,
+      "filename": "b-/premiumbot.css",
+      "status": "modified"
+    },
+    {
+      "additions": 1204,
+      "deletions": 181,
+      "filename": "b-/premiumbot.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

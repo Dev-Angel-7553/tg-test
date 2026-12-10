@@ -1,0 +1,15 @@
+{
+  "category": "web",
+  "change_date": "2026-12-03T16:16:20Z",
+  "change_id": "92b4e23e39d0523bdf5f1860",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "a-/botfather.css",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}

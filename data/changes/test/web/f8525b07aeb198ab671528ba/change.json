@@ -1,0 +1,15 @@
+{
+  "category": "web",
+  "change_date": "2026-11-16T21:43:05Z",
+  "change_id": "f8525b07aeb198ab671528ba",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 94,
+      "deletions": 0,
+      "filename": "i-/botfather.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+}
