@@ -1,0 +1,13 @@
+diff --git a/y-/promote.js b/y-/promote.js
+@@ -3306,1 +3306,1 @@
+-        Account.fiatText(result.error);
++        Account.fiatText('Something went wrong. Please try again.');
+@@ -3358,0 +3359,4 @@
++      $('.js-header_owner_budget').html(result.header_owner_budget);
++      $('.js-owner_budget').html(result.owner_budget);
++      $('.js-owner-budget-history').html(result.budget_history);
++      $('.js-owner-budget-pagination').html(result.budget_pagination);
+@@ -3368,1 +3372,1 @@
+-      Account.fiatText(result.error);
++      Account.fiatText('Something went wrong. Please try again.');
+
