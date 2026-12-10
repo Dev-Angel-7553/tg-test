@@ -1,0 +1,104 @@
+{
+  "category": "web",
+  "environment": "test",
+  "event_id": "glebxdlolreal/testserverchangesall:bdac093b3572f73b2ec17626e24fb1188a6d562f:web:test",
+  "files": [
+    {
+      "additions": 5,
+      "deletions": 48,
+      "filename": "i-/forms.js",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 4,
+      "filename": "i-/main-aj.js",
+      "status": "modified"
+    },
+    {
+      "additions": 168,
+      "deletions": 7,
+      "filename": "i-/premiumbot-3d.js",
+      "status": "modified"
+    },
+    {
+      "additions": 14,
+      "deletions": 2,
+      "filename": "i-/premiumbot-base.css",
+      "status": "modified"
+    },
+    {
+      "additions": 138,
+      "deletions": 85,
+      "filename": "i-/premiumbot-components.css",
+      "status": "modified"
+    },
+    {
+      "additions": 109,
+      "deletions": 280,
+      "filename": "i-/premiumbot-fx.css",
+      "status": "modified"
+    },
+    {
+      "additions": 198,
+      "deletions": 325,
+      "filename": "i-/premiumbot-fx.js",
+      "status": "modified"
+    },
+    {
+      "additions": 45,
+      "deletions": 38,
+      "filename": "i-/premiumbot-screens-commerce.css",
+      "status": "modified"
+    },
+    {
+      "additions": 42,
+      "deletions": 26,
+      "filename": "i-/premiumbot-screens-subscription.css",
+      "status": "modified"
+    },
+    {
+      "additions": 26,
+      "deletions": 135,
+      "filename": "i-/premiumbot-tokens.css",
+      "status": "modified"
+    },
+    {
+      "additions": 114,
+      "deletions": 86,
+      "filename": "i-/premiumbot.css",
+      "status": "modified"
+    },
+    {
+      "additions": 11,
+      "deletions": 11,
+      "filename": "i-/premiumbot.html",
+      "status": "modified"
+    },
+    {
+      "additions": 572,
+      "deletions": 30,
+      "filename": "i-/premiumbot.js",
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "deletions": 8,
+      "filename": "i-/promote.css",
+      "status": "modified"
+    },
+    {
+      "additions": 13,
+      "deletions": 145,
+      "filename": "i-/promote.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Selected source diffs archived by TG Signal; not a full repository mirror or original authorship claim.",
+  "upstream": {
+    "date": "2026-12-10T09:23:48Z",
+    "repo": "glebxdlolreal/testserverchangesall",
+    "sha": "bdac093b3572f73b2ec17626e24fb1188a6d562f",
+    "url": "https://github.com/glebxdlolreal/testserverchangesall/commit/bdac093b3572f73b2ec17626e24fb1188a6d562f"
+  }
+}
