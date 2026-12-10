@@ -1,8 +1,5 @@
 diff --git a/a-/promote.js b/a-/promote.js
-@@ -722,6 +722,18 @@ var NewAd = {
-           onUpdate: NewAd.onSelectUpdate,
-           onChange: Ads.onSelectChange
-         });
+@@ -724,0 +725,12 @@
 +      } else if (selectData.user_chat_search) {
 +        Ads.initSelect(state.$form, selectData.field, {
 +          items: Aj.state[selectData.items_key] || [],
@@ -15,22 +12,10 @@ diff --git a/a-/promote.js b/a-/promote.js
 +          onUpdate: NewAd.onSelectUpdate,
 +          onChange: Ads.onSelectChange
 +        });
-       } else if (selectData.location_search) {
-         var $cFieldEl = state.$form.field(selectData.c_field).fieldEl();
-         $cFieldEl.data('l_field', selectData.field);
-@@ -1041,7 +1053,7 @@ var NewAd = {
-     }
-     var supported_fields = ['langs', 'topics', 'exclude_topics', 'channels', 'exclude_channels',
-       'countries', 'locations', 'user_langs', 'user_topics', 'exclude_user_topics',
+@@ -1044,1 +1056,1 @@
 -      'user_channels', 'exclude_user_channels', 'audiences', 'exclude_audiences',
 +      'user_chats', 'exclude_user_chats', 'audiences', 'exclude_audiences',
-       'bots', 'search_queries', 'search_countries'];
-     if (Aj.state.selectList) {
-       for (var i = 0; i < Aj.state.selectList.length; i++) {
-@@ -1271,6 +1283,44 @@ var NewAd = {
-       }
-     });
-   },
+@@ -1273,0 +1286,38 @@
 +  onUserChatSearch: function(field, value) {
 +    var $fieldEl = Aj.state.$form.field(field);
 +    var $formGroup = $fieldEl.fieldEl().parents('.form-group');
@@ -69,22 +54,10 @@ diff --git a/a-/promote.js b/a-/promote.js
 +      }
 +    });
 +  },
-   onTargetQueryFocus: function(field, value, valueFull) {
-     NewAd.showAdSampleResults(valueFull);
-   },
-@@ -2245,7 +2295,7 @@ var NewAd = {
-           var val = value[j], valFull = valueFull[val] || {};
-           list.push(valFull.username ? '<a class="value" href="https://t.me/' + valFull.username + '" rel="noopener" target="_blank" dir="auto">' + valFull.name + '</a>' : '<span class="value" dir="auto">' + valFull.name + '</span>');
-         }
+@@ -2248,1 +2298,1 @@
 -        var list_or = (field == 'langs' || field == 'topics' || field == 'countries' || field == 'locations' || field == 'user_langs' || field == 'user_topics' && !Aj.state.intersectTopicsCheckbox.prop('checked') || field == 'user_channels' || field == 'audiences' || field == 'search_queries' || field == 'search_countries')
 +        var list_or = (field == 'langs' || field == 'topics' || field == 'countries' || field == 'locations' || field == 'user_langs' || field == 'user_topics' && !Aj.state.intersectTopicsCheckbox.prop('checked') || field == 'user_chats' || field == 'audiences' || field == 'search_queries' || field == 'search_countries')
-         lang_params[field] = joinTargets(list, list_or);
-       } else {
-         lang_params[field] = '';
-@@ -2306,8 +2356,13 @@ var NewAd = {
-         if (len.user_topics > 0) {
-           user_targets.push(l('WEB_AD_TARGET_USER_TOPICS', lang_params));
-         }
+@@ -2309,2 +2359,7 @@
 -        if (len.user_channels > 0) {
 -          user_targets.push(l('WEB_AD_TARGET_USER_CHANNELS', lang_params));
 +        if (len.user_chats > 0) {
@@ -94,13 +67,7 @@ diff --git a/a-/promote.js b/a-/promote.js
 +            lang_params.user_channels = lang_params.user_chats;
 +            user_targets.push(l('WEB_AD_TARGET_USER_CHANNELS', lang_params));
 +          }
-         }
-         if (len.audiences > 0) {
-           user_targets.push(l('WEB_AD_TARGET_AUDIENCES', lang_params));
-@@ -2326,8 +2381,13 @@ var NewAd = {
-         if (len.exclude_user_topics > 0) {
-           overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_TOPICS', lang_params) + '</div>';
-         }
+@@ -2329,2 +2384,7 @@
 -        if (len.exclude_user_channels > 0) {
 -          overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_CHANNELS', lang_params) + '</div>';
 +        if (len.exclude_user_chats > 0) {
@@ -110,6 +77,3 @@ diff --git a/a-/promote.js b/a-/promote.js
 +            lang_params.exclude_user_channels = lang_params.exclude_user_chats;
 +            overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_CHANNELS', lang_params) + '</div>';
 +          }
-         }
-         if (len.exclude_audiences > 0) {
-           overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_EXCLUDE_AUDIENCES', lang_params) + '</div>';

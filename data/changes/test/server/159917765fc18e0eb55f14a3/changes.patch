@@ -1,17 +1,8 @@
 diff --git a/help.getAppConfig.json b/help.getAppConfig.json
-@@ -1896,7 +1896,7 @@
-         "key": "ton_usd_rate",
-         "value": {
-           "_": "types.JsonNumber",
+@@ -1899,1 +1899,1 @@
 -          "value": 1.0431683735928217
 +          "value": 1.0270906033514557
-         }
-       },
-       {
-@@ -1955,22 +1955,6 @@
-           "value": 200.0
-         }
-       },
+@@ -1958,16 +1957,0 @@
 -      {
 -        "_": "types.JsonObjectValue",
 -        "key": "stargifts_fragment_resale_enabled",
@@ -28,13 +19,7 @@ diff --git a/help.getAppConfig.json b/help.getAppConfig.json
 -          "value": true
 -        }
 -      },
-       {
-         "_": "types.JsonObjectValue",
-         "key": "ton_stargift_resale_amount_max",
-@@ -2956,8 +2940,24 @@
-           "_": "types.JsonBool",
-           "value": false
-         }
+@@ -2958,0 +2943,16 @@
 +      },
 +      {
 +        "_": "types.JsonObjectValue",
@@ -51,9 +36,6 @@ diff --git a/help.getAppConfig.json b/help.getAppConfig.json
 +          "_": "types.JsonBool",
 +          "value": true
 +        }
-       }
-     ]
-   },
+@@ -2962,1 +2962,1 @@
 -  "hash": 1195044021
 +  "hash": 121246631
- }

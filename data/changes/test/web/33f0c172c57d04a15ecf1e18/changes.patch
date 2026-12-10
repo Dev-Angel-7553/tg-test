@@ -1,8 +1,5 @@
 diff --git a/a-/promote.css b/a-/promote.css
-@@ -6366,3 +6366,250 @@ a.pr-popup-account:hover {
-   padding: 9px 18px 7px;
-   border-radius: 18px;
- }
+@@ -6368,0 +6369,247 @@
 +
 +.pr-summary {
 +  display: grid;

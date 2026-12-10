@@ -1,8 +1,5 @@
 diff --git a/i-/auction.js b/i-/auction.js
-@@ -931,29 +931,7 @@ var Wallet = {
-           enableAndroidBackHandler: false,
-           uiPreferences: {
-             theme: 'DARK',
+@@ -934,23 +934,1 @@
 -            borderRadius: 's',
 -            isCompact: true,
 -            colorsSet: {
@@ -27,14 +24,8 @@ diff --git a/i-/auction.js b/i-/auction.js
 -              }
 -            }
 +            isCompact: true
-           }
-         });
-         tonConnectUI.setConnectRequestParameters({
 diff --git a/i-/forms.css b/i-/forms.css
-@@ -4,6 +4,30 @@
-   margin-left: auto;
- }
- 
+@@ -6,0 +7,24 @@
 +.bt-dialog .cd-comment-input-wrap,
 +.bt-dialog .cd-input-field {
 +  min-width: 0;
@@ -59,13 +50,7 @@ diff --git a/i-/forms.css b/i-/forms.css
 +  resize: vertical;
 +}
 +
- .bt-dialog.support-form-dialog {
-   --native-font: 'Roboto', sans-serif;
-   max-width: 600px;
-@@ -12,6 +36,200 @@
-   line-height: 1.5;
- }
- 
+@@ -14,0 +39,194 @@
 +.bt-start-over {
 +  position: fixed;
 +  z-index: 900;
@@ -260,13 +245,7 @@ diff --git a/i-/forms.css b/i-/forms.css
 +  }
 +}
 +
- .support-form-dialog .bt-comment {
-   font-size: 15px;
-   line-height: 1.5;
-@@ -119,3 +337,48 @@ html[data-theme="dark"] .turnstile-loading-spinner {
-     animation: none;
-   }
- }
+@@ -121,0 +340,45 @@
 +
 +.bt-dialog .cd-dialog-priority-payment {
 +  margin: 12px 0;
@@ -313,24 +292,15 @@ diff --git a/i-/forms.css b/i-/forms.css
 +  color: #ef9a9a;
 +}
 diff --git a/i-/forms.js b/i-/forms.js
-@@ -1,7 +1,9 @@
- var Forms = {
-   options: {
-     promptBinding: false,
+@@ -4,1 +4,3 @@
 -    renderMessageExtensions: function(root, result) {}
 +    renderMessageExtensions: function(root, result) {},
 +    startOver: false,
 +    inputModes: {}
-   },
-   configure: function(options) {
-     Forms.options = $.extend({}, Forms.options, options || {});
-@@ -479,11 +481,89 @@ Forms.Dialog = {
-     $($cont).on('paste.curPage', '.cd-comment-form', Forms.Upload.eFilePaste);
-     $($cont).on('change.curPage', '.cd-dialog-options .radio', Forms.Dialog.eSelectOption);
-     Forms.Dialog.syncPrompt();
+@@ -481,0 +484,2 @@
 +    Forms.Dialog.StartOver.init($cont);
 +    Forms.Dialog.StartOver.update($cont);
-   },
+@@ -483,2 +487,64 @@
 -  syncPrompt: function($comments, replace) {
 -    if (!Forms.options.promptBinding) {
 +  StartOver: {
@@ -397,8 +367,7 @@ diff --git a/i-/forms.js b/i-/forms.js
 +      }));
 +      $field.replaceWith($input);
 +      $input.defaultValue('').value(value);
-       return;
-     }
+@@ -486,0 +553,14 @@
 +    var $text = $('<div>', {
 +      'class': 'input form-control cd-form-control cd-comment-input empty',
 +      'data-name': 'text',
@@ -413,81 +382,47 @@ diff --git a/i-/forms.js b/i-/forms.js
 +    $text.value(value);
 +  },
 +  syncPrompt: function($comments, replace) {
-     var $prompt;
-     if ($comments) {
-       $prompt = $comments.filter('.bt-comment[data-dialog-prompt="1"]').add($comments.find('.bt-comment[data-dialog-prompt="1"]'));
-@@ -530,6 +610,7 @@ Forms.Dialog = {
-       return;
-     }
-     $('.cd-comment-form').toggleClass('hide', !result.need_text_reply);
+@@ -532,0 +613,1 @@
 +    Forms.Dialog.updateTextInput(result.input_mode || '');
-     $('.cd-comment-input-wrap').toggleClass('with-attach', !!result.need_file_reply);
-     $('.bt-restart-form').toggleClass('hide', !result.need_restart);
-     if (result.messages_html) {
-@@ -544,7 +625,13 @@ Forms.Dialog = {
-       }
-       $comments.appendTo($commentsWrap);
-       Forms.Dialog.updateOptions($comments);
+@@ -546,0 +628,1 @@
 +      var previous_prompt_id = Forms.Dialog.promptMsgId;
-       Forms.Dialog.syncPrompt($comments, result.replace);
+@@ -547,0 +630,5 @@
 +      if (previous_prompt_id &&
 +          Forms.Dialog.promptMsgId !== previous_prompt_id) {
 +        $commentsWrap.find('.bt-comment[data-comment-id="' + previous_prompt_id + '"]').attr('data-dialog-answered', '1');
 +      }
 +      Forms.Dialog.StartOver.update($commentsWrap);
-       Forms.options.renderMessageExtensions($commentsWrap, result);
-       var $appended_comments = $comments.filter('.bt-comment').add($comments.find('.bt-comment'));
-       if ($appended_comments.length) {
-@@ -555,26 +642,31 @@ Forms.Dialog = {
-   eInitDialog: function(e) {
-     e.preventDefault();
-     var $button = $(this);
+@@ -558,1 +645,3 @@
 -    if ($button.data('refreshRequired')) {
 +    var $dialog = $button.closest('.bt-dialog');
 +    var $controls = $dialog.find('.bt-init-dialog-btn, .js-start-over-toggle, .js-start-over-cancel');
 +    if ($dialog.data('restartRefreshRequired')) {
-       Forms.Dialog.showTransportError(false);
-       return false;
-     }
-     var init_hash = $button.attr(Forms.options.initHashAttr || 'data-init-hash');
+@@ -563,1 +652,1 @@
 -    if ($button.prop('disabled')) {
 +    if ($dialog.data('restartSubmitting') || $button.prop('disabled')) {
-       return false;
-     }
+@@ -566,1 +655,2 @@
 -    $button.prop('disabled', true);
 +    $dialog.data('restartSubmitting', true);
 +    $controls.prop('disabled', true);
-     Forms.apiRequest('initDialog', {
-       init_hash: init_hash
-     }, function(result) {
+@@ -570,1 +659,0 @@
 -      $button.prop('disabled', false);
-       if (result.error) {
+@@ -571,0 +661,2 @@
 +        $dialog.data('restartSubmitting', false);
 +        $controls.prop('disabled', false);
-         return showAlert(result.error);
-       }
-       location.reload();
-     }, function() {
+@@ -576,2 +667,3 @@
 -      $button.data('refreshRequired', true);
 -      $button.prop('disabled', false);
 +      $dialog.data('restartSubmitting', false);
 +      $dialog.data('restartRefreshRequired', true);
 +      $controls.prop('disabled', false);
-       Forms.Dialog.showTransportError(false);
-     });
-     return false;
 diff --git a/i-/health.js b/i-/health.js
-@@ -68,11 +68,22 @@ function fetchGraph(id, tokenData, retry) {
-   });
- }
- 
+@@ -71,1 +71,1 @@
 -function fyUsageLoadPartial() {
 +function fyUsageLoadPartial(retry) {
-   var wrap = document.getElementById('fy_usage_partial_wrap');
+@@ -73,1 +73,1 @@
 -  if (!wrap) {
 +  if (wrap === null) {
-     return;
-   }
+@@ -75,0 +76,11 @@
 +  retry = typeof retry === 'number' ? retry : 0;
 +  var status = function (cls, text) {
 +    wrap.innerHTML = '';
@@ -499,18 +434,11 @@ diff --git a/i-/health.js b/i-/health.js
 +  if (retry === 0) {
 +    status('text-muted', 'Loading feed usage...');
 +  }
-   var basePath = window.basePath || '';
-   fetch(basePath + '/for_you_usage', {
-     method: 'post',
-@@ -82,17 +93,28 @@ function fyUsageLoadPartial() {
-     body: 'app=' + encodeURIComponent(wrap.getAttribute('data-app') || 0) +
-       '&country=' + encodeURIComponent(wrap.getAttribute('data-country') || 0)
-   }).then(function (response) {
+@@ -84,0 +96,3 @@
 +    if (response.ok === false) {
 +      throw new Error('status ' + response.status);
 +    }
-     return response.json();
-   }).then(function (data) {
+@@ -87,1 +101,7 @@
 -    if (!data || !data.html) {
 +    if (data && data.html) {
 +      wrap.innerHTML = data.html;
@@ -519,8 +447,7 @@ diff --git a/i-/health.js b/i-/health.js
 +        script.text = data.js;
 +        document.body.appendChild(script);
 +      }
-       return;
-     }
+@@ -90,5 +110,5 @@
 -    wrap.innerHTML = data.html;
 -    if (data.js) {
 -      var script = document.createElement('script');
@@ -531,17 +458,11 @@ diff --git a/i-/health.js b/i-/health.js
 +    if (retry >= 6) {
 +      status('text-danger', 'Feed usage did not load (' + e.message + '). Reload the page to try again.');
 +      return;
-     }
+@@ -95,0 +116,2 @@
 +    status('text-muted', 'Feed usage did not load (' + e.message + '), retrying ' + (retry + 1) + ' of 6...');
 +    setTimeout(function () { fyUsageLoadPartial(retry + 1); }, 10000);
-   });
- }
- 
 diff --git a/i-/promote.css b/i-/promote.css
-@@ -6862,3 +6862,15 @@ a.pr-popup-account:hover {
- .pr-preview-ad-news-wrap .pr-preview-ad-news-toggle {
-   z-index: 2;
- }
+@@ -6864,0 +6865,12 @@
 +
 +.js-fiat-hosted-frame {
 +  width: 100%;
@@ -555,10 +476,7 @@ diff --git a/i-/promote.css b/i-/promote.css
 +  margin-top: 16px;
 +}
 diff --git a/i-/promote.js b/i-/promote.js
-@@ -3044,6 +3044,282 @@ var Account = {
-     $form.data('disabled', true);
-     Aj.apiRequest('incrStarsBudget', params, onSuccess);
-     return false;
+@@ -3046,0 +3047,276 @@
 +  },
 +  initAddFiatPopup: function() {
 +    var cont = Aj.layer;
@@ -835,19 +753,10 @@ diff --git a/i-/promote.js b/i-/promote.js
 +      Account.fiatForm();
 +    });
 +    return false;
-   }
- };
- 
 diff --git a/i-/stickers.html b/i-/stickers.html
-@@ -43,9 +43,9 @@
- <script src="/js/tgsticker.js?32"></script>
- <script src="/js/widget-frame.js?68"></script>
- <script src="/js/tchart.js?32"></script>
+@@ -46,1 +46,1 @@
 -<script src="/js/health.js?37"></script>
 +<script src="/js/health.js?38"></script>
- 
+@@ -48,1 +48,1 @@
 -    <script>ajInit({"version":652,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":653,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/stickers')
- </script>
-     <script>Aj.pageLoaded();</script>

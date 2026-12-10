@@ -1,8 +1,5 @@
 diff --git a/a-/promote.css b/a-/promote.css
-@@ -6366,3 +6366,309 @@ a.pr-popup-account:hover {
-   padding: 9px 18px 7px;
-   border-radius: 18px;
- }
+@@ -6368,0 +6369,306 @@
 +
 +/* ----- News feed ad preview ----- */
 +.pr-preview-ad-news-wrap {
@@ -310,28 +307,13 @@ diff --git a/a-/promote.css b/a-/promote.css
 +  border-radius: 10px;
 +}
 diff --git a/a-/promote.js b/a-/promote.js
-@@ -562,6 +562,7 @@ var NewAd = {
-       state.$form.on('submit', preventDefault);
-       cont.on('click.curPage', '.js-promote-photo', NewAd.eReplacePromotePhoto);
-       cont.on('change.curPage', '.js-promote-photo > .file-upload', NewAd.eUploadPromotePhoto);
+@@ -564,0 +565,1 @@
 +      cont.on('click.curPage', '.nw-toggle', NewAd.eToggleNewsPreview);
-       cont.on('click.curPage', '.js-ad-media', NewAd.ePlayAdMedia);
-       cont.on('click.curPage', '.js-ad-media-remove', NewAd.eRemoveAdMedia);
-       cont.on('click.curPage', '.js-add-media-btn', NewAd.eReplaceAdMedia);
-@@ -771,8 +772,7 @@ var NewAd = {
-     NewAd.adPostCheck($form);
-   },
-   onPlacementChange: function() {
+@@ -774,2 +775,1 @@
 -    // the news feed renders like a channel post bubble
 -    var cur_placement = this.value == 'news_feed' ? 'channel_post' : this.value;
 +    var cur_placement = this.value;
-     var $cont = $(this).parents('.pr-target-options');
-     $('.js-preview', $cont).each(function() {
-       var visible = $(this).attr('data-placement') == cur_placement;
-@@ -1596,6 +1596,15 @@ var NewAd = {
-     e && e.preventDefault();
-     $('<input type="file" accept="image/jpeg,image/jpg,image/png" class="file-upload hide">').appendTo(this).click();
-   },
+@@ -1598,0 +1599,9 @@
 +  eToggleNewsPreview: function(e) {
 +    var $toggle = $(this);
 +    var $preview = $toggle.parents('.pr-preview-ad-news-wrap').find('.nw-preview');
@@ -341,14 +323,5 @@ diff --git a/a-/promote.js b/a-/promote.js
 +    var title = $toggle.attr(collapsed ? 'data-title-expand' : 'data-title-collapse');
 +    $toggle.attr({ 'title': title, 'aria-label': title });
 +  },
-   eUploadPromotePhoto: function(e) {
-     var $fileInput = $(this);
-     var $form = $(this).parents('form');
-@@ -3803,6 +3812,7 @@ var EditAd = {
-       state.$form.on('submit', preventDefault);
-       cont.on('click.curPage', '.js-promote-photo', NewAd.eReplacePromotePhoto);
-       cont.on('change.curPage', '.js-promote-photo > .file-upload', NewAd.eUploadPromotePhoto);
+@@ -3805,0 +3815,1 @@
 +      cont.on('click.curPage', '.nw-toggle', NewAd.eToggleNewsPreview);
-       cont.on('click.curPage', '.js-ad-media', NewAd.ePlayAdMedia);
-       cont.on('click.curPage', '.js-ad-media-remove', NewAd.eRemoveAdMedia);
-       cont.on('click.curPage', '.js-add-media-btn', NewAd.eReplaceAdMedia);

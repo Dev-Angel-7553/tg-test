@@ -1,8 +1,5 @@
 diff --git a/a-/promote.js b/a-/promote.js
-@@ -973,32 +973,6 @@ var NewAd = {
-     }
-     var html = l('WEB_AD_CPM_RECOMMENDED') + ': <strong>' + range_text + '</strong>';
-     $hint.attr('title', l('WEB_AD_CPM_BASED_ON_WINNING_BIDS', {window_days: response.window_days}));
+@@ -976,26 +975,0 @@
 -    if (cpm_value !== false && cpm_value > 0) {
 -      var closest_point = false;
 -      var closest_distance = false;
@@ -29,6 +26,3 @@ diff --git a/a-/promote.js b/a-/promote.js
 -      }
 -      html += '<br>' + l(hint_key);
 -    }
-     $hint.html(html);
-   },
-   cpmRecommendationCheck: function($form) {

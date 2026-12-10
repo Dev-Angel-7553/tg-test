@@ -1,8 +1,5 @@
 diff --git a/y-/forms.css b/y-/forms.css
-@@ -119,3 +119,42 @@ html[data-theme="dark"] .turnstile-loading-spinner {
-     animation: none;
-   }
- }
+@@ -121,0 +122,39 @@
 +
 +.bt-dialog .cd-dialog-priority-payment {
 +  margin: 12px 0;

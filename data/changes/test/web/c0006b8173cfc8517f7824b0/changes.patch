@@ -1,8 +1,5 @@
 diff --git a/l-/forms.js b/l-/forms.js
-@@ -480,6 +480,41 @@ Forms.Dialog = {
-     $($cont).on('change.curPage', '.cd-dialog-options .radio', Forms.Dialog.eSelectOption);
-     Forms.Dialog.syncPrompt();
-   },
+@@ -482,0 +483,35 @@
 +  updateTextInput: function(phone) {
 +    var $field = $('.cd-comment-form .cd-comment-input');
 +    if (!$field.length || $field.is('[type="tel"]') === phone) {
@@ -38,14 +35,5 @@ diff --git a/l-/forms.js b/l-/forms.js
 +    $field.replaceWith($text);
 +    $text.initTextarea();
 +  },
-   syncPrompt: function($comments, replace) {
-     if (!Forms.options.promptBinding) {
-       return;
-@@ -530,6 +565,7 @@ Forms.Dialog = {
-       return;
-     }
-     $('.cd-comment-form').toggleClass('hide', !result.need_text_reply);
+@@ -532,0 +568,1 @@
 +    Forms.Dialog.updateTextInput(!!result.need_phone_reply);
-     $('.cd-comment-input-wrap').toggleClass('with-attach', !!result.need_file_reply);
-     $('.bt-restart-form').toggleClass('hide', !result.need_restart);
-     if (result.messages_html) {

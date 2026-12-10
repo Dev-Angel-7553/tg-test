@@ -1,8 +1,5 @@
 diff --git a/l-/forms.css b/l-/forms.css
-@@ -4,6 +4,38 @@
-   margin-left: auto;
- }
- 
+@@ -6,0 +7,32 @@
 +.bt-dialog.support-form-dialog {
 +  max-width: 600px;
 +  font-family: 'Roboto', sans-serif;
@@ -35,6 +32,3 @@ diff --git a/l-/forms.css b/l-/forms.css
 +  line-height: 1.5;
 +}
 +
- html[data-theme="dark"] .bt-dialog .cd-comment-input {
-   color: var(--text);
-   caret-color: var(--text);

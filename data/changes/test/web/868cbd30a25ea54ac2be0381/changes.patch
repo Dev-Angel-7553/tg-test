@@ -1,8 +1,5 @@
 diff --git a/l-/promote.css b/l-/promote.css
-@@ -6862,3 +6862,15 @@ a.pr-popup-account:hover {
- .pr-preview-ad-news-wrap .pr-preview-ad-news-toggle {
-   z-index: 2;
- }
+@@ -6864,0 +6865,12 @@
 +
 +.js-fiat-hosted-frame {
 +  width: 100%;
@@ -16,10 +13,7 @@ diff --git a/l-/promote.css b/l-/promote.css
 +  margin-top: 16px;
 +}
 diff --git a/l-/promote.js b/l-/promote.js
-@@ -3044,6 +3044,285 @@ var Account = {
-     $form.data('disabled', true);
-     Aj.apiRequest('incrStarsBudget', params, onSuccess);
-     return false;
+@@ -3046,0 +3047,279 @@
 +  },
 +  initAddFiatPopup: function() {
 +    var cont = Aj.layer;
@@ -299,6 +293,3 @@ diff --git a/l-/promote.js b/l-/promote.js
 +      Account.fiatForm();
 +    });
 +    return false;
-   }
- };
- 

@@ -95,5 +95,5 @@
       "status": "modified"
     }
   ],
-  "scope": "Recorded change evidence; existing copyright and licensing notices in patches are preserved."
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
 }

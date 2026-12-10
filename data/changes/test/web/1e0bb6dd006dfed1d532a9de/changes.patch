@@ -1,28 +1,11 @@
 diff --git a/l-/forms.css b/l-/forms.css
-@@ -5,12 +5,18 @@
- }
- 
- .bt-dialog.support-form-dialog {
+@@ -7,0 +8,1 @@
 +  --native-font: 'Roboto', sans-serif;
-   max-width: 600px;
-   font-family: 'Roboto', sans-serif;
-   font-size: 15px;
-   line-height: 1.5;
- }
- 
+@@ -13,0 +15,5 @@
 +.support-form-dialog .bt-comment {
 +  font-size: 15px;
 +  line-height: 1.5;
 +}
 +
- .support-form-dialog .bt-comment-text {
-   font-size: inherit;
-   line-height: inherit;
-@@ -28,6 +34,7 @@
- .support-form-dialog .cd-dialog-options .radio-item .radio-input + .radio-label {
-   padding-top: 0;
-   font-size: 15px;
+@@ -30,0 +37,1 @@
 +  font-weight: 400;
-   line-height: 20px;
- }
- 

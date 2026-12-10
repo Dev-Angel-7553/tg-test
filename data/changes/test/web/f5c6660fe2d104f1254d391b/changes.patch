@@ -1,15 +1,11 @@
 diff --git a/l-/health.js b/l-/health.js
-@@ -68,11 +68,22 @@ function fetchGraph(id, tokenData, retry) {
-   });
- }
- 
+@@ -71,1 +71,1 @@
 -function fyUsageLoadPartial() {
 +function fyUsageLoadPartial(retry) {
-   var wrap = document.getElementById('fy_usage_partial_wrap');
+@@ -73,1 +73,1 @@
 -  if (!wrap) {
 +  if (wrap === null) {
-     return;
-   }
+@@ -75,0 +76,11 @@
 +  retry = typeof retry === 'number' ? retry : 0;
 +  var status = function (cls, text) {
 +    wrap.innerHTML = '';
@@ -21,18 +17,11 @@ diff --git a/l-/health.js b/l-/health.js
 +  if (retry === 0) {
 +    status('text-muted', 'Loading feed usage...');
 +  }
-   var basePath = window.basePath || '';
-   fetch(basePath + '/for_you_usage', {
-     method: 'post',
-@@ -82,17 +93,28 @@ function fyUsageLoadPartial() {
-     body: 'app=' + encodeURIComponent(wrap.getAttribute('data-app') || 0) +
-       '&country=' + encodeURIComponent(wrap.getAttribute('data-country') || 0)
-   }).then(function (response) {
+@@ -84,0 +96,3 @@
 +    if (response.ok === false) {
 +      throw new Error('status ' + response.status);
 +    }
-     return response.json();
-   }).then(function (data) {
+@@ -87,1 +101,7 @@
 -    if (!data || !data.html) {
 +    if (data && data.html) {
 +      wrap.innerHTML = data.html;
@@ -41,8 +30,7 @@ diff --git a/l-/health.js b/l-/health.js
 +        script.text = data.js;
 +        document.body.appendChild(script);
 +      }
-       return;
-     }
+@@ -90,5 +110,5 @@
 -    wrap.innerHTML = data.html;
 -    if (data.js) {
 -      var script = document.createElement('script');
@@ -53,9 +41,6 @@ diff --git a/l-/health.js b/l-/health.js
 +    if (retry >= 6) {
 +      status('text-danger', 'Feed usage did not load (' + e.message + '). Reload the page to try again.');
 +      return;
-     }
+@@ -95,0 +116,2 @@
 +    status('text-muted', 'Feed usage did not load (' + e.message + '), retrying ' + (retry + 1) + ' of 6...');
 +    setTimeout(function () { fyUsageLoadPartial(retry + 1); }, 10000);
-   });
- }
- 

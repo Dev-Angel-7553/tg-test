@@ -1,35 +1,17 @@
 diff --git a/i-/premiumbot-lottie.js b/i-/premiumbot-lottie.js
-@@ -149,6 +149,9 @@ window.PremiumLottie = (function() {
-     if (player.poster) {
-       player.poster.style.display = '';
-     }
+@@ -151,0 +152,3 @@
 +    if (player.target.classList) {
 +      player.target.classList.remove('is-ready');
 +    }
-   }
- 
-   function destroy() {
-@@ -176,6 +179,9 @@ window.PremiumLottie = (function() {
-     if (player.poster) {
-       player.poster.style.display = 'none';
-     }
+@@ -178,0 +182,3 @@
 +    if (player.target.classList) {
 +      player.target.classList.add('is-ready');
 +    }
-     return true;
-   }
- 
-@@ -232,7 +238,7 @@ window.PremiumLottie = (function() {
-           removed: false
-         };
-         player.context = player.canvas.getContext('2d');
+@@ -235,1 +241,1 @@
 -        player.canvas.className = 'pm-lottie-canvas';
 +        player.canvas.className = 'js-lottie-canvas';
-         target.appendChild(player.canvas);
-         players.push(player);
-         Promise.all([
 diff --git a/i-/premiumbot.css b/i-/premiumbot.css
-@@ -1,542 +1,101 @@
+@@ -1,40 +1,2 @@
 -/* Premium Bot Mini App: theme-aware, responsive, no preprocessor. */
 -:root {
 -  --pm-accent: #8774e1;
@@ -72,7 +54,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -}
 +/* Premium Bot Mini App: local additions on top of the design-system stylesheets
 +   (premiumbot-tokens/base/components/fx/screens-*.css). No framework, no preprocessor. */
- 
+@@ -42,33 +4,1 @@
 -.pm-hero {
 -  position: relative;
 -  overflow: hidden;
@@ -107,11 +89,11 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  animation: pm-hero-in 420ms cubic-bezier(.2,.8,.2,1) both;
 -}
 +/* Toasts: created by premiumbot.js inside .toast-region (base styles live in premiumbot-components.css). */
- 
+@@ -76,1 +6,2 @@
 -.pm-svg {
 +/* Peer picker status line under the picker cell. */
 +.pm-picker-status {
-   display: block;
+@@ -78,9 +9,4 @@
 -  width: 100%;
 -  height: 100%;
 -  background-color: currentColor;
@@ -125,8 +107,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  color: var(--hint);
 +  font-size: var(--fs-sub);
 +  line-height: var(--lh-sub);
- }
- 
+@@ -89,25 +15,2 @@
 -.pm-hero-art > .pm-svg {
 -  width: 104px;
 -  height: 104px;
@@ -154,8 +135,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  outline: none;
 +.pm-picker-status.is-error {
 +  color: var(--destructive, var(--fb-destructive));
- }
- 
+@@ -116,16 +19,2 @@
 -.pm-subtitle {
 -  position: relative;
 -  max-width: 400px;
@@ -174,8 +154,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  animation: pm-content-in 260ms ease-out both;
 +.pm-picker-status:empty {
 +  display: none;
- }
- 
+@@ -134,7 +23,5 @@
 -.pm-island, .pm-plans, .pm-features {
 -  overflow: hidden;
 -  margin: 12px 0;
@@ -188,8 +167,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  display: grid;
 +  grid-template-columns: 1fr 1fr;
 +  gap: var(--space-12);
- }
- 
+@@ -143,8 +30,4 @@
 -.pm-cell {
 -  display: flex;
 -  align-items: center;
@@ -202,21 +180,19 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  .pm-choice-cells {
 +    grid-template-columns: 1fr;
 +  }
- }
- 
+@@ -153,2 +36,3 @@
 -.pm-cell:not(:last-child) {
 -  border-bottom: 1px solid var(--pm-border);
 +/* Hidden giveaway option records; the client resolves selections against them. */
 +.js-gw-matrix {
 +  display: none;
- }
- 
+@@ -157,2 +41,3 @@
 -.pm-cell:hover {
 -  background: var(--pm-accent-soft);
 +/* Anchor segments (page links) mirror the checked state of the design's radio segments. */
 +.segment {
 +  cursor: pointer;
-   text-decoration: none;
+@@ -160,24 +44,0 @@
 -}
 -
 -.pm-cell:active, .pm-plan:active, .pm-chip:active, .pm-primary:active, .pm-secondary:active {
@@ -241,7 +217,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -}
 -
 -.pm-cell-title {
-   color: inherit;
+@@ -185,45 +45,0 @@
 -  font-size: 16px;
 -  font-weight: 650;
 -  line-height: 1.3;
@@ -287,15 +263,13 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -.pm-plan:hover {
 -  border-color: rgba(135, 116, 225, 0.35);
 -  background: var(--pm-accent-soft);
- }
- 
+@@ -232,3 +48,2 @@
 -.pm-plan:disabled {
 -  cursor: wait;
 -  opacity: 0.65;
 +.segment.is-active .segment-face {
 +  font-weight: var(--fw-strong);
- }
- 
+@@ -237,5 +52,3 @@
 -.pm-plan-copy {
 -  display: flex;
 -  flex: 1 1 auto;
@@ -304,16 +278,14 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +.segment.is-active .segment-face::before {
 +  background: var(--thumb);
 +  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
- }
- 
+@@ -244,4 +57,2 @@
 -.pm-plan-title {
 -  font-size: 17px;
 -  font-weight: 680;
 -  line-height: 1.25;
 +.theme-dark .segment.is-active .segment-face::before {
 +  box-shadow: none;
- }
- 
+@@ -250,4 +61,5 @@
 -.pm-plan-description {
 -  margin-top: 3px;
 -  color: var(--pm-hint);
@@ -323,8 +295,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  display: grid;
 +  gap: var(--space-12);
 +  margin-top: var(--space-16);
- }
- 
+@@ -256,17 +68,4 @@
 -.pm-plan-price {
 -  flex: 0 0 auto;
 -  margin-left: 12px;
@@ -346,8 +317,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +.cta-bar > .cta-button {
 +  position: relative;
 +  display: grid;
- }
- 
+@@ -275,7 +74,2 @@
 -.pm-filters {
 -  display: flex;
 -  gap: 8px;
@@ -357,14 +327,11 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  scrollbar-width: none;
 +.cta-bar {
 +  margin-top: var(--space-16);
- }
- 
+@@ -284,1 +78,2 @@
 -.pm-filters::-webkit-scrollbar {
 +/* The hidden CTA driving the native MainButton must never appear. */
 +.js-cta[hidden] {
-   display: none;
- }
- 
+@@ -288,94 +83,6 @@
 -.pm-chip {
 -  flex: 0 0 auto;
 -  min-height: 44px;
@@ -465,8 +432,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  width: 104px;
 +  height: 104px;
 +  margin-inline: auto;
- }
- 
+@@ -384,4 +91,3 @@
 -.pm-secondary {
 -  border: 1px solid var(--pm-border);
 -  background: var(--pm-section);
@@ -474,13 +440,12 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +.fx-stage--compact .hero-media > .lottie {
 +  width: 88px;
 +  height: 88px;
- }
- 
+@@ -390,1 +96,3 @@
 -.pm-link {
 +.hero-media > .lottie canvas,
 +.lottie > canvas {
 +  display: block;
-   width: 100%;
+@@ -392,150 +100,1 @@
 -  text-decoration: none;
 -}
 -
@@ -632,28 +597,18 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -    transform: none;
 -  }
 +  height: 100%;
- }
 diff --git a/i-/premiumbot.js b/i-/premiumbot.js
-@@ -6,47 +6,251 @@ window.PremiumApp = (function() {
-   var POLL_TIMEOUT = 120000;
-   var picker = null;
-   var pickerSequence = 0;
+@@ -9,1 +9,4 @@
 -  var mainAction = false;
 +  var mainButtonHandler = null;
 +  var mainButtonMode = false;
 +  var pressDelegate = null;
 +  var bound = [];
- 
-   function webApp() {
-     return window.Telegram && window.Telegram.WebApp;
-   }
- 
+@@ -15,2 +18,1 @@
 -  function showMessage(text, isError) {
 -    var element = document.getElementById('pm-message');
 +  function on(element, eventName, handler) {
-     if (!element) {
-       return;
-     }
+@@ -20,3 +22,50 @@
 -    element.textContent = text;
 -    element.className = isError ? 'pm-message pm-message-error' : 'pm-message';
 -    element.hidden = false;
@@ -707,7 +662,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +
 +  function showMessage(text, isError) {
 +    var region = document.querySelector('.toast-region');
-     var live = document.getElementById('pm-live');
+@@ -23,0 +73,14 @@
 +    if (region) {
 +      var toast = document.createElement('div');
 +      toast.className = 'toast';
@@ -722,12 +677,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +        }, 220);
 +      }, 3400);
 +    }
-     if (live) {
-       live.textContent = text;
-     }
-   }
- 
-   function clearMessage() {
+@@ -30,4 +93,81 @@
 -    var element = document.getElementById('pm-message');
 -    if (element) {
 -      element.hidden = true;
@@ -813,9 +763,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    var url = ctaCurrentUrl();
 +    if (url) {
 +      openInvoice(url, ctaCurrentFlow());
-     }
-   }
- 
+@@ -36,0 +177,56 @@
 +  function ctaUpdate(text, url) {
 +    var button = ctaButton();
 +    if (!button) {
@@ -872,11 +820,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +
 +  // ===== Invoices =====
 +
-   function setButtonBusy(button, busy) {
-     if (!button) {
-       return;
-     }
-     button.disabled = !!busy;
+@@ -42,4 +238,12 @@
 -    if (busy) {
 -      button.classList.add('is-loading');
 -    } else {
@@ -893,36 +837,16 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +          app.MainButton.enable();
 +        }
 +      }
-     }
-   }
- 
+@@ -49,1 +253,1 @@
 -  function openInvoice(url) {
 +  function openInvoice(url, resultFlow) {
-     var app = webApp();
-     if (!app || !url) {
-       return;
-@@ -69,14 +273,16 @@ window.PremiumApp = (function() {
-       app.openInvoice(url, function(status) {
-         setButtonBusy(button, false);
-         if (status === 'paid') {
+@@ -72,1 +276,2 @@
 -          Aj.location('/premiumbot/result/paid');
 +          hapticNotify('success');
 +          Aj.location('/premiumbot/result/paid/' + (resultFlow || 'premium'));
-           return;
-         }
-         if (status === 'pending') {
-           showMessage('Payment is pending. Your selection is kept; please check again shortly.', false);
-           return;
-         }
-         if (status === 'failed') {
+@@ -79,0 +285,1 @@
 +          hapticNotify('error');
-           showMessage('Payment failed. You can retry with the same option.', true);
-           return;
-         }
-@@ -88,60 +294,141 @@ window.PremiumApp = (function() {
-     }
-   }
- 
+@@ -91,3 +297,78 @@
 -  function fallbackToBot(flow, button) {
 -    var app = webApp();
 -    if (!app) {
@@ -1004,8 +928,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +  function giveawayUpdate() {
 +    var matrix = giveawayMatrix();
 +    if (!matrix) {
-       return;
-     }
+@@ -96,4 +377,25 @@
 -    var username = window.Aj && Aj.state.botUsername ? Aj.state.botUsername : 'PremiumBot';
 -    var baseUrl = 'https://t.me/' + username;
 -    if (flow === 'gift') {
@@ -1035,8 +958,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      }
 +    }
 +    if (!anyEnabled) {
-       return;
-     }
+@@ -102,20 +404,6 @@
 -    var commands = {
 -      stars_gift: '/stars',
 -      premium_giveaway: '/giveaway',
@@ -1063,7 +985,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +        if (!durInputs[j].disabled) {
 +          durInputs[j].checked = true;
 +          break;
-         }
+@@ -123,18 +410,0 @@
 -      });
 -    } else {
 -      var container = button ? button.closest('.pm-picker') : null;
@@ -1082,8 +1004,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -        status.appendChild(link);
 -      } else {
 -        openBot();
-       }
-     }
+@@ -142,0 +413,15 @@
 +    users = giveawayChecked('users');
 +    var dur = giveawayChecked('dur');
 +    var picked = giveawayFind(records, flow, dur, users);
@@ -1099,22 +1020,12 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      var cta = giveawayFill(matrix.getAttribute('data-tpl-cta') || '', picked);
 +      ctaUpdate(cta || picked.ctaText, picked.url);
 +    }
-   }
- 
+@@ -144,0 +430,2 @@
 +  // ===== Peer picker (native request through the existing web methods) =====
 +
-   function pickerText(text, isError) {
-     if (!picker) {
-       return;
-@@ -284,76 +571,135 @@ window.PremiumApp = (function() {
-       picker.webappRequestId = result.webapp_req_id;
-       picker.peerRequestId = result.request_id;
-       picker.startedAt = Date.now();
+@@ -286,0 +574,1 @@
 +      hapticSelection();
-       requestNativePeer();
-     });
-   }
- 
+@@ -291,17 +579,10 @@
 -  function filterPlans(button) {
 -    var group = button.parentNode;
 -    var filters = group.querySelectorAll('.js-plan-filter');
@@ -1142,7 +1053,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    if (flow === 'gift') {
 +      app.openTelegramLink(baseUrl + '?start=gift');
 +      return;
-     }
+@@ -309,7 +590,20 @@
 -    var plans = document.querySelectorAll('.pm-plan');
 -    for (var j = 0; j < plans.length; j++) {
 -      var show = true;
@@ -1170,7 +1081,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      }, function(buttonId) {
 +        if (buttonId === 'open') {
 +          openBot();
-         }
+@@ -316,0 +611,21 @@
 +      });
 +    } else {
 +      var container = button ? button.closest('.pm-picker') : null;
@@ -1192,11 +1103,9 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +        legacy.appendChild(link);
 +      } else {
 +        openBot();
-       }
+@@ -318,1 +632,0 @@
 -      plans[j].hidden = !show;
-     }
-   }
- 
+@@ -322,3 +636,6 @@
 -  function mainButtonHandler() {
 -    if (mainAction === 'home') {
 -      Aj.location('/premiumbot');
@@ -1206,10 +1115,9 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    var extras = document.querySelectorAll('.js-pack-extra');
 +    for (var i = 0; i < extras.length; i++) {
 +      extras[i].hidden = false;
-     }
+@@ -325,0 +643,1 @@
 +    button.hidden = true;
-   }
- 
+@@ -328,4 +646,23 @@
 -  function bind(selector, eventName, handler) {
 -    var elements = document.querySelectorAll(selector);
 -    for (var i = 0; i < elements.length; i++) {
@@ -1237,18 +1145,16 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +  function teardownPress() {
 +    if (!pressDelegate) {
 +      return;
-     }
+@@ -332,0 +670,5 @@
 +    document.removeEventListener('pointerdown', pressDelegate, true);
 +    document.removeEventListener('pointerup', pressDelegate, true);
 +    document.removeEventListener('pointercancel', pressDelegate, true);
 +    document.removeEventListener('pointerleave', pressDelegate, true);
 +    pressDelegate = null;
-   }
- 
+@@ -334,0 +677,2 @@
 +  // ===== Page lifecycle =====
 +
-   function cleanup() {
-     stopPicker();
+@@ -337,6 +681,3 @@
 -    mainAction = false;
 -    var app = webApp();
 -    if (app && app.MainButton) {
@@ -1258,16 +1164,10 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    hideMainButton();
 +    unbindAll();
 +    teardownPress();
-     if (window.PremiumLottie) {
-       window.PremiumLottie.destroy();
-     }
-   }
- 
-   function init() {
-     cleanup();
+@@ -349,0 +691,2 @@
 +    applyBridgeClasses();
 +    setupPress();
-     var app = webApp();
+@@ -351,3 +694,5 @@
 -    if (app) {
 -      app.setHeaderColor('bg_color');
 -      app.setBackgroundColor('bg_color');
@@ -1276,18 +1176,11 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      try {
 +        app.onEvent('themeChanged', applyBridgeClasses);
 +      } catch (error) {}
-     }
-     bind('.js-invoice', 'click', function() {
+@@ -356,1 +701,2 @@
 -      openInvoice(this.getAttribute('data-invoice-url'));
 +      var flow = this.getAttribute('data-result-flow') || inferResultFlow();
 +      openInvoice(this.getAttribute('data-invoice-url'), flow);
-     });
-     bind('.js-request-peer', 'click', function() {
-       startPicker(this.getAttribute('data-peer-flow'), this.getAttribute('data-peer-chat-type'), this);
-@@ -364,15 +710,26 @@ window.PremiumApp = (function() {
-         appInstance.openTelegramLink(this.getAttribute('data-telegram-url'));
-       }
-     });
+@@ -367,2 +713,13 @@
 -    bind('.js-plan-filter', 'click', function() {
 -      filterPlans(this);
 +    bind('.js-plan-option', 'change', function() {
@@ -1303,7 +1196,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    });
 +    bind('.js-show-more', 'click', function() {
 +      showMorePacks(this);
-     });
+@@ -370,4 +727,3 @@
 -    if (window.location.pathname.indexOf('/premiumbot/result/') === 0 && app && app.MainButton) {
 -      mainAction = 'home';
 -      app.MainButton.setParams({text: 'BACK TO PREMIUM', is_visible: true});
@@ -1311,17 +1204,11 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    bind('[data-haptic="selection"]', 'click', hapticSelection);
 +    if (!ctaInit()) {
 +      resultButtonInit();
-     }
+@@ -375,1 +731,2 @@
 -    var title = document.querySelector('.pm-title');
 +    giveawayUpdate();
 +    var title = document.querySelector('.hero-title, .screen-title');
-     if (title) {
-       title.focus();
-     }
-@@ -382,6 +739,27 @@ window.PremiumApp = (function() {
-     Aj.onUnload(cleanup);
-   }
- 
+@@ -384,0 +742,21 @@
 +  function inferResultFlow() {
 +    var screen = document.querySelector('.screen[data-route]');
 +    var route = screen ? screen.getAttribute('data-route') : '';
@@ -1343,6 +1230,3 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    return 'premium';
 +  }
 +
-   return {
-     init: init,
-     openInvoice: openInvoice,

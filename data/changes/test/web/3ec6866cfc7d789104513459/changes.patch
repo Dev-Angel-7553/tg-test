@@ -1,14 +1,8 @@
 diff --git a/l-/promote.js b/l-/promote.js
-@@ -801,11 +801,9 @@ var NewAd = {
-           fv.button = false;
-         }
-         if (placement == 'news_feed') {
+@@ -804,1 +803,0 @@
 -          // the feed format always shows the peer photo
-           fv.picture = false;
+@@ -806,1 +804,0 @@
 -          $form.field('picture').prop('checked', false);
-         }
+@@ -808,1 +806,1 @@
 -        fv.politic = placement != 'bot_banner';
 +        fv.politic = placement != 'bot_banner' && placement != 'news_feed';
-       }
-       var $mediaField = Aj.state.mediaField;
-       var has_media = $mediaField.value() || $mediaField.data('has-media');

@@ -1,5 +1,5 @@
 diff --git a/l-/gift-ribbon.svg b/l-/gift-ribbon.svg
-@@ -0,0 +1 @@
+@@ -0,0 +1,1 @@
 +<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 58"><path d="M52.38 24.38L33.62 5.62C31.55 3.55 30.51 2.51 29.3 1.77C28.23 1.11 27.06 0.63 25.83 0.33C24.45 0 22.98 0 20.05 0L7.73 0C5.3 0 4.09 0 3.53 0.48C3.04 0.89 2.78 1.52 2.83 2.16C2.89 2.89 3.75 3.75 5.46 5.46L52.54 52.54C54.25 54.25 55.11 55.11 55.84 55.17C56.48 55.22 57.11 54.96 57.52 54.47C58 53.91 58 52.7 58 50.27L58 37.95C58 35.02 58 33.55 57.67 32.17C57.37 30.94 56.89 29.77 56.23 28.7C55.49 27.49 54.45 26.45 52.38 24.38L52.38 24.38Z" fill="currentColor"/></svg>
 diff --git a/l-/premiumbot-3d.js b/l-/premiumbot-3d.js
 @@ -0,0 +1,1220 @@
@@ -6763,91 +6763,51 @@ diff --git a/l-/premiumbot-fx.js b/l-/premiumbot-fx.js
 +  };
 +})();
 diff --git a/l-/premiumbot-lottie.js b/l-/premiumbot-lottie.js
-@@ -2,8 +2,9 @@
- window.PremiumLottie = (function() {
-   'use strict';
- 
+@@ -5,2 +5,3 @@
 -  var WASM_URL = '/js/premiumbot-tlottie.wasm';
 -  var NOSIMD_URL = '/js/premiumbot-tlottie.nosimd.wasm';
 +  // Deployments and standalone playgrounds may override the engines' root before this script runs.
 +  var WASM_URL = (window.PMA_LOTTIE_WASM_BASE || '/js/') + 'premiumbot-tlottie.wasm';
 +  var NOSIMD_URL = (window.PMA_LOTTIE_WASM_BASE || '/js/') + 'premiumbot-tlottie.nosimd.wasm';
-   var SIMD_PROBE = new Uint8Array([
-     0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 8, 1, 6, 0, 65, 0, 253, 15, 11
-   ]);
-@@ -53,9 +54,9 @@ window.PremiumLottie = (function() {
-     };
-   };
- 
+@@ -55,0 +57,1 @@
 +  // Where the frame's pixels lie in the engine's memory; 0 when it could not draw.
-   Engine.prototype.render = function(handle, frame, width, height) {
+@@ -57,2 +59,1 @@
 -    var pointer = this.exports.tlottie_render(handle, frame, width, height, 1);
 -    return pointer ? new Uint8ClampedArray(this.exports.memory.buffer, pointer, width * height * 4) : null;
 +    return this.exports.tlottie_render(handle, frame, width, height, 1);
-   };
- 
-   Engine.prototype.drop = function(handle) {
-@@ -123,13 +124,14 @@ window.PremiumLottie = (function() {
-     if (!root || !window.fetch || !window.WebAssembly || !window.TextEncoder || !window.ImageData) {
-       return false;
-     }
+@@ -126,3 +126,0 @@
 -    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 -      return false;
 -    }
-     var canvas = document.createElement('canvas');
-     return !!canvas.getContext && !!canvas.getContext('2d');
-   }
- 
+@@ -132,0 +131,4 @@
 +  function reducedMotion() {
 +    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 +  }
 +
-   function removePlayer(player) {
-     if (player.removed) {
-       return;
-@@ -139,6 +141,10 @@ window.PremiumLottie = (function() {
-     if (player.frameRequest) {
-       cancelAnimationFrame(player.frameRequest);
-     }
+@@ -141,0 +144,4 @@
 +    if (player.replay) {
 +      player.target.removeEventListener('click', player.replay, false);
 +      player.target.classList.remove('is-tappable');
 +    }
-     if (player.handle && player.engine) {
-       player.engine.drop(player.handle);
-       player.handle = 0;
-@@ -149,6 +155,9 @@ window.PremiumLottie = (function() {
-     if (player.poster) {
-       player.poster.style.display = '';
-     }
+@@ -151,0 +158,3 @@
 +    if (player.target.classList) {
 +      player.target.classList.remove('is-ready');
 +    }
-   }
- 
-   function destroy() {
-@@ -160,52 +169,77 @@ window.PremiumLottie = (function() {
- 
-   function draw(player, frame) {
-     var target = player.target;
+@@ -163,1 +171,0 @@
 -    var ratio = Math.min(window.devicePixelRatio || 1, 2);
-     var cssSize = target.clientWidth || 96;
+@@ -165,1 +173,5 @@
 -    var size = Math.max(1, Math.round(cssSize * ratio));
 +    var size = Math.max(1, Math.round(cssSize * (window.devicePixelRatio || 1)));
 +    // A display that refreshes faster than the file's rate asks for the same frame again.
 +    if (frame === player.frame && size === player.canvas.width) {
 +      return true;
 +    }
-     if (player.canvas.width !== size || player.canvas.height !== size) {
-       player.canvas.width = size;
-       player.canvas.height = size;
-     }
+@@ -170,2 +182,2 @@
 -    var pixels = player.engine.render(player.handle, frame, size, size);
 -    if (!pixels) {
 +    var pointer = player.engine.render(player.handle, frame, size, size);
 +    if (!pointer) {
-       return false;
-     }
+@@ -174,2 +186,9 @@
 -    var image = new ImageData(pixels, size, size);
 -    player.context.putImageData(image, 0, 0);
 +    // The pixels are read where the engine drew them: a new view only when it moved them or its memory grew.
@@ -6859,15 +6819,11 @@ diff --git a/l-/premiumbot-lottie.js b/l-/premiumbot-lottie.js
 +    }
 +    player.context.putImageData(player.image, 0, 0);
 +    player.frame = frame;
-     if (player.poster) {
-       player.poster.style.display = 'none';
-     }
+@@ -178,0 +198,3 @@
 +    if (player.target.classList) {
 +      player.target.classList.add('is-ready');
 +    }
-     return true;
-   }
- 
+@@ -182,7 +204,15 @@
 -  function start(player) {
 -    var loop = !/(success|error|empty)\.json$/.test(player.url);
 -    var frameRate = player.info.frameRate || 30;
@@ -6890,12 +6846,9 @@ diff --git a/l-/premiumbot-lottie.js b/l-/premiumbot-lottie.js
 +      }
 +      return true;
 +    }
- 
-     function tick(now) {
+@@ -190,0 +221,1 @@
 +      player.frameRequest = 0;
-       if (player.cancelled) {
-         return;
-       }
+@@ -194,13 +225,8 @@
 -      if (now - lastFrameTime >= frameDuration || !lastFrameTime) {
 -        if (!draw(player, frame)) {
 -          removePlayer(player);
@@ -6917,7 +6870,7 @@ diff --git a/l-/premiumbot-lottie.js b/l-/premiumbot-lottie.js
 +      var frame = Math.min(last, Math.floor(position));
 +      if (show(frame) && frame < last) {
 +        player.frameRequest = requestAnimationFrame(tick);
-       }
+@@ -208,1 +234,9 @@
 -      player.frameRequest = requestAnimationFrame(tick);
 +    }
 +
@@ -6928,32 +6881,16 @@ diff --git a/l-/premiumbot-lottie.js b/l-/premiumbot-lottie.js
 +    if (reducedMotion()) {
 +      show(last);
 +      return;
-     }
-     player.frameRequest = requestAnimationFrame(tick);
-   }
-@@ -227,12 +261,17 @@ window.PremiumLottie = (function() {
-           engine: null,
-           handle: 0,
-           info: null,
+@@ -229,0 +264,5 @@
 +          frame: -1,
 +          image: null,
 +          buffer: null,
 +          pointer: 0,
 +          replay: null,
-           frameRequest: 0,
-           cancelled: false,
-           removed: false
-         };
-         player.context = player.canvas.getContext('2d');
+@@ -235,1 +274,1 @@
 -        player.canvas.className = 'pm-lottie-canvas';
 +        player.canvas.className = 'js-lottie-canvas';
-         target.appendChild(player.canvas);
-         players.push(player);
-         Promise.all([
-@@ -251,7 +290,15 @@ window.PremiumLottie = (function() {
-           var bytes = new TextEncoder().encode(JSON.stringify(values[1]));
-           player.handle = player.engine.create(bytes);
-           player.info = player.engine.info(player.handle);
+@@ -254,1 +293,9 @@
 -          start(player);
 +          play(player);
 +          // A tap plays it again.
@@ -6964,9 +6901,6 @@ diff --git a/l-/premiumbot-lottie.js b/l-/premiumbot-lottie.js
 +          };
 +          target.addEventListener('click', player.replay, false);
 +          target.classList.add('is-tappable');
-         }).catch(function() {
-           removePlayer(player);
-         });
 diff --git a/l-/premiumbot-screens-commerce.css b/l-/premiumbot-screens-commerce.css
 @@ -0,0 +1,467 @@
 +/* Screens for gifts, Stars and giveaways (design.md §8.7–8.9, §11). The effects own the stage (fx.css): it follows
@@ -8770,7 +8704,7 @@ diff --git a/l-/premiumbot-tokens.css b/l-/premiumbot-tokens.css
 +  }
 +}
 diff --git a/l-/premiumbot.css b/l-/premiumbot.css
-@@ -1,542 +1,241 @@
+@@ -1,158 +1,9 @@
 -/* Premium Bot Mini App: theme-aware, responsive, no preprocessor. */
 -:root {
 -  --pm-accent: #8774e1;
@@ -8938,9 +8872,7 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +   (components.css). */
 +a.cell:is(:link, :visited, :hover, :active, :focus) {
 +  color: var(--text);
-   text-decoration: none;
- }
- 
+@@ -162,12 +13,2 @@
 -.pm-cell:active, .pm-plan:active, .pm-chip:active, .pm-primary:active, .pm-secondary:active {
 -  transform: scale(0.975);
 -}
@@ -8955,8 +8887,7 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 -  background: var(--pm-accent-soft);
 +a.cell--action:is(:link, :visited, :hover, :active, :focus) {
 +  color: var(--accent);
- }
- 
+@@ -176,5 +17,2 @@
 -.pm-cell-copy {
 -  display: flex;
 -  flex: 1 1 auto;
@@ -8964,11 +8895,10 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 -  min-width: 0;
 +a.cell--destructive:is(:link, :visited, :hover, :active, :focus) {
 +  color: var(--destructive-ink);
- }
- 
+@@ -183,1 +21,1 @@
 -.pm-cell-title {
 +a.segment:is(:link, :visited, :hover, :active, :focus) {
-   color: inherit;
+@@ -185,18 +23,1 @@
 -  font-size: 16px;
 -  font-weight: 650;
 -  line-height: 1.3;
@@ -8988,21 +8918,19 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 -  margin-left: 8px;
 -  opacity: 0.45;
 +  text-decoration: none;
- }
- 
+@@ -205,2 +26,3 @@
 -.pm-plans {
 -  padding: 8px;
 +a.cell:focus:not(:focus-visible),
 +a.segment:focus {
 +  outline: none;
- }
- 
+@@ -209,4 +31,1 @@
 -.pm-plan {
 -  position: relative;
 -  display: flex;
 -  align-items: center;
 +button.cell {
-   width: 100%;
+@@ -214,28 +33,1 @@
 -  min-height: 68px;
 -  margin: 0;
 -  padding: 13px 14px;
@@ -9032,8 +8960,7 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 -  flex-direction: column;
 -  min-width: 0;
 +  text-align: start;
- }
- 
+@@ -244,4 +36,5 @@
 -.pm-plan-title {
 -  font-size: 17px;
 -  font-weight: 680;
@@ -9043,8 +8970,7 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +.cell-subtitle:empty,
 +.cell-trail:empty {
 +  display: none;
- }
- 
+@@ -250,4 +43,5 @@
 -.pm-plan-description {
 -  margin-top: 3px;
 -  color: var(--pm-hint);
@@ -9054,8 +8980,7 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +  color: var(--hint);
 +  font-size: var(--fs-small);
 +  line-height: var(--lh-small);
- }
- 
+@@ -256,6 +50,7 @@
 -.pm-plan-price {
 -  flex: 0 0 auto;
 -  margin-left: 12px;
@@ -9069,8 +8994,7 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +  width: var(--fx-mark, 120px);
 +  height: var(--fx-mark, 120px);
 +  margin: 0 auto var(--space-16);
- }
- 
+@@ -264,9 +59,9 @@
 -.pm-plan.is-loading::after {
 -  width: 16px;
 -  height: 16px;
@@ -9089,8 +9013,7 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +  background: var(--brand-gradient, linear-gradient(90deg, #6b93ff, #976fff, #e169a0));
 +  -webkit-mask: url(../img/premiumbot/ui-premium.svg) center / contain no-repeat;
 +  mask: url(../img/premiumbot/ui-premium.svg) center / contain no-repeat;
- }
- 
+@@ -275,7 +70,4 @@
 -.pm-filters {
 -  display: flex;
 -  gap: 8px;
@@ -9102,19 +9025,17 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +  background: linear-gradient(180deg, #ffe071, #f5a623);
 +  -webkit-mask-image: url(../img/premiumbot/ui-star.svg);
 +  mask-image: url(../img/premiumbot/ui-star.svg);
- }
- 
+@@ -284,1 +76,4 @@
 -.pm-filters::-webkit-scrollbar {
 +/* The golden star's soft halo: the 3D star's own silhouette added as light, so in dark only and only behind that
 +   star, not the flat glyph, whose star is another shape. premiumbot-3d.js sets its box and turns it with the star. */
 +.pm-mark-bloom {
 +  position: absolute;
-   display: none;
+@@ -285,0 +81,3 @@
 +  background: url(../img/premiumbot/star-bloom.svg) center / 100% 100% no-repeat;
 +  mix-blend-mode: plus-lighter;
 +  pointer-events: none;
- }
- 
+@@ -288,18 +86,2 @@
 -.pm-chip {
 -  flex: 0 0 auto;
 -  min-height: 44px;
@@ -9135,8 +9056,7 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 -  color: #ffffff;
 +.theme-dark .pm-mark.is-3d .pm-mark-bloom {
 +  display: block;
- }
- 
+@@ -308,5 +90,4 @@
 -.pm-feature {
 -  display: flex;
 -  gap: 14px;
@@ -9146,14 +9066,12 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +   hides it, and the glyph shows in its place. */
 +.pm-mark-gl {
 +  position: absolute;
- }
- 
+@@ -315,2 +96,2 @@
 -.pm-feature:not(:last-child) {
 -  border-bottom: 1px solid var(--pm-border);
 +.pm-mark.is-flat .pm-mark-glyph {
 +  display: block;
- }
- 
+@@ -319,8 +100,9 @@
 -.pm-feature-icon {
 -  flex: 0 0 auto;
 -  width: 30px;
@@ -9171,8 +9089,7 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +  opacity: 0;
 +  animation: pm-twinkle 3.1s ease-in-out infinite;
 +  pointer-events: none;
- }
- 
+@@ -329,5 +111,2 @@
 -.pm-feature h2 {
 -  margin: 0 0 4px;
 -  color: inherit;
@@ -9180,8 +9097,7 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 -  font-weight: 650;
 +.pm-mark.is-flat .pm-twinkle {
 +  display: block;
- }
- 
+@@ -336,5 +115,9 @@
 -.pm-feature p, .pm-picker p, .pm-note {
 -  margin: 0;
 -  color: var(--pm-hint);
@@ -9196,8 +9112,7 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +    opacity: 0.95;
 +    transform: scale(1);
 +  }
- }
- 
+@@ -343,3 +126,5 @@
 -.pm-picker {
 -  padding: 18px 16px;
 -  text-align: center;
@@ -9206,16 +9121,15 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +    animation: none;
 +    opacity: 0.6;
 +  }
- }
- 
+@@ -348,4 +133,1 @@
 -.pm-picker .pm-primary, .pm-picker .pm-secondary {
 -  width: 100%;
 -  margin-top: 14px;
 -}
 +/* Toasts: created by premiumbot.js inside .toast-region (base styles live in premiumbot-components.css). */
- 
+@@ -352,0 +135,1 @@
 +/* Peer picker status line under the picker cell. */
- .pm-picker-status {
+@@ -354,22 +137,5 @@
 -  min-height: 20px;
 -  margin-top: 12px;
 -  color: var(--pm-hint);
@@ -9243,24 +9157,21 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +  color: var(--hint);
 +  font-size: var(--fs-sub);
 +  line-height: var(--lh-sub);
- }
- 
+@@ -378,4 +144,2 @@
 -.pm-primary {
 -  background: linear-gradient(135deg, var(--pm-accent), var(--pm-accent-strong));
 -  color: #ffffff;
 -  box-shadow: 0 7px 18px rgba(111, 84, 202, 0.2);
 +.pm-picker-status.is-error {
 +  color: var(--destructive, var(--fb-destructive));
- }
- 
+@@ -384,4 +148,2 @@
 -.pm-secondary {
 -  border: 1px solid var(--pm-border);
 -  background: var(--pm-section);
 -  color: var(--pm-link);
 +.pm-picker-status:empty {
 +  display: none;
- }
- 
+@@ -390,3 +152,4 @@
 -.pm-link {
 -  width: 100%;
 -  text-decoration: none;
@@ -9268,15 +9179,13 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +   empty, and the status text starts where a footer's text does. */
 +.commerce--gift .section-footer:has(> .pm-picker-status:empty) {
 +  display: none;
- }
- 
+@@ -395,3 +158,2 @@
 -.pm-note {
 -  margin-top: 12px;
 -  text-align: center;
 +.commerce--gift .pm-picker-status {
 +  margin-top: 0;
- }
- 
+@@ -400,55 +162,5 @@
 -.pm-island > .pm-note, .pm-island > .pm-secondary {
 -  display: flex;
 -  width: calc(100% - 28px);
@@ -9337,8 +9246,7 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +.pm-choice-cells {
 +  display: grid;
 +  gap: var(--space-12);
- }
- 
+@@ -457,4 +169,3 @@
 -.pm-cell:focus-visible, .pm-plan:focus-visible, .pm-chip:focus-visible,
 -.pm-primary:focus-visible, .pm-secondary:focus-visible {
 -  outline: 3px solid rgba(135, 116, 225, 0.45);
@@ -9346,15 +9254,13 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +/* Each choice is an island of its own: no row separator between them. */
 +.pm-choice-cells .cell + .cell::before {
 +  display: none;
- }
- 
+@@ -463,2 +174,3 @@
 -.lang_rtl .pm-app {
 -  direction: rtl;
 +/* Hidden giveaway option records; the client resolves selections against them. */
 +.js-gw-matrix {
 +  display: none;
- }
- 
+@@ -467,3 +179,5 @@
 -.lang_rtl .pm-cell-icon, .lang_rtl .pm-plan-price {
 -  margin-right: 0;
 -  margin-left: 12px;
@@ -9363,16 +9269,14 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +  display: grid;
 +  gap: var(--space-12);
 +  margin: var(--space-16) var(--gutter) 0;
- }
- 
+@@ -472,4 +186,2 @@
 -.lang_rtl .pm-cell-chevron {
 -  margin-right: 8px;
 -  margin-left: 0;
 -  transform: scaleX(-1);
 +.pm-error-actions .cell + .cell::before {
 +  display: none;
- }
- 
+@@ -478,2 +190,6 @@
 -.lang_rtl .pm-plan {
 -  text-align: right;
 +/* A purchase page shorter than the screen still docks its pay bar at the bottom: the block is a column as tall as
@@ -9381,14 +9285,12 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +  display: flex;
 +  flex-direction: column;
 +  min-height: calc(var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px) - var(--space-16));
- }
- 
+@@ -482,2 +198,2 @@
 -[hidden] {
 -  display: none !important;
 +.subscription--paywall > .cta-bar {
 +  margin-top: auto;
- }
- 
+@@ -486,2 +202,7 @@
 -@keyframes pm-spin {
 -  to { transform: rotate(360deg); }
 +/* Results. Where the client has no native button, premiumbot.js ends a result with the page's own bar. The screen is
@@ -9398,8 +9300,7 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +  display: flex;
 +  flex-direction: column;
 +  min-height: calc(var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px) - var(--space-16));
- }
- 
+@@ -490,3 +211,4 @@
 -@keyframes pm-hero-in {
 -  from { opacity: 0; transform: translateY(10px) scale(0.92); }
 -  to { opacity: 1; transform: translateY(0) scale(1); }
@@ -9407,16 +9308,14 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +  .result-screen {
 +    min-height: calc(round(down, var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px), 4px) - var(--space-16));
 +  }
- }
- 
+@@ -495,3 +217,3 @@
 -@keyframes pm-content-in {
 -  from { opacity: 0; transform: translateY(7px); }
 -  to { opacity: 1; transform: translateY(0); }
 +.result-screen > .fx-stage {
 +  flex: 1 0 auto;
 +  min-height: 0;
- }
- 
+@@ -500,22 +222,7 @@
 -@media (max-width: 520px) {
 -  .pm-app {
 -    padding-right: 12px;
@@ -9446,8 +9345,7 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +  width: var(--fx-mark, 120px);
 +  height: var(--fx-mark, 120px);
 +  margin-inline: auto;
- }
- 
+@@ -524,4 +231,5 @@
 -@media (min-width: 700px) {
 -  .pm-app {
 -    padding-top: 24px;
@@ -9457,8 +9355,7 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +  display: block;
 +  width: 100%;
 +  height: 100%;
- }
- 
+@@ -530,12 +238,3 @@
 -@media (prefers-reduced-motion: reduce) {
 -  .pm-hero-art, .pm-content, .pm-message {
 -    animation: none;
@@ -9474,12 +9371,8 @@ diff --git a/l-/premiumbot.css b/l-/premiumbot.css
 +/* The lone winners row states facts the user must read: its value takes the readable grey, not the hint. */
 +.pm-gw-fixed .cell-value {
 +  color: var(--secondary-text);
- }
 diff --git a/l-/premiumbot.js b/l-/premiumbot.js
-@@ -4,219 +4,973 @@ window.PremiumApp = (function() {
- 
-   var POLL_INTERVAL = 1500;
-   var POLL_TIMEOUT = 120000;
+@@ -6,0 +7,16 @@
 +  var INVOICE_TIMEOUT = 600000;
 +  // How long a client other than Android may stay silent on a chat request before the bot is offered in the page.
 +  var PICKER_QUIET = 4000;
@@ -9496,8 +9389,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +    'bot-text': 'Send {command} to {bot} to use this flow in the existing bot chat.',
 +    'bot-open': 'Open {bot}'
 +  };
-   var picker = null;
-   var pickerSequence = 0;
+@@ -9,1 +25,15 @@
 -  var mainAction = false;
 +  var silentPicker = false;
 +  var invoice = null;
@@ -9514,17 +9406,11 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +  var pressed = null;
 +  var cardsObserver = null;
 +  var bound = [];
- 
-   function webApp() {
-     return window.Telegram && window.Telegram.WebApp;
-   }
- 
+@@ -15,2 +45,1 @@
 -  function showMessage(text, isError) {
 -    var element = document.getElementById('pm-message');
 +  function on(element, eventName, handler, capture) {
-     if (!element) {
-       return;
-     }
+@@ -20,3 +49,154 @@
 -    element.textContent = text;
 -    element.className = isError ? 'pm-message pm-message-error' : 'pm-message';
 -    element.hidden = false;
@@ -9682,7 +9568,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +
 +  function showMessage(message, isError) {
 +    var region = document.querySelector('.toast-region');
-     var live = document.getElementById('pm-live');
+@@ -23,0 +204,15 @@
 +    clearMessage();
 +    if (region) {
 +      var toast = document.createElement('div');
@@ -9698,7 +9584,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +        }, 220);
 +      }, 3400);
 +    }
-     if (live) {
+@@ -25,1 +220,7 @@
 -      live.textContent = text;
 +      // A live region stays silent when its text does not change: it was cleared above and is set a beat later.
 +      liveTimer = setTimeout(function() {
@@ -9707,10 +9593,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +    }
 +    if (isError) {
 +      hapticNotify('error');
-     }
-   }
- 
-   function clearMessage() {
+@@ -30,4 +231,103 @@
 -    var element = document.getElementById('pm-message');
 -    if (element) {
 -      element.hidden = true;
@@ -9818,9 +9701,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +      hapticSelection();
 +    } else if (kind !== 'none') {
 +      haptic('impactOccurred', kind);
-     }
-   }
- 
+@@ -36,0 +337,135 @@
 +  // ===== Links that leave the app go through Telegram =====
 +
 +  function onLinkClick(event) {
@@ -9956,10 +9837,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +
 +  // ===== Invoices =====
 +
-   function setButtonBusy(button, busy) {
-     if (!button) {
-       return;
-     }
+@@ -41,5 +476,21 @@
 -    button.disabled = !!busy;
 -    if (busy) {
 -      button.classList.add('is-loading');
@@ -9986,9 +9864,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +    var rest = trail.querySelectorAll('.cell-value, .cell-chevron');
 +    for (var i = 0; i < rest.length; i++) {
 +      rest[i].hidden = !!busy;
-     }
-   }
- 
+@@ -49,1 +500,52 @@
 -  function openInvoice(url) {
 +  function invoiceButton(url) {
 +    var buttons = document.querySelectorAll('.js-invoice');
@@ -10042,15 +9918,10 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +  }
 +
 +  function openInvoice(url, resultFlow, button) {
-     var app = webApp();
-     if (!app || !url) {
-       return;
-     }
+@@ -54,1 +556,1 @@
 -    if (!app.isVersionAtLeast('6.1')) {
 +    if (!app.isVersionAtLeast('6.1') || unanswered[url]) {
-       app.openTelegramLink(url);
-       return;
-     }
+@@ -58,6 +560,3 @@
 -    var buttons = document.querySelectorAll('.js-invoice');
 -    var button = null;
 -    for (var i = 0; i < buttons.length; i++) {
@@ -10060,9 +9931,9 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +    if (invoice) {
 +      if (invoice.url === url) {
 +        return;
-       }
+@@ -64,0 +564,1 @@
 +      giveUpInvoice();
-     }
+@@ -66,1 +566,9 @@
 -    setButtonBusy(button, true);
 +    var current = {
 +      url: url,
@@ -10073,14 +9944,13 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +    };
 +    invoice = current;
 +    setButtonBusy(current.button, true);
-     clearMessage();
+@@ -67,0 +576,5 @@
 +    showBanner('');
 +    closingConfirmation(true);
 +    if (app.platform === 'ios') {
 +      document.addEventListener('pointerdown', noteInvoiceTap, true);
 +    }
-     try {
-       app.openInvoice(url, function(status) {
+@@ -70,4 +583,3 @@
 -        setButtonBusy(button, false);
 -        if (status === 'paid') {
 -          Aj.location('/premiumbot/result/paid');
@@ -10088,13 +9958,12 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +        delete unanswered[url];
 +        if (invoice === current) {
 +          releaseInvoice();
-         }
+@@ -75,2 +587,2 @@
 -        if (status === 'pending') {
 -          showMessage('Payment is pending. Your selection is kept; please check again shortly.', false);
 +        // The answer can come after the page that asked has gone.
 +        if (current.page !== pageToken) {
-           return;
-         }
+@@ -79,3 +591,14 @@
 -        if (status === 'failed') {
 -          showMessage('Payment failed. You can retry with the same option.', true);
 -          return;
@@ -10112,17 +9981,14 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +          if (!showBanner(scriptText('pay-failed'))) {
 +            showMessage(scriptText('pay-failed'), false);
 +          }
-         }
+@@ -83,1 +605,0 @@
 -        showMessage('Payment was cancelled. Your selection is unchanged.', false);
-       });
-     } catch (error) {
+@@ -86,2 +608,2 @@
 -      setButtonBusy(button, false);
 -      showMessage('Unable to open this invoice. Please try again.', true);
 +      releaseInvoice();
 +      showMessage(scriptText('pay-open'), true);
-     }
-   }
- 
+@@ -91,4 +613,15 @@
 -  function fallbackToBot(flow, button) {
 -    var app = webApp();
 -    if (!app) {
@@ -10142,7 +10008,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +    var input = document.querySelector('.js-plan-option:checked');
 +    if (input) {
 +      planApply(input);
-     }
+@@ -96,4 +629,49 @@
 -    var username = window.Aj && Aj.state.botUsername ? Aj.state.botUsername : 'PremiumBot';
 -    var baseUrl = 'https://t.me/' + username;
 -    if (flow === 'gift') {
@@ -10196,8 +10062,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +  function fitGiftRow(row) {
 +    var cards = row.querySelectorAll('.gift-card');
 +    if (!cards.length || !cards[0].getBoundingClientRect().width) {
-       return;
-     }
+@@ -102,20 +680,31 @@
 -    var commands = {
 -      stars_gift: '/stars',
 -      premium_giveaway: '/giveaway',
@@ -10249,7 +10114,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +      for (i = 0; i < pills.length; i++) {
 +        if ((step === PRICE_STEPS.length - 1) !== split) {
 +          priceLines(pills[i][0], !split);
-         }
+@@ -122,0 +712,47 @@
 +      }
 +      split = step === PRICE_STEPS.length - 1;
 +      for (i = 0; i < pills.length; i++) {
@@ -10297,7 +10162,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +        ctaText: nodes[i].getAttribute('data-cta-text'),
 +        footerText: nodes[i].getAttribute('data-footer-text'),
 +        url: nodes[i].getAttribute('data-invoice-url')
-       });
+@@ -124,17 +760,16 @@
 -    } else {
 -      var container = button ? button.closest('.pm-picker') : null;
 -      var status = container ? container.querySelector('.pm-picker-status') : null;
@@ -10331,11 +10196,9 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +      var durValue = flow === 'premium' ? records[i].months : records[i].stars;
 +      if (durValue === dur) {
 +        users[records[i].users] = records[i];
-       }
-     }
+@@ -142,0 +778,1 @@
 +    return users;
-   }
- 
+@@ -145,2 +781,51 @@
 -  function pickerText(text, isError) {
 -    if (!picker) {
 +  // The winners count a duration or an amount takes: the current one where it offers it, else the one the server
@@ -10389,8 +10252,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +  function giveawayUpdate() {
 +    var matrix = giveawayMatrix();
 +    if (!matrix) {
-       return;
-     }
+@@ -149,5 +834,7 @@
 -    var container = picker.button ? picker.button.closest('.pm-picker') : null;
 -    var status = container ? container.querySelector('.pm-picker-status') : null;
 -    if (status) {
@@ -10403,7 +10265,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +    var i;
 +    if (!giveawayChecked('dur') && durInputs.length) {
 +      durInputs[0].checked = true;
-     }
+@@ -155,2 +842,48 @@
 -    if (isError) {
 -      showMessage(text, true);
 +    // The duration or the amount leads: winners are offered for it alone, so a winners tap never changes it.
@@ -10454,9 +10316,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +    if (button) {
 +      button.setAttribute('data-invoice-url', '');
 +      button.setAttribute('aria-disabled', 'true');
-     }
-   }
- 
+@@ -159,0 +893,31 @@
 +  // The lone winners count as a row of facts: the count, and each winner's share when the prize is Stars.
 +  function giveawayFixedRow(island, title, value) {
 +    if (!island) {
@@ -10488,87 +10348,58 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +    picker.watch = setTimeout(handler, POLL_TIMEOUT);
 +  }
 +
-   function stopPicker() {
-     if (!picker) {
-       return;
-     }
-     picker.cancelled = true;
+@@ -165,3 +929,3 @@
 -    if (picker.timer) {
 -      clearTimeout(picker.timer);
 -    }
 +    clearTimeout(picker.timer);
 +    clearTimeout(picker.watch);
 +    clearTimeout(picker.quiet);
-     setButtonBusy(picker.button, false);
-     picker = null;
-   }
- 
+@@ -172,1 +936,1 @@
 -  function finishPickerWithError(text) {
 +  function failPicker() {
-     if (!picker) {
-       return;
-     }
+@@ -176,1 +939,0 @@
 -    pickerText(text, true);
-     stopPicker();
+@@ -177,0 +941,1 @@
 +    showMessage(scriptText('picker-failed'), true);
-   }
- 
+@@ -180,3 +944,3 @@
 -  function schedulePoll(delay) {
 -    if (!picker || picker.cancelled) {
 -      return;
 +  function schedulePoll() {
 +    if (picker && !picker.cancelled) {
 +      picker.timer = setTimeout(pollPeer, POLL_INTERVAL);
-     }
+@@ -184,1 +947,0 @@
 -    picker.timer = setTimeout(pollPeer, delay || POLL_INTERVAL);
-   }
- 
-   function pollPeer() {
+@@ -188,5 +951,1 @@
 -    if (!picker || picker.cancelled || picker.inFlight) {
 -      return;
 -    }
 -    if (Date.now() - picker.startedAt >= POLL_TIMEOUT) {
 -      finishPickerWithError('Recipient selection timed out. Please try again.');
 +    if (!picker || picker.cancelled) {
-       return;
-     }
-     var current = picker;
+@@ -196,1 +954,0 @@
 -    picker.inFlight = true;
-     Aj.apiRequest('getPeerRequest', {
-       flow: current.flow,
+@@ -199,1 +957,1 @@
 -      webapp_req_id: current.requestId
 +      request_id: current.peerRequestId
-     }, function(result) {
-       if (!picker || picker.serial !== current.serial || picker.cancelled) {
-         return;
-       }
+@@ -204,1 +961,0 @@
 -      picker.inFlight = false;
-       if (result.error === 'PEER_REQUEST_EXPIRED') {
+@@ -206,5 +963,1 @@
 -        finishPickerWithError('Recipient selection expired. Please start again.');
 -        return;
 -      }
 -      if (result.error) {
 -        finishPickerWithError('Unable to read the selection. Please try again.');
 +        failPicker();
-         return;
-       }
+@@ -213,1 +966,1 @@
 -      if (result.status === 'ready' && result.url) {
 +      if (!result.error && result.status === 'ready' && result.url) {
-         var url = result.url;
-         stopPicker();
-         Aj.location(url);
-         return;
-       }
+@@ -219,1 +972,2 @@
 -      schedulePoll(POLL_INTERVAL);
 +      // Any other error may pass with the next check; the watch ends the wait.
 +      schedulePoll();
-     });
-   }
- 
-@@ -225,22 +979,48 @@ window.PremiumApp = (function() {
-       return;
-     }
-     var current = picker;
+@@ -227,0 +982,21 @@
 +    // A client that does not implement the request never answers it: the row is freed and the bot offered. An
 +    // answer that still comes, after a long pick, is taken.
 +    pickerWatch(function() {
@@ -10590,86 +10421,55 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +        }
 +      }, PICKER_QUIET);
 +    }
-     try {
+@@ -229,1 +1004,4 @@
 -      webApp().requestChat(current.requestId, function(sent) {
 +      webApp().requestChat(current.webappRequestId, function(sent) {
 +        silentPicker = false;
 +        clearTimeout(current.quiet);
 +        withdrawBotInPage(current.button);
-         if (!picker || picker.serial !== current.serial || picker.cancelled) {
-           return;
-         }
-         if (!sent) {
+@@ -234,1 +1012,1 @@
 -          pickerText('Selection was cancelled.', false);
 +          // A dismissed picker is the user's own cancel: nothing to say.
-           stopPicker();
-           return;
-         }
+@@ -238,2 +1016,4 @@
 -        pickerText('Waiting for Telegram to share the selection…', false);
 -        schedulePoll(POLL_INTERVAL);
 +        setButtonBusy(current.button, true);
 +        // The time to share the choice starts now, not when the picker opened.
 +        pickerWatch(failPicker);
 +        schedulePoll();
-       });
-     } catch (error) {
+@@ -242,1 +1021,0 @@
 -      fallbackToBot(current.flow, current.button);
-       stopPicker();
+@@ -243,0 +1023,1 @@
 +      fallbackToBot(current.flow, current.button);
-     }
-   }
- 
-@@ -249,7 +1029,8 @@ window.PremiumApp = (function() {
-     if (!app) {
-       return;
-     }
+@@ -252,1 +1032,2 @@
 -    if (!app.isVersionAtLeast('9.6')) {
 +    // A client that stayed silent on this page is not asked twice.
 +    if (!app.isVersionAtLeast('9.6') || silentPicker) {
-       fallbackToBot(flow, button);
-       return;
-     }
-@@ -259,127 +1040,369 @@ window.PremiumApp = (function() {
-       flow: flow,
-       chatType: chatType || '',
-       button: button,
+@@ -262,2 +1043,2 @@
 -      requestId: '',
 -      startedAt: Date.now(),
 +      webappRequestId: '',
 +      peerRequestId: 0,
-       serial: ++pickerSequence,
+@@ -265,2 +1046,3 @@
 -      timer: null,
 -      inFlight: false,
 +      timer: 0,
 +      watch: 0,
 +      quiet: 0,
-       cancelled: false
-     };
-     var current = picker;
-     setButtonBusy(button, true);
+@@ -271,1 +1053,1 @@
 -    pickerText('Preparing the Telegram picker…', false);
 +    pickerWatch(failPicker);
-     Aj.apiRequest('requestPeer', {
-       flow: flow,
-       chat_type: current.chatType
-     }, function(result) {
-       if (!picker || picker.serial !== current.serial || picker.cancelled) {
-         return;
-       }
+@@ -279,2 +1061,2 @@
 -      if (result.error || !result.webapp_req_id) {
 -        finishPickerWithError('Unable to prepare the Telegram picker. Please try again.');
 +      if (result.error || !result.webapp_req_id || !result.request_id) {
 +        failPicker();
-         return;
-       }
+@@ -283,2 +1065,2 @@
 -      picker.requestId = result.webapp_req_id;
 -      picker.startedAt = Date.now();
 +      picker.webappRequestId = result.webapp_req_id;
 +      picker.peerRequestId = result.request_id;
-       requestNativePeer();
-     });
-   }
- 
+@@ -289,17 +1071,69 @@
 -  function filterPlans(button) {
 -    var group = button.parentNode;
 -    var filters = group.querySelectorAll('.js-plan-filter');
@@ -10756,7 +10556,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +    var app = webApp();
 +    if (!app) {
 +      return;
-     }
+@@ -307,7 +1141,26 @@
 -    var plans = document.querySelectorAll('.pm-plan');
 -    for (var j = 0; j < plans.length; j++) {
 -      var show = true;
@@ -10790,16 +10590,13 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +        // A popup that is up already is the answer; one the client refuses leaves the bot itself.
 +        if (error.message !== 'WebAppPopupOpened') {
 +          openBot();
-         }
-       }
+@@ -316,1 +1169,4 @@
 -      plans[j].hidden = !show;
 +      return;
 +    }
 +    if (!offerBotInPage(flow, button)) {
 +      openBot();
-     }
-   }
- 
+@@ -320,3 +1176,10 @@
 -  function mainButtonHandler() {
 -    if (mainAction === 'home') {
 -      Aj.location('/premiumbot');
@@ -10813,7 +10610,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +  function rise(element, index) {
 +    if (!element.animate) {
 +      return;
-     }
+@@ -323,0 +1187,7 @@
 +    var calm = reducedMotion();
 +    element.animate(calm ? [{opacity: 0}, {opacity: 1}] : [{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {
 +      duration: calm ? 200 : 320,
@@ -10821,8 +10618,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +      easing: 'cubic-bezier(.2, .8, .2, 1)',
 +      fill: 'backwards'
 +    });
-   }
- 
+@@ -326,4 +1196,11 @@
 -  function bind(selector, eventName, handler) {
 -    var elements = document.querySelectorAll(selector);
 -    for (var i = 0; i < elements.length; i++) {
@@ -10838,9 +10634,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +    // The button goes, so the focus moves on to the first pack it revealed.
 +    if (extras.length) {
 +      extras[0].focus({preventScroll: true});
-     }
-   }
- 
+@@ -332,0 +1210,50 @@
 +  // ===== Press effect =====
 +
 +  function releasePress() {
@@ -10891,10 +10685,10 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +
 +  // ===== Page lifecycle =====
 +
-   function cleanup() {
+@@ -334,2 +1260,0 @@
 -    stopPicker();
 -    mainAction = false;
-     var app = webApp();
+@@ -337,3 +1262,21 @@
 -    if (app && app.MainButton) {
 -      app.MainButton.offClick(mainButtonHandler);
 -      app.MainButton.hide();
@@ -10919,22 +10713,16 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +      try {
 +        app.offEvent('themeChanged', applyBridgeClasses);
 +      } catch (error) {}
-     }
-     if (window.PremiumLottie) {
-       window.PremiumLottie.destroy();
-     }
+@@ -343,0 +1287,6 @@
 +    if (window.Premium3D) {
 +      window.Premium3D.destroy();
 +    }
 +    if (window.PremiumFx) {
 +      window.PremiumFx.destroy();
 +    }
-   }
- 
-   function init() {
-     cleanup();
+@@ -347,0 +1297,1 @@
 +    applyBridgeClasses();
-     var app = webApp();
+@@ -349,3 +1299,10 @@
 -    if (app) {
 -      app.setHeaderColor('bg_color');
 -      app.setBackgroundColor('bg_color');
@@ -10948,33 +10736,26 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +    var pressEvents = ['pointerdown', 'pointerup', 'pointercancel', 'pointerleave', 'keydown', 'keyup', 'blur'];
 +    for (i = 0; i < pressEvents.length; i++) {
 +      on(document, pressEvents[i], onPress, true);
-     }
+@@ -352,0 +1310,6 @@
 +    // Ahead of the tapped element's own handler: a button that turns busy on its tap is still felt.
 +    on(document, 'click', onTapHaptic, true);
 +    on(document, 'click', onLinkClick);
 +    on(window, 'scroll', onPageScroll);
 +    on(window, 'resize', onResize);
 +    on(window, 'pageshow', planSync);
-     bind('.js-invoice', 'click', function() {
+@@ -354,1 +1317,5 @@
 -      openInvoice(this.getAttribute('data-invoice-url'));
 +      if (this.getAttribute('aria-disabled') === 'true' || this.getAttribute('aria-busy') === 'true') {
 +        return;
 +      }
 +      var flow = this.getAttribute('data-result-flow') || inferResultFlow();
 +      openInvoice(this.getAttribute('data-invoice-url'), flow, this);
-     });
-     bind('.js-request-peer', 'click', function() {
+@@ -357,1 +1324,3 @@
 -      startPicker(this.getAttribute('data-peer-flow'), this.getAttribute('data-peer-chat-type'), this);
 +      if (this.getAttribute('aria-busy') !== 'true') {
 +        startPicker(this.getAttribute('data-peer-flow'), this.getAttribute('data-peer-chat-type'), this);
 +      }
-     });
-     bind('.js-telegram-link', 'click', function() {
-       var appInstance = webApp();
-       if (appInstance) {
-         appInstance.openTelegramLink(this.getAttribute('data-telegram-url'));
-       }
-     });
+@@ -365,2 +1334,7 @@
 -    bind('.js-plan-filter', 'click', function() {
 -      filterPlans(this);
 +    bind('.js-plan-option', 'change', function() {
@@ -10984,7 +10765,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +    bind('.js-gw-dur', 'change', function() {
 +      giveawayUpdate();
 +      hapticSelection();
-     });
+@@ -368,4 +1342,9 @@
 -    if (window.location.pathname.indexOf('/premiumbot/result/') === 0 && app && app.MainButton) {
 -      mainAction = 'home';
 -      app.MainButton.setParams({text: 'BACK TO PREMIUM', is_visible: true});
@@ -10998,7 +10779,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +    });
 +    if (!ctaInit()) {
 +      resultButtonInit();
-     }
+@@ -373,3 +1352,16 @@
 -    var title = document.querySelector('.pm-title');
 -    if (title) {
 -      title.focus();
@@ -11018,10 +10799,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +    visits++;
 +    if (title && visits > 1) {
 +      title.focus({preventScroll: true});
-     }
-     if (window.PremiumLottie) {
-       window.PremiumLottie.mount(document);
-     }
+@@ -379,0 +1372,7 @@
 +    if (window.Premium3D) {
 +      window.Premium3D.mount(document);
 +    }
@@ -11029,9 +10807,7 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +      // In the same task as the page, so the light and the fields are there for its first frame.
 +      window.PremiumFx.mount(document);
 +    }
-     Aj.onUnload(cleanup);
-   }
- 
+@@ -382,0 +1382,24 @@
 +  function inferResultFlow() {
 +    var screen = document.querySelector('.screen[data-route]');
 +    var route = screen ? screen.getAttribute('data-route') : '';
@@ -11056,28 +10832,25 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +  // Theme and platform classes are wanted for the first paint, which can come before init.
 +  applyBridgeClasses();
 +
-   return {
-     init: init,
-     openInvoice: openInvoice,
 diff --git a/l-/star-bloom.svg b/l-/star-bloom.svg
-@@ -0,0 +1 @@
+@@ -0,0 +1,1 @@
 +<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3.6 -4.25 30.85 30.85"><defs><filter id="b" filterUnits="userSpaceOnUse" x="-3.6" y="-4.25" width="30.85" height="30.85" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="2.07" result="wide"/><feComponentTransfer in="wide" result="w"><feFuncA type="linear" slope="0.28"/></feComponentTransfer><feGaussianBlur in="SourceGraphic" stdDeviation="0.6" result="tight"/><feComponentTransfer in="tight" result="t"><feFuncA type="linear" slope="0.5"/></feComponentTransfer><feMerge><feMergeNode in="w"/><feMergeNode in="t"/></feMerge></filter></defs><path d="M11.45 18.29L6.75 21.16C6.26 21.46 5.62 21.31 5.32 20.82C5.18 20.58 5.13 20.3 5.2 20.02L5.93 17.16C6.19 16.13 6.9 15.26 7.86 14.8L12.99 12.34C13.22 12.23 13.33 11.94 13.21 11.7C13.12 11.51 12.91 11.4 12.7 11.44L6.99 12.42C5.83 12.62 4.64 12.3 3.74 11.55L1.94 10.04C1.5 9.67 1.44 9.01 1.81 8.58C1.99 8.36 2.24 8.23 2.52 8.21L8.03 7.78C8.42 7.75 8.76 7.5 8.91 7.14L11.03 2.01C11.25 1.48 11.86 1.23 12.39 1.45C12.64 1.55 12.84 1.76 12.95 2.01L15.07 7.14C15.22 7.5 15.56 7.75 15.95 7.78L21.49 8.21C22.06 8.25 22.49 8.75 22.44 9.33C22.42 9.6 22.29 9.85 22.08 10.03L17.86 13.63C17.56 13.89 17.43 14.29 17.52 14.67L18.82 20.06C18.95 20.62 18.61 21.18 18.05 21.31C17.79 21.38 17.5 21.33 17.27 21.19L12.53 18.29C12.2 18.08 11.78 18.08 11.45 18.29Z" fill="#f9b004" filter="url(#b)"/></svg>
 diff --git a/l-/star-large.svg b/l-/star-large.svg
-@@ -0,0 +1 @@
+@@ -0,0 +1,1 @@
 +<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><linearGradient id="P1" gradientUnits="userSpaceOnUse" x1="-14.26" y1="3.34" x2="-14.26" y2="20.63"><stop offset="0" stop-color="#fff0c2"/><stop offset="1" stop-color="#ffebba"/></linearGradient><linearGradient id="P2" gradientUnits="userSpaceOnUse" x1="-11" y1="11.7" x2="-6.25" y2="27.22"><stop offset="0" stop-color="#ffd147"/><stop offset="1" stop-color="#ffb526"/></linearGradient><linearGradient id="P3" gradientUnits="userSpaceOnUse" x1="-15.21" y1="9.08" x2="-11.05" y2="27.3"><stop offset="0" stop-color="#e58f0d"/><stop offset="1" stop-color="#eb7814"/></linearGradient></defs><path d="M8.91 8.19L11.06 3.89C11.31 3.4 11.92 3.2 12.41 3.45C12.6 3.55 12.76 3.7 12.85 3.9L14.89 8.04C15.06 8.38 15.38 8.61 15.76 8.66L20.02 9.17C20.6 9.24 21.01 9.77 20.94 10.35C20.91 10.59 20.81 10.81 20.63 10.98L17.26 14.31C17.12 14.44 17.06 14.63 17.08 14.82L17.65 19.31C17.73 19.95 17.27 20.54 16.63 20.62C16.39 20.65 16.15 20.6 15.93 20.49L12.37 18.54C12.11 18.4 11.8 18.39 11.54 18.53L7.85 20.42C7.33 20.69 6.7 20.48 6.43 19.96C6.33 19.76 6.3 19.54 6.33 19.33L6.62 17.27C6.77 16.26 7.39 15.38 8.29 14.92L12.39 12.83C12.5 12.78 12.54 12.64 12.49 12.53C12.44 12.45 12.35 12.4 12.26 12.41L7.25 13.13C6.48 13.24 5.71 13.02 5.1 12.53L3.44 11.17C2.96 10.78 2.88 10.07 3.27 9.6C3.45 9.37 3.71 9.23 3.99 9.19L8.27 8.64C8.55 8.61 8.78 8.44 8.91 8.19Z" fill="url(#P1)"/><path d="M12.7 4.66C12.27 4.56 11.81 4.77 11.6 5.19L9.44 9.48C9.31 9.73 9.08 9.9 8.8 9.94L4.52 10.49C4.25 10.53 3.99 10.66 3.82 10.87L5.4 12.17C5.9 12.57 6.54 12.75 7.18 12.66L12.19 11.94C12.49 11.9 12.78 12.05 12.91 12.32C13.08 12.66 12.94 13.08 12.6 13.25L11.3 13.92L12.79 13.7C12.88 13.69 12.97 13.74 13.02 13.82C13.07 13.93 13.03 14.07 12.92 14.12L8.82 16.21C7.92 16.68 7.3 17.55 7.15 18.56L6.96 19.9C7.13 20.07 7.41 20.12 7.64 20L11.32 18.11C11.73 17.9 12.2 17.91 12.59 18.12L16.15 20.07C16.28 20.14 16.43 20.17 16.58 20.15C16.95 20.11 17.23 19.76 17.18 19.37L16.62 14.88C16.58 14.54 16.69 14.21 16.93 13.97L20.3 10.65C20.36 10.59 20.41 10.52 20.44 10.45L16.29 9.95C15.91 9.91 15.59 9.67 15.42 9.34L15.26 9C14.92 8.86 14.64 8.59 14.47 8.25L12.7 4.66Z" fill="url(#P2)"/><path d="M12.62 3.03C11.89 2.66 11.01 2.95 10.65 3.68L8.49 7.98C8.43 8.09 8.33 8.16 8.21 8.17L3.93 8.73C3.53 8.78 3.16 8.99 2.9 9.3C2.35 9.98 2.46 10.98 3.14 11.53L4.81 12.9C5.51 13.47 6.42 13.72 7.31 13.59L10.85 13.09L8.08 14.5C7.04 15.04 6.32 16.04 6.16 17.2L5.86 19.26C5.82 19.57 5.87 19.89 6.01 20.17C6.39 20.92 7.32 21.22 8.07 20.84L11.76 18.95C11.88 18.88 12.02 18.89 12.14 18.95L15.7 20.9C16 21.06 16.35 21.13 16.69 21.09C17.59 20.97 18.22 20.15 18.11 19.25L17.55 14.76C17.55 14.72 17.56 14.67 17.59 14.64L20.96 11.31C21.21 11.07 21.37 10.75 21.41 10.4C21.51 9.57 20.91 8.8 20.08 8.7L15.81 8.19C15.6 8.17 15.41 8.03 15.31 7.84L13.28 3.69C13.14 3.41 12.9 3.17 12.62 3.03ZM11.49 4.1C11.62 3.84 11.94 3.74 12.2 3.87C12.3 3.92 12.38 4 12.43 4.11L14.47 8.25C14.71 8.73 15.17 9.06 15.7 9.12L19.96 9.64C20.28 9.67 20.51 9.97 20.48 10.29C20.46 10.43 20.4 10.55 20.3 10.65L16.93 13.97C16.69 14.21 16.58 14.54 16.62 14.88L17.18 19.37C17.23 19.76 16.95 20.11 16.58 20.15C16.43 20.17 16.28 20.14 16.15 20.07L12.59 18.13C12.2 17.91 11.73 17.91 11.32 18.11L7.64 20C7.35 20.15 7 20.03 6.85 19.75C6.8 19.64 6.78 19.51 6.79 19.39L7.09 17.33C7.21 16.48 7.74 15.73 8.51 15.34L12.6 13.25C12.94 13.08 13.08 12.66 12.91 12.32C12.77 12.05 12.49 11.9 12.19 11.94L7.18 12.66C6.54 12.75 5.9 12.57 5.4 12.17L3.73 10.8C3.46 10.58 3.41 10.17 3.64 9.89C3.74 9.76 3.89 9.68 4.05 9.66L8.33 9.11C8.76 9.05 9.13 8.79 9.33 8.4L11.49 4.1Z" fill="url(#P3)"/></svg>
 diff --git a/l-/star-part.svg b/l-/star-part.svg
-@@ -0,0 +1 @@
+@@ -0,0 +1,1 @@
 +<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" y1="24" x2="24" y2="0"><stop offset="0" stop-color="#fed219"/><stop offset="0.5" stop-color="#f3a103"/><stop offset="1" stop-color="#e78104"/></linearGradient><clipPath id="a"><path d="M-4 -4L28 -4 28 28 -4 28ZM9 18.92L3.83 22.08C3.29 22.41 2.58 22.24 2.25 21.7C2.1 21.44 2.04 21.13 2.12 20.82L2.92 17.68C3.21 16.54 3.99 15.59 5.05 15.08L10.69 12.37C10.94 12.25 11.06 11.93 10.93 11.67C10.83 11.46 10.6 11.34 10.37 11.38L4.09 12.46C2.81 12.68 1.5 12.33 0.51 11.51L-1.47 9.84C-1.95 9.44 -2.02 8.71 -1.61 8.24C-1.41 8 -1.14 7.85 -0.83 7.83L5.23 7.36C5.66 7.33 6.04 7.05 6.2 6.65L8.53 1.01C8.78 0.43 9.45 0.15 10.03 0.4C10.3 0.51 10.52 0.74 10.65 1.01L12.98 6.65C13.14 7.05 13.52 7.33 13.95 7.36L20.04 7.83C20.67 7.88 21.14 8.43 21.08 9.06C21.06 9.36 20.92 9.64 20.69 9.83L16.05 13.79C15.72 14.08 15.57 14.52 15.67 14.94L17.1 20.87C17.25 21.48 16.87 22.1 16.26 22.24C15.97 22.32 15.65 22.26 15.4 22.11L10.18 18.92C9.82 18.69 9.36 18.69 9 18.92Z" clip-rule="evenodd"/></clipPath><clipPath id="b"><path d="M-4 -4L28 -4 28 28 -4 28ZM0 4.8L12 4.8 12 24 0 24Z" clip-rule="evenodd"/></clipPath></defs><g clip-path="url(#a)"><path d="M11.45 18.29L6.75 21.16C6.26 21.46 5.62 21.31 5.32 20.82C5.18 20.58 5.13 20.3 5.2 20.02L5.93 17.16C6.19 16.13 6.9 15.26 7.86 14.8L12.99 12.34C13.22 12.23 13.33 11.94 13.21 11.7C13.12 11.51 12.91 11.4 12.7 11.44L6.99 12.42C5.83 12.62 4.64 12.3 3.74 11.55L1.94 10.04C1.5 9.67 1.44 9.01 1.81 8.58C1.99 8.36 2.24 8.23 2.52 8.21L8.03 7.78C8.42 7.75 8.76 7.5 8.91 7.14L11.03 2.01C11.25 1.48 11.86 1.23 12.39 1.45C12.64 1.55 12.84 1.76 12.95 2.01L15.07 7.14C15.22 7.5 15.56 7.75 15.95 7.78L21.49 8.21C22.06 8.25 22.49 8.75 22.44 9.33C22.42 9.6 22.29 9.85 22.08 10.03L17.86 13.63C17.56 13.89 17.43 14.29 17.52 14.67L18.82 20.06C18.95 20.62 18.61 21.18 18.05 21.31C17.79 21.38 17.5 21.33 17.27 21.19L12.53 18.29C12.2 18.08 11.78 18.08 11.45 18.29Z" fill="url(#t)" clip-path="url(#b)"/></g></svg>
 diff --git a/l-/star-small.svg b/l-/star-small.svg
-@@ -0,0 +1 @@
+@@ -0,0 +1,1 @@
 +<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><defs><linearGradient id="P1" gradientUnits="userSpaceOnUse" x1="-10.7" y1="2.51" x2="-10.7" y2="15.47"><stop offset="0" stop-color="#fff0c2"/><stop offset="1" stop-color="#ffebba"/></linearGradient><linearGradient id="P2" gradientUnits="userSpaceOnUse" x1="-8.25" y1="8.77" x2="-4.69" y2="20.42"><stop offset="0" stop-color="#ffd147"/><stop offset="1" stop-color="#ffb526"/></linearGradient><linearGradient id="P3" gradientUnits="userSpaceOnUse" x1="-11.41" y1="6.81" x2="-8.29" y2="20.48"><stop offset="0" stop-color="#e58f0d"/><stop offset="1" stop-color="#eb7814"/></linearGradient></defs><path d="M6.68 6.14L8.3 2.92C8.49 2.55 8.94 2.4 9.31 2.59C9.45 2.66 9.57 2.78 9.64 2.93L11.17 6.03C11.29 6.29 11.54 6.46 11.82 6.49L15.01 6.88C15.45 6.93 15.76 7.33 15.71 7.76C15.69 7.94 15.6 8.11 15.48 8.24L12.95 10.73C12.84 10.83 12.8 10.97 12.81 11.12L13.24 14.48C13.3 14.96 12.95 15.4 12.47 15.46C12.29 15.49 12.11 15.45 11.95 15.36L9.28 13.9C9.08 13.8 8.85 13.8 8.66 13.9L5.89 15.32C5.5 15.52 5.02 15.36 4.83 14.97C4.75 14.82 4.72 14.66 4.75 14.5L4.97 12.95C5.08 12.19 5.54 11.54 6.22 11.19L9.29 9.62C9.37 9.58 9.41 9.48 9.36 9.4C9.33 9.33 9.26 9.3 9.19 9.31L5.43 9.85C4.86 9.93 4.28 9.77 3.83 9.4L2.58 8.38C2.22 8.09 2.16 7.56 2.45 7.2C2.59 7.03 2.78 6.92 3 6.89L6.2 6.48C6.41 6.45 6.59 6.33 6.68 6.14Z" fill="url(#P1)"/><path d="M9.53 3.49C9.2 3.42 8.85 3.58 8.7 3.89L7.08 7.11C6.99 7.3 6.81 7.42 6.6 7.45L3.39 7.87C3.19 7.89 3 8 2.86 8.15L4.05 9.12C4.42 9.43 4.91 9.56 5.39 9.5L9.14 8.96C9.36 8.93 9.58 9.04 9.68 9.24C9.81 9.49 9.71 9.81 9.45 9.94L8.47 10.44L9.59 10.28C9.66 10.27 9.73 10.3 9.76 10.37C9.8 10.45 9.77 10.55 9.69 10.59L6.62 12.16C5.94 12.51 5.47 13.16 5.36 13.92L5.22 14.92C5.35 15.05 5.56 15.09 5.73 15L8.49 13.58C8.79 13.43 9.15 13.43 9.45 13.59L12.12 15.05C12.21 15.11 12.32 15.13 12.43 15.11C12.71 15.08 12.92 14.82 12.88 14.53L12.46 11.16C12.43 10.91 12.52 10.66 12.7 10.48L15.23 7.99C15.27 7.94 15.3 7.89 15.33 7.84L12.21 7.46C11.93 7.43 11.69 7.26 11.57 7L11.44 6.75C11.19 6.64 10.98 6.44 10.85 6.19L9.53 3.49Z" fill="url(#P2)"/><path d="M9.47 2.27C8.92 2 8.26 2.22 7.99 2.76L6.37 5.98C6.33 6.07 6.25 6.12 6.16 6.13L2.95 6.55C2.65 6.58 2.37 6.74 2.18 6.98C1.77 7.49 1.84 8.24 2.35 8.65L3.61 9.67C4.13 10.1 4.81 10.29 5.48 10.2L8.14 9.81L6.06 10.88C5.28 11.28 4.74 12.03 4.62 12.9L4.4 14.45C4.36 14.68 4.4 14.92 4.51 15.13C4.79 15.69 5.49 15.92 6.05 15.63L8.82 14.21C8.91 14.16 9.02 14.16 9.11 14.22L11.78 15.67C12 15.8 12.26 15.85 12.52 15.81C13.19 15.73 13.67 15.11 13.58 14.44L13.16 11.07C13.16 11.04 13.17 11 13.19 10.98L15.72 8.49C15.91 8.3 16.03 8.06 16.06 7.8C16.13 7.17 15.69 6.6 15.06 6.53L11.86 6.14C11.7 6.13 11.56 6.03 11.48 5.88L9.96 2.77C9.85 2.55 9.68 2.38 9.47 2.27ZM8.61 3.08C8.71 2.88 8.95 2.8 9.15 2.9C9.22 2.94 9.29 3 9.32 3.08L10.85 6.19C11.03 6.55 11.38 6.8 11.77 6.84L14.97 7.23C15.21 7.26 15.38 7.48 15.36 7.72C15.34 7.82 15.3 7.91 15.23 7.99L12.7 10.48C12.52 10.66 12.43 10.91 12.46 11.16L12.88 14.53C12.92 14.82 12.71 15.08 12.43 15.11C12.32 15.13 12.21 15.11 12.12 15.05L9.45 13.59C9.15 13.43 8.79 13.43 8.49 13.58L5.73 15C5.51 15.11 5.25 15.03 5.14 14.81C5.1 14.73 5.08 14.63 5.1 14.54L5.32 13C5.41 12.36 5.81 11.8 6.38 11.51L9.45 9.94C9.71 9.81 9.81 9.49 9.68 9.24C9.58 9.04 9.36 8.93 9.14 8.96L5.38 9.5C4.91 9.56 4.42 9.43 4.05 9.12L2.8 8.1C2.59 7.93 2.56 7.63 2.73 7.42C2.81 7.32 2.92 7.26 3.04 7.25L6.25 6.83C6.57 6.79 6.85 6.59 7 6.3L8.61 3.08Z" fill="url(#P3)"/></svg>
 diff --git a/l-/ui-check.svg b/l-/ui-check.svg
-@@ -0,0 +1 @@
+@@ -0,0 +1,1 @@
 +<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.47 6.59C17.7 6.3 18.12 6.25 18.41 6.47C18.67 6.68 18.74 7.04 18.58 7.32L18.53 7.41L10.76 17.41C10.54 17.7 10.13 17.75 9.84 17.54L9.76 17.47L5.53 13.18C5.27 12.92 5.27 12.5 5.53 12.24C5.77 12.01 6.13 11.99 6.39 12.18L6.47 12.25L10.18 15.99L17.47 6.59Z" fill="currentColor"/></svg>
 diff --git a/l-/ui-sparkle.svg b/l-/ui-sparkle.svg
-@@ -0,0 +1 @@
+@@ -0,0 +1,1 @@
 +<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0C12.9 7.4 16.6 11.1 24 12C16.6 12.9 12.9 16.6 12 24C11.1 16.6 7.4 12.9 0 12C7.4 11.1 11.1 7.4 12 0Z"/></svg>
 \ No newline at end of file
 diff --git a/l-/ui-star.svg b/l-/ui-star.svg
-@@ -0,0 +1 @@
+@@ -0,0 +1,1 @@
 +<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><path d="M6.68 6.14L8.3 2.92C8.49 2.55 8.94 2.4 9.31 2.59C9.45 2.66 9.57 2.78 9.64 2.93L11.17 6.03C11.29 6.29 11.54 6.46 11.82 6.49L15.01 6.88C15.45 6.93 15.76 7.33 15.71 7.76C15.69 7.94 15.6 8.11 15.48 8.24L12.95 10.73C12.84 10.83 12.8 10.97 12.81 11.12L13.24 14.48C13.3 14.96 12.95 15.4 12.47 15.46C12.29 15.49 12.11 15.45 11.95 15.36L9.28 13.9C9.08 13.8 8.85 13.8 8.66 13.9L5.89 15.32C5.5 15.52 5.02 15.36 4.83 14.97C4.75 14.82 4.72 14.66 4.75 14.5L4.97 12.95C5.08 12.19 5.54 11.54 6.22 11.19L9.29 9.62C9.37 9.58 9.41 9.48 9.36 9.4C9.33 9.33 9.26 9.3 9.19 9.31L5.43 9.85C4.86 9.93 4.28 9.77 3.83 9.4L2.58 8.38C2.22 8.09 2.16 7.56 2.45 7.2C2.59 7.03 2.78 6.92 3 6.89L6.2 6.48C6.41 6.45 6.59 6.33 6.68 6.14Z" fill="currentColor"/><path d="M9.53 3.49C9.2 3.42 8.85 3.58 8.7 3.89L7.08 7.11C6.99 7.3 6.81 7.42 6.6 7.45L3.39 7.87C3.19 7.89 3 8 2.86 8.15L4.05 9.12C4.42 9.43 4.91 9.56 5.39 9.5L9.14 8.96C9.36 8.93 9.58 9.04 9.68 9.24C9.81 9.49 9.71 9.81 9.45 9.94L8.47 10.44L9.59 10.28C9.66 10.27 9.73 10.3 9.76 10.37C9.8 10.45 9.77 10.55 9.69 10.59L6.62 12.16C5.94 12.51 5.47 13.16 5.36 13.92L5.22 14.92C5.35 15.05 5.56 15.09 5.73 15L8.49 13.58C8.79 13.43 9.15 13.43 9.45 13.59L12.12 15.05C12.21 15.11 12.32 15.13 12.43 15.11C12.71 15.08 12.92 14.82 12.88 14.53L12.46 11.16C12.43 10.91 12.52 10.66 12.7 10.48L15.23 7.99C15.27 7.94 15.3 7.89 15.33 7.84L12.21 7.46C11.93 7.43 11.69 7.26 11.57 7L11.44 6.75C11.19 6.64 10.98 6.44 10.85 6.19L9.53 3.49Z" fill="currentColor"/><path d="M9.47 2.27C8.92 2 8.26 2.22 7.99 2.76L6.37 5.98C6.33 6.07 6.25 6.12 6.16 6.13L2.95 6.55C2.65 6.58 2.37 6.74 2.18 6.98C1.77 7.49 1.84 8.24 2.35 8.65L3.61 9.67C4.13 10.1 4.81 10.29 5.48 10.2L8.14 9.81L6.06 10.88C5.28 11.28 4.74 12.03 4.62 12.9L4.4 14.45C4.36 14.68 4.4 14.92 4.51 15.13C4.79 15.69 5.49 15.92 6.05 15.63L8.82 14.21C8.91 14.16 9.02 14.16 9.11 14.22L11.78 15.67C12 15.8 12.26 15.85 12.52 15.81C13.19 15.73 13.67 15.11 13.58 14.44L13.16 11.07C13.16 11.04 13.17 11 13.19 10.98L15.72 8.49C15.91 8.3 16.03 8.06 16.06 7.8C16.13 7.17 15.69 6.6 15.06 6.53L11.86 6.14C11.7 6.13 11.56 6.03 11.48 5.88L9.96 2.77C9.85 2.55 9.68 2.38 9.47 2.27ZM8.61 3.08C8.71 2.88 8.95 2.8 9.15 2.9C9.22 2.94 9.29 3 9.32 3.08L10.85 6.19C11.03 6.55 11.38 6.8 11.77 6.84L14.97 7.23C15.21 7.26 15.38 7.48 15.36 7.72C15.34 7.82 15.3 7.91 15.23 7.99L12.7 10.48C12.52 10.66 12.43 10.91 12.46 11.16L12.88 14.53C12.92 14.82 12.71 15.08 12.43 15.11C12.32 15.13 12.21 15.11 12.12 15.05L9.45 13.59C9.15 13.43 8.79 13.43 8.49 13.58L5.73 15C5.51 15.11 5.25 15.03 5.14 14.81C5.1 14.73 5.08 14.63 5.1 14.54L5.32 13C5.41 12.36 5.81 11.8 6.38 11.51L9.45 9.94C9.71 9.81 9.81 9.49 9.68 9.24C9.58 9.04 9.36 8.93 9.14 8.96L5.38 9.5C4.91 9.56 4.42 9.43 4.05 9.12L2.8 8.1C2.59 7.93 2.56 7.63 2.73 7.42C2.81 7.32 2.92 7.26 3.04 7.25L6.25 6.83C6.57 6.79 6.85 6.59 7 6.3L8.61 3.08Z" fill="currentColor"/></svg>

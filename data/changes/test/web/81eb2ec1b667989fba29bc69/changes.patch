@@ -1,66 +1,34 @@
 diff --git a/i-/bugtracker-app.css b/i-/bugtracker-app.css
-@@ -596,6 +596,12 @@ span.bt-search-tab {
-   color: var(--text-primary);
- }
- 
+@@ -598,0 +599,6 @@
 +.bt-select-query .select .search-item .select-list-item.vt3,
 +.bt-select-query .select .selected-item.vt3 {
 +  background-color: #887feb;
 +  color: var(--text-primary);
 +}
 +
- .bt-select-query .select .search-item .select-list-item.team,
- .bt-select-query .select .selected-item.team {
-   background-color: #e6a243;
-@@ -848,7 +854,7 @@ a.bt-card-row:hover {
- 
- }
- 
+@@ -851,1 +857,1 @@
 -.bt-card-type.internal:before, .bt-card-title.internal:before, .bt-merge-card-title.internal:before, .bt-issue-title.internal:before, .select-list-item.internal:before, .selected-item.internal .label:before, .bt-card-type.private:before, .bt-card-title.private:before, .bt-merge-card-title.private:before, .bt-issue-title.private:before, .select-list-item.private:before, .selected-item.private .label:before {
 +.bt-card-type.internal:before, .bt-card-title.internal:before, .bt-merge-card-title.internal:before, .bt-issue-title.internal:before, .select-list-item.internal:before, .selected-item.internal .label:before, .bt-card-type.private:before, .bt-card-title.private:before, .bt-merge-card-title.private:before, .bt-issue-title.private:before, .select-list-item.private:before, .selected-item.private .label:before, .bt-card-type.vt3:before, .bt-card-title.vt3:before, .bt-merge-card-title.vt3:before, .bt-issue-title.vt3:before, .select-list-item.vt3:before, .selected-item.vt3 .label:before {
-   content: '';
-   display: inline-block;
-   width: 11px;
-@@ -863,16 +869,20 @@ a.bt-card-row:hover {
-   background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%23238fe1%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%23238fe1%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
- }
- 
+@@ -866,1 +872,5 @@
 -.bt-issue-title.internal:before, .bt-issue-title.private:before {
 +.bt-card-type.vt3:before, .bt-card-title.vt3:before, .bt-merge-card-title.vt3:before, .bt-issue-title.vt3:before, .select-list-item.vt3:before {
 +  background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%238a5cf6%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%238a5cf6%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 +}
 +
 +.bt-issue-title.internal:before, .bt-issue-title.private:before, .bt-issue-title.vt3:before {
-   width: 13px;
-   height: 15px;
- }
- 
+@@ -871,1 +881,1 @@
 -.select-list-item.internal:before, .select-list-item.private:before {
 +.select-list-item.internal:before, .select-list-item.private:before, .select-list-item.vt3:before {
-   margin-right: 6px;
- }
- 
+@@ -875,1 +885,1 @@
 -.selected-item.internal .label:before, .selected-item.private .label:before {
 +.selected-item.internal .label:before, .selected-item.private .label:before, .selected-item.vt3 .label:before {
-   background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%23fff%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-   margin-right: 8px;
- }
-@@ -1085,6 +1095,11 @@ a.bt-card-row:hover {
-   background-color: #d7f4cc;
- }
- 
+@@ -1087,0 +1098,5 @@
 +.bt-card-type.vt3 {
 +  color: #813dc6;
 +  background-color: #ede6fc;
 +}
 +
- .cd-issue-status-wrap {
-   margin-top: -24px;
-   display: flex;
-@@ -1742,6 +1757,15 @@ a.bt-comment-reply-content:hover, a.bt-comment-reply-content:focus {
-   fill: #54a344;
- }
- 
+@@ -1744,0 +1760,9 @@
 +.bt-type-dd.vt3 {
 +  color: #813dc6;
 +  background-color: #ede6fc;
@@ -70,34 +38,16 @@ diff --git a/i-/bugtracker-app.css b/i-/bugtracker-app.css
 +  fill: #9d7bea;
 +}
 +
- .bt-type-dd-tips {
-   display: inline-block;
-   padding: 6px 0 5px;
-@@ -1770,7 +1794,7 @@ a.bt-comment-reply-content:hover, a.bt-comment-reply-content:focus {
-   background-color: initial;
- }
- 
+@@ -1773,1 +1797,1 @@
 -.bt-card-type.internal:before, .bt-card-type.private:before {
 +.bt-card-type.internal:before, .bt-card-type.private:before, .bt-card-type.vt3:before {
-   margin-right: 8px;
- }
- 
-@@ -2994,6 +3018,10 @@ body .cd-dialog-options.disabled input.radio:checked ~ .radio-label {
- .bt-merge-target-title.internal {
-   color: #7fcfff;
- }
+@@ -2996,0 +3021,4 @@
 +.bt-merge-card-title.vt3,
 +.bt-merge-target-title.vt3 {
 +  color: #bea2ff;
 +}
- .bt-merge-card-preview-text {
-   margin-top: 4px;
-   font-size: 13px;
 diff --git a/i-/bugtracker-dark.css b/i-/bugtracker-dark.css
-@@ -649,8 +649,16 @@ html.bt-theme-dark .bt-merge-target-title.private {
-   color: var(--bt-dark-success);
-   background-color: rgba(91, 173, 87, .16);
- }
+@@ -651,0 +652,7 @@
 +html.bt-theme-dark .bt-card-type.vt3,
 +html.bt-theme-dark .bt-type-dd.vt3,
 +html.bt-theme-dark .bt-merge-card-title.vt3,
@@ -105,30 +55,18 @@ diff --git a/i-/bugtracker-dark.css b/i-/bugtracker-dark.css
 +  color: #b79cfa;
 +  background-color: rgba(138, 92, 246, .18);
 +}
- html.bt-theme-dark .bt-type-dd-wrap .bt-dropdown-item .bt-card-type.internal,
+@@ -653,1 +660,2 @@
 -html.bt-theme-dark .bt-type-dd-wrap .bt-dropdown-item .bt-card-type.private {
 +html.bt-theme-dark .bt-type-dd-wrap .bt-dropdown-item .bt-card-type.private,
 +html.bt-theme-dark .bt-type-dd-wrap .bt-dropdown-item .bt-card-type.vt3 {
-   background-color: transparent;
- }
- html.bt-theme-dark .bt-select-query .select .search-item .select-list-item.c-aqua,
-@@ -729,6 +737,11 @@ html.bt-theme-dark .bt-select-query .select .selected-item.private {
-   background-color: #5bad57;
-   color: var(--bt-dark-text-primary);
- }
+@@ -731,0 +740,5 @@
 +html.bt-theme-dark .bt-select-query .select .search-item .select-list-item.vt3,
 +html.bt-theme-dark .bt-select-query .select .selected-item.vt3 {
 +  background-color: #887feb;
 +  color: var(--bt-dark-text-primary);
 +}
- 
- html.bt-theme-dark .bt-action-btn,
- html.bt-theme-dark .bt-action-btn:hover,
 diff --git a/i-/bugtracker.css b/i-/bugtracker.css
-@@ -469,6 +469,13 @@ span.bt-search-tab {
- .bt-select-query .select .search-item.selected .select-list-item.c-green {
-   background-color: #ceedc2;
- }
+@@ -471,0 +472,7 @@
 +.bt-select-query .select .search-item .select-list-item.vt3 {
 +  background-color: #ede6fc;
 +  color: #813dc6;
@@ -136,24 +74,12 @@ diff --git a/i-/bugtracker.css b/i-/bugtracker.css
 +.bt-select-query .select .search-item.selected .select-list-item.vt3 {
 +  background-color: #e2d6fb;
 +}
- .bt-select-query .select .search-item .select-list-item.team {
-   background-color: #ffecc9;
-   color: #a86e00;
-@@ -552,6 +559,10 @@ span.bt-search-tab {
-   background-color: #5bad57;
-   color: #fff;
- }
+@@ -554,0 +562,4 @@
 +.bt-select-query .select .selected-item.vt3 {
 +  background-color: #887feb;
 +  color: #fff;
 +}
- .bt-select-query .select .selected-item.team {
-   background-color: #e6a243;
-   color: #fff;
-@@ -751,7 +762,13 @@ a.bt-card-row:hover {
- .bt-merge-card-title.private:before,
- .bt-issue-title.private:before,
- .select-list-item.private:before,
+@@ -754,1 +765,7 @@
 -.selected-item.private .label:before {
 +.selected-item.private .label:before,
 +.bt-card-type.vt3:before,
@@ -162,13 +88,7 @@ diff --git a/i-/bugtracker.css b/i-/bugtracker.css
 +.bt-issue-title.vt3:before,
 +.select-list-item.vt3:before,
 +.selected-item.vt3 .label:before {
-   content: '';
-   display: inline-block;
-   width: 11px;
-@@ -768,17 +785,27 @@ a.bt-card-row:hover {
- .select-list-item.internal:before {
-   background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%23238fe1%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%23238fe1%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
- }
+@@ -770,0 +788,7 @@
 +.bt-card-type.vt3:before,
 +.bt-card-title.vt3:before,
 +.bt-merge-card-title.vt3:before,
@@ -176,41 +96,24 @@ diff --git a/i-/bugtracker.css b/i-/bugtracker.css
 +.select-list-item.vt3:before {
 +  background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%238a5cf6%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%238a5cf6%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 +}
- .bt-issue-title.internal:before,
+@@ -772,1 +796,2 @@
 -.bt-issue-title.private:before {
 +.bt-issue-title.private:before,
 +.bt-issue-title.vt3:before {
-   width: 13px;
-   height: 15px;
- }
- .select-list-item.internal:before,
+@@ -777,1 +802,2 @@
 -.select-list-item.private:before {
 +.select-list-item.private:before,
 +.select-list-item.vt3:before {
-   margin-right: 6px;
- }
- .selected-item.internal .label:before,
+@@ -781,1 +807,2 @@
 -.selected-item.private .label:before {
 +.selected-item.private .label:before,
 +.selected-item.vt3 .label:before {
-   background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%23fff%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-   margin-right: 8px;
- }
-@@ -943,6 +970,10 @@ a.bt-card-row:hover {
-   color: #1a7e0e;
-   background-color: #d7f4cc;
- }
+@@ -945,0 +973,4 @@
 +.bt-card-type.vt3 {
 +  color: #813dc6;
 +  background-color: #ede6fc;
 +}
- 
- .cd-issue-status-wrap {
-   margin-top: -24px;
-@@ -1514,6 +1545,13 @@ a.bt-comment-reply-content:focus {
- .bt-type-dd.private svg.dd use {
-   fill: #54a344;
- }
+@@ -1516,0 +1548,7 @@
 +.bt-type-dd.vt3 {
 +  color: #813dc6;
 +  background-color: #ede6fc;
@@ -218,62 +121,29 @@ diff --git a/i-/bugtracker.css b/i-/bugtracker.css
 +.bt-type-dd.vt3 svg.dd use {
 +  fill: #9d7bea;
 +}
- .bt-type-dd-tips {
-   display: inline-block;
-   padding: 6px 0 5px;
-@@ -1539,7 +1577,8 @@ a.bt-comment-reply-content:focus {
-   background-color: initial;
- }
- .bt-card-type.internal:before,
+@@ -1542,1 +1580,2 @@
 -.bt-card-type.private:before {
 +.bt-card-type.private:before,
 +.bt-card-type.vt3:before {
-   margin-right: 8px;
- }
- .bt-type-dd-wrap .bt-dropdown-item .bt-card-type:before {
-@@ -2550,6 +2589,10 @@ button.cd-edit-btn {
- .bt-merge-target-title.internal {
-   color: #0e79b2;
- }
+@@ -2552,0 +2592,4 @@
 +.bt-merge-card-title.vt3,
 +.bt-merge-target-title.vt3 {
 +  color: #7c4ddb;
 +}
- .bt-merge-card-preview-text {
-   margin-top: 4px;
-   font-size: 13px;
 diff --git a/i-/premiumbot-lottie.js b/i-/premiumbot-lottie.js
-@@ -149,9 +149,6 @@ window.PremiumLottie = (function() {
-     if (player.poster) {
-       player.poster.style.display = '';
-     }
+@@ -152,3 +151,0 @@
 -    if (player.target.classList) {
 -      player.target.classList.remove('is-ready');
 -    }
-   }
- 
-   function destroy() {
-@@ -179,9 +176,6 @@ window.PremiumLottie = (function() {
-     if (player.poster) {
-       player.poster.style.display = 'none';
-     }
+@@ -182,3 +178,0 @@
 -    if (player.target.classList) {
 -      player.target.classList.add('is-ready');
 -    }
-     return true;
-   }
- 
-@@ -238,7 +232,7 @@ window.PremiumLottie = (function() {
-           removed: false
-         };
-         player.context = player.canvas.getContext('2d');
+@@ -241,1 +235,1 @@
 -        player.canvas.className = 'js-lottie-canvas';
 +        player.canvas.className = 'pm-lottie-canvas';
-         target.appendChild(player.canvas);
-         players.push(player);
-         Promise.all([
 diff --git a/i-/premiumbot.css b/i-/premiumbot.css
-@@ -1,101 +1,542 @@
+@@ -1,2 +1,15 @@
 -/* Premium Bot Mini App: local additions on top of the design-system stylesheets
 -   (premiumbot-tokens/base/components/fx/screens-*.css). No framework, no preprocessor. */
 +/* Premium Bot Mini App: theme-aware, responsive, no preprocessor. */
@@ -291,13 +161,13 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  --pm-danger: #e55353;
 +  --pm-shadow: 0 8px 30px rgba(24, 20, 66, 0.08);
 +}
- 
+@@ -4,1 +17,4 @@
 -/* Toasts: created by premiumbot.js inside .toast-region (base styles live in premiumbot-components.css). */
 +html, body {
 +  background: var(--pm-page);
 +  color: var(--pm-text);
 +}
- 
+@@ -6,2 +22,55 @@
 -/* Peer picker status line under the picker cell. */
 -.pm-picker-status {
 +body {
@@ -355,7 +225,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +}
 +
 +.pm-svg {
-   display: block;
+@@ -9,4 +78,9 @@
 -  margin-top: var(--space-8);
 -  color: var(--hint);
 -  font-size: var(--fs-sub);
@@ -369,8 +239,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  mask-repeat: no-repeat;
 +  -webkit-mask-size: contain;
 +  mask-size: contain;
- }
- 
+@@ -15,2 +89,6 @@
 -.pm-picker-status.is-error {
 -  color: var(--destructive, var(--fb-destructive));
 +.pm-hero-art > .pm-svg {
@@ -379,8 +248,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  margin: 8px auto;
 +  color: #ffffff;
 +  filter: drop-shadow(0 10px 18px rgba(42, 25, 94, 0.22));
- }
- 
+@@ -19,2 +97,6 @@
 -.pm-picker-status:empty {
 -  display: none;
 +.pm-lottie-canvas {
@@ -389,8 +257,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  width: 100%;
 +  height: 100%;
 +  pointer-events: none;
- }
- 
+@@ -23,5 +105,9 @@
 -/* Two choice cells in one row (Choose Channel / Choose Group). */
 -.pm-choice-cells {
 -  display: grid;
@@ -405,8 +272,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  line-height: 1.18;
 +  letter-spacing: -0.02em;
 +  outline: none;
- }
- 
+@@ -30,4 +116,7 @@
 -@media (max-width: 340px) {
 -  .pm-choice-cells {
 -    grid-template-columns: 1fr;
@@ -418,16 +284,14 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  color: rgba(255, 255, 255, 0.88);
 +  font-size: 15px;
 +  line-height: 1.45;
- }
- 
+@@ -36,3 +125,3 @@
 -/* Hidden giveaway option records; the client resolves selections against them. */
 -.js-gw-matrix {
 -  display: none;
 +.pm-subtitle a {
 +  color: inherit;
 +  text-decoration: underline;
- }
- 
+@@ -41,4 +130,18 @@
 -/* Anchor segments (page links) mirror the checked state of the design's radio segments. */
 -.segment {
 -  cursor: pointer;
@@ -450,31 +314,27 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  align-items: center;
 +  min-height: 66px;
 +  padding: 12px 14px;
-   color: inherit;
+@@ -45,0 +149,2 @@
 +  text-decoration: none;
 +  transition: background-color 140ms ease, transform 140ms ease;
- }
- 
+@@ -48,2 +153,2 @@
 -.segment.is-active .segment-face {
 -  font-weight: var(--fw-strong);
 +.pm-cell:not(:last-child) {
 +  border-bottom: 1px solid var(--pm-border);
- }
- 
+@@ -52,3 +157,3 @@
 -.segment.is-active .segment-face::before {
 -  background: var(--thumb);
 -  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
 +.pm-cell:hover {
 +  background: var(--pm-accent-soft);
 +  text-decoration: none;
- }
- 
+@@ -57,2 +162,2 @@
 -.theme-dark .segment.is-active .segment-face::before {
 -  box-shadow: none;
 +.pm-cell:active, .pm-plan:active, .pm-chip:active, .pm-primary:active, .pm-secondary:active {
 +  transform: scale(0.975);
- }
- 
+@@ -61,5 +166,8 @@
 -/* Error screen action stack. */
 -.pm-error-actions {
 -  display: grid;
@@ -488,8 +348,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  padding: 7px;
 +  border-radius: 11px;
 +  background: var(--pm-accent-soft);
- }
- 
+@@ -68,2 +176,34 @@
 -/* The in-page CTA fallback (clients without the native MainButton): the design's bar docks it above the safe area. */
 -.cta-bar > .cta-button {
 +.pm-cell-copy {
@@ -526,7 +385,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +}
 +
 +.pm-plan {
-   position: relative;
+@@ -71,1 +211,31 @@
 -  display: grid;
 +  display: flex;
 +  align-items: center;
@@ -559,16 +418,14 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  flex: 1 1 auto;
 +  flex-direction: column;
 +  min-width: 0;
- }
- 
+@@ -74,2 +244,4 @@
 -.cta-bar {
 -  margin-top: var(--space-16);
 +.pm-plan-title {
 +  font-size: 17px;
 +  font-weight: 680;
 +  line-height: 1.25;
- }
- 
+@@ -78,2 +250,35 @@
 -/* The hidden CTA driving the native MainButton must never appear. */
 -.js-cta[hidden] {
 +.pm-plan-description {
@@ -606,9 +463,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +}
 +
 +.pm-filters::-webkit-scrollbar {
-   display: none;
- }
- 
+@@ -83,6 +288,12 @@
 -/* Hero artwork: the server-rendered Lottie marks (the design's 3D canvases are client-side only). */
 -.hero-media > .lottie,
 -.hero.fx-field > .lottie {
@@ -627,8 +482,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  font-size: 13px;
 +  cursor: pointer;
 +  transition: transform 120ms ease, background-color 120ms ease;
- }
- 
+@@ -91,3 +302,4 @@
 -.fx-stage--compact .hero-media > .lottie {
 -  width: 88px;
 -  height: 88px;
@@ -636,8 +490,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  border-color: var(--pm-accent);
 +  background: var(--pm-accent);
 +  color: #ffffff;
- }
- 
+@@ -96,3 +308,41 @@
 -.hero-media > .lottie canvas,
 -.lottie > canvas {
 -  display: block;
@@ -682,7 +535,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +}
 +
 +.pm-picker .pm-primary, .pm-picker .pm-secondary {
-   width: 100%;
+@@ -100,1 +350,192 @@
 -  height: 100%;
 +  margin-top: 14px;
 +}
@@ -876,41 +729,25 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  .pm-cell:active, .pm-plan:active, .pm-chip:active, .pm-primary:active, .pm-secondary:active {
 +    transform: none;
 +  }
- }
 diff --git a/i-/premiumbot.html b/i-/premiumbot.html
-@@ -33,9 +33,9 @@
-     <script src="/js/telegram-web-app.js?65"></script>
- <script src="/js/webapp-common.js?5"></script>
- <script src="/js/premiumbot-lottie.js?1"></script>
+@@ -36,1 +36,1 @@
 -<script src="/js/premiumbot.js?2"></script>
 +<script src="/js/premiumbot.js?1"></script>
- 
+@@ -38,1 +38,1 @@
 -    <script>ajInit({"version":412,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":411,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/premiumbot')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/i-/premiumbot.js b/i-/premiumbot.js
-@@ -6,251 +6,47 @@ window.PremiumApp = (function() {
-   var POLL_TIMEOUT = 120000;
-   var picker = null;
-   var pickerSequence = 0;
+@@ -9,4 +9,1 @@
 -  var mainButtonHandler = null;
 -  var mainButtonMode = false;
 -  var pressDelegate = null;
 -  var bound = [];
 +  var mainAction = false;
- 
-   function webApp() {
-     return window.Telegram && window.Telegram.WebApp;
-   }
- 
+@@ -18,1 +15,2 @@
 -  function on(element, eventName, handler) {
 +  function showMessage(text, isError) {
 +    var element = document.getElementById('pm-message');
-     if (!element) {
-       return;
-     }
+@@ -22,50 +20,3 @@
 -    element.addEventListener(eventName, handler, false);
 -    bound.push([element, eventName, handler]);
 -  }
@@ -964,7 +801,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    element.textContent = text;
 +    element.className = isError ? 'pm-message pm-message-error' : 'pm-message';
 +    element.hidden = false;
-     var live = document.getElementById('pm-live');
+@@ -73,14 +23,0 @@
 -    if (region) {
 -      var toast = document.createElement('div');
 -      toast.className = 'toast';
@@ -979,12 +816,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -        }, 220);
 -      }, 3400);
 -    }
-     if (live) {
-       live.textContent = text;
-     }
-   }
- 
-   function clearMessage() {
+@@ -93,81 +30,4 @@
 -    var region = document.querySelector('.toast-region');
 -    if (region) {
 -      while (region.firstChild) {
@@ -1070,9 +902,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    if (element) {
 +      element.hidden = true;
 +      element.textContent = '';
-     }
-   }
- 
+@@ -177,56 +36,0 @@
 -  function ctaUpdate(text, url) {
 -    var button = ctaButton();
 -    if (!button) {
@@ -1129,11 +959,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -
 -  // ===== Invoices =====
 -
-   function setButtonBusy(button, busy) {
-     if (!button) {
-       return;
-     }
-     button.disabled = !!busy;
+@@ -238,12 +42,4 @@
 -    button.classList.toggle('is-loading', !!busy);
 -    if (mainButtonMode === 'cta') {
 -      var app = webApp();
@@ -1150,36 +976,16 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      button.classList.add('is-loading');
 +    } else {
 +      button.classList.remove('is-loading');
-     }
-   }
- 
+@@ -253,1 +49,1 @@
 -  function openInvoice(url, resultFlow) {
 +  function openInvoice(url) {
-     var app = webApp();
-     if (!app || !url) {
-       return;
-@@ -273,16 +69,14 @@ window.PremiumApp = (function() {
-       app.openInvoice(url, function(status) {
-         setButtonBusy(button, false);
-         if (status === 'paid') {
+@@ -276,2 +72,1 @@
 -          hapticNotify('success');
 -          Aj.location('/premiumbot/result/paid/' + (resultFlow || 'premium'));
 +          Aj.location('/premiumbot/result/paid');
-           return;
-         }
-         if (status === 'pending') {
-           showMessage('Payment is pending. Your selection is kept; please check again shortly.', false);
-           return;
-         }
-         if (status === 'failed') {
+@@ -285,1 +79,0 @@
 -          hapticNotify('error');
-           showMessage('Payment failed. You can retry with the same option.', true);
-           return;
-         }
-@@ -294,141 +88,60 @@ window.PremiumApp = (function() {
-     }
-   }
- 
+@@ -297,78 +91,3 @@
 -  // ===== Plan and gift-card selection (radio -> CTA) =====
 -
 -  function onPlanOptionChange(input) {
@@ -1261,8 +1067,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +  function fallbackToBot(flow, button) {
 +    var app = webApp();
 +    if (!app) {
-       return;
-     }
+@@ -377,25 +96,4 @@
 -    var flow = matrix.getAttribute('data-flow') || 'premium';
 -    var records = giveawayOptions();
 -    var users = giveawayChecked('users');
@@ -1292,8 +1097,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    var baseUrl = 'https://t.me/' + username;
 +    if (flow === 'gift') {
 +      app.openTelegramLink(baseUrl + '?start=gift');
-       return;
-     }
+@@ -404,6 +102,20 @@
 -    var checked = document.querySelector('.js-gw-dur:checked');
 -    if (!checked || checked.disabled) {
 -      for (var j = 0; j < durInputs.length; j++) {
@@ -1320,7 +1124,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      }, function(buttonId) {
 +        if (buttonId === 'open') {
 +          openBot();
-         }
+@@ -410,0 +123,18 @@
 +      });
 +    } else {
 +      var container = button ? button.closest('.pm-picker') : null;
@@ -1339,8 +1143,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +        status.appendChild(link);
 +      } else {
 +        openBot();
-       }
-     }
+@@ -413,15 +142,0 @@
 -    users = giveawayChecked('users');
 -    var dur = giveawayChecked('dur');
 -    var picked = giveawayFind(records, flow, dur, users);
@@ -1356,59 +1159,29 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -      var cta = giveawayFill(matrix.getAttribute('data-tpl-cta') || '', picked);
 -      ctaUpdate(cta || picked.ctaText, picked.url);
 -    }
-   }
- 
+@@ -430,2 +144,0 @@
 -  // ===== Peer picker (native request through the existing web methods) =====
 -
-   function pickerText(text, isError) {
-     if (!picker) {
-       return;
-@@ -483,7 +196,7 @@ window.PremiumApp = (function() {
-     picker.inFlight = true;
-     Aj.apiRequest('getPeerRequest', {
-       flow: current.flow,
+@@ -486,1 +199,1 @@
 -      request_id: current.peerRequestId
 +      webapp_req_id: current.requestId
-     }, function(result) {
-       if (!picker || picker.serial !== current.serial || picker.cancelled) {
-         return;
-@@ -513,7 +226,7 @@ window.PremiumApp = (function() {
-     }
-     var current = picker;
-     try {
+@@ -516,1 +229,1 @@
 -      webApp().requestChat(current.webappRequestId, function(sent) {
 +      webApp().requestChat(current.requestId, function(sent) {
-         if (!picker || picker.serial !== current.serial || picker.cancelled) {
-           return;
-         }
-@@ -546,8 +259,7 @@ window.PremiumApp = (function() {
-       flow: flow,
-       chatType: chatType || '',
-       button: button,
+@@ -549,2 +262,1 @@
 -      webappRequestId: '',
 -      peerRequestId: 0,
 +      requestId: '',
-       startedAt: Date.now(),
-       serial: ++pickerSequence,
-       timer: null,
-@@ -564,142 +276,82 @@ window.PremiumApp = (function() {
-       if (!picker || picker.serial !== current.serial || picker.cancelled) {
-         return;
-       }
+@@ -567,1 +279,1 @@
 -      if (result.error || !result.webapp_req_id || !result.request_id) {
 +      if (result.error || !result.webapp_req_id) {
-         finishPickerWithError('Unable to prepare the Telegram picker. Please try again.');
-         return;
-       }
+@@ -571,2 +283,1 @@
 -      picker.webappRequestId = result.webapp_req_id;
 -      picker.peerRequestId = result.request_id;
 +      picker.requestId = result.webapp_req_id;
-       picker.startedAt = Date.now();
+@@ -574,1 +284,0 @@
 -      hapticSelection();
-       requestNativePeer();
-     });
-   }
- 
+@@ -579,31 +289,15 @@
 -  function fallbackToBot(flow, button) {
 -    var app = webApp();
 -    if (!app) {
@@ -1455,7 +1228,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +        var value = active.getAttribute('data-filter-value');
 +        if (value) {
 +          constraints[field] = value;
-         }
+@@ -611,9 +305,9 @@
 -      });
 -    } else {
 -      var container = button ? button.closest('.pm-picker') : null;
@@ -1474,7 +1247,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +        if (Object.prototype.hasOwnProperty.call(constraints, fieldName) &&
 +            plans[j].getAttribute('data-' + fieldName) !== constraints[fieldName]) {
 +          show = false;
-         }
+@@ -621,11 +314,0 @@
 -        var link = document.createElement('a');
 -        link.href = baseUrl;
 -        link.className = 'cell cell--action is-tappable fx-press island';
@@ -1486,11 +1259,9 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -        legacy.appendChild(link);
 -      } else {
 -        openBot();
-       }
+@@ -632,0 +316,1 @@
 +      plans[j].hidden = !show;
-     }
-   }
- 
+@@ -636,6 +320,3 @@
 -  // ===== Show-more packs =====
 -
 -  function showMorePacks(button) {
@@ -1500,10 +1271,9 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +  function mainButtonHandler() {
 +    if (mainAction === 'home') {
 +      Aj.location('/premiumbot');
-     }
+@@ -643,1 +323,0 @@
 -    button.hidden = true;
-   }
- 
+@@ -646,23 +326,4 @@
 -  // ===== Press effect =====
 -
 -  function setupPress() {
@@ -1531,18 +1301,16 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    var elements = document.querySelectorAll(selector);
 +    for (var i = 0; i < elements.length; i++) {
 +      elements[i].addEventListener(eventName, handler, false);
-     }
+@@ -670,5 +330,0 @@
 -    document.removeEventListener('pointerdown', pressDelegate, true);
 -    document.removeEventListener('pointerup', pressDelegate, true);
 -    document.removeEventListener('pointercancel', pressDelegate, true);
 -    document.removeEventListener('pointerleave', pressDelegate, true);
 -    pressDelegate = null;
-   }
- 
+@@ -677,2 +332,0 @@
 -  // ===== Page lifecycle =====
 -
-   function cleanup() {
-     stopPicker();
+@@ -681,3 +335,6 @@
 -    hideMainButton();
 -    unbindAll();
 -    teardownPress();
@@ -1552,16 +1320,10 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      app.MainButton.offClick(mainButtonHandler);
 +      app.MainButton.hide();
 +    }
-     if (window.PremiumLottie) {
-       window.PremiumLottie.destroy();
-     }
-   }
- 
-   function init() {
-     cleanup();
+@@ -691,2 +347,0 @@
 -    applyBridgeClasses();
 -    setupPress();
-     var app = webApp();
+@@ -694,5 +349,3 @@
 -    if (app && app.onEvent) {
 -      // themeChanged is user-triggered while the app stays open.
 -      try {
@@ -1570,18 +1332,11 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    if (app) {
 +      app.setHeaderColor('bg_color');
 +      app.setBackgroundColor('bg_color');
-     }
-     bind('.js-invoice', 'click', function() {
+@@ -701,2 +354,1 @@
 -      var flow = this.getAttribute('data-result-flow') || inferResultFlow();
 -      openInvoice(this.getAttribute('data-invoice-url'), flow);
 +      openInvoice(this.getAttribute('data-invoice-url'));
-     });
-     bind('.js-request-peer', 'click', function() {
-       startPicker(this.getAttribute('data-peer-flow'), this.getAttribute('data-peer-chat-type'), this);
-@@ -710,26 +362,15 @@ window.PremiumApp = (function() {
-         appInstance.openTelegramLink(this.getAttribute('data-telegram-url'));
-       }
-     });
+@@ -713,13 +365,2 @@
 -    bind('.js-plan-option', 'change', function() {
 -      onPlanOptionChange(this);
 -    });
@@ -1597,7 +1352,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -      showMorePacks(this);
 +    bind('.js-plan-filter', 'click', function() {
 +      filterPlans(this);
-     });
+@@ -727,3 +368,4 @@
 -    bind('[data-haptic="selection"]', 'click', hapticSelection);
 -    if (!ctaInit()) {
 -      resultButtonInit();
@@ -1605,17 +1360,11 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      mainAction = 'home';
 +      app.MainButton.setParams({text: 'BACK TO PREMIUM', is_visible: true});
 +      app.MainButton.onClick(mainButtonHandler);
-     }
+@@ -731,2 +373,1 @@
 -    giveawayUpdate();
 -    var title = document.querySelector('.hero-title, .screen-title');
 +    var title = document.querySelector('.pm-title');
-     if (title) {
-       title.focus();
-     }
-@@ -739,27 +380,6 @@ window.PremiumApp = (function() {
-     Aj.onUnload(cleanup);
-   }
- 
+@@ -742,21 +382,0 @@
 -  function inferResultFlow() {
 -    var screen = document.querySelector('.screen[data-route]');
 -    var route = screen ? screen.getAttribute('data-route') : '';
@@ -1637,34 +1386,13 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -    return 'premium';
 -  }
 -
-   return {
-     init: init,
-     openInvoice: openInvoice,
 diff --git a/i-/translations.js b/i-/translations.js
-@@ -1044,7 +1044,7 @@ var Screenshots = {
-                 return showAlert(result.error);
-               }
-               if (result.row) {
+@@ -1047,1 +1047,1 @@
 -                $(result.row).insertBefore('.tr-screenshot-upload-row');
 +                $(result.row).insertAfter('.tr-screenshot-upload-row');
-                 $('.tr-screenshots').sortable('refresh');
-               }
-               if (result.id) {
-@@ -1138,7 +1138,7 @@ var Screenshots = {
-     var $selectedEls = $('.tr-screenshot-row[data-screenshot-id].selected');
-     var selectedCount = $selectedEls.size();
-     if (!selectedCount) return;
+@@ -1141,1 +1141,1 @@
 -    $selectedEls.prependTo('.tr-screenshots').removeClass('selected');
 +    $selectedEls.insertAfter('.tr-screenshot-upload-row').removeClass('selected');
-     Screenshots.orderChanged();
-     $('.tr-screenshots').sortable('refresh');
-     Screenshots.updateSelected();
-@@ -1147,7 +1147,7 @@ var Screenshots = {
-     var $selectedEls = $('.tr-screenshot-row[data-screenshot-id].selected');
-     var selectedCount = $selectedEls.size();
-     if (!selectedCount) return;
+@@ -1150,1 +1150,1 @@
 -    $selectedEls.insertBefore('.tr-screenshot-upload-row').removeClass('selected');
 +    $selectedEls.appendTo('.tr-screenshots').removeClass('selected');
-     Screenshots.orderChanged();
-     $('.tr-screenshots').sortable('refresh');
-     Screenshots.updateSelected();

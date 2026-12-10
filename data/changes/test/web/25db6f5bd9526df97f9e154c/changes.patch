@@ -1,8 +1,5 @@
 diff --git a/l-/forms.css b/l-/forms.css
-@@ -4,6 +4,21 @@
-   margin-left: auto;
- }
- 
+@@ -6,0 +7,15 @@
 +.bt-dialog .cd-comment-input-wrap,
 +.bt-dialog .cd-input-field {
 +  min-width: 0;
@@ -18,6 +15,3 @@ diff --git a/l-/forms.css b/l-/forms.css
 +  white-space: pre-wrap;
 +}
 +
- .bt-dialog.support-form-dialog {
-   --native-font: 'Roboto', sans-serif;
-   max-width: 600px;

@@ -1,75 +1,42 @@
 diff --git a/l-/forms.css b/l-/forms.css
-@@ -100,8 +100,8 @@
- .support-form-start-over-confirm .btn-primary:hover,
- .support-form-start-over-confirm .btn-primary:focus {
-   border: 0;
+@@ -103,2 +103,2 @@
 -  background: rgba(0, 136, 204, .1);
 -  color: #0088cc;
 +  background: rgba(217, 83, 79, .1);
 +  color: #d9534f;
-   box-shadow: none;
- }
- 
-@@ -116,13 +116,17 @@
- }
- 
- .support-form-start-over-confirm .btn-default:hover,
+@@ -119,3 +119,1 @@
 -.support-form-start-over-confirm .btn-default:focus,
 -.support-form-start-over-confirm .btn-primary:hover,
 -.support-form-start-over-confirm .btn-primary:focus {
 +.support-form-start-over-confirm .btn-default:focus {
-   background: rgba(0, 136, 204, .16);
-   color: #0088cc;
- }
- 
+@@ -125,0 +124,6 @@
 +.support-form-start-over-confirm .btn-primary:hover,
 +.support-form-start-over-confirm .btn-primary:focus {
 +  background: rgba(217, 83, 79, .16);
 +  color: #d9534f;
 +}
 +
- .support-form-start-over.is-confirming .support-form-start-over-toggle {
-   opacity: 0;
-   visibility: hidden;
-@@ -169,19 +173,23 @@ html[data-theme="dark"] .support-form-start-over-confirm .btn-primary,
- html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:hover,
- html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:focus {
-   border: 0;
+@@ -172,2 +176,2 @@
 -  background: var(--d-accent-soft);
 -  color: var(--d-accent-bright);
 +  background: rgba(239, 154, 154, .1);
 +  color: #ef9a9a;
-   box-shadow: none;
- }
- 
- html[data-theme="dark"] .support-form-start-over-confirm .btn-default:hover,
+@@ -178,3 +182,1 @@
 -html[data-theme="dark"] .support-form-start-over-confirm .btn-default:focus,
 -html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:hover,
 -html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:focus {
 +html[data-theme="dark"] .support-form-start-over-confirm .btn-default:focus {
-   background: color-mix(in srgb, var(--d-accent) 24%, transparent);
-   color: var(--d-accent-bright);
- }
- 
+@@ -184,0 +187,6 @@
 +html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:hover,
 +html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:focus {
 +  background: rgba(239, 154, 154, .18);
 +  color: #ef9a9a;
 +}
 +
- @media (max-width: 600px) {
-   .support-form-start-over {
-     top: 56px;
 diff --git a/l-/forms.js b/l-/forms.js
-@@ -570,9 +570,9 @@ Forms.Dialog = {
-     Forms.apiRequest('initDialog', {
-       init_hash: init_hash
-     }, function(result) {
+@@ -573,2 +572,0 @@
 -      $dialog.data('restartSubmitting', false);
 -      $controls.prop('disabled', false);
-       if (result.error) {
+@@ -575,0 +574,2 @@
 +        $dialog.data('restartSubmitting', false);
 +        $controls.prop('disabled', false);
-         return showAlert(result.error);
-       }
-       location.reload();

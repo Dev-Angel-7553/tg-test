@@ -1,12 +1,6 @@
 diff --git a/l-/forms.js b/l-/forms.js
-@@ -638,8 +638,8 @@ Forms.Dialog = {
-       }
-       try {
-         $date.text(new Intl.DateTimeFormat(undefined, {
+@@ -641,2 +641,2 @@
 -          day: '2-digit',
 -          month: '2-digit',
 +          day: 'numeric',
 +          month: 'short',
-           year: 'numeric',
-           timeZone: 'UTC'
-         }).format(date));

@@ -1,41 +1,19 @@
 diff --git a/a-/promote.css b/a-/promote.css
-@@ -6664,8 +6664,8 @@ a.pr-popup-account:hover {
- 
- .pr-preview-ad-news-wrap .pr-preview-ad-news {
-   position: relative;
+@@ -6666,0 +6667,1 @@
 +  border-radius: 6px;
-   background: #fff;
+@@ -6668,1 +6668,0 @@
 -  overflow: hidden;
-   color: #000;
- }
- .pr-preview-ad-news-wrap .pr-preview-ad-news-view {
-@@ -6721,18 +6721,15 @@ a.pr-popup-account:hover {
-   width: 18px;
-   height: 18px;
- }
+@@ -6724,4 +6724,2 @@
 -
 -.pr-preview-ad-news-view-full .pr-preview-ad-news-ghost {
 -  display: flex;
 -  gap: 10px;
 +.pr-preview-ad-news-post-body {
 +  padding-left: 46px;
- }
- .pr-preview-ad-news-view-full .pr-preview-ad-news-ghost .pr-preview-ad-news-post-body {
-   width: 80%;
- }
+@@ -6731,0 +6730,1 @@
 +
- .pr-preview-ad-news-wrap .pr-preview-ad-news-post {
-   padding: 12px 14px;
+@@ -6734,2 +6732,0 @@
 -  display: flex;
 -  gap: 10px;
- }
- .pr-preview-ad-news-wrap .pr-preview-ad-news-head {
-   display: flex;
-@@ -6743,6 +6740,7 @@ a.pr-popup-account:hover {
- }
- .pr-preview-ad-news-wrap .pr-preview-ad-news-ava {
-   flex: none;
+@@ -6745,0 +6743,1 @@
 +  float: left;
-   width: 36px;
-   height: 36px;
-   border-radius: 50%;

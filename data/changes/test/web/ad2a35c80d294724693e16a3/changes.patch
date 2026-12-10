@@ -1,131 +1,44 @@
 diff --git a/a-/botfather.html b/a-/botfather.html
-@@ -35,7 +35,7 @@
-     <div id="aj_content">    <div class="tm-auth-expired">Session expired.<br/>Restart the app to continue.</div></div>
-     <script src="//a-telegram.stel.com/js/jquery.min.js?1"></script>
-     <script src="//a-telegram.stel.com/js/bootstrap.min.js"></script>
+@@ -38,1 +38,1 @@
 -    <script src="//a-telegram.stel.com/js/main-aj.js?76"></script>
 +    <script src="//a-telegram.stel.com/js/main-aj.js?77"></script>
-     <script src="/js/telegram-web-app.js?65"></script>
- <script src="/js/webapp-common.js?6"></script>
- <script src="/js/jquery-ui.min.js?1"></script>
-@@ -54,7 +54,7 @@
- <script src="/js/json5.min.js?1"></script>
- <script src="/js/botfather.js?71"></script>
- 
+@@ -57,1 +57,1 @@
 -    <script>ajInit({"version":580,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":581,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/botfather')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/a-/main-aj.js b/a-/main-aj.js
-@@ -118,7 +118,7 @@ function ajInit(options) {
-         withCredentials: true
-       },
-       success: function(result) {
+@@ -121,1 +121,1 @@
 -        if (result._dlog) {
 +        if (result && result._dlog) {
-           $('#dlog').append(result._dlog);
-         }
-         onSuccess && onSuccess(result);
-@@ -165,7 +165,7 @@ function ajInit(options) {
-         onProgress && onProgress(0, 1);
-       },
-       success: function(result) {
+@@ -168,1 +168,1 @@
 -        if (result._dlog) {
 +        if (result && result._dlog) {
-           $('#dlog').append(result._dlog);
-         }
-         onSuccess && onSuccess(result);
-@@ -425,7 +425,7 @@ function ajInit(options) {
-           }
-         }
-       }
+@@ -428,1 +428,1 @@
 -      if (result._dlog) {
 +      if (result && result._dlog) {
-         $('#dlog').html(result._dlog);
-       }
-       if (push_state || !Aj._useScrollHack) {
-@@ -461,7 +461,7 @@ function ajInit(options) {
-       if (result.s) {
-         $.extend(Aj.state, result.s);
-       }
+@@ -464,1 +464,1 @@
 -      if (result._dlog) {
 +      if (result && result._dlog) {
-         $('#dlog').html(result._dlog);
-       }
-       Aj.layer = $('<div class="popup-container hide" id="layer-popup-container"></div>');
 diff --git a/a-/premiumbot.html b/a-/premiumbot.html
-@@ -35,15 +35,15 @@
-     <div id="aj_content">    <div class="tm-auth-expired"></div></div>
-     <script src="//a-telegram.stel.com/js/jquery.min.js?1"></script>
-     <script src="//a-telegram.stel.com/js/bootstrap.min.js"></script>
+@@ -38,1 +38,1 @@
 -    <script src="//a-telegram.stel.com/js/main-aj.js?76"></script>
 +    <script src="//a-telegram.stel.com/js/main-aj.js?77"></script>
-     <script src="/js/telegram-web-app.js?65"></script>
- <script src="/js/webapp-common.js?6"></script>
- <script src="/js/premiumbot-lottie.js?6"></script>
- <script src="/js/premiumbot-3d.js?11"></script>
- <script src="/js/premiumbot-fx.js?9"></script>
- <script src="/js/premiumbot.js?16"></script>
- 
+@@ -46,1 +46,1 @@
 -    <script>ajInit({"version":503,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":504,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/premiumbot')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/a-/promote.js b/a-/promote.js
-@@ -308,6 +308,7 @@ var Ads = {
-     var $form = $(form);
-     $('.pr-form-control', $form).each(function(){ Ads.fieldInit(this); });
-     $('.js-amount-input', $form).on('keyup change input', Ads.eUpdateAmountField);
+@@ -310,0 +311,1 @@
 +    $form.on('click.curPage', '.js-cpm-use-recommended', NewAd.eUseCpmRecommendation);
-     $('input.checkbox,input.radio', $form).on('focus blur', Ads.eUpdateField);
-     $('input[data-type="schedule"]', $form).initSchedule();
-     $('input[type="date"]', $form).initDatePicker();
-@@ -328,6 +329,7 @@ var Ads = {
-     var $form = $(form);
-     $('.pr-form-control', $form).each(function(){ Ads.fieldDestroy(this); });
-     $('.js-amount-input', $form).off('keyup change input', Ads.eUpdateAmountField);
+@@ -330,0 +332,1 @@
 +    $form.off('click.curPage', '.js-cpm-use-recommended', NewAd.eUseCpmRecommendation);
-     $('input.checkbox,input.radio', $form).off('focus blur', Ads.eUpdateField);
-     $('input[data-type="schedule"]', $form).destroySchedule();
-     $('input[type="date"]', $form).destroyDatePicker();
-@@ -641,6 +643,7 @@ var NewAd = {
-       NewAd.updateAdMedia(state.mediaField);
-       NewAd.updateAdPreview(state.$form, state.previewData);
-       NewAd.updateAdTargetOverview();
+@@ -643,0 +646,1 @@
 +      NewAd.cpmRecommendationCheck(state.$form);
-       setTimeout(function() {
-         state.titleField.focusAndSelect();
-       }, 50);
-@@ -858,6 +861,7 @@ var NewAd = {
-   onIntersectTopicsChange: function() {
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -860,0 +864,1 @@
 +    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-   },
-   onExcludeChannelTopicChange: function() {
-     if ($(this).prop('checked')) {
-@@ -866,6 +870,7 @@ var NewAd = {
-     }
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -868,0 +873,1 @@
 +    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-   },
-   onOnlyChannelTopicChange: function() {
-     if ($(this).prop('checked')) {
-@@ -876,6 +881,7 @@ var NewAd = {
-     }
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -878,0 +884,1 @@
 +    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-   },
-   onActiveChange: function() {
-     var $form = $(this.form);
-@@ -962,8 +968,102 @@ var NewAd = {
-     Ads.hideFieldError(devideField);
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -964,0 +971,93 @@
 +    NewAd.cpmRecommendationCheckDelayed($form);
 +  },
 +  eUseCpmRecommendation: function(e) {
@@ -219,44 +132,16 @@ diff --git a/a-/promote.js b/a-/promote.js
 +        NewAd.updateCpmRecommendation($form, result);
 +      }
 +    });
-   },
-   adPostCheck: function($form, try_index) {
+@@ -966,0 +1066,1 @@
 +    NewAd.cpmRecommendationCheck($form);
-     var textField = $form.field('text');
-     var promoteUrlField = $form.field('promote_url');
-     var buttonField = $form.field('button');
-@@ -1360,6 +1460,7 @@ var NewAd = {
-     }
-     if (!Aj.state.adId) {
-       NewAd.updateAdTargetOverview();
+@@ -1362,0 +1463,1 @@
 +      NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-     }
-   },
-   eDeselectAll: function(e) {
-@@ -3882,6 +3983,7 @@ var EditAd = {
-       state.useScheduleCheckbox.fieldEl().on('change.curPage', NewAd.onUseScheduleChange);
-       NewAd.updateAdMedia(state.mediaField);
-       NewAd.updateAdPreview(state.$form, state.previewData);
+@@ -3884,0 +3986,1 @@
 +      NewAd.cpmRecommendationCheck(state.$form);
-       Aj.onLoad(function(state) {
-         state.initFormData = EditAd.getFormData(state.$form);
-         state.initPreviewFormData = NewAd.getPreviewFormData();
 diff --git a/a-/stickers.html b/a-/stickers.html
-@@ -33,7 +33,7 @@
-     <div id="aj_content">    <div class="tm-auth-expired">Session expired.<br/>Restart the app to continue.</div></div>
-     <script src="//a-telegram.stel.com/js/jquery.min.js?1"></script>
-     <script src="//a-telegram.stel.com/js/bootstrap.min.js"></script>
+@@ -36,1 +36,1 @@
 -    <script src="//a-telegram.stel.com/js/main-aj.js?76"></script>
 +    <script src="//a-telegram.stel.com/js/main-aj.js?77"></script>
-     <script src="/js/telegram-web-app.js?65"></script>
- <script src="/js/webapp-common.js?6"></script>
- <script src="/js/jquery-ui.min.js?1"></script>
-@@ -45,7 +45,7 @@
- <script src="/js/tchart.js?32"></script>
- <script src="/js/health.js?38"></script>
- 
+@@ -48,1 +48,1 @@
 -    <script>ajInit({"version":653,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":654,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/stickers')
- </script>
-     <script>Aj.pageLoaded();</script>

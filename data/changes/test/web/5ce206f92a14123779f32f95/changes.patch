@@ -1,16 +1,7 @@
 diff --git a/a-/promote.css b/a-/promote.css
-@@ -6620,7 +6620,6 @@ a.pr-popup-account:hover {
-   min-height: 145px;
-   border-radius: 6px;
-   background: #fff;
+@@ -6623,1 +6622,0 @@
 -  overflow: hidden;
- }
- .pr-preview-ad-news-wrap .pr-preview-ad-news-toggle {
-   display: inline-flex;
-@@ -6669,24 +6668,6 @@ a.pr-popup-account:hover {
-   overflow: hidden;
-   color: #000;
- }
+@@ -6672,18 +6670,0 @@
 -.pr-preview-ad-news-wrap .pr-preview-ad-news:before,
 -.pr-preview-ad-news-wrap .pr-preview-ad-news:after {
 -  content: "";
@@ -29,6 +20,3 @@ diff --git a/a-/promote.css b/a-/promote.css
 -  bottom: 0;
 -  background: linear-gradient(rgba(255, 255, 255, 0), #fff);
 -}
- .pr-preview-ad-news-wrap .pr-preview-ad-news-view {
-   display: none;
-   padding: 4px 0;

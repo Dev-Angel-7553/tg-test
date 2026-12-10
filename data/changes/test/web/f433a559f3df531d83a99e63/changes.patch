@@ -1,32 +1,17 @@
 diff --git a/a-/health.js b/a-/health.js
-@@ -54,21 +54,15 @@ function fetchGraph(id, tokenData, retry) {
-   }).then(function (response) { 
-     if (response.status !== 200) {
-       console.error('Async graph fetch error. Status Code: ', response);
+@@ -57,1 +57,1 @@
 -      if (response.status === 500 && retry < 5) {
 +      if (response.status === 500) {
-         loadingEl.innerHTML = 'Internal Server Error, Retrying '+(++retry) +'...';
-         setTimeout(function () {
-           fetchGraph(id, tokenData, retry)
-         }, 1000 * retry);
+@@ -62,2 +61,0 @@
 -      } else if (response.status === 500) {
 -        loadingEl.innerHTML = 'Failed to load this graph.';
-       }
-       return;
-     }
-     return response.json().then(function (json) {
+@@ -68,4 +65,0 @@
 -      if (json.error) {
 -        loadingEl.innerHTML = json.error;
 -        return;
 -      }
-       renderGraph(id, json);
-     });
-   });
 diff --git a/a-/promote.js b/a-/promote.js
-@@ -722,6 +722,18 @@ var NewAd = {
-           onUpdate: NewAd.onSelectUpdate,
-           onChange: Ads.onSelectChange
-         });
+@@ -724,0 +725,12 @@
 +      } else if (selectData.user_chat_search) {
 +        Ads.initSelect(state.$form, selectData.field, {
 +          items: Aj.state[selectData.items_key] || [],
@@ -39,22 +24,10 @@ diff --git a/a-/promote.js b/a-/promote.js
 +          onUpdate: NewAd.onSelectUpdate,
 +          onChange: Ads.onSelectChange
 +        });
-       } else if (selectData.location_search) {
-         var $cFieldEl = state.$form.field(selectData.c_field).fieldEl();
-         $cFieldEl.data('l_field', selectData.field);
-@@ -1041,7 +1053,7 @@ var NewAd = {
-     }
-     var supported_fields = ['langs', 'topics', 'exclude_topics', 'channels', 'exclude_channels',
-       'countries', 'locations', 'user_langs', 'user_topics', 'exclude_user_topics',
+@@ -1044,1 +1056,1 @@
 -      'user_channels', 'exclude_user_channels', 'audiences', 'exclude_audiences',
 +      'user_chats', 'exclude_user_chats', 'audiences', 'exclude_audiences',
-       'bots', 'search_queries', 'search_countries'];
-     if (Aj.state.selectList) {
-       for (var i = 0; i < Aj.state.selectList.length; i++) {
-@@ -1271,6 +1283,44 @@ var NewAd = {
-       }
-     });
-   },
+@@ -1273,0 +1286,38 @@
 +  onUserChatSearch: function(field, value) {
 +    var $fieldEl = Aj.state.$form.field(field);
 +    var $formGroup = $fieldEl.fieldEl().parents('.form-group');
@@ -93,95 +66,43 @@ diff --git a/a-/promote.js b/a-/promote.js
 +      }
 +    });
 +  },
-   onTargetQueryFocus: function(field, value, valueFull) {
-     NewAd.showAdSampleResults(valueFull);
-   },
-@@ -2245,7 +2295,7 @@ var NewAd = {
-           var val = value[j], valFull = valueFull[val] || {};
-           list.push(valFull.username ? '<a class="value" href="https://t.me/' + valFull.username + '" rel="noopener" target="_blank" dir="auto">' + valFull.name + '</a>' : '<span class="value" dir="auto">' + valFull.name + '</span>');
-         }
+@@ -2248,1 +2298,1 @@
 -        var list_or = (field == 'langs' || field == 'topics' || field == 'countries' || field == 'locations' || field == 'user_langs' || field == 'user_topics' && !Aj.state.intersectTopicsCheckbox.prop('checked') || field == 'user_channels' || field == 'audiences' || field == 'search_queries' || field == 'search_countries')
 +        var list_or = (field == 'langs' || field == 'topics' || field == 'countries' || field == 'locations' || field == 'user_langs' || field == 'user_topics' && !Aj.state.intersectTopicsCheckbox.prop('checked') || field == 'user_chats' || field == 'audiences' || field == 'search_queries' || field == 'search_countries')
-         lang_params[field] = joinTargets(list, list_or);
-       } else {
-         lang_params[field] = '';
-@@ -2306,8 +2356,8 @@ var NewAd = {
-         if (len.user_topics > 0) {
-           user_targets.push(l('WEB_AD_TARGET_USER_TOPICS', lang_params));
-         }
+@@ -2309,2 +2359,2 @@
 -        if (len.user_channels > 0) {
 -          user_targets.push(l('WEB_AD_TARGET_USER_CHANNELS', lang_params));
 +        if (len.user_chats > 0) {
 +          user_targets.push(l('WEB_AD_TARGET_USER_CHATS', lang_params));
-         }
-         if (len.audiences > 0) {
-           user_targets.push(l('WEB_AD_TARGET_AUDIENCES', lang_params));
-@@ -2326,8 +2376,8 @@ var NewAd = {
-         if (len.exclude_user_topics > 0) {
-           overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_TOPICS', lang_params) + '</div>';
-         }
+@@ -2329,2 +2379,2 @@
 -        if (len.exclude_user_channels > 0) {
 -          overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_CHANNELS', lang_params) + '</div>';
 +        if (len.exclude_user_chats > 0) {
 +          overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_CHATS', lang_params) + '</div>';
-         }
-         if (len.exclude_audiences > 0) {
-           overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_EXCLUDE_AUDIENCES', lang_params) + '</div>';
-@@ -3184,6 +3234,8 @@ var Account = {
-         messageListener: false,
-         orderId: '',
-         attemptId: '',
+@@ -3186,0 +3237,2 @@
 +        verificationFinished: false,
 +        status: '',
-         ownerId: $('.js-fiat-payment-form', cont).field('owner_id').value()
-       };
-       cont.on('submit.curLayer', '.js-fiat-payment-form', Account.eFiatCreateOrder);
-@@ -3201,6 +3253,7 @@ var Account = {
-         if (saved && saved.orderId && saved.attemptId) {
-           payment.orderId = saved.orderId;
-           payment.attemptId = saved.attemptId;
+@@ -3203,0 +3256,1 @@
 +          payment.verificationFinished = !!saved.verificationFinished;
-           $('.js-fiat-payment-form', cont).hide();
-           $('.js-fiat-payment-flow', cont).prop('hidden', false);
-           Account.fiatStatus();
-@@ -3229,8 +3282,8 @@ var Account = {
-       return ('0' + byte.toString(16)).slice(-2);
-     }).join('');
-   },
+@@ -3232,2 +3285,2 @@
 -  fiatText: function(text) {
 -    $('.js-fiat-payment-status', Aj.layer).text(text);
 +  fiatText: function(text, animated) {
 +    $('.js-fiat-payment-status', Aj.layer).text(text).toggleClass('dots-animated', !!animated);
-   },
-   fiatApi: function(method, params, onSuccess) {
-     var payment = Aj.layerState.fiatPayment;
-@@ -3253,40 +3306,52 @@ var Account = {
-     try {
-       localStorage.setItem('adsFiatPayment_' + payment.ownerId, JSON.stringify({
-         orderId: payment.orderId,
+@@ -3256,1 +3309,2 @@
 -        attemptId: payment.attemptId
 +        attemptId: payment.attemptId,
 +        verificationFinished: payment.verificationFinished
-       }));
-     } catch (e) {}
-   },
-   fiatUpdate: function(result) {
-     var payment = Aj.layerState.fiatPayment;
-     payment.orderId = result.order_id;
-     payment.attemptId = result.attempt_id || payment.attemptId;
+@@ -3263,0 +3318,4 @@
 +    payment.status = result.status;
 +    if (result.status !== 'verification_required') {
 +      payment.verificationFinished = false;
 +    }
-     Account.fiatSave();
-     $('.js-fiat-payment-form', Aj.layer).hide();
-     $('.js-fiat-payment-flow', Aj.layer).prop('hidden', false);
+@@ -3266,0 +3325,3 @@
 +    if (result.status !== 'form_ready') {
 +      $('.js-fiat-payment-methods', Aj.layer).empty();
 +    }
-     if (result.status === 'form_ready') {
-       Account.fiatText('Choose a payment method.');
-       Account.fiatMethods(result.hosted_methods || []);
+@@ -3270,2 +3331,5 @@
 -    } else if (result.status === 'form_pending' || result.status === 'created') {
 -      Account.fiatText('Preparing the secure checkout…');
 +    } else if (result.status === 'created') {
@@ -189,42 +110,20 @@ diff --git a/a-/promote.js b/a-/promote.js
 +      Account.fiatForm();
 +    } else if (result.status === 'form_pending') {
 +      Account.fiatText('Preparing the secure checkout…', true);
-       Account.fiatPoll();
-     } else if (result.status === 'verification_required') {
-       Account.fiatText('Complete bank verification. The balance will update after confirmation.');
+@@ -3275,1 +3339,3 @@
 -      Account.fiatOpenFrame(result.verification_url);
 +      if (!payment.verificationFinished) {
 +        Account.fiatOpenFrame(result.verification_url);
 +      }
-       Account.fiatPoll();
-     } else if (result.status === 'failed' || result.status === 'expired' || result.status === 'settlement_conflict') {
-       Account.fiatText('Payment was not completed. You can retry with the same locked amount.');
-       Account.fiatRetry();
-     } else if (result.status === 'credited') {
-       Account.fiatText('Payment completed. Gram has been credited to your balance.');
-       Account.fiatCloseFrame();
+@@ -3283,1 +3348,0 @@
 -      $('.js-fiat-payment-methods', Aj.layer).empty();
-       $('<div class="popup-button submit-form-btn js-fiat-payment-method"></div>')
-         .attr('data-method', 'new_order')
-         .text('Make another top-up')
-         .appendTo($('.js-fiat-payment-methods', Aj.layer));
-     } else {
+@@ -3289,1 +3354,1 @@
 -      Account.fiatText('Payment is being confirmed. You can close this window and return later.');
 +      Account.fiatText('Payment is being confirmed. You can close this window and return later.', true);
-       Account.fiatPoll();
-     }
-     if (result.error) {
-@@ -3383,12 +3448,22 @@ var Account = {
-         return;
-       }
-     }
+@@ -3386,1 +3451,1 @@
 -    if (!raw || raw.eventType !== 'payment_form_submit' || !raw.eventData || !raw.eventData.credentials) return;
 +    if (!raw || !raw.eventData) return;
-     try {
-       if (JSON.stringify(raw).length > 32768) return;
-     } catch (e) {
-       return;
-     }
+@@ -3391,0 +3457,10 @@
 +    if (raw.eventType === 'web_app_open_tg_link') {
 +      if (payment.status !== 'verification_required' || typeof raw.eventData.path_full !== 'string' || raw.eventData.path_full.charAt(0) !== '/') return;
 +      payment.verificationFinished = true;
@@ -235,6 +134,3 @@ diff --git a/a-/promote.js b/a-/promote.js
 +      return;
 +    }
 +    if (raw.eventType !== 'payment_form_submit' || !raw.eventData.credentials) return;
-     var credentials = raw.eventData.credentials;
-     if (credentials.type !== 'card' || typeof credentials.token !== 'string' || credentials.token.length < 4 || credentials.token.length > 512) return;
-     payment.pendingCredentials = {

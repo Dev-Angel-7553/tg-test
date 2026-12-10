@@ -1,29 +1,11 @@
 diff --git a/a-/promote.css b/a-/promote.css
-@@ -6691,6 +6691,7 @@ a.pr-popup-account:hover {
-   float: left;
-   border-radius: 50%;
-   background: var(--photo-bg-color);
+@@ -6693,0 +6694,1 @@
 +  filter: brightness(0.9);
- }
- .pr-preview-ad-news-wrap .pr-preview-ad-news-sep {
-   height: 1px;
-@@ -6787,8 +6788,8 @@ a.pr-popup-account:hover {
- .pr-preview-ad-news-wrap .pr-preview-ad-news-btn {
-   margin-top: 8px;
-   border-radius: 10px;
+@@ -6790,2 +6791,2 @@
 -  background: #e8f2fc;
 -  color: #248bda;
 +  background: rgba(51, 145, 212, .13);
 +  color: var(--accent-link-color);
-   text-align: center;
-   font-weight: 500;
-   font-size: 13px;
-@@ -6818,7 +6819,7 @@ a.pr-popup-account:hover {
-   margin-top: 3px;
-   font-size: 14px;
-   line-height: 18px;
+@@ -6821,1 +6822,1 @@
 -  color: #707579;
 +  color: var(--text-secondary-color);
-   white-space: normal;
-   display: -webkit-box;
-   -webkit-line-clamp: 3;

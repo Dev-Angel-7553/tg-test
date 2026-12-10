@@ -1,16 +1,7 @@
 diff --git a/l-/forms.js b/l-/forms.js
-@@ -13,6 +13,7 @@ var Forms = {
-     Forms.configure(options);
-     Forms.Dialog.init();
-     $(function() {
+@@ -15,0 +16,1 @@
 +      Forms.Dialog.localizeDates($('.bt-comments'));
-       Forms.options.renderMessageExtensions($('.bt-comments'));
-     });
-   },
-@@ -616,6 +617,35 @@ Forms.Dialog = {
-       $('.radio', this).prop('disabled', true);
-     });
-   },
+@@ -618,0 +620,29 @@
 +  localizeDates: function(root) {
 +    $(root).find('time[data-dialog-utc-date]').each(function() {
 +      var $date = $(this);
@@ -40,14 +31,5 @@ diff --git a/l-/forms.js b/l-/forms.js
 +      } catch (e) {}
 +    });
 +  },
-   updateMessages: function(result) {
-     if (result.reset) {
-       location.reload();
-@@ -627,6 +657,7 @@ Forms.Dialog = {
-     $('.bt-restart-form').toggleClass('hide', !result.need_restart);
-     if (result.messages_html) {
-       var $comments = $(result.messages_html);
+@@ -629,0 +660,1 @@
 +      Forms.Dialog.localizeDates($comments);
-       var $commentsWrap = $('.bt-comments');
-       var $old_comments = $commentsWrap.find('.bt-comment');
-       $old_comments.attr('data-dialog-retired', '1').removeAttr('data-dialog-prompt');

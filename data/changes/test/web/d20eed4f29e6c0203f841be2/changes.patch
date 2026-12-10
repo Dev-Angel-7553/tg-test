@@ -1,12 +1,7 @@
 diff --git a/l-/forms.css b/l-/forms.css
-@@ -24,22 +24,9 @@
- 
- .support-form-dialog .cd-dialog-options .radio-item-block {
-   display: flex;
+@@ -27,1 +26,0 @@
 -  position: relative;
-   align-items: center;
- }
- 
+@@ -31,12 +29,0 @@
 -.support-form-dialog .cd-dialog-options .radio-item input.radio {
 -  position: absolute;
 -  top: 50%;
@@ -19,13 +14,7 @@ diff --git a/l-/forms.css b/l-/forms.css
 -  transform: translateY(-50%);
 -}
 -
- .support-form-dialog .cd-dialog-options .radio-item .radio-input {
-   flex: none;
- }
-@@ -56,6 +43,13 @@
-   line-height: 1.5;
- }
- 
+@@ -58,0 +46,7 @@
 +@supports (-webkit-touch-callout: none) {
 +  .support-form-dialog .cd-comment-input {
 +    /* Prevent iOS from zooming the page when this editable control receives focus. */
@@ -33,6 +22,3 @@ diff --git a/l-/forms.css b/l-/forms.css
 +  }
 +}
 +
- html[data-theme="dark"] .bt-dialog .cd-comment-input {
-   color: var(--text);
-   caret-color: var(--text);

@@ -1,16 +1,6 @@
 diff --git a/a-/promote.css b/a-/promote.css
-@@ -6746,11 +6746,14 @@ a.pr-popup-account:hover {
- 
- .pr-preview-ad-news-wrap .pr-preview-ad-news-post {
-   padding: 12px 14px;
+@@ -6748,0 +6749,2 @@
 +  display: flex;
 +  gap: 10px;
- }
- .pr-preview-ad-news-wrap .pr-preview-ad-news-head {
-   display: flex;
-   align-items: center;
-   gap: 6px;
+@@ -6753,0 +6756,1 @@
 +  margin-top: -4px;
-   min-width: 0;
- }
- .pr-preview-ad-news-wrap .pr-preview-ad-news-ava {

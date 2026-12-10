@@ -1,8 +1,5 @@
 diff --git a/l-/forms.css b/l-/forms.css
-@@ -19,6 +19,15 @@
-   white-space: pre-wrap;
- }
- 
+@@ -21,0 +22,9 @@
 +.bt-dialog input.cd-comment-input {
 +  white-space: normal;
 +}
@@ -12,37 +9,22 @@ diff --git a/l-/forms.css b/l-/forms.css
 +  resize: vertical;
 +}
 +
- .bt-dialog.support-form-dialog {
-   --native-font: 'Roboto', sans-serif;
-   max-width: 600px;
 diff --git a/l-/forms.js b/l-/forms.js
-@@ -2,7 +2,8 @@ var Forms = {
-   options: {
-     promptBinding: false,
-     renderMessageExtensions: function(root, result) {},
+@@ -5,1 +5,2 @@
 -    startOver: false
 +    startOver: false,
 +    inputModes: {}
-   },
-   configure: function(options) {
-     Forms.options = $.extend({}, Forms.options, options || {});
-@@ -520,32 +521,38 @@ Forms.Dialog = {
-     }
-   },
-   updateTextInput: function(input_mode) {
+@@ -523,1 +524,4 @@
 -    var phone = input_mode === 'tel';
 +    var definition = Forms.options.inputModes[input_mode];
 +    if (!definition) {
 +      input_mode = '';
 +    }
-     var $field = $('.cd-comment-form .cd-comment-input');
+@@ -525,1 +529,2 @@
 -    if (!$field.length || $field.is('[type="tel"]') === phone) {
 +    var current_mode = $field.attr('data-input-mode') || '';
 +    if (!$field.length || current_mode === input_mode) {
-       return;
-     }
-     var value = $field.value();
-     var placeholder = $field.attr('data-placeholder') || $field.attr('placeholder') || '';
+@@ -530,4 +535,6 @@
 -    if (phone) {
 -      var $phone = $('<input>', {
 -        type: 'tel',
@@ -53,26 +35,17 @@ diff --git a/l-/forms.js b/l-/forms.js
 +    if (input_mode) {
 +      var $input = $(document.createElement(definition.tag));
 +      $input.attr($.extend({}, definition.attributes, {
-         'class': 'input form-control cd-form-control cd-comment-input',
-         'data-name': 'text',
+@@ -535,0 +543,1 @@
 +        'data-input-mode': input_mode,
-         'data-placeholder': placeholder,
-         placeholder: placeholder,
+@@ -538,2 +545,0 @@
 -        autocomplete: 'tel',
 -        inputmode: 'tel',
-         dir: 'auto'
+@@ -541,3 +547,3 @@
 -      });
 -      $field.replaceWith($phone);
 -      $phone.value(value);
 +      }));
 +      $field.replaceWith($input);
 +      $input.defaultValue('').value(value);
-       return;
-     }
-     var $text = $('<div>', {
-       'class': 'input form-control cd-form-control cd-comment-input empty',
-       'data-name': 'text',
+@@ -548,0 +555,1 @@
 +      'data-input-mode': '',
-       'data-value': '',
-       'data-placeholder': placeholder,
-       contenteditable: 'true',

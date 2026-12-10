@@ -1,66 +1,34 @@
 diff --git a/a-/bugtracker-app.css b/a-/bugtracker-app.css
-@@ -596,6 +596,12 @@ span.bt-search-tab {
-   color: var(--text-primary);
- }
- 
+@@ -598,0 +599,6 @@
 +.bt-select-query .select .search-item .select-list-item.vt3,
 +.bt-select-query .select .selected-item.vt3 {
 +  background-color: #887feb;
 +  color: var(--text-primary);
 +}
 +
- .bt-select-query .select .search-item .select-list-item.team,
- .bt-select-query .select .selected-item.team {
-   background-color: #e6a243;
-@@ -848,7 +854,7 @@ a.bt-card-row:hover {
- 
- }
- 
+@@ -851,1 +857,1 @@
 -.bt-card-type.internal:before, .bt-card-title.internal:before, .bt-merge-card-title.internal:before, .bt-issue-title.internal:before, .select-list-item.internal:before, .selected-item.internal .label:before, .bt-card-type.private:before, .bt-card-title.private:before, .bt-merge-card-title.private:before, .bt-issue-title.private:before, .select-list-item.private:before, .selected-item.private .label:before {
 +.bt-card-type.internal:before, .bt-card-title.internal:before, .bt-merge-card-title.internal:before, .bt-issue-title.internal:before, .select-list-item.internal:before, .selected-item.internal .label:before, .bt-card-type.private:before, .bt-card-title.private:before, .bt-merge-card-title.private:before, .bt-issue-title.private:before, .select-list-item.private:before, .selected-item.private .label:before, .bt-card-type.vt3:before, .bt-card-title.vt3:before, .bt-merge-card-title.vt3:before, .bt-issue-title.vt3:before, .select-list-item.vt3:before, .selected-item.vt3 .label:before {
-   content: '';
-   display: inline-block;
-   width: 11px;
-@@ -863,16 +869,20 @@ a.bt-card-row:hover {
-   background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%23238fe1%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%23238fe1%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
- }
- 
+@@ -866,1 +872,5 @@
 -.bt-issue-title.internal:before, .bt-issue-title.private:before {
 +.bt-card-type.vt3:before, .bt-card-title.vt3:before, .bt-merge-card-title.vt3:before, .bt-issue-title.vt3:before, .select-list-item.vt3:before {
 +  background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%238a5cf6%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%238a5cf6%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 +}
 +
 +.bt-issue-title.internal:before, .bt-issue-title.private:before, .bt-issue-title.vt3:before {
-   width: 13px;
-   height: 15px;
- }
- 
+@@ -871,1 +881,1 @@
 -.select-list-item.internal:before, .select-list-item.private:before {
 +.select-list-item.internal:before, .select-list-item.private:before, .select-list-item.vt3:before {
-   margin-right: 6px;
- }
- 
+@@ -875,1 +885,1 @@
 -.selected-item.internal .label:before, .selected-item.private .label:before {
 +.selected-item.internal .label:before, .selected-item.private .label:before, .selected-item.vt3 .label:before {
-   background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%23fff%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-   margin-right: 8px;
- }
-@@ -1085,6 +1095,11 @@ a.bt-card-row:hover {
-   background-color: #d7f4cc;
- }
- 
+@@ -1087,0 +1098,5 @@
 +.bt-card-type.vt3 {
 +  color: #813dc6;
 +  background-color: #ede6fc;
 +}
 +
- .cd-issue-status-wrap {
-   margin-top: -24px;
-   display: flex;
-@@ -1742,6 +1757,15 @@ a.bt-comment-reply-content:hover, a.bt-comment-reply-content:focus {
-   fill: #54a344;
- }
- 
+@@ -1744,0 +1760,9 @@
 +.bt-type-dd.vt3 {
 +  color: #813dc6;
 +  background-color: #ede6fc;
@@ -70,34 +38,16 @@ diff --git a/a-/bugtracker-app.css b/a-/bugtracker-app.css
 +  fill: #9d7bea;
 +}
 +
- .bt-type-dd-tips {
-   display: inline-block;
-   padding: 6px 0 5px;
-@@ -1770,7 +1794,7 @@ a.bt-comment-reply-content:hover, a.bt-comment-reply-content:focus {
-   background-color: initial;
- }
- 
+@@ -1773,1 +1797,1 @@
 -.bt-card-type.internal:before, .bt-card-type.private:before {
 +.bt-card-type.internal:before, .bt-card-type.private:before, .bt-card-type.vt3:before {
-   margin-right: 8px;
- }
- 
-@@ -2994,6 +3018,10 @@ body .cd-dialog-options.disabled input.radio:checked ~ .radio-label {
- .bt-merge-target-title.internal {
-   color: #7fcfff;
- }
+@@ -2996,0 +3021,4 @@
 +.bt-merge-card-title.vt3,
 +.bt-merge-target-title.vt3 {
 +  color: #bea2ff;
 +}
- .bt-merge-card-preview-text {
-   margin-top: 4px;
-   font-size: 13px;
 diff --git a/a-/bugtracker-dark.css b/a-/bugtracker-dark.css
-@@ -649,8 +649,16 @@ html.bt-theme-dark .bt-merge-target-title.private {
-   color: var(--bt-dark-success);
-   background-color: rgba(91, 173, 87, .16);
- }
+@@ -651,0 +652,7 @@
 +html.bt-theme-dark .bt-card-type.vt3,
 +html.bt-theme-dark .bt-type-dd.vt3,
 +html.bt-theme-dark .bt-merge-card-title.vt3,
@@ -105,30 +55,18 @@ diff --git a/a-/bugtracker-dark.css b/a-/bugtracker-dark.css
 +  color: #b79cfa;
 +  background-color: rgba(138, 92, 246, .18);
 +}
- html.bt-theme-dark .bt-type-dd-wrap .bt-dropdown-item .bt-card-type.internal,
+@@ -653,1 +660,2 @@
 -html.bt-theme-dark .bt-type-dd-wrap .bt-dropdown-item .bt-card-type.private {
 +html.bt-theme-dark .bt-type-dd-wrap .bt-dropdown-item .bt-card-type.private,
 +html.bt-theme-dark .bt-type-dd-wrap .bt-dropdown-item .bt-card-type.vt3 {
-   background-color: transparent;
- }
- html.bt-theme-dark .bt-select-query .select .search-item .select-list-item.c-aqua,
-@@ -729,6 +737,11 @@ html.bt-theme-dark .bt-select-query .select .selected-item.private {
-   background-color: #5bad57;
-   color: var(--bt-dark-text-primary);
- }
+@@ -731,0 +740,5 @@
 +html.bt-theme-dark .bt-select-query .select .search-item .select-list-item.vt3,
 +html.bt-theme-dark .bt-select-query .select .selected-item.vt3 {
 +  background-color: #887feb;
 +  color: var(--bt-dark-text-primary);
 +}
- 
- html.bt-theme-dark .bt-action-btn,
- html.bt-theme-dark .bt-action-btn:hover,
 diff --git a/a-/bugtracker.css b/a-/bugtracker.css
-@@ -469,6 +469,13 @@ span.bt-search-tab {
- .bt-select-query .select .search-item.selected .select-list-item.c-green {
-   background-color: #ceedc2;
- }
+@@ -471,0 +472,7 @@
 +.bt-select-query .select .search-item .select-list-item.vt3 {
 +  background-color: #ede6fc;
 +  color: #813dc6;
@@ -136,24 +74,12 @@ diff --git a/a-/bugtracker.css b/a-/bugtracker.css
 +.bt-select-query .select .search-item.selected .select-list-item.vt3 {
 +  background-color: #e2d6fb;
 +}
- .bt-select-query .select .search-item .select-list-item.team {
-   background-color: #ffecc9;
-   color: #a86e00;
-@@ -552,6 +559,10 @@ span.bt-search-tab {
-   background-color: #5bad57;
-   color: #fff;
- }
+@@ -554,0 +562,4 @@
 +.bt-select-query .select .selected-item.vt3 {
 +  background-color: #887feb;
 +  color: #fff;
 +}
- .bt-select-query .select .selected-item.team {
-   background-color: #e6a243;
-   color: #fff;
-@@ -751,7 +762,13 @@ a.bt-card-row:hover {
- .bt-merge-card-title.private:before,
- .bt-issue-title.private:before,
- .select-list-item.private:before,
+@@ -754,1 +765,7 @@
 -.selected-item.private .label:before {
 +.selected-item.private .label:before,
 +.bt-card-type.vt3:before,
@@ -162,13 +88,7 @@ diff --git a/a-/bugtracker.css b/a-/bugtracker.css
 +.bt-issue-title.vt3:before,
 +.select-list-item.vt3:before,
 +.selected-item.vt3 .label:before {
-   content: '';
-   display: inline-block;
-   width: 11px;
-@@ -768,17 +785,27 @@ a.bt-card-row:hover {
- .select-list-item.internal:before {
-   background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%23238fe1%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%23238fe1%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
- }
+@@ -770,0 +788,7 @@
 +.bt-card-type.vt3:before,
 +.bt-card-title.vt3:before,
 +.bt-merge-card-title.vt3:before,
@@ -176,41 +96,24 @@ diff --git a/a-/bugtracker.css b/a-/bugtracker.css
 +.select-list-item.vt3:before {
 +  background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%238a5cf6%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%238a5cf6%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 +}
- .bt-issue-title.internal:before,
+@@ -772,1 +796,2 @@
 -.bt-issue-title.private:before {
 +.bt-issue-title.private:before,
 +.bt-issue-title.vt3:before {
-   width: 13px;
-   height: 15px;
- }
- .select-list-item.internal:before,
+@@ -777,1 +802,2 @@
 -.select-list-item.private:before {
 +.select-list-item.private:before,
 +.select-list-item.vt3:before {
-   margin-right: 6px;
- }
- .selected-item.internal .label:before,
+@@ -781,1 +807,2 @@
 -.selected-item.private .label:before {
 +.selected-item.private .label:before,
 +.selected-item.vt3 .label:before {
-   background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%23fff%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-   margin-right: 8px;
- }
-@@ -943,6 +970,10 @@ a.bt-card-row:hover {
-   color: #1a7e0e;
-   background-color: #d7f4cc;
- }
+@@ -945,0 +973,4 @@
 +.bt-card-type.vt3 {
 +  color: #813dc6;
 +  background-color: #ede6fc;
 +}
- 
- .cd-issue-status-wrap {
-   margin-top: -24px;
-@@ -1514,6 +1545,13 @@ a.bt-comment-reply-content:focus {
- .bt-type-dd.private svg.dd use {
-   fill: #54a344;
- }
+@@ -1516,0 +1548,7 @@
 +.bt-type-dd.vt3 {
 +  color: #813dc6;
 +  background-color: #ede6fc;
@@ -218,91 +121,43 @@ diff --git a/a-/bugtracker.css b/a-/bugtracker.css
 +.bt-type-dd.vt3 svg.dd use {
 +  fill: #9d7bea;
 +}
- .bt-type-dd-tips {
-   display: inline-block;
-   padding: 6px 0 5px;
-@@ -1539,7 +1577,8 @@ a.bt-comment-reply-content:focus {
-   background-color: initial;
- }
- .bt-card-type.internal:before,
+@@ -1542,1 +1580,2 @@
 -.bt-card-type.private:before {
 +.bt-card-type.private:before,
 +.bt-card-type.vt3:before {
-   margin-right: 8px;
- }
- .bt-type-dd-wrap .bt-dropdown-item .bt-card-type:before {
-@@ -2550,6 +2589,10 @@ button.cd-edit-btn {
- .bt-merge-target-title.internal {
-   color: #0e79b2;
- }
+@@ -2552,0 +2592,4 @@
 +.bt-merge-card-title.vt3,
 +.bt-merge-target-title.vt3 {
 +  color: #7c4ddb;
 +}
- .bt-merge-card-preview-text {
-   margin-top: 4px;
-   font-size: 13px;
 diff --git a/a-/my-telegram.css b/a-/my-telegram.css
-@@ -743,9 +743,11 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
-    One grouped block: the country row on top (flag, name, chevron) opens the list; under a hairline the
-    phone row holds the dial code (own input, as wide as its text), a short divider and the number.
-    The list opens right under the country row and covers the phone row. */
+@@ -745,0 +746,1 @@
 +@property --phone-fill { syntax: '<color>'; inherits: true; initial-value: transparent; }
- .phone-group {
+@@ -747,2 +748,3 @@
 -  position: relative; background: var(--surface-2); border: 1.5px solid transparent; border-radius: 12px;
 -  transition: border-color .15s, background .15s;
 +  --phone-fill: var(--surface-2);
 +  position: relative; background: var(--phone-fill); border: 1.5px solid transparent; border-radius: 12px;
 +  transition: border-color .15s, --phone-fill .15s;
- }
- .phone-field .country-btn {
-   position: relative; display: flex; align-items: center; gap: 10px;
-@@ -763,7 +765,7 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
- .phone-field.no-country .country-btn .cname { color: var(--text-3); }
- .phone-field .country-btn .chev { position: absolute; right: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: var(--text-2); transition: transform 220ms cubic-bezier(.2, 0, 0, 1); }
- .phone-row { position: relative; display: flex; align-items: center; height: 52px; padding: 0 14px; }
+@@ -766,1 +768,1 @@
 -.phone-row::before { content: ''; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; background: color-mix(in srgb, var(--text) 14%, transparent); transition: opacity 160ms ease-out; }
 +.phone-row::before { content: ''; position: absolute; z-index: 3; pointer-events: none; left: 14px; right: 14px; top: 0; height: 1px; background: color-mix(in srgb, var(--text) 14%, transparent); transition: opacity 160ms ease-out; }
- .phone-row input { box-sizing: border-box; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; line-height: 52px; color: var(--text); padding: 0; height: 52px; }
- .phone-row input::placeholder { color: var(--text-3); }
- .phone-row input:focus::placeholder { color: transparent; }
-@@ -772,8 +774,10 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
- .phone-num { position: relative; flex: 1; min-width: 0; height: 52px; }
- .phone-num > .ghost { display: block; }
- .phone-num > input { width: 100%; position: relative; }
+@@ -775,2 +777,4 @@
 -.phone-group:has(.phone-row input:focus) { border-color: var(--accent); background: var(--surface); }
 -.phone-field.err .phone-group, .phone-field.err .phone-group:has(.phone-row input:focus) { border-color: var(--danger); background: var(--surface); box-shadow: none; }
 +.phone-autofill-cover { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; white-space: pre; background: var(--phone-fill); color: var(--text); font: inherit; font-size: 15px; line-height: 52px; }
 +.phone-group:has(.phone-row input:focus) { border-color: var(--accent); --phone-fill: var(--surface); }
 +.phone-field.err .phone-group, .phone-field.err .phone-group:has(.phone-row input:focus) { border-color: var(--danger); --phone-fill: var(--surface); box-shadow: none; }
 +.phone-row input:-webkit-autofill, .phone-row input[chrome-autofilled] { -webkit-text-fill-color: var(--text); box-shadow: 0 0 0 100px var(--phone-fill) inset; }
- .phone-field.open .country-btn, .phone-field.open .country-btn:hover {
-   background: color-mix(in srgb, var(--surface) 72%, transparent); border: 1px solid var(--win-edge); border-bottom-width: 0; border-radius: 12px 12px 0 0;
-   -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
-@@ -1096,6 +1100,7 @@ body.signed-out .page { grid-template-columns: 1fr; max-width: 640px; padding-to
-   textarea, select { font-size: 16px !important; }
-   .field > input, .field > textarea { scroll-margin: 0; }
-   .phone-group input { scroll-margin: 0; }
+@@ -1098,0 +1103,1 @@
 +  .phone-autofill-cover { font-size: 16px; }
-   #app_edit_form .field .hint { opacity: 1 !important; transform: none !important; transition: none !important; }
-   #app_edit_form .grid2 { row-gap: 36px; margin-bottom: 14px; }
- }
 diff --git a/a-/my-telegram.js b/a-/my-telegram.js
-@@ -744,6 +744,10 @@
-     var search = $('#countrySearch', field);
-     var input = $('#my_login_phone', field);
-     var codeIn = $('#my_login_code', field);
+@@ -746,0 +747,4 @@
 +    input.type = 'tel';
 +    codeIn.type = 'tel';
 +    input.autocomplete = 'tel';
 +    codeIn.autocomplete = 'tel';
-     var flagEl = $('#cFlag', field);
-     var nameEl = $('#cName', field);
-     var current = codeIn.value;
-@@ -1086,6 +1090,30 @@
- 
-     /* Writes the national number using the country mask. */
-     var lastValue = '';
+@@ -1088,0 +1093,24 @@
 +    var autofillCover = null, autofillCoverTimer = null;
 +    function clearAutofillCover() {
 +      clearTimeout(autofillCoverTimer);
@@ -327,32 +182,14 @@ diff --git a/a-/my-telegram.js b/a-/my-telegram.js
 +    input.addEventListener('change', function () {
 +      if (autofillCover) requestAnimationFrame(clearAutofillCover);
 +    });
-     function format(raw, caretDigits, caretPos) {
-       var max = maskDigits(phoneMask(maskC()));
-       var digits = raw.replace(/\D/g, '');
-@@ -1111,7 +1139,7 @@
-       }
-     }
- 
+@@ -1114,1 +1142,1 @@
 -    input.addEventListener('input', function () {
 +    input.addEventListener('input', function (e) {
-       var raw = input.value;
-       var caret = input.selectionStart == null ? raw.length : input.selectionStart;
-       var plus = raw.indexOf('+');
-@@ -1147,7 +1175,8 @@
-           return;
-         }
-       }
+@@ -1150,1 +1178,2 @@
 -      if (digits.length > max && digits.length - lastValue.replace(/\D/g, '').length > 1) {
 +      var bulk = digits.length - lastValue.replace(/\D/g, '').length > 1;
 +      if (digits.length > max && (bulk || e.inputType === 'insertReplacementText' || input.matches(':-webkit-autofill'))) {
-         // a whole number was pasted: own code without "+", "8 999..." (RU, KZ), trunk 0 -> national number
-         var dialD = current.replace(/\D/g, '');
-         var hit2 = digits.slice(0, 2) === '00' ? countryFor(digits.slice(2)) : null;
-@@ -1162,6 +1191,18 @@
-         else if (codeOk && (country[0] === 'RU' || country[0] === 'KZ') && digits.charAt(0) === '8' && digits.length === max + 1) nat = digits.slice(1);
-         else if (digits.charAt(0) === '0' && digits.length === max + 1) nat = digits.slice(1);
-         if (nat != null) { format(nat, nat.length); return; }
+@@ -1164,0 +1194,12 @@
 +        /* Autofill may omit the leading "+" while still including another country's calling code.
 +           Bulk insertions only: an IME can report a single typed digit as insertReplacementText,
 +           and the country's own digits must never re-parse as a foreign dial code. */
@@ -365,13 +202,7 @@ diff --git a/a-/my-telegram.js b/a-/my-telegram.js
 +            return;
 +          }
 +        }
-       }
-       var before = raw.slice(0, caret).replace(/\D/g, '').length;
-       var cleanCaret = raw.slice(0, caret).replace(/[^\d ]/g, '').length;
-@@ -1259,6 +1300,23 @@
-       setTimeout(function () { if (!codeOk && document.activeElement !== codeIn) setUnknown(codeIn.value); }, 0);
-     });
-     codeIn.addEventListener('input', function (e) {
+@@ -1261,0 +1303,17 @@
 +      var raw = codeIn.value;
 +      var digits = raw.replace(/\D/g, '');
 +      // A complete autofilled number replaces the old number; it is not a typed calling code.
@@ -389,98 +220,44 @@ diff --git a/a-/my-telegram.js b/a-/my-telegram.js
 +        if (e.inputType === 'insertFromPaste') { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
 +        return;
 +      }
-       onCode(!!(e.inputType && e.inputType.indexOf('insert') === 0 && e.inputType !== 'insertFromPaste'));
-     });
-     codeIn.addEventListener('keydown', function (e) {
 diff --git a/a-/translations.js b/a-/translations.js
-@@ -1044,7 +1044,7 @@ var Screenshots = {
-                 return showAlert(result.error);
-               }
-               if (result.row) {
+@@ -1047,1 +1047,1 @@
 -                $(result.row).insertBefore('.tr-screenshot-upload-row');
 +                $(result.row).insertAfter('.tr-screenshot-upload-row');
-                 $('.tr-screenshots').sortable('refresh');
-               }
-               if (result.id) {
-@@ -1138,7 +1138,7 @@ var Screenshots = {
-     var $selectedEls = $('.tr-screenshot-row[data-screenshot-id].selected');
-     var selectedCount = $selectedEls.size();
-     if (!selectedCount) return;
+@@ -1141,1 +1141,1 @@
 -    $selectedEls.prependTo('.tr-screenshots').removeClass('selected');
 +    $selectedEls.insertAfter('.tr-screenshot-upload-row').removeClass('selected');
-     Screenshots.orderChanged();
-     $('.tr-screenshots').sortable('refresh');
-     Screenshots.updateSelected();
-@@ -1147,7 +1147,7 @@ var Screenshots = {
-     var $selectedEls = $('.tr-screenshot-row[data-screenshot-id].selected');
-     var selectedCount = $selectedEls.size();
-     if (!selectedCount) return;
+@@ -1150,1 +1150,1 @@
 -    $selectedEls.insertBefore('.tr-screenshot-upload-row').removeClass('selected');
 +    $selectedEls.appendTo('.tr-screenshots').removeClass('selected');
-     Screenshots.orderChanged();
-     $('.tr-screenshots').sortable('refresh');
-     Screenshots.updateSelected();
 diff --git a/b-/my-telegram.css b/b-/my-telegram.css
-@@ -743,9 +743,11 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
-    One grouped block: the country row on top (flag, name, chevron) opens the list; under a hairline the
-    phone row holds the dial code (own input, as wide as its text), a short divider and the number.
-    The list opens right under the country row and covers the phone row. */
+@@ -745,0 +746,1 @@
 +@property --phone-fill { syntax: '<color>'; inherits: true; initial-value: transparent; }
- .phone-group {
+@@ -747,2 +748,3 @@
 -  position: relative; background: var(--surface-2); border: 1.5px solid transparent; border-radius: 12px;
 -  transition: border-color .15s, background .15s;
 +  --phone-fill: var(--surface-2);
 +  position: relative; background: var(--phone-fill); border: 1.5px solid transparent; border-radius: 12px;
 +  transition: border-color .15s, --phone-fill .15s;
- }
- .phone-field .country-btn {
-   position: relative; display: flex; align-items: center; gap: 10px;
-@@ -763,7 +765,7 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
- .phone-field.no-country .country-btn .cname { color: var(--text-3); }
- .phone-field .country-btn .chev { position: absolute; right: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: var(--text-2); transition: transform 220ms cubic-bezier(.2, 0, 0, 1); }
- .phone-row { position: relative; display: flex; align-items: center; height: 52px; padding: 0 14px; }
+@@ -766,1 +768,1 @@
 -.phone-row::before { content: ''; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; background: color-mix(in srgb, var(--text) 14%, transparent); transition: opacity 160ms ease-out; }
 +.phone-row::before { content: ''; position: absolute; z-index: 3; pointer-events: none; left: 14px; right: 14px; top: 0; height: 1px; background: color-mix(in srgb, var(--text) 14%, transparent); transition: opacity 160ms ease-out; }
- .phone-row input { box-sizing: border-box; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; line-height: 52px; color: var(--text); padding: 0; height: 52px; }
- .phone-row input::placeholder { color: var(--text-3); }
- .phone-row input:focus::placeholder { color: transparent; }
-@@ -772,8 +774,10 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
- .phone-num { position: relative; flex: 1; min-width: 0; height: 52px; }
- .phone-num > .ghost { display: block; }
- .phone-num > input { width: 100%; position: relative; }
+@@ -775,2 +777,4 @@
 -.phone-group:has(.phone-row input:focus) { border-color: var(--accent); background: var(--surface); }
 -.phone-field.err .phone-group, .phone-field.err .phone-group:has(.phone-row input:focus) { border-color: var(--danger); background: var(--surface); box-shadow: none; }
 +.phone-autofill-cover { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; white-space: pre; background: var(--phone-fill); color: var(--text); font: inherit; font-size: 15px; line-height: 52px; }
 +.phone-group:has(.phone-row input:focus) { border-color: var(--accent); --phone-fill: var(--surface); }
 +.phone-field.err .phone-group, .phone-field.err .phone-group:has(.phone-row input:focus) { border-color: var(--danger); --phone-fill: var(--surface); box-shadow: none; }
 +.phone-row input:-webkit-autofill, .phone-row input[chrome-autofilled] { -webkit-text-fill-color: var(--text); box-shadow: 0 0 0 100px var(--phone-fill) inset; }
- .phone-field.open .country-btn, .phone-field.open .country-btn:hover {
-   background: color-mix(in srgb, var(--surface) 72%, transparent); border: 1px solid var(--win-edge); border-bottom-width: 0; border-radius: 12px 12px 0 0;
-   -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
-@@ -1096,6 +1100,7 @@ body.signed-out .page { grid-template-columns: 1fr; max-width: 640px; padding-to
-   textarea, select { font-size: 16px !important; }
-   .field > input, .field > textarea { scroll-margin: 0; }
-   .phone-group input { scroll-margin: 0; }
+@@ -1098,0 +1103,1 @@
 +  .phone-autofill-cover { font-size: 16px; }
-   #app_edit_form .field .hint { opacity: 1 !important; transform: none !important; transition: none !important; }
-   #app_edit_form .grid2 { row-gap: 36px; margin-bottom: 14px; }
- }
 diff --git a/b-/my-telegram.js b/b-/my-telegram.js
-@@ -744,6 +744,10 @@
-     var search = $('#countrySearch', field);
-     var input = $('#my_login_phone', field);
-     var codeIn = $('#my_login_code', field);
+@@ -746,0 +747,4 @@
 +    input.type = 'tel';
 +    codeIn.type = 'tel';
 +    input.autocomplete = 'tel';
 +    codeIn.autocomplete = 'tel';
-     var flagEl = $('#cFlag', field);
-     var nameEl = $('#cName', field);
-     var current = codeIn.value;
-@@ -1086,6 +1090,30 @@
- 
-     /* Writes the national number using the country mask. */
-     var lastValue = '';
+@@ -1088,0 +1093,24 @@
 +    var autofillCover = null, autofillCoverTimer = null;
 +    function clearAutofillCover() {
 +      clearTimeout(autofillCoverTimer);
@@ -505,32 +282,14 @@ diff --git a/b-/my-telegram.js b/b-/my-telegram.js
 +    input.addEventListener('change', function () {
 +      if (autofillCover) requestAnimationFrame(clearAutofillCover);
 +    });
-     function format(raw, caretDigits, caretPos) {
-       var max = maskDigits(phoneMask(maskC()));
-       var digits = raw.replace(/\D/g, '');
-@@ -1111,7 +1139,7 @@
-       }
-     }
- 
+@@ -1114,1 +1142,1 @@
 -    input.addEventListener('input', function () {
 +    input.addEventListener('input', function (e) {
-       var raw = input.value;
-       var caret = input.selectionStart == null ? raw.length : input.selectionStart;
-       var plus = raw.indexOf('+');
-@@ -1147,7 +1175,8 @@
-           return;
-         }
-       }
+@@ -1150,1 +1178,2 @@
 -      if (digits.length > max && digits.length - lastValue.replace(/\D/g, '').length > 1) {
 +      var bulk = digits.length - lastValue.replace(/\D/g, '').length > 1;
 +      if (digits.length > max && (bulk || e.inputType === 'insertReplacementText' || input.matches(':-webkit-autofill'))) {
-         // a whole number was pasted: own code without "+", "8 999..." (RU, KZ), trunk 0 -> national number
-         var dialD = current.replace(/\D/g, '');
-         var hit2 = digits.slice(0, 2) === '00' ? countryFor(digits.slice(2)) : null;
-@@ -1162,6 +1191,18 @@
-         else if (codeOk && (country[0] === 'RU' || country[0] === 'KZ') && digits.charAt(0) === '8' && digits.length === max + 1) nat = digits.slice(1);
-         else if (digits.charAt(0) === '0' && digits.length === max + 1) nat = digits.slice(1);
-         if (nat != null) { format(nat, nat.length); return; }
+@@ -1164,0 +1194,12 @@
 +        /* Autofill may omit the leading "+" while still including another country's calling code.
 +           Bulk insertions only: an IME can report a single typed digit as insertReplacementText,
 +           and the country's own digits must never re-parse as a foreign dial code. */
@@ -543,13 +302,7 @@ diff --git a/b-/my-telegram.js b/b-/my-telegram.js
 +            return;
 +          }
 +        }
-       }
-       var before = raw.slice(0, caret).replace(/\D/g, '').length;
-       var cleanCaret = raw.slice(0, caret).replace(/[^\d ]/g, '').length;
-@@ -1259,6 +1300,23 @@
-       setTimeout(function () { if (!codeOk && document.activeElement !== codeIn) setUnknown(codeIn.value); }, 0);
-     });
-     codeIn.addEventListener('input', function (e) {
+@@ -1261,0 +1303,17 @@
 +      var raw = codeIn.value;
 +      var digits = raw.replace(/\D/g, '');
 +      // A complete autofilled number replaces the old number; it is not a typed calling code.
@@ -567,72 +320,37 @@ diff --git a/b-/my-telegram.js b/b-/my-telegram.js
 +        if (e.inputType === 'insertFromPaste') { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
 +        return;
 +      }
-       onCode(!!(e.inputType && e.inputType.indexOf('insert') === 0 && e.inputType !== 'insertFromPaste'));
-     });
-     codeIn.addEventListener('keydown', function (e) {
 diff --git a/i-/bugtracker-app.css b/i-/bugtracker-app.css
-@@ -596,6 +596,12 @@ span.bt-search-tab {
-   color: var(--text-primary);
- }
- 
+@@ -598,0 +599,6 @@
 +.bt-select-query .select .search-item .select-list-item.vt3,
 +.bt-select-query .select .selected-item.vt3 {
 +  background-color: #887feb;
 +  color: var(--text-primary);
 +}
 +
- .bt-select-query .select .search-item .select-list-item.team,
- .bt-select-query .select .selected-item.team {
-   background-color: #e6a243;
-@@ -848,7 +854,7 @@ a.bt-card-row:hover {
- 
- }
- 
+@@ -851,1 +857,1 @@
 -.bt-card-type.internal:before, .bt-card-title.internal:before, .bt-merge-card-title.internal:before, .bt-issue-title.internal:before, .select-list-item.internal:before, .selected-item.internal .label:before, .bt-card-type.private:before, .bt-card-title.private:before, .bt-merge-card-title.private:before, .bt-issue-title.private:before, .select-list-item.private:before, .selected-item.private .label:before {
 +.bt-card-type.internal:before, .bt-card-title.internal:before, .bt-merge-card-title.internal:before, .bt-issue-title.internal:before, .select-list-item.internal:before, .selected-item.internal .label:before, .bt-card-type.private:before, .bt-card-title.private:before, .bt-merge-card-title.private:before, .bt-issue-title.private:before, .select-list-item.private:before, .selected-item.private .label:before, .bt-card-type.vt3:before, .bt-card-title.vt3:before, .bt-merge-card-title.vt3:before, .bt-issue-title.vt3:before, .select-list-item.vt3:before, .selected-item.vt3 .label:before {
-   content: '';
-   display: inline-block;
-   width: 11px;
-@@ -863,16 +869,20 @@ a.bt-card-row:hover {
-   background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%23238fe1%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%23238fe1%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
- }
- 
+@@ -866,1 +872,5 @@
 -.bt-issue-title.internal:before, .bt-issue-title.private:before {
 +.bt-card-type.vt3:before, .bt-card-title.vt3:before, .bt-merge-card-title.vt3:before, .bt-issue-title.vt3:before, .select-list-item.vt3:before {
 +  background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%238a5cf6%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%238a5cf6%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 +}
 +
 +.bt-issue-title.internal:before, .bt-issue-title.private:before, .bt-issue-title.vt3:before {
-   width: 13px;
-   height: 15px;
- }
- 
+@@ -871,1 +881,1 @@
 -.select-list-item.internal:before, .select-list-item.private:before {
 +.select-list-item.internal:before, .select-list-item.private:before, .select-list-item.vt3:before {
-   margin-right: 6px;
- }
- 
+@@ -875,1 +885,1 @@
 -.selected-item.internal .label:before, .selected-item.private .label:before {
 +.selected-item.internal .label:before, .selected-item.private .label:before, .selected-item.vt3 .label:before {
-   background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%23fff%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-   margin-right: 8px;
- }
-@@ -1085,6 +1095,11 @@ a.bt-card-row:hover {
-   background-color: #d7f4cc;
- }
- 
+@@ -1087,0 +1098,5 @@
 +.bt-card-type.vt3 {
 +  color: #813dc6;
 +  background-color: #ede6fc;
 +}
 +
- .cd-issue-status-wrap {
-   margin-top: -24px;
-   display: flex;
-@@ -1742,6 +1757,15 @@ a.bt-comment-reply-content:hover, a.bt-comment-reply-content:focus {
-   fill: #54a344;
- }
- 
+@@ -1744,0 +1760,9 @@
 +.bt-type-dd.vt3 {
 +  color: #813dc6;
 +  background-color: #ede6fc;
@@ -642,34 +360,16 @@ diff --git a/i-/bugtracker-app.css b/i-/bugtracker-app.css
 +  fill: #9d7bea;
 +}
 +
- .bt-type-dd-tips {
-   display: inline-block;
-   padding: 6px 0 5px;
-@@ -1770,7 +1794,7 @@ a.bt-comment-reply-content:hover, a.bt-comment-reply-content:focus {
-   background-color: initial;
- }
- 
+@@ -1773,1 +1797,1 @@
 -.bt-card-type.internal:before, .bt-card-type.private:before {
 +.bt-card-type.internal:before, .bt-card-type.private:before, .bt-card-type.vt3:before {
-   margin-right: 8px;
- }
- 
-@@ -2994,6 +3018,10 @@ body .cd-dialog-options.disabled input.radio:checked ~ .radio-label {
- .bt-merge-target-title.internal {
-   color: #7fcfff;
- }
+@@ -2996,0 +3021,4 @@
 +.bt-merge-card-title.vt3,
 +.bt-merge-target-title.vt3 {
 +  color: #bea2ff;
 +}
- .bt-merge-card-preview-text {
-   margin-top: 4px;
-   font-size: 13px;
 diff --git a/i-/bugtracker-dark.css b/i-/bugtracker-dark.css
-@@ -649,8 +649,16 @@ html.bt-theme-dark .bt-merge-target-title.private {
-   color: var(--bt-dark-success);
-   background-color: rgba(91, 173, 87, .16);
- }
+@@ -651,0 +652,7 @@
 +html.bt-theme-dark .bt-card-type.vt3,
 +html.bt-theme-dark .bt-type-dd.vt3,
 +html.bt-theme-dark .bt-merge-card-title.vt3,
@@ -677,30 +377,18 @@ diff --git a/i-/bugtracker-dark.css b/i-/bugtracker-dark.css
 +  color: #b79cfa;
 +  background-color: rgba(138, 92, 246, .18);
 +}
- html.bt-theme-dark .bt-type-dd-wrap .bt-dropdown-item .bt-card-type.internal,
+@@ -653,1 +660,2 @@
 -html.bt-theme-dark .bt-type-dd-wrap .bt-dropdown-item .bt-card-type.private {
 +html.bt-theme-dark .bt-type-dd-wrap .bt-dropdown-item .bt-card-type.private,
 +html.bt-theme-dark .bt-type-dd-wrap .bt-dropdown-item .bt-card-type.vt3 {
-   background-color: transparent;
- }
- html.bt-theme-dark .bt-select-query .select .search-item .select-list-item.c-aqua,
-@@ -729,6 +737,11 @@ html.bt-theme-dark .bt-select-query .select .selected-item.private {
-   background-color: #5bad57;
-   color: var(--bt-dark-text-primary);
- }
+@@ -731,0 +740,5 @@
 +html.bt-theme-dark .bt-select-query .select .search-item .select-list-item.vt3,
 +html.bt-theme-dark .bt-select-query .select .selected-item.vt3 {
 +  background-color: #887feb;
 +  color: var(--bt-dark-text-primary);
 +}
- 
- html.bt-theme-dark .bt-action-btn,
- html.bt-theme-dark .bt-action-btn:hover,
 diff --git a/i-/bugtracker.css b/i-/bugtracker.css
-@@ -469,6 +469,13 @@ span.bt-search-tab {
- .bt-select-query .select .search-item.selected .select-list-item.c-green {
-   background-color: #ceedc2;
- }
+@@ -471,0 +472,7 @@
 +.bt-select-query .select .search-item .select-list-item.vt3 {
 +  background-color: #ede6fc;
 +  color: #813dc6;
@@ -708,24 +396,12 @@ diff --git a/i-/bugtracker.css b/i-/bugtracker.css
 +.bt-select-query .select .search-item.selected .select-list-item.vt3 {
 +  background-color: #e2d6fb;
 +}
- .bt-select-query .select .search-item .select-list-item.team {
-   background-color: #ffecc9;
-   color: #a86e00;
-@@ -552,6 +559,10 @@ span.bt-search-tab {
-   background-color: #5bad57;
-   color: #fff;
- }
+@@ -554,0 +562,4 @@
 +.bt-select-query .select .selected-item.vt3 {
 +  background-color: #887feb;
 +  color: #fff;
 +}
- .bt-select-query .select .selected-item.team {
-   background-color: #e6a243;
-   color: #fff;
-@@ -751,7 +762,13 @@ a.bt-card-row:hover {
- .bt-merge-card-title.private:before,
- .bt-issue-title.private:before,
- .select-list-item.private:before,
+@@ -754,1 +765,7 @@
 -.selected-item.private .label:before {
 +.selected-item.private .label:before,
 +.bt-card-type.vt3:before,
@@ -734,13 +410,7 @@ diff --git a/i-/bugtracker.css b/i-/bugtracker.css
 +.bt-issue-title.vt3:before,
 +.select-list-item.vt3:before,
 +.selected-item.vt3 .label:before {
-   content: '';
-   display: inline-block;
-   width: 11px;
-@@ -768,17 +785,27 @@ a.bt-card-row:hover {
- .select-list-item.internal:before {
-   background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%23238fe1%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%23238fe1%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
- }
+@@ -770,0 +788,7 @@
 +.bt-card-type.vt3:before,
 +.bt-card-title.vt3:before,
 +.bt-merge-card-title.vt3:before,
@@ -748,41 +418,24 @@ diff --git a/i-/bugtracker.css b/i-/bugtracker.css
 +.select-list-item.vt3:before {
 +  background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%238a5cf6%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%238a5cf6%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 +}
- .bt-issue-title.internal:before,
+@@ -772,1 +796,2 @@
 -.bt-issue-title.private:before {
 +.bt-issue-title.private:before,
 +.bt-issue-title.vt3:before {
-   width: 13px;
-   height: 15px;
- }
- .select-list-item.internal:before,
+@@ -777,1 +802,2 @@
 -.select-list-item.private:before {
 +.select-list-item.private:before,
 +.select-list-item.vt3:before {
-   margin-right: 6px;
- }
- .selected-item.internal .label:before,
+@@ -781,1 +807,2 @@
 -.selected-item.private .label:before {
 +.selected-item.private .label:before,
 +.selected-item.vt3 .label:before {
-   background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%23fff%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-   margin-right: 8px;
- }
-@@ -943,6 +970,10 @@ a.bt-card-row:hover {
-   color: #1a7e0e;
-   background-color: #d7f4cc;
- }
+@@ -945,0 +973,4 @@
 +.bt-card-type.vt3 {
 +  color: #813dc6;
 +  background-color: #ede6fc;
 +}
- 
- .cd-issue-status-wrap {
-   margin-top: -24px;
-@@ -1514,6 +1545,13 @@ a.bt-comment-reply-content:focus {
- .bt-type-dd.private svg.dd use {
-   fill: #54a344;
- }
+@@ -1516,0 +1548,7 @@
 +.bt-type-dd.vt3 {
 +  color: #813dc6;
 +  background-color: #ede6fc;
@@ -790,91 +443,43 @@ diff --git a/i-/bugtracker.css b/i-/bugtracker.css
 +.bt-type-dd.vt3 svg.dd use {
 +  fill: #9d7bea;
 +}
- .bt-type-dd-tips {
-   display: inline-block;
-   padding: 6px 0 5px;
-@@ -1539,7 +1577,8 @@ a.bt-comment-reply-content:focus {
-   background-color: initial;
- }
- .bt-card-type.internal:before,
+@@ -1542,1 +1580,2 @@
 -.bt-card-type.private:before {
 +.bt-card-type.private:before,
 +.bt-card-type.vt3:before {
-   margin-right: 8px;
- }
- .bt-type-dd-wrap .bt-dropdown-item .bt-card-type:before {
-@@ -2550,6 +2589,10 @@ button.cd-edit-btn {
- .bt-merge-target-title.internal {
-   color: #0e79b2;
- }
+@@ -2552,0 +2592,4 @@
 +.bt-merge-card-title.vt3,
 +.bt-merge-target-title.vt3 {
 +  color: #7c4ddb;
 +}
- .bt-merge-card-preview-text {
-   margin-top: 4px;
-   font-size: 13px;
 diff --git a/i-/my-telegram.css b/i-/my-telegram.css
-@@ -743,9 +743,11 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
-    One grouped block: the country row on top (flag, name, chevron) opens the list; under a hairline the
-    phone row holds the dial code (own input, as wide as its text), a short divider and the number.
-    The list opens right under the country row and covers the phone row. */
+@@ -745,0 +746,1 @@
 +@property --phone-fill { syntax: '<color>'; inherits: true; initial-value: transparent; }
- .phone-group {
+@@ -747,2 +748,3 @@
 -  position: relative; background: var(--surface-2); border: 1.5px solid transparent; border-radius: 12px;
 -  transition: border-color .15s, background .15s;
 +  --phone-fill: var(--surface-2);
 +  position: relative; background: var(--phone-fill); border: 1.5px solid transparent; border-radius: 12px;
 +  transition: border-color .15s, --phone-fill .15s;
- }
- .phone-field .country-btn {
-   position: relative; display: flex; align-items: center; gap: 10px;
-@@ -763,7 +765,7 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
- .phone-field.no-country .country-btn .cname { color: var(--text-3); }
- .phone-field .country-btn .chev { position: absolute; right: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: var(--text-2); transition: transform 220ms cubic-bezier(.2, 0, 0, 1); }
- .phone-row { position: relative; display: flex; align-items: center; height: 52px; padding: 0 14px; }
+@@ -766,1 +768,1 @@
 -.phone-row::before { content: ''; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; background: color-mix(in srgb, var(--text) 14%, transparent); transition: opacity 160ms ease-out; }
 +.phone-row::before { content: ''; position: absolute; z-index: 3; pointer-events: none; left: 14px; right: 14px; top: 0; height: 1px; background: color-mix(in srgb, var(--text) 14%, transparent); transition: opacity 160ms ease-out; }
- .phone-row input { box-sizing: border-box; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; line-height: 52px; color: var(--text); padding: 0; height: 52px; }
- .phone-row input::placeholder { color: var(--text-3); }
- .phone-row input:focus::placeholder { color: transparent; }
-@@ -772,8 +774,10 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
- .phone-num { position: relative; flex: 1; min-width: 0; height: 52px; }
- .phone-num > .ghost { display: block; }
- .phone-num > input { width: 100%; position: relative; }
+@@ -775,2 +777,4 @@
 -.phone-group:has(.phone-row input:focus) { border-color: var(--accent); background: var(--surface); }
 -.phone-field.err .phone-group, .phone-field.err .phone-group:has(.phone-row input:focus) { border-color: var(--danger); background: var(--surface); box-shadow: none; }
 +.phone-autofill-cover { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; white-space: pre; background: var(--phone-fill); color: var(--text); font: inherit; font-size: 15px; line-height: 52px; }
 +.phone-group:has(.phone-row input:focus) { border-color: var(--accent); --phone-fill: var(--surface); }
 +.phone-field.err .phone-group, .phone-field.err .phone-group:has(.phone-row input:focus) { border-color: var(--danger); --phone-fill: var(--surface); box-shadow: none; }
 +.phone-row input:-webkit-autofill, .phone-row input[chrome-autofilled] { -webkit-text-fill-color: var(--text); box-shadow: 0 0 0 100px var(--phone-fill) inset; }
- .phone-field.open .country-btn, .phone-field.open .country-btn:hover {
-   background: color-mix(in srgb, var(--surface) 72%, transparent); border: 1px solid var(--win-edge); border-bottom-width: 0; border-radius: 12px 12px 0 0;
-   -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
-@@ -1096,6 +1100,7 @@ body.signed-out .page { grid-template-columns: 1fr; max-width: 640px; padding-to
-   textarea, select { font-size: 16px !important; }
-   .field > input, .field > textarea { scroll-margin: 0; }
-   .phone-group input { scroll-margin: 0; }
+@@ -1098,0 +1103,1 @@
 +  .phone-autofill-cover { font-size: 16px; }
-   #app_edit_form .field .hint { opacity: 1 !important; transform: none !important; transition: none !important; }
-   #app_edit_form .grid2 { row-gap: 36px; margin-bottom: 14px; }
- }
 diff --git a/i-/my-telegram.js b/i-/my-telegram.js
-@@ -744,6 +744,10 @@
-     var search = $('#countrySearch', field);
-     var input = $('#my_login_phone', field);
-     var codeIn = $('#my_login_code', field);
+@@ -746,0 +747,4 @@
 +    input.type = 'tel';
 +    codeIn.type = 'tel';
 +    input.autocomplete = 'tel';
 +    codeIn.autocomplete = 'tel';
-     var flagEl = $('#cFlag', field);
-     var nameEl = $('#cName', field);
-     var current = codeIn.value;
-@@ -1086,6 +1090,30 @@
- 
-     /* Writes the national number using the country mask. */
-     var lastValue = '';
+@@ -1088,0 +1093,24 @@
 +    var autofillCover = null, autofillCoverTimer = null;
 +    function clearAutofillCover() {
 +      clearTimeout(autofillCoverTimer);
@@ -899,32 +504,14 @@ diff --git a/i-/my-telegram.js b/i-/my-telegram.js
 +    input.addEventListener('change', function () {
 +      if (autofillCover) requestAnimationFrame(clearAutofillCover);
 +    });
-     function format(raw, caretDigits, caretPos) {
-       var max = maskDigits(phoneMask(maskC()));
-       var digits = raw.replace(/\D/g, '');
-@@ -1111,7 +1139,7 @@
-       }
-     }
- 
+@@ -1114,1 +1142,1 @@
 -    input.addEventListener('input', function () {
 +    input.addEventListener('input', function (e) {
-       var raw = input.value;
-       var caret = input.selectionStart == null ? raw.length : input.selectionStart;
-       var plus = raw.indexOf('+');
-@@ -1147,7 +1175,8 @@
-           return;
-         }
-       }
+@@ -1150,1 +1178,2 @@
 -      if (digits.length > max && digits.length - lastValue.replace(/\D/g, '').length > 1) {
 +      var bulk = digits.length - lastValue.replace(/\D/g, '').length > 1;
 +      if (digits.length > max && (bulk || e.inputType === 'insertReplacementText' || input.matches(':-webkit-autofill'))) {
-         // a whole number was pasted: own code without "+", "8 999..." (RU, KZ), trunk 0 -> national number
-         var dialD = current.replace(/\D/g, '');
-         var hit2 = digits.slice(0, 2) === '00' ? countryFor(digits.slice(2)) : null;
-@@ -1162,6 +1191,18 @@
-         else if (codeOk && (country[0] === 'RU' || country[0] === 'KZ') && digits.charAt(0) === '8' && digits.length === max + 1) nat = digits.slice(1);
-         else if (digits.charAt(0) === '0' && digits.length === max + 1) nat = digits.slice(1);
-         if (nat != null) { format(nat, nat.length); return; }
+@@ -1164,0 +1194,12 @@
 +        /* Autofill may omit the leading "+" while still including another country's calling code.
 +           Bulk insertions only: an IME can report a single typed digit as insertReplacementText,
 +           and the country's own digits must never re-parse as a foreign dial code. */
@@ -937,13 +524,7 @@ diff --git a/i-/my-telegram.js b/i-/my-telegram.js
 +            return;
 +          }
 +        }
-       }
-       var before = raw.slice(0, caret).replace(/\D/g, '').length;
-       var cleanCaret = raw.slice(0, caret).replace(/[^\d ]/g, '').length;
-@@ -1259,6 +1300,23 @@
-       setTimeout(function () { if (!codeOk && document.activeElement !== codeIn) setUnknown(codeIn.value); }, 0);
-     });
-     codeIn.addEventListener('input', function (e) {
+@@ -1261,0 +1303,17 @@
 +      var raw = codeIn.value;
 +      var digits = raw.replace(/\D/g, '');
 +      // A complete autofilled number replaces the old number; it is not a typed calling code.
@@ -961,41 +542,20 @@ diff --git a/i-/my-telegram.js b/i-/my-telegram.js
 +        if (e.inputType === 'insertFromPaste') { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
 +        return;
 +      }
-       onCode(!!(e.inputType && e.inputType.indexOf('insert') === 0 && e.inputType !== 'insertFromPaste'));
-     });
-     codeIn.addEventListener('keydown', function (e) {
 diff --git a/i-/premiumbot-lottie.js b/i-/premiumbot-lottie.js
-@@ -149,9 +149,6 @@ window.PremiumLottie = (function() {
-     if (player.poster) {
-       player.poster.style.display = '';
-     }
+@@ -152,3 +151,0 @@
 -    if (player.target.classList) {
 -      player.target.classList.remove('is-ready');
 -    }
-   }
- 
-   function destroy() {
-@@ -179,9 +176,6 @@ window.PremiumLottie = (function() {
-     if (player.poster) {
-       player.poster.style.display = 'none';
-     }
+@@ -182,3 +178,0 @@
 -    if (player.target.classList) {
 -      player.target.classList.add('is-ready');
 -    }
-     return true;
-   }
- 
-@@ -238,7 +232,7 @@ window.PremiumLottie = (function() {
-           removed: false
-         };
-         player.context = player.canvas.getContext('2d');
+@@ -241,1 +235,1 @@
 -        player.canvas.className = 'js-lottie-canvas';
 +        player.canvas.className = 'pm-lottie-canvas';
-         target.appendChild(player.canvas);
-         players.push(player);
-         Promise.all([
 diff --git a/i-/premiumbot.css b/i-/premiumbot.css
-@@ -1,223 +1,542 @@
+@@ -1,17 +1,35 @@
 -/* Premium Bot Mini App: local additions on top of the design-system stylesheets
 -   (premiumbot-tokens/base/components/fx/screens-*.css). No framework, no preprocessor. */
 -
@@ -1048,15 +608,13 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  margin: 0 auto;
 +  padding: calc(14px + var(--tg-safe-area-inset-top, 0px)) 16px calc(30px + var(--tg-content-safe-area-inset-bottom, 0px));
 +  color: var(--pm-text);
- }
- 
+@@ -20,3 +38,2 @@
 -button.cell {
 -  width: 100%;
 -  text-align: start;
 +.pm-app *, .pm-app *::before, .pm-app *::after {
 +  box-sizing: border-box;
- }
- 
+@@ -25,5 +42,24 @@
 -/* The plan's billing period under its price. */
 -.plan-period {
 -  color: var(--hint);
@@ -1086,15 +644,13 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  border-radius: 50%;
 +  content: '';
 +  pointer-events: none;
- }
- 
+@@ -32,2 +68,1 @@
 -/* The gradient hero mark: the design's WebGL-free stage variant (flat premium/star glyph). */
 -.pm-mark {
 +.pm-hero-art {
-   position: relative;
+@@ -35,1 +69,0 @@
 -  display: block;
-   width: 120px;
-   height: 120px;
+@@ -38,1 +72,23 @@
 -  margin: 0 auto var(--space-16);
 +  margin: 0 auto 8px;
 +  animation: pm-hero-in 420ms cubic-bezier(.2,.8,.2,1) both;
@@ -1119,11 +675,10 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  margin: 8px auto;
 +  color: #ffffff;
 +  filter: drop-shadow(0 10px 18px rgba(42, 25, 94, 0.22));
- }
- 
+@@ -41,1 +97,1 @@
 -.pm-mark-glyph {
 +.pm-lottie-canvas {
-   position: absolute;
+@@ -43,4 +99,4 @@
 -  inset: 6%;
 -  background: var(--brand-gradient, linear-gradient(90deg, #6b93ff, #976fff, #e169a0));
 -  -webkit-mask: url(../img/premiumbot/ui-premium.svg) center / contain no-repeat;
@@ -1132,8 +687,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  width: 100%;
 +  height: 100%;
 +  pointer-events: none;
- }
- 
+@@ -49,4 +105,9 @@
 -.pm-mark--stars .pm-mark-glyph {
 -  background: linear-gradient(180deg, #ffe071, #f5a623);
 -  -webkit-mask-image: url(../img/premiumbot/ui-star.svg);
@@ -1147,8 +701,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  line-height: 1.18;
 +  letter-spacing: -0.02em;
 +  outline: none;
- }
- 
+@@ -55,3 +116,7 @@
 -.pm-mark--boost {
 -  width: 104px;
 -  height: 104px;
@@ -1159,8 +712,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  color: rgba(255, 255, 255, 0.88);
 +  font-size: 15px;
 +  line-height: 1.45;
- }
- 
+@@ -60,4 +125,3 @@
 -.pm-mark--boost .pm-mark-glyph {
 -  background: linear-gradient(135deg, #6b93ff, #96b2ff);
 -  -webkit-mask-image: url(../img/premiumbot/ui-boost.svg);
@@ -1168,8 +720,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +.pm-subtitle a {
 +  color: inherit;
 +  text-decoration: underline;
- }
- 
+@@ -66,8 +130,2 @@
 -/* The golden star's soft halo. */
 -.pm-mark-bloom {
 -  position: absolute;
@@ -1180,8 +731,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  pointer-events: none;
 +.pm-content {
 +  animation: pm-content-in 260ms ease-out both;
- }
- 
+@@ -76,3 +134,17 @@
 -.theme-light .pm-mark-bloom {
 -  opacity: 0.55;
 -  mix-blend-mode: normal;
@@ -1202,8 +752,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  color: inherit;
 +  text-decoration: none;
 +  transition: background-color 140ms ease, transform 140ms ease;
- }
- 
+@@ -81,6 +153,2 @@
 -/* The WebGL mark replaces the flat glyph when it has drawn. */
 -.pm-mark-gl {
 -  position: absolute;
@@ -1212,15 +761,13 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  height: 88%;
 +.pm-cell:not(:last-child) {
 +  border-bottom: 1px solid var(--pm-border);
- }
- 
+@@ -89,2 +157,3 @@
 -.pm-mark.is-3d .pm-mark-glyph {
 -  display: none;
 +.pm-cell:hover {
 +  background: var(--pm-accent-soft);
 +  text-decoration: none;
- }
- 
+@@ -93,8 +162,2 @@
 -/* Twinkling sparkles around the mark. */
 -.pm-twinkle {
 -  position: absolute;
@@ -1231,8 +778,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  pointer-events: none;
 +.pm-cell:active, .pm-plan:active, .pm-chip:active, .pm-primary:active, .pm-secondary:active {
 +  transform: scale(0.975);
- }
- 
+@@ -103,9 +166,8 @@
 -@keyframes pm-twinkle {
 -  0%, 100% {
 -    opacity: 0;
@@ -1250,8 +796,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  padding: 7px;
 +  border-radius: 11px;
 +  background: var(--pm-accent-soft);
- }
- 
+@@ -114,5 +176,5 @@
 -@media (prefers-reduced-motion: reduce) {
 -  .pm-twinkle {
 -    animation: none;
@@ -1262,8 +807,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  flex: 1 1 auto;
 +  flex-direction: column;
 +  min-width: 0;
- }
- 
+@@ -121,1 +183,6 @@
 -/* Toasts: created by premiumbot.js inside .toast-region (base styles live in premiumbot-components.css). */
 +.pm-cell-title {
 +  color: inherit;
@@ -1271,7 +815,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  font-weight: 650;
 +  line-height: 1.3;
 +}
- 
+@@ -123,7 +190,5 @@
 -/* Peer picker status line under the picker cell. */
 -.pm-picker-status {
 -  display: block;
@@ -1284,8 +828,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  color: var(--pm-hint);
 +  font-size: 13px;
 +  line-height: 1.35;
- }
- 
+@@ -132,2 +197,6 @@
 -.pm-picker-status.is-error {
 -  color: var(--destructive, var(--fb-destructive));
 +.pm-cell-chevron {
@@ -1294,14 +837,12 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  height: 18px;
 +  margin-left: 8px;
 +  opacity: 0.45;
- }
- 
+@@ -136,2 +205,2 @@
 -.pm-picker-status:empty {
 -  display: none;
 +.pm-plans {
 +  padding: 8px;
- }
- 
+@@ -140,5 +209,16 @@
 -/* Two choice cells in one row (Choose Channel / Choose Group). */
 -.pm-choice-cells {
 -  display: grid;
@@ -1323,8 +864,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  text-align: left;
 +  cursor: pointer;
 +  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
- }
- 
+@@ -147,4 +227,27 @@
 -@media (max-width: 340px) {
 -  .pm-choice-cells {
 -    grid-template-columns: 1fr;
@@ -1356,8 +896,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  margin-top: 3px;
 +  color: var(--pm-hint);
 +  font-size: 13px;
- }
- 
+@@ -153,2 +256,29 @@
 -/* Hidden giveaway option records; the client resolves selections against them. */
 -.js-gw-matrix {
 +.pm-plan-price {
@@ -1389,9 +928,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +}
 +
 +.pm-filters::-webkit-scrollbar {
-   display: none;
- }
- 
+@@ -158,2 +288,10 @@
 -/* Anchor segments (page links) mirror the checked state of the design's radio segments. */
 -.segment {
 +.pm-chip {
@@ -1404,7 +941,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  color: var(--pm-hint);
 +  font: inherit;
 +  font-size: 13px;
-   cursor: pointer;
+@@ -161,1 +299,32 @@
 -  text-decoration: none;
 +  transition: transform 120ms ease, background-color 120ms ease;
 +}
@@ -1438,11 +975,10 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +
 +.pm-feature h2 {
 +  margin: 0 0 4px;
-   color: inherit;
+@@ -162,0 +332,2 @@
 +  font-size: 16px;
 +  font-weight: 650;
- }
- 
+@@ -165,2 +336,5 @@
 -.segment.is-active .segment-face {
 -  font-weight: var(--fw-strong);
 +.pm-feature p, .pm-picker p, .pm-note {
@@ -1450,23 +986,20 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  color: var(--pm-hint);
 +  font-size: 14px;
 +  line-height: 1.45;
- }
- 
+@@ -169,3 +343,3 @@
 -.segment.is-active .segment-face::before {
 -  background: var(--thumb);
 -  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
 +.pm-picker {
 +  padding: 18px 16px;
 +  text-align: center;
- }
- 
+@@ -174,2 +348,3 @@
 -.theme-dark .segment.is-active .segment-face::before {
 -  box-shadow: none;
 +.pm-picker .pm-primary, .pm-picker .pm-secondary {
 +  width: 100%;
 +  margin-top: 14px;
- }
- 
+@@ -178,5 +353,23 @@
 -/* Error screen action stack. */
 -.pm-error-actions {
 -  display: grid;
@@ -1495,8 +1028,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  font-weight: 680;
 +  cursor: pointer;
 +  transition: transform 120ms ease, opacity 120ms ease;
- }
- 
+@@ -185,7 +378,69 @@
 -/* Hero artwork: the server-rendered Lottie marks (the design's 3D canvases are client-side only).
 -   Telegram's white marks play over a rounded gradient disc, as they do in the clients. */
 -.hero-media > .lottie,
@@ -1573,7 +1105,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +
 +.pm-sr-only {
 +  position: absolute;
-   overflow: hidden;
+@@ -193,2 +448,7 @@
 -  border-radius: 50%;
 -  background: var(--brand-gradient, linear-gradient(90deg, #6b93ff, #976fff, #e169a0));
 +  width: 1px;
@@ -1583,8 +1115,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  margin: -1px;
 +  clip: rect(0, 0, 0, 0);
 +  white-space: nowrap;
- }
- 
+@@ -197,3 +457,4 @@
 -.fx-stage--compact .hero-media > .lottie {
 -  width: 88px;
 -  height: 88px;
@@ -1592,15 +1123,13 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +.pm-primary:focus-visible, .pm-secondary:focus-visible {
 +  outline: 3px solid rgba(135, 116, 225, 0.45);
 +  outline-offset: 2px;
- }
- 
+@@ -202,3 +463,2 @@
 -.tone-stars .hero-media > .lottie,
 -.hero-media > .lottie.lottie--gold {
 -  background: linear-gradient(180deg, #f8bb3b, #f18819);
 +.lang_rtl .pm-app {
 +  direction: rtl;
- }
- 
+@@ -207,4 +467,3 @@
 -/* Animations drawn in dark colours play on a plain surface, as in the clients. */
 -.hero-media > .lottie.lottie--surface {
 -  background: var(--section, #ffffff);
@@ -1608,8 +1137,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +.lang_rtl .pm-cell-icon, .lang_rtl .pm-plan-price {
 +  margin-right: 0;
 +  margin-left: 12px;
- }
- 
+@@ -213,5 +472,26 @@
 -.hero-media > .lottie canvas,
 -.lottie > canvas {
 -  display: block;
@@ -1641,8 +1169,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +@keyframes pm-content-in {
 +  from { opacity: 0; transform: translateY(7px); }
 +  to { opacity: 1; transform: translateY(0); }
- }
- 
+@@ -220,3 +500,42 @@
 -/* The static poster keeps its own draw: the masked glyph over the disc, tinted (not white). */
 -.hero-media .lottie-fallback .icon {
 -  background: #fff;
@@ -1688,12 +1215,8 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  .pm-cell:active, .pm-plan:active, .pm-chip:active, .pm-primary:active, .pm-secondary:active {
 +    transform: none;
 +  }
- }
 diff --git a/i-/premiumbot.html b/i-/premiumbot.html
-@@ -19,13 +19,7 @@
-     <link href="//i-telegram.stel.com/css/font-roboto.css?1" rel="stylesheet" type="text/css">
-     <link href="//i-telegram.stel.com/css/bootstrap.min.css?3" rel="stylesheet">
-     <link href="//i-telegram.stel.com/css/bootstrap-extra.css?2" rel="stylesheet">
+@@ -22,7 +22,1 @@
 -    <link href="/css/premiumbot-tokens.css?1" rel="stylesheet">
 -<link href="/css/premiumbot-base.css?1" rel="stylesheet">
 -<link href="/css/premiumbot-components.css?2" rel="stylesheet">
@@ -1702,46 +1225,28 @@ diff --git a/i-/premiumbot.html b/i-/premiumbot.html
 -<link href="/css/premiumbot-screens-commerce.css?1" rel="stylesheet">
 -<link href="/css/premiumbot.css?4" rel="stylesheet">
 +    <link href="/css/premiumbot.css?1" rel="stylesheet">
- 
-   </head>
-   <body class="emoji_image no-transition">
-@@ -38,12 +32,10 @@
-     <script src="//i-telegram.stel.com/js/main-aj.js?76"></script>
-     <script src="/js/telegram-web-app.js?65"></script>
- <script src="/js/webapp-common.js?5"></script>
+@@ -41,4 +35,2 @@
 -<script src="/js/premiumbot-lottie.js?2"></script>
 -<script src="/js/premiumbot-3d.js?4"></script>
 -<script src="/js/premiumbot-fx.js?3"></script>
 -<script src="/js/premiumbot.js?6"></script>
 +<script src="/js/premiumbot-lottie.js?1"></script>
 +<script src="/js/premiumbot.js?1"></script>
- 
+@@ -46,1 +38,1 @@
 -    <script>ajInit({"version":436,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":411,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/premiumbot')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/i-/premiumbot.js b/i-/premiumbot.js
-@@ -6,251 +6,47 @@ window.PremiumApp = (function() {
-   var POLL_TIMEOUT = 120000;
-   var picker = null;
-   var pickerSequence = 0;
+@@ -9,4 +9,1 @@
 -  var mainButtonHandler = null;
 -  var mainButtonMode = false;
 -  var pressDelegate = null;
 -  var bound = [];
 +  var mainAction = false;
- 
-   function webApp() {
-     return window.Telegram && window.Telegram.WebApp;
-   }
- 
+@@ -18,1 +15,2 @@
 -  function on(element, eventName, handler) {
 +  function showMessage(text, isError) {
 +    var element = document.getElementById('pm-message');
-     if (!element) {
-       return;
-     }
+@@ -22,55 +20,3 @@
 -    element.addEventListener(eventName, handler, false);
 -    bound.push([element, eventName, handler]);
 -  }
@@ -1800,7 +1305,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    element.textContent = text;
 +    element.className = isError ? 'pm-message pm-message-error' : 'pm-message';
 +    element.hidden = false;
-     var live = document.getElementById('pm-live');
+@@ -78,14 +23,0 @@
 -    if (region) {
 -      var toast = document.createElement('div');
 -      toast.className = 'toast';
@@ -1815,12 +1320,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -        }, 220);
 -      }, 3400);
 -    }
-     if (live) {
-       live.textContent = text;
-     }
-   }
- 
-   function clearMessage() {
+@@ -98,109 +30,4 @@
 -    var region = document.querySelector('.toast-region');
 -    if (region) {
 -      while (region.firstChild) {
@@ -1934,13 +1434,12 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    if (element) {
 +      element.hidden = true;
 +      element.textContent = '';
-     }
+@@ -208,4 +34,0 @@
 -    button.setAttribute('aria-disabled', ctaCurrentUrl() ? 'false' : 'true');
 -    // The pill's glow breathes and its arrow knocks while the page is lit.
 -    button.classList.add('is-lit');
 -    return true;
-   }
- 
+@@ -214,19 +36,0 @@
 -  function resultButtonInit() {
 -    if (!mainButtonAvailable()) {
 -      return;
@@ -1960,11 +1459,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -
 -  // ===== Invoices =====
 -
-   function setButtonBusy(button, busy) {
-     if (!button) {
-       return;
-     }
-     button.disabled = !!busy;
+@@ -238,12 +42,4 @@
 -    button.classList.toggle('is-loading', !!busy);
 -    button.classList.toggle('is-busy', !!busy);
 -    if (button.classList && (button.classList.contains('cell') || button.classList.contains('pack-tile'))) {
@@ -1981,36 +1476,16 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      button.classList.add('is-loading');
 +    } else {
 +      button.classList.remove('is-loading');
-     }
-   }
- 
+@@ -253,1 +49,1 @@
 -  function openInvoice(url, resultFlow) {
 +  function openInvoice(url) {
-     var app = webApp();
-     if (!app || !url) {
-       return;
-@@ -273,16 +69,14 @@ window.PremiumApp = (function() {
-       app.openInvoice(url, function(status) {
-         setButtonBusy(button, false);
-         if (status === 'paid') {
+@@ -276,2 +72,1 @@
 -          hapticNotify('success');
 -          Aj.location('/premiumbot/result/paid/' + (resultFlow || 'premium'));
 +          Aj.location('/premiumbot/result/paid');
-           return;
-         }
-         if (status === 'pending') {
-           showMessage('Payment is pending. Your selection is kept; please check again shortly.', false);
-           return;
-         }
-         if (status === 'failed') {
+@@ -285,1 +79,0 @@
 -          hapticNotify('error');
-           showMessage('Payment failed. You can retry with the same option.', true);
-           return;
-         }
-@@ -294,141 +88,60 @@ window.PremiumApp = (function() {
-     }
-   }
- 
+@@ -297,78 +91,3 @@
 -  // ===== Plan and gift-card selection (radio -> CTA) =====
 -
 -  function onPlanOptionChange(input) {
@@ -2092,8 +1567,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +  function fallbackToBot(flow, button) {
 +    var app = webApp();
 +    if (!app) {
-       return;
-     }
+@@ -377,25 +96,4 @@
 -    var flow = matrix.getAttribute('data-flow') || 'premium';
 -    var records = giveawayOptions();
 -    var users = giveawayChecked('users');
@@ -2123,8 +1597,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    var baseUrl = 'https://t.me/' + username;
 +    if (flow === 'gift') {
 +      app.openTelegramLink(baseUrl + '?start=gift');
-       return;
-     }
+@@ -404,6 +102,20 @@
 -    var checked = document.querySelector('.js-gw-dur:checked');
 -    if (!checked || checked.disabled) {
 -      for (var j = 0; j < durInputs.length; j++) {
@@ -2151,7 +1624,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      }, function(buttonId) {
 +        if (buttonId === 'open') {
 +          openBot();
-         }
+@@ -410,0 +123,18 @@
 +      });
 +    } else {
 +      var container = button ? button.closest('.pm-picker') : null;
@@ -2170,8 +1643,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +        status.appendChild(link);
 +      } else {
 +        openBot();
-       }
-     }
+@@ -413,15 +142,0 @@
 -    users = giveawayChecked('users');
 -    var dur = giveawayChecked('dur');
 -    var picked = giveawayFind(records, flow, dur, users);
@@ -2187,59 +1659,29 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -      var cta = giveawayFill(matrix.getAttribute('data-tpl-cta') || '', picked);
 -      ctaUpdate(cta || picked.ctaText, picked.url);
 -    }
-   }
- 
+@@ -430,2 +144,0 @@
 -  // ===== Peer picker (native request through the existing web methods) =====
 -
-   function pickerText(text, isError) {
-     if (!picker) {
-       return;
-@@ -483,7 +196,7 @@ window.PremiumApp = (function() {
-     picker.inFlight = true;
-     Aj.apiRequest('getPeerRequest', {
-       flow: current.flow,
+@@ -486,1 +199,1 @@
 -      request_id: current.peerRequestId
 +      webapp_req_id: current.requestId
-     }, function(result) {
-       if (!picker || picker.serial !== current.serial || picker.cancelled) {
-         return;
-@@ -513,7 +226,7 @@ window.PremiumApp = (function() {
-     }
-     var current = picker;
-     try {
+@@ -516,1 +229,1 @@
 -      webApp().requestChat(current.webappRequestId, function(sent) {
 +      webApp().requestChat(current.requestId, function(sent) {
-         if (!picker || picker.serial !== current.serial || picker.cancelled) {
-           return;
-         }
-@@ -546,8 +259,7 @@ window.PremiumApp = (function() {
-       flow: flow,
-       chatType: chatType || '',
-       button: button,
+@@ -549,2 +262,1 @@
 -      webappRequestId: '',
 -      peerRequestId: 0,
 +      requestId: '',
-       startedAt: Date.now(),
-       serial: ++pickerSequence,
-       timer: null,
-@@ -564,151 +276,82 @@ window.PremiumApp = (function() {
-       if (!picker || picker.serial !== current.serial || picker.cancelled) {
-         return;
-       }
+@@ -567,1 +279,1 @@
 -      if (result.error || !result.webapp_req_id || !result.request_id) {
 +      if (result.error || !result.webapp_req_id) {
-         finishPickerWithError('Unable to prepare the Telegram picker. Please try again.');
-         return;
-       }
+@@ -571,2 +283,1 @@
 -      picker.webappRequestId = result.webapp_req_id;
 -      picker.peerRequestId = result.request_id;
 +      picker.requestId = result.webapp_req_id;
-       picker.startedAt = Date.now();
+@@ -574,1 +284,0 @@
 -      hapticSelection();
-       requestNativePeer();
-     });
-   }
- 
+@@ -579,31 +289,15 @@
 -  function fallbackToBot(flow, button) {
 -    var app = webApp();
 -    if (!app) {
@@ -2286,7 +1728,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +        var value = active.getAttribute('data-filter-value');
 +        if (value) {
 +          constraints[field] = value;
-         }
+@@ -611,9 +305,9 @@
 -      });
 -    } else {
 -      var container = button ? button.closest('.pm-picker') : null;
@@ -2305,7 +1747,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +        if (Object.prototype.hasOwnProperty.call(constraints, fieldName) &&
 +            plans[j].getAttribute('data-' + fieldName) !== constraints[fieldName]) {
 +          show = false;
-         }
+@@ -621,11 +314,0 @@
 -        var link = document.createElement('a');
 -        link.href = baseUrl;
 -        link.className = 'cell cell--action is-tappable fx-press island';
@@ -2317,11 +1759,9 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -        legacy.appendChild(link);
 -      } else {
 -        openBot();
-       }
+@@ -632,0 +316,1 @@
 +      plans[j].hidden = !show;
-     }
-   }
- 
+@@ -636,6 +320,3 @@
 -  // ===== Show-more packs =====
 -
 -  function showMorePacks(button) {
@@ -2331,7 +1771,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +  function mainButtonHandler() {
 +    if (mainAction === 'home') {
 +      Aj.location('/premiumbot');
-     }
+@@ -643,21 +323,0 @@
 -    button.hidden = true;
 -  }
 -
@@ -2353,8 +1793,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -    document.addEventListener('pointerup', pressDelegate, true);
 -    document.addEventListener('pointercancel', pressDelegate, true);
 -    document.addEventListener('pointerleave', pressDelegate, true);
-   }
- 
+@@ -666,3 +326,4 @@
 -  function teardownPress() {
 -    if (!pressDelegate) {
 -      return;
@@ -2362,18 +1801,16 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    var elements = document.querySelectorAll(selector);
 +    for (var i = 0; i < elements.length; i++) {
 +      elements[i].addEventListener(eventName, handler, false);
-     }
+@@ -670,5 +330,0 @@
 -    document.removeEventListener('pointerdown', pressDelegate, true);
 -    document.removeEventListener('pointerup', pressDelegate, true);
 -    document.removeEventListener('pointercancel', pressDelegate, true);
 -    document.removeEventListener('pointerleave', pressDelegate, true);
 -    pressDelegate = null;
-   }
- 
+@@ -677,2 +332,0 @@
 -  // ===== Page lifecycle =====
 -
-   function cleanup() {
-     stopPicker();
+@@ -681,3 +335,6 @@
 -    hideMainButton();
 -    unbindAll();
 -    teardownPress();
@@ -2383,22 +1820,17 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      app.MainButton.offClick(mainButtonHandler);
 +      app.MainButton.hide();
 +    }
-     if (window.PremiumLottie) {
-       window.PremiumLottie.destroy();
-     }
+@@ -687,6 +343,0 @@
 -    if (window.Premium3D) {
 -      window.Premium3D.destroy();
 -    }
 -    if (window.PremiumFx) {
 -      window.PremiumFx.destroy();
 -    }
-   }
- 
-   function init() {
-     cleanup();
+@@ -697,2 +347,0 @@
 -    applyBridgeClasses();
 -    setupPress();
-     var app = webApp();
+@@ -700,5 +349,3 @@
 -    if (app && app.onEvent) {
 -      // themeChanged is user-triggered while the app stays open.
 -      try {
@@ -2407,21 +1839,14 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    if (app) {
 +      app.setHeaderColor('bg_color');
 +      app.setBackgroundColor('bg_color');
-     }
-     bind('.js-invoice', 'click', function() {
+@@ -707,5 +354,1 @@
 -      if (this.getAttribute('aria-disabled') === 'true' || this.getAttribute('aria-busy') === 'true') {
 -        return;
 -      }
 -      var flow = this.getAttribute('data-result-flow') || inferResultFlow();
 -      openInvoice(this.getAttribute('data-invoice-url'), flow);
 +      openInvoice(this.getAttribute('data-invoice-url'));
-     });
-     bind('.js-request-peer', 'click', function() {
-       startPicker(this.getAttribute('data-peer-flow'), this.getAttribute('data-peer-chat-type'), this);
-@@ -719,65 +362,24 @@ window.PremiumApp = (function() {
-         appInstance.openTelegramLink(this.getAttribute('data-telegram-url'));
-       }
-     });
+@@ -722,10 +365,2 @@
 -    bind('.js-plan-option', 'change', function() {
 -      onPlanOptionChange(this);
 -    });
@@ -2434,7 +1859,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -      hapticSelection();
 +    bind('.js-plan-filter', 'click', function() {
 +      filterPlans(this);
-     });
+@@ -733,6 +368,4 @@
 -    bind('.js-show-more', 'click', function() {
 -      showMorePacks(this);
 -    });
@@ -2445,16 +1870,11 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      mainAction = 'home';
 +      app.MainButton.setParams({text: 'BACK TO PREMIUM', is_visible: true});
 +      app.MainButton.onClick(mainButtonHandler);
-     }
+@@ -740,2 +373,1 @@
 -    giveawayUpdate();
 -    var title = document.querySelector('.hero-title, .screen-title');
 +    var title = document.querySelector('.pm-title');
-     if (title) {
-       title.focus();
-     }
-     if (window.PremiumLottie) {
-       window.PremiumLottie.mount(document);
-     }
+@@ -748,9 +379,0 @@
 -    if (window.Premium3D) {
 -      window.Premium3D.mount(document);
 -    }
@@ -2464,9 +1884,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -        window.PremiumFx.mount(document);
 -      });
 -    }
-     Aj.onUnload(cleanup);
-   }
- 
+@@ -760,21 +382,0 @@
 -  function inferResultFlow() {
 -    var screen = document.querySelector('.screen[data-route]');
 -    var route = screen ? screen.getAttribute('data-route') : '';
@@ -2488,98 +1906,44 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -    return 'premium';
 -  }
 -
-   return {
-     init: init,
-     openInvoice: openInvoice,
 diff --git a/i-/translations.js b/i-/translations.js
-@@ -1044,7 +1044,7 @@ var Screenshots = {
-                 return showAlert(result.error);
-               }
-               if (result.row) {
+@@ -1047,1 +1047,1 @@
 -                $(result.row).insertBefore('.tr-screenshot-upload-row');
 +                $(result.row).insertAfter('.tr-screenshot-upload-row');
-                 $('.tr-screenshots').sortable('refresh');
-               }
-               if (result.id) {
-@@ -1138,7 +1138,7 @@ var Screenshots = {
-     var $selectedEls = $('.tr-screenshot-row[data-screenshot-id].selected');
-     var selectedCount = $selectedEls.size();
-     if (!selectedCount) return;
+@@ -1141,1 +1141,1 @@
 -    $selectedEls.prependTo('.tr-screenshots').removeClass('selected');
 +    $selectedEls.insertAfter('.tr-screenshot-upload-row').removeClass('selected');
-     Screenshots.orderChanged();
-     $('.tr-screenshots').sortable('refresh');
-     Screenshots.updateSelected();
-@@ -1147,7 +1147,7 @@ var Screenshots = {
-     var $selectedEls = $('.tr-screenshot-row[data-screenshot-id].selected');
-     var selectedCount = $selectedEls.size();
-     if (!selectedCount) return;
+@@ -1150,1 +1150,1 @@
 -    $selectedEls.insertBefore('.tr-screenshot-upload-row').removeClass('selected');
 +    $selectedEls.appendTo('.tr-screenshots').removeClass('selected');
-     Screenshots.orderChanged();
-     $('.tr-screenshots').sortable('refresh');
-     Screenshots.updateSelected();
 diff --git a/l-/my-telegram.css b/l-/my-telegram.css
-@@ -743,9 +743,11 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
-    One grouped block: the country row on top (flag, name, chevron) opens the list; under a hairline the
-    phone row holds the dial code (own input, as wide as its text), a short divider and the number.
-    The list opens right under the country row and covers the phone row. */
+@@ -745,0 +746,1 @@
 +@property --phone-fill { syntax: '<color>'; inherits: true; initial-value: transparent; }
- .phone-group {
+@@ -747,2 +748,3 @@
 -  position: relative; background: var(--surface-2); border: 1.5px solid transparent; border-radius: 12px;
 -  transition: border-color .15s, background .15s;
 +  --phone-fill: var(--surface-2);
 +  position: relative; background: var(--phone-fill); border: 1.5px solid transparent; border-radius: 12px;
 +  transition: border-color .15s, --phone-fill .15s;
- }
- .phone-field .country-btn {
-   position: relative; display: flex; align-items: center; gap: 10px;
-@@ -763,7 +765,7 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
- .phone-field.no-country .country-btn .cname { color: var(--text-3); }
- .phone-field .country-btn .chev { position: absolute; right: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: var(--text-2); transition: transform 220ms cubic-bezier(.2, 0, 0, 1); }
- .phone-row { position: relative; display: flex; align-items: center; height: 52px; padding: 0 14px; }
+@@ -766,1 +768,1 @@
 -.phone-row::before { content: ''; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; background: color-mix(in srgb, var(--text) 14%, transparent); transition: opacity 160ms ease-out; }
 +.phone-row::before { content: ''; position: absolute; z-index: 3; pointer-events: none; left: 14px; right: 14px; top: 0; height: 1px; background: color-mix(in srgb, var(--text) 14%, transparent); transition: opacity 160ms ease-out; }
- .phone-row input { box-sizing: border-box; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; line-height: 52px; color: var(--text); padding: 0; height: 52px; }
- .phone-row input::placeholder { color: var(--text-3); }
- .phone-row input:focus::placeholder { color: transparent; }
-@@ -772,8 +774,10 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
- .phone-num { position: relative; flex: 1; min-width: 0; height: 52px; }
- .phone-num > .ghost { display: block; }
- .phone-num > input { width: 100%; position: relative; }
+@@ -775,2 +777,4 @@
 -.phone-group:has(.phone-row input:focus) { border-color: var(--accent); background: var(--surface); }
 -.phone-field.err .phone-group, .phone-field.err .phone-group:has(.phone-row input:focus) { border-color: var(--danger); background: var(--surface); box-shadow: none; }
 +.phone-autofill-cover { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; white-space: pre; background: var(--phone-fill); color: var(--text); font: inherit; font-size: 15px; line-height: 52px; }
 +.phone-group:has(.phone-row input:focus) { border-color: var(--accent); --phone-fill: var(--surface); }
 +.phone-field.err .phone-group, .phone-field.err .phone-group:has(.phone-row input:focus) { border-color: var(--danger); --phone-fill: var(--surface); box-shadow: none; }
 +.phone-row input:-webkit-autofill, .phone-row input[chrome-autofilled] { -webkit-text-fill-color: var(--text); box-shadow: 0 0 0 100px var(--phone-fill) inset; }
- .phone-field.open .country-btn, .phone-field.open .country-btn:hover {
-   background: color-mix(in srgb, var(--surface) 72%, transparent); border: 1px solid var(--win-edge); border-bottom-width: 0; border-radius: 12px 12px 0 0;
-   -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
-@@ -1096,6 +1100,7 @@ body.signed-out .page { grid-template-columns: 1fr; max-width: 640px; padding-to
-   textarea, select { font-size: 16px !important; }
-   .field > input, .field > textarea { scroll-margin: 0; }
-   .phone-group input { scroll-margin: 0; }
+@@ -1098,0 +1103,1 @@
 +  .phone-autofill-cover { font-size: 16px; }
-   #app_edit_form .field .hint { opacity: 1 !important; transform: none !important; transition: none !important; }
-   #app_edit_form .grid2 { row-gap: 36px; margin-bottom: 14px; }
- }
 diff --git a/l-/my-telegram.js b/l-/my-telegram.js
-@@ -744,6 +744,10 @@
-     var search = $('#countrySearch', field);
-     var input = $('#my_login_phone', field);
-     var codeIn = $('#my_login_code', field);
+@@ -746,0 +747,4 @@
 +    input.type = 'tel';
 +    codeIn.type = 'tel';
 +    input.autocomplete = 'tel';
 +    codeIn.autocomplete = 'tel';
-     var flagEl = $('#cFlag', field);
-     var nameEl = $('#cName', field);
-     var current = codeIn.value;
-@@ -1086,6 +1090,30 @@
- 
-     /* Writes the national number using the country mask. */
-     var lastValue = '';
+@@ -1088,0 +1093,24 @@
 +    var autofillCover = null, autofillCoverTimer = null;
 +    function clearAutofillCover() {
 +      clearTimeout(autofillCoverTimer);
@@ -2604,32 +1968,14 @@ diff --git a/l-/my-telegram.js b/l-/my-telegram.js
 +    input.addEventListener('change', function () {
 +      if (autofillCover) requestAnimationFrame(clearAutofillCover);
 +    });
-     function format(raw, caretDigits, caretPos) {
-       var max = maskDigits(phoneMask(maskC()));
-       var digits = raw.replace(/\D/g, '');
-@@ -1111,7 +1139,7 @@
-       }
-     }
- 
+@@ -1114,1 +1142,1 @@
 -    input.addEventListener('input', function () {
 +    input.addEventListener('input', function (e) {
-       var raw = input.value;
-       var caret = input.selectionStart == null ? raw.length : input.selectionStart;
-       var plus = raw.indexOf('+');
-@@ -1147,7 +1175,8 @@
-           return;
-         }
-       }
+@@ -1150,1 +1178,2 @@
 -      if (digits.length > max && digits.length - lastValue.replace(/\D/g, '').length > 1) {
 +      var bulk = digits.length - lastValue.replace(/\D/g, '').length > 1;
 +      if (digits.length > max && (bulk || e.inputType === 'insertReplacementText' || input.matches(':-webkit-autofill'))) {
-         // a whole number was pasted: own code without "+", "8 999..." (RU, KZ), trunk 0 -> national number
-         var dialD = current.replace(/\D/g, '');
-         var hit2 = digits.slice(0, 2) === '00' ? countryFor(digits.slice(2)) : null;
-@@ -1162,6 +1191,18 @@
-         else if (codeOk && (country[0] === 'RU' || country[0] === 'KZ') && digits.charAt(0) === '8' && digits.length === max + 1) nat = digits.slice(1);
-         else if (digits.charAt(0) === '0' && digits.length === max + 1) nat = digits.slice(1);
-         if (nat != null) { format(nat, nat.length); return; }
+@@ -1164,0 +1194,12 @@
 +        /* Autofill may omit the leading "+" while still including another country's calling code.
 +           Bulk insertions only: an IME can report a single typed digit as insertReplacementText,
 +           and the country's own digits must never re-parse as a foreign dial code. */
@@ -2642,13 +1988,7 @@ diff --git a/l-/my-telegram.js b/l-/my-telegram.js
 +            return;
 +          }
 +        }
-       }
-       var before = raw.slice(0, caret).replace(/\D/g, '').length;
-       var cleanCaret = raw.slice(0, caret).replace(/[^\d ]/g, '').length;
-@@ -1259,6 +1300,23 @@
-       setTimeout(function () { if (!codeOk && document.activeElement !== codeIn) setUnknown(codeIn.value); }, 0);
-     });
-     codeIn.addEventListener('input', function (e) {
+@@ -1261,0 +1303,17 @@
 +      var raw = codeIn.value;
 +      var digits = raw.replace(/\D/g, '');
 +      // A complete autofilled number replaces the old number; it is not a typed calling code.
@@ -2666,70 +2006,34 @@ diff --git a/l-/my-telegram.js b/l-/my-telegram.js
 +        if (e.inputType === 'insertFromPaste') { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
 +        return;
 +      }
-       onCode(!!(e.inputType && e.inputType.indexOf('insert') === 0 && e.inputType !== 'insertFromPaste'));
-     });
-     codeIn.addEventListener('keydown', function (e) {
 diff --git a/y-/my-telegram.css b/y-/my-telegram.css
-@@ -743,9 +743,11 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
-    One grouped block: the country row on top (flag, name, chevron) opens the list; under a hairline the
-    phone row holds the dial code (own input, as wide as its text), a short divider and the number.
-    The list opens right under the country row and covers the phone row. */
+@@ -745,0 +746,1 @@
 +@property --phone-fill { syntax: '<color>'; inherits: true; initial-value: transparent; }
- .phone-group {
+@@ -747,2 +748,3 @@
 -  position: relative; background: var(--surface-2); border: 1.5px solid transparent; border-radius: 12px;
 -  transition: border-color .15s, background .15s;
 +  --phone-fill: var(--surface-2);
 +  position: relative; background: var(--phone-fill); border: 1.5px solid transparent; border-radius: 12px;
 +  transition: border-color .15s, --phone-fill .15s;
- }
- .phone-field .country-btn {
-   position: relative; display: flex; align-items: center; gap: 10px;
-@@ -763,7 +765,7 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
- .phone-field.no-country .country-btn .cname { color: var(--text-3); }
- .phone-field .country-btn .chev { position: absolute; right: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: var(--text-2); transition: transform 220ms cubic-bezier(.2, 0, 0, 1); }
- .phone-row { position: relative; display: flex; align-items: center; height: 52px; padding: 0 14px; }
+@@ -766,1 +768,1 @@
 -.phone-row::before { content: ''; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; background: color-mix(in srgb, var(--text) 14%, transparent); transition: opacity 160ms ease-out; }
 +.phone-row::before { content: ''; position: absolute; z-index: 3; pointer-events: none; left: 14px; right: 14px; top: 0; height: 1px; background: color-mix(in srgb, var(--text) 14%, transparent); transition: opacity 160ms ease-out; }
- .phone-row input { box-sizing: border-box; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; line-height: 52px; color: var(--text); padding: 0; height: 52px; }
- .phone-row input::placeholder { color: var(--text-3); }
- .phone-row input:focus::placeholder { color: transparent; }
-@@ -772,8 +774,10 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
- .phone-num { position: relative; flex: 1; min-width: 0; height: 52px; }
- .phone-num > .ghost { display: block; }
- .phone-num > input { width: 100%; position: relative; }
+@@ -775,2 +777,4 @@
 -.phone-group:has(.phone-row input:focus) { border-color: var(--accent); background: var(--surface); }
 -.phone-field.err .phone-group, .phone-field.err .phone-group:has(.phone-row input:focus) { border-color: var(--danger); background: var(--surface); box-shadow: none; }
 +.phone-autofill-cover { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; white-space: pre; background: var(--phone-fill); color: var(--text); font: inherit; font-size: 15px; line-height: 52px; }
 +.phone-group:has(.phone-row input:focus) { border-color: var(--accent); --phone-fill: var(--surface); }
 +.phone-field.err .phone-group, .phone-field.err .phone-group:has(.phone-row input:focus) { border-color: var(--danger); --phone-fill: var(--surface); box-shadow: none; }
 +.phone-row input:-webkit-autofill, .phone-row input[chrome-autofilled] { -webkit-text-fill-color: var(--text); box-shadow: 0 0 0 100px var(--phone-fill) inset; }
- .phone-field.open .country-btn, .phone-field.open .country-btn:hover {
-   background: color-mix(in srgb, var(--surface) 72%, transparent); border: 1px solid var(--win-edge); border-bottom-width: 0; border-radius: 12px 12px 0 0;
-   -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
-@@ -1096,6 +1100,7 @@ body.signed-out .page { grid-template-columns: 1fr; max-width: 640px; padding-to
-   textarea, select { font-size: 16px !important; }
-   .field > input, .field > textarea { scroll-margin: 0; }
-   .phone-group input { scroll-margin: 0; }
+@@ -1098,0 +1103,1 @@
 +  .phone-autofill-cover { font-size: 16px; }
-   #app_edit_form .field .hint { opacity: 1 !important; transform: none !important; transition: none !important; }
-   #app_edit_form .grid2 { row-gap: 36px; margin-bottom: 14px; }
- }
 diff --git a/y-/my-telegram.js b/y-/my-telegram.js
-@@ -744,6 +744,10 @@
-     var search = $('#countrySearch', field);
-     var input = $('#my_login_phone', field);
-     var codeIn = $('#my_login_code', field);
+@@ -746,0 +747,4 @@
 +    input.type = 'tel';
 +    codeIn.type = 'tel';
 +    input.autocomplete = 'tel';
 +    codeIn.autocomplete = 'tel';
-     var flagEl = $('#cFlag', field);
-     var nameEl = $('#cName', field);
-     var current = codeIn.value;
-@@ -1086,6 +1090,30 @@
- 
-     /* Writes the national number using the country mask. */
-     var lastValue = '';
+@@ -1088,0 +1093,24 @@
 +    var autofillCover = null, autofillCoverTimer = null;
 +    function clearAutofillCover() {
 +      clearTimeout(autofillCoverTimer);
@@ -2754,32 +2058,14 @@ diff --git a/y-/my-telegram.js b/y-/my-telegram.js
 +    input.addEventListener('change', function () {
 +      if (autofillCover) requestAnimationFrame(clearAutofillCover);
 +    });
-     function format(raw, caretDigits, caretPos) {
-       var max = maskDigits(phoneMask(maskC()));
-       var digits = raw.replace(/\D/g, '');
-@@ -1111,7 +1139,7 @@
-       }
-     }
- 
+@@ -1114,1 +1142,1 @@
 -    input.addEventListener('input', function () {
 +    input.addEventListener('input', function (e) {
-       var raw = input.value;
-       var caret = input.selectionStart == null ? raw.length : input.selectionStart;
-       var plus = raw.indexOf('+');
-@@ -1147,7 +1175,8 @@
-           return;
-         }
-       }
+@@ -1150,1 +1178,2 @@
 -      if (digits.length > max && digits.length - lastValue.replace(/\D/g, '').length > 1) {
 +      var bulk = digits.length - lastValue.replace(/\D/g, '').length > 1;
 +      if (digits.length > max && (bulk || e.inputType === 'insertReplacementText' || input.matches(':-webkit-autofill'))) {
-         // a whole number was pasted: own code without "+", "8 999..." (RU, KZ), trunk 0 -> national number
-         var dialD = current.replace(/\D/g, '');
-         var hit2 = digits.slice(0, 2) === '00' ? countryFor(digits.slice(2)) : null;
-@@ -1162,6 +1191,18 @@
-         else if (codeOk && (country[0] === 'RU' || country[0] === 'KZ') && digits.charAt(0) === '8' && digits.length === max + 1) nat = digits.slice(1);
-         else if (digits.charAt(0) === '0' && digits.length === max + 1) nat = digits.slice(1);
-         if (nat != null) { format(nat, nat.length); return; }
+@@ -1164,0 +1194,12 @@
 +        /* Autofill may omit the leading "+" while still including another country's calling code.
 +           Bulk insertions only: an IME can report a single typed digit as insertReplacementText,
 +           and the country's own digits must never re-parse as a foreign dial code. */
@@ -2792,13 +2078,7 @@ diff --git a/y-/my-telegram.js b/y-/my-telegram.js
 +            return;
 +          }
 +        }
-       }
-       var before = raw.slice(0, caret).replace(/\D/g, '').length;
-       var cleanCaret = raw.slice(0, caret).replace(/[^\d ]/g, '').length;
-@@ -1259,6 +1300,23 @@
-       setTimeout(function () { if (!codeOk && document.activeElement !== codeIn) setUnknown(codeIn.value); }, 0);
-     });
-     codeIn.addEventListener('input', function (e) {
+@@ -1261,0 +1303,17 @@
 +      var raw = codeIn.value;
 +      var digits = raw.replace(/\D/g, '');
 +      // A complete autofilled number replaces the old number; it is not a typed calling code.
@@ -2816,6 +2096,3 @@ diff --git a/y-/my-telegram.js b/y-/my-telegram.js
 +        if (e.inputType === 'insertFromPaste') { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
 +        return;
 +      }
-       onCode(!!(e.inputType && e.inputType.indexOf('insert') === 0 && e.inputType !== 'insertFromPaste'));
-     });
-     codeIn.addEventListener('keydown', function (e) {

@@ -1,16 +1,7 @@
 diff --git a/a-/promote.css b/a-/promote.css
-@@ -6367,7 +6367,6 @@ a.pr-popup-account:hover {
-   border-radius: 18px;
- }
- 
+@@ -6370,1 +6369,0 @@
 -<<<<<<< Updated upstream
- .pr-summary {
-   display: grid;
-   gap: 14px;
-@@ -6417,173 +6416,10 @@ a.pr-popup-account:hover {
- }
- 
- .pr-summary-photo img {
+@@ -6420,162 +6418,0 @@
 -=======
 -/* ----- News feed ad preview ----- */
 -.pr-preview-ad-news-wrap {
@@ -173,18 +164,9 @@ diff --git a/a-/promote.css b/a-/promote.css
 -}
 -.pr-preview-ad-news-wrap .nw-ad-ava img {
 ->>>>>>> Stashed changes
-   width: 100%;
-   height: 100%;
-   object-fit: cover;
- }
+@@ -6586,1 +6422,0 @@
 -<<<<<<< Updated upstream
- 
- .pr-summary-title {
-   margin: 0 0 3px;
-@@ -6776,7 +6612,171 @@ a.pr-popup-account:hover {
- .pr-layer-suspension .pr-popup-edit-form > .pr-summary-muted {
-   display: block;
-   margin: 0 0 16px;
+@@ -6779,1 +6615,165 @@
 -=======
 +}
 +/* ----- News feed ad preview ----- */
@@ -351,12 +333,5 @@ diff --git a/a-/promote.css b/a-/promote.css
 +  height: 100%;
 +  object-fit: cover;
 +}
- .pr-preview-ad-news-wrap .nw-full-body {
-   flex: 1;
-   min-width: 0;
-@@ -6917,5 +6917,4 @@ a.pr-popup-account:hover {
-   height: 100%;
-   padding-top: 0;
-   border-radius: 10px;
+@@ -6920,1 +6919,0 @@
 ->>>>>>> Stashed changes
- }

@@ -1,8 +1,5 @@
 diff --git a/a-/promote.css b/a-/promote.css
-@@ -6613,280 +6613,3 @@ a.pr-popup-account:hover {
-   display: block;
-   margin: 0 0 16px;
- }
+@@ -6616,277 +6615,0 @@
 -/* ----- News feed ad preview ----- */
 -.pr-preview-ad-news-wrap {
 -  position: relative;
@@ -281,30 +278,12 @@ diff --git a/a-/promote.css b/a-/promote.css
 -  border-radius: 10px;
 -}
 diff --git a/a-/promote.js b/a-/promote.js
-@@ -562,7 +562,7 @@ var NewAd = {
-       state.$form.on('submit', preventDefault);
-       cont.on('click.curPage', '.js-promote-photo', NewAd.eReplacePromotePhoto);
-       cont.on('change.curPage', '.js-promote-photo > .file-upload', NewAd.eUploadPromotePhoto);
+@@ -565,1 +565,1 @@
 -      cont.on('click.curPage', '.nw-toggle', NewAd.eToggleNewsPreview);
 +      cont.on('click.curPage', '.pr-preview-ad-news-toggle', NewAd.eToggleNewsPreview);
-       cont.on('click.curPage', '.js-ad-media', NewAd.ePlayAdMedia);
-       cont.on('click.curPage', '.js-ad-media-remove', NewAd.eRemoveAdMedia);
-       cont.on('click.curPage', '.js-add-media-btn', NewAd.eReplaceAdMedia);
-@@ -1603,7 +1603,7 @@ var NewAd = {
-   },
-   eToggleNewsPreview: function(e) {
-     var $toggle = $(this);
+@@ -1606,1 +1606,1 @@
 -    var $preview = $toggle.parents('.pr-preview-ad-news-wrap').find('.nw-preview');
 +    var $preview = $toggle.parents('.pr-preview-ad-news-wrap').find('.pr-preview-ad-news');
-     var collapsed = $preview.attr('data-mode') != 'compact';
-     $preview.attr('data-mode', collapsed ? 'compact' : 'full');
-     $toggle.toggleClass('collapsed', collapsed);
-@@ -3817,7 +3817,7 @@ var EditAd = {
-       state.$form.on('submit', preventDefault);
-       cont.on('click.curPage', '.js-promote-photo', NewAd.eReplacePromotePhoto);
-       cont.on('change.curPage', '.js-promote-photo > .file-upload', NewAd.eUploadPromotePhoto);
+@@ -3820,1 +3820,1 @@
 -      cont.on('click.curPage', '.nw-toggle', NewAd.eToggleNewsPreview);
 +      cont.on('click.curPage', '.pr-preview-ad-news-toggle', NewAd.eToggleNewsPreview);
-       cont.on('click.curPage', '.js-ad-media', NewAd.ePlayAdMedia);
-       cont.on('click.curPage', '.js-ad-media-remove', NewAd.eRemoveAdMedia);
-       cont.on('click.curPage', '.js-add-media-btn', NewAd.eReplaceAdMedia);

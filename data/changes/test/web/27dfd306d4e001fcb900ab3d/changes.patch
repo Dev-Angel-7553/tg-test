@@ -1,8 +1,5 @@
 diff --git a/b-/forms.css b/b-/forms.css
-@@ -4,6 +4,30 @@
-   margin-left: auto;
- }
- 
+@@ -6,0 +7,24 @@
 +.bt-dialog .cd-comment-input-wrap,
 +.bt-dialog .cd-input-field {
 +  min-width: 0;
@@ -27,199 +24,95 @@ diff --git a/b-/forms.css b/b-/forms.css
 +  resize: vertical;
 +}
 +
- .bt-dialog.support-form-dialog {
-   --native-font: 'Roboto', sans-serif;
-   max-width: 600px;
-@@ -12,14 +36,14 @@
-   line-height: 1.5;
- }
- 
+@@ -15,1 +39,1 @@
 -.support-form-start-over {
 +.bt-start-over {
-   position: fixed;
-   z-index: 900;
-   top: 64px;
-   right: 20px;
- }
- 
+@@ -22,1 +46,1 @@
 -.support-form-start-over-toggle {
 +.bt-start-over-toggle {
-   display: inline-flex;
-   align-items: center;
-   gap: 7px;
-@@ -39,27 +63,27 @@
-   backdrop-filter: blur(12px);
- }
- 
+@@ -42,2 +66,2 @@
 -.support-form-start-over-toggle:hover,
 -.support-form-start-over-toggle:focus {
 +.bt-start-over-toggle:hover,
 +.bt-start-over-toggle:focus {
-   outline: none;
-   background: rgba(255, 255, 255, .98);
-   color: #0088cc;
-   box-shadow: 0 2px 12px rgba(0, 136, 204, .12);
-   text-decoration: none;
- }
- 
+@@ -51,1 +75,1 @@
 -.support-form-start-over-toggle:disabled {
 +.bt-start-over-toggle:disabled {
-   cursor: default;
-   opacity: .55;
- }
- 
+@@ -56,1 +80,1 @@
 -.support-form-start-over-icon {
 +.bt-start-over-icon {
-   display: inline-block;
-   flex: none;
-   vertical-align: -3px;
- }
- 
+@@ -62,1 +86,1 @@
 -.support-form-start-over-confirm {
 +.bt-start-over-confirm {
-   position: absolute;
-   top: 0;
-   right: 0;
-@@ -82,7 +106,7 @@
-   backdrop-filter: blur(12px);
- }
- 
+@@ -85,1 +109,1 @@
 -.support-form-start-over-confirm button.btn {
 +.bt-start-over-confirm button.btn {
-   margin: 0;
-   padding: 4px 8px;
-   border: 0;
-@@ -96,112 +120,112 @@
-   white-space: nowrap;
- }
- 
+@@ -99,3 +123,3 @@
 -.support-form-start-over-confirm .btn-primary,
 -.support-form-start-over-confirm .btn-primary:hover,
 -.support-form-start-over-confirm .btn-primary:focus {
 +.bt-start-over-confirm .btn-primary,
 +.bt-start-over-confirm .btn-primary:hover,
 +.bt-start-over-confirm .btn-primary:focus {
-   border: 0;
-   background: rgba(217, 83, 79, .1);
-   color: #d9534f;
-   box-shadow: none;
- }
- 
+@@ -108,1 +132,1 @@
 -.support-form-start-over-confirm .support-form-start-over-icon {
 +.bt-start-over-confirm .bt-start-over-icon {
-   margin-right: 7px;
- }
- 
+@@ -112,1 +136,1 @@
 -.support-form-start-over-confirm .btn-default {
 +.bt-start-over-confirm .btn-default {
-   border: 0;
-   background: transparent;
-   color: #707070;
- }
- 
+@@ -118,2 +142,2 @@
 -.support-form-start-over-confirm .btn-default:hover,
 -.support-form-start-over-confirm .btn-default:focus {
 +.bt-start-over-confirm .btn-default:hover,
 +.bt-start-over-confirm .btn-default:focus {
-   background: rgba(0, 136, 204, .16);
-   color: #0088cc;
- }
- 
+@@ -124,2 +148,2 @@
 -.support-form-start-over-confirm .btn-primary:hover,
 -.support-form-start-over-confirm .btn-primary:focus {
 +.bt-start-over-confirm .btn-primary:hover,
 +.bt-start-over-confirm .btn-primary:focus {
-   background: rgba(217, 83, 79, .16);
-   color: #d9534f;
- }
- 
+@@ -130,1 +154,1 @@
 -.support-form-start-over.is-confirming .support-form-start-over-toggle {
 +.bt-start-over.is-confirming .bt-start-over-toggle {
-   opacity: 0;
-   visibility: hidden;
-   pointer-events: none;
-   transition: opacity .14s ease, visibility 0s linear .14s;
- }
- 
+@@ -137,1 +161,1 @@
 -.support-form-start-over.is-confirming .support-form-start-over-confirm {
 +.bt-start-over.is-confirming .bt-start-over-confirm {
-   clip-path: inset(0 0 0 0 round 8px);
-   opacity: 1;
-   visibility: visible;
-   pointer-events: auto;
-   transition: clip-path .24s cubic-bezier(.22, 1, .36, 1), opacity .12s ease, visibility 0s;
- }
- 
+@@ -145,1 +169,1 @@
 -html[data-theme="dark"] .support-form-start-over-toggle {
 +html[data-theme="dark"] .bt-start-over-toggle {
-   border-color: var(--d-border);
-   background: var(--d-surface);
-   box-shadow: 0 2px 12px rgba(0, 0, 0, .2);
-   color: var(--d-accent-bright);
- }
- 
+@@ -152,2 +176,2 @@
 -html[data-theme="dark"] .support-form-start-over-toggle:hover,
 -html[data-theme="dark"] .support-form-start-over-toggle:focus {
 +html[data-theme="dark"] .bt-start-over-toggle:hover,
 +html[data-theme="dark"] .bt-start-over-toggle:focus {
-   background: var(--d-accent-soft);
-   color: var(--d-accent-bright);
-   box-shadow: 0 2px 12px rgba(0, 0, 0, .2);
- }
- 
+@@ -159,1 +183,1 @@
 -html[data-theme="dark"] .support-form-start-over-confirm {
 +html[data-theme="dark"] .bt-start-over-confirm {
-   border-color: var(--d-border);
-   background: var(--d-surface);
-   box-shadow: 0 2px 12px rgba(0, 0, 0, .2);
- }
- 
+@@ -165,2 +189,2 @@
 -html[data-theme="dark"] .support-form-start-over-confirm button.btn,
 -html[data-theme="dark"] .support-form-start-over-confirm .btn-default {
 +html[data-theme="dark"] .bt-start-over-confirm button.btn,
 +html[data-theme="dark"] .bt-start-over-confirm .btn-default {
-   border: 0;
-   background: transparent;
-   color: var(--d-text-muted);
- }
- 
+@@ -172,3 +196,3 @@
 -html[data-theme="dark"] .support-form-start-over-confirm .btn-primary,
 -html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:hover,
 -html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:focus {
 +html[data-theme="dark"] .bt-start-over-confirm .btn-primary,
 +html[data-theme="dark"] .bt-start-over-confirm .btn-primary:hover,
 +html[data-theme="dark"] .bt-start-over-confirm .btn-primary:focus {
-   border: 0;
-   background: rgba(239, 154, 154, .1);
-   color: #ef9a9a;
-   box-shadow: none;
- }
- 
+@@ -181,2 +205,2 @@
 -html[data-theme="dark"] .support-form-start-over-confirm .btn-default:hover,
 -html[data-theme="dark"] .support-form-start-over-confirm .btn-default:focus {
 +html[data-theme="dark"] .bt-start-over-confirm .btn-default:hover,
 +html[data-theme="dark"] .bt-start-over-confirm .btn-default:focus {
-   background: color-mix(in srgb, var(--d-accent) 24%, transparent);
-   color: var(--d-accent-bright);
- }
- 
+@@ -187,2 +211,2 @@
 -html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:hover,
 -html[data-theme="dark"] .support-form-start-over-confirm .btn-primary:focus {
 +html[data-theme="dark"] .bt-start-over-confirm .btn-primary:hover,
 +html[data-theme="dark"] .bt-start-over-confirm .btn-primary:focus {
-   background: rgba(239, 154, 154, .18);
-   color: #ef9a9a;
- }
- 
- @media (max-width: 600px) {
+@@ -194,1 +218,1 @@
 -  .support-form-start-over {
 +  .bt-start-over {
-     top: 56px;
-     right: 8px;
-   }
- }
- 
- @media (prefers-reduced-motion: reduce) {
+@@ -201,4 +225,4 @@
 -  .support-form-start-over-toggle,
 -  .support-form-start-over-confirm,
 -  .support-form-start-over.is-confirming .support-form-start-over-toggle,
@@ -228,28 +121,16 @@ diff --git a/b-/forms.css b/b-/forms.css
 +  .bt-start-over-confirm,
 +  .bt-start-over.is-confirming .bt-start-over-toggle,
 +  .bt-start-over.is-confirming .bt-start-over-confirm {
-     transition: none;
-   }
- }
 diff --git a/b-/forms.js b/b-/forms.js
-@@ -1,7 +1,9 @@
- var Forms = {
-   options: {
-     promptBinding: false,
+@@ -4,1 +4,3 @@
 -    renderMessageExtensions: function(root, result) {}
 +    renderMessageExtensions: function(root, result) {},
 +    startOver: false,
 +    inputModes: {}
-   },
-   configure: function(options) {
-     Forms.options = $.extend({}, Forms.options, options || {});
-@@ -479,11 +481,89 @@ Forms.Dialog = {
-     $($cont).on('paste.curPage', '.cd-comment-form', Forms.Upload.eFilePaste);
-     $($cont).on('change.curPage', '.cd-dialog-options .radio', Forms.Dialog.eSelectOption);
-     Forms.Dialog.syncPrompt();
+@@ -481,0 +484,2 @@
 +    Forms.Dialog.StartOver.init($cont);
 +    Forms.Dialog.StartOver.update($cont);
-   },
+@@ -483,2 +487,64 @@
 -  syncPrompt: function($comments, replace) {
 -    if (!Forms.options.promptBinding) {
 +  StartOver: {
@@ -316,8 +197,7 @@ diff --git a/b-/forms.js b/b-/forms.js
 +      }));
 +      $field.replaceWith($input);
 +      $input.defaultValue('').value(value);
-       return;
-     }
+@@ -486,0 +553,14 @@
 +    var $text = $('<div>', {
 +      'class': 'input form-control cd-form-control cd-comment-input empty',
 +      'data-name': 'text',
@@ -332,45 +212,19 @@ diff --git a/b-/forms.js b/b-/forms.js
 +    $text.value(value);
 +  },
 +  syncPrompt: function($comments, replace) {
-     var $prompt;
-     if ($comments) {
-       $prompt = $comments.filter('.bt-comment[data-dialog-prompt="1"]').add($comments.find('.bt-comment[data-dialog-prompt="1"]'));
-@@ -530,6 +610,7 @@ Forms.Dialog = {
-       return;
-     }
-     $('.cd-comment-form').toggleClass('hide', !result.need_text_reply);
+@@ -532,0 +613,1 @@
 +    Forms.Dialog.updateTextInput(result.input_mode || '');
-     $('.cd-comment-input-wrap').toggleClass('with-attach', !!result.need_file_reply);
-     $('.bt-restart-form').toggleClass('hide', !result.need_restart);
-     if (result.messages_html) {
-@@ -546,11 +627,11 @@ Forms.Dialog = {
-       Forms.Dialog.updateOptions($comments);
-       var previous_prompt_id = Forms.Dialog.promptMsgId;
-       Forms.Dialog.syncPrompt($comments, result.replace);
+@@ -549,2 +630,1 @@
 -      if (Forms.options.promptBinding &&
 -          previous_prompt_id &&
 +      if (previous_prompt_id &&
-           Forms.Dialog.promptMsgId !== previous_prompt_id) {
-         $commentsWrap.find('.bt-comment[data-comment-id="' + previous_prompt_id + '"]').attr('data-dialog-answered', '1');
-       }
+@@ -553,0 +634,1 @@
 +      Forms.Dialog.StartOver.update($commentsWrap);
-       Forms.options.renderMessageExtensions($commentsWrap, result);
-       var $appended_comments = $comments.filter('.bt-comment').add($comments.find('.bt-comment'));
-       if ($appended_comments.length) {
-@@ -562,7 +643,7 @@ Forms.Dialog = {
-     e.preventDefault();
-     var $button = $(this);
-     var $dialog = $button.closest('.bt-dialog');
+@@ -565,1 +646,1 @@
 -    var $controls = $dialog.find('.bt-init-dialog-btn, .js-support-start-over-toggle, .js-support-start-over-cancel');
 +    var $controls = $dialog.find('.bt-init-dialog-btn, .js-start-over-toggle, .js-start-over-cancel');
-     if ($dialog.data('restartRefreshRequired')) {
-       Forms.Dialog.showTransportError(false);
-       return false;
 diff --git a/b-/promote.css b/b-/promote.css
-@@ -6862,3 +6862,15 @@ a.pr-popup-account:hover {
- .pr-preview-ad-news-wrap .pr-preview-ad-news-toggle {
-   z-index: 2;
- }
+@@ -6864,0 +6865,12 @@
 +
 +.js-fiat-hosted-frame {
 +  width: 100%;
@@ -384,10 +238,7 @@ diff --git a/b-/promote.css b/b-/promote.css
 +  margin-top: 16px;
 +}
 diff --git a/b-/promote.js b/b-/promote.js
-@@ -3044,6 +3044,285 @@ var Account = {
-     $form.data('disabled', true);
-     Aj.apiRequest('incrStarsBudget', params, onSuccess);
-     return false;
+@@ -3046,0 +3047,279 @@
 +  },
 +  initAddFiatPopup: function() {
 +    var cont = Aj.layer;
@@ -667,6 +518,3 @@ diff --git a/b-/promote.js b/b-/promote.js
 +      Account.fiatForm();
 +    });
 +    return false;
-   }
- };
- 

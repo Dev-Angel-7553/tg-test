@@ -1,8 +1,5 @@
 diff --git a/a-/auction.js b/a-/auction.js
-@@ -931,29 +931,7 @@ var Wallet = {
-           enableAndroidBackHandler: false,
-           uiPreferences: {
-             theme: 'DARK',
+@@ -934,23 +934,1 @@
 -            borderRadius: 's',
 -            isCompact: true,
 -            colorsSet: {
@@ -27,14 +24,8 @@ diff --git a/a-/auction.js b/a-/auction.js
 -              }
 -            }
 +            isCompact: true
-           }
-         });
-         tonConnectUI.setConnectRequestParameters({
 diff --git a/a-/forms.css b/a-/forms.css
-@@ -4,6 +4,30 @@
-   margin-left: auto;
- }
- 
+@@ -6,0 +7,24 @@
 +.bt-dialog .cd-comment-input-wrap,
 +.bt-dialog .cd-input-field {
 +  min-width: 0;
@@ -59,13 +50,7 @@ diff --git a/a-/forms.css b/a-/forms.css
 +  resize: vertical;
 +}
 +
- .bt-dialog.support-form-dialog {
-   --native-font: 'Roboto', sans-serif;
-   max-width: 600px;
-@@ -12,6 +36,200 @@
-   line-height: 1.5;
- }
- 
+@@ -14,0 +39,194 @@
 +.bt-start-over {
 +  position: fixed;
 +  z-index: 900;
@@ -260,50 +245,26 @@ diff --git a/a-/forms.css b/a-/forms.css
 +  }
 +}
 +
- .support-form-dialog .bt-comment {
-   font-size: 15px;
-   line-height: 1.5;
-@@ -135,6 +353,12 @@ html[data-theme="dark"] .turnstile-loading-spinner {
-   line-height: 22px;
- }
- 
+@@ -137,0 +356,6 @@
 +.bt-dialog .cd-dialog-priority-wallet-actions {
 +  display: flex;
 +  align-items: center;
 +  gap: 8px;
 +}
 +
- .bt-dialog .cd-dialog-priority-status {
-   margin-top: 10px;
-   color: #707070;
 diff --git a/a-/forms.js b/a-/forms.js
-@@ -1,7 +1,10 @@
- var Forms = {
-   options: {
-     promptBinding: false,
+@@ -4,1 +4,4 @@
 -    renderMessageExtensions: function(root, result) {}
 +    renderMessageExtensions: function(root, result) {},
 +    startOver: false,
 +    inputModes: {},
 +    defaultInputPlaceholder: ''
-   },
-   configure: function(options) {
-     Forms.options = $.extend({}, Forms.options, options || {});
-@@ -10,6 +13,7 @@ var Forms = {
-     Forms.configure(options);
-     Forms.Dialog.init();
-     $(function() {
+@@ -12,0 +16,1 @@
 +      Forms.Dialog.localizeDates($('.bt-comments'));
-       Forms.options.renderMessageExtensions($('.bt-comments'));
-     });
-   },
-@@ -479,11 +483,100 @@ Forms.Dialog = {
-     $($cont).on('paste.curPage', '.cd-comment-form', Forms.Upload.eFilePaste);
-     $($cont).on('change.curPage', '.cd-dialog-options .radio', Forms.Dialog.eSelectOption);
-     Forms.Dialog.syncPrompt();
+@@ -481,0 +486,2 @@
 +    Forms.Dialog.StartOver.init($cont);
 +    Forms.Dialog.StartOver.update($cont);
-   },
+@@ -483,2 +489,46 @@
 -  syncPrompt: function($comments, replace) {
 -    if (!Forms.options.promptBinding) {
 +  StartOver: {
@@ -352,8 +313,7 @@ diff --git a/a-/forms.js b/a-/forms.js
 +    var placeholder = typeof input_placeholder === 'string' && input_placeholder.length > 0 ? input_placeholder : default_placeholder;
 +    var $field = $('.cd-comment-form .cd-comment-input');
 +    if (!$field.length) {
-       return;
-     }
+@@ -486,0 +537,43 @@
 +    var current_mode = $field.attr('data-input-mode') || '';
 +    var current_placeholder = $field.attr('data-placeholder') || $field.attr('placeholder') || '';
 +    if (current_mode === input_mode) {
@@ -397,13 +357,7 @@ diff --git a/a-/forms.js b/a-/forms.js
 +    $text.value(value);
 +  },
 +  syncPrompt: function($comments, replace) {
-     var $prompt;
-     if ($comments) {
-       $prompt = $comments.filter('.bt-comment[data-dialog-prompt="1"]').add($comments.find('.bt-comment[data-dialog-prompt="1"]'));
-@@ -524,16 +617,47 @@ Forms.Dialog = {
-       $('.radio', this).prop('disabled', true);
-     });
-   },
+@@ -526,0 +620,29 @@
 +  localizeDates: function(root) {
 +    $(root).find('time[data-dialog-utc-date]').each(function() {
 +      var $date = $(this);
@@ -433,115 +387,56 @@ diff --git a/a-/forms.js b/a-/forms.js
 +      } catch (e) {}
 +    });
 +  },
-   updateMessages: function(result) {
-     if (result.reset) {
-       location.reload();
-       return;
-     }
-     $('.cd-comment-form').toggleClass('hide', !result.need_text_reply);
+@@ -532,0 +655,1 @@
 +    Forms.Dialog.updateTextInput(result.input_mode || '', result.input_placeholder);
-     $('.cd-comment-input-wrap').toggleClass('with-attach', !!result.need_file_reply);
-     $('.bt-restart-form').toggleClass('hide', !result.need_restart);
-     if (result.messages_html) {
-       var $comments = $(result.messages_html);
+@@ -536,0 +660,1 @@
 +      Forms.Dialog.localizeDates($comments);
-       var $commentsWrap = $('.bt-comments');
-       var $old_comments = $commentsWrap.find('.bt-comment');
-       $old_comments.attr('data-dialog-retired', '1').removeAttr('data-dialog-prompt');
-@@ -544,7 +668,13 @@ Forms.Dialog = {
-       }
-       $comments.appendTo($commentsWrap);
-       Forms.Dialog.updateOptions($comments);
+@@ -546,0 +671,1 @@
 +      var previous_prompt_id = Forms.Dialog.promptMsgId;
-       Forms.Dialog.syncPrompt($comments, result.replace);
+@@ -547,0 +673,5 @@
 +      if (previous_prompt_id &&
 +          Forms.Dialog.promptMsgId !== previous_prompt_id) {
 +        $commentsWrap.find('.bt-comment[data-comment-id="' + previous_prompt_id + '"]').attr('data-dialog-answered', '1');
 +      }
 +      Forms.Dialog.StartOver.update($commentsWrap);
-       Forms.options.renderMessageExtensions($commentsWrap, result);
-       var $appended_comments = $comments.filter('.bt-comment').add($comments.find('.bt-comment'));
-       if ($appended_comments.length) {
-@@ -555,26 +685,31 @@ Forms.Dialog = {
-   eInitDialog: function(e) {
-     e.preventDefault();
-     var $button = $(this);
+@@ -558,1 +688,3 @@
 -    if ($button.data('refreshRequired')) {
 +    var $dialog = $button.closest('.bt-dialog');
 +    var $controls = $dialog.find('.bt-init-dialog-btn, .js-start-over-toggle, .js-start-over-cancel');
 +    if ($dialog.data('restartRefreshRequired')) {
-       Forms.Dialog.showTransportError(false);
-       return false;
-     }
-     var init_hash = $button.attr(Forms.options.initHashAttr || 'data-init-hash');
+@@ -563,1 +695,1 @@
 -    if ($button.prop('disabled')) {
 +    if ($dialog.data('restartSubmitting') || $button.prop('disabled')) {
-       return false;
-     }
+@@ -566,1 +698,2 @@
 -    $button.prop('disabled', true);
 +    $dialog.data('restartSubmitting', true);
 +    $controls.prop('disabled', true);
-     Forms.apiRequest('initDialog', {
-       init_hash: init_hash
-     }, function(result) {
+@@ -570,1 +702,0 @@
 -      $button.prop('disabled', false);
-       if (result.error) {
+@@ -571,0 +704,2 @@
 +        $dialog.data('restartSubmitting', false);
 +        $controls.prop('disabled', false);
-         return showAlert(result.error);
-       }
-       location.reload();
-     }, function() {
+@@ -576,2 +710,3 @@
 -      $button.data('refreshRequired', true);
 -      $button.prop('disabled', false);
 +      $dialog.data('restartSubmitting', false);
 +      $dialog.data('restartRefreshRequired', true);
 +      $controls.prop('disabled', false);
-       Forms.Dialog.showTransportError(false);
-     });
-     return false;
 diff --git a/a-/main-aj.js b/a-/main-aj.js
-@@ -118,7 +118,7 @@ function ajInit(options) {
-         withCredentials: true
-       },
-       success: function(result) {
+@@ -121,1 +121,1 @@
 -        if (result._dlog) {
 +        if (result && result._dlog) {
-           $('#dlog').append(result._dlog);
-         }
-         onSuccess && onSuccess(result);
-@@ -165,7 +165,7 @@ function ajInit(options) {
-         onProgress && onProgress(0, 1);
-       },
-       success: function(result) {
+@@ -168,1 +168,1 @@
 -        if (result._dlog) {
 +        if (result && result._dlog) {
-           $('#dlog').append(result._dlog);
-         }
-         onSuccess && onSuccess(result);
-@@ -425,7 +425,7 @@ function ajInit(options) {
-           }
-         }
-       }
+@@ -428,1 +428,1 @@
 -      if (result._dlog) {
 +      if (result && result._dlog) {
-         $('#dlog').html(result._dlog);
-       }
-       if (push_state || !Aj._useScrollHack) {
-@@ -461,7 +461,7 @@ function ajInit(options) {
-       if (result.s) {
-         $.extend(Aj.state, result.s);
-       }
+@@ -464,1 +464,1 @@
 -      if (result._dlog) {
 +      if (result && result._dlog) {
-         $('#dlog').html(result._dlog);
-       }
-       Aj.layer = $('<div class="popup-container hide" id="layer-popup-container"></div>');
 diff --git a/a-/premiumbot.js b/a-/premiumbot.js
-@@ -570,6 +570,59 @@ window.PremiumApp = window.PremiumApp || (function() {
-     } catch (error) {}
-   }
- 
+@@ -572,0 +573,53 @@
 +  var curAllowsToWritePM = null;
 +  var writeAccessPromise = false;
 +  var writeAccessTimer = 0;
@@ -595,13 +490,7 @@ diff --git a/a-/premiumbot.js b/a-/premiumbot.js
 +    return writeAccessPromise;
 +  }
 +
-   function openInvoice(url, resultFlow, button) {
-     var app = webApp();
-     if (!app || !url) {
-@@ -581,6 +634,21 @@ window.PremiumApp = window.PremiumApp || (function() {
-       app.openTelegramLink(url);
-       return;
-     }
+@@ -583,0 +637,15 @@
 +    if (!getAllowsToWritePM()) {
 +      if (!app.isVersionAtLeast('6.9') || typeof app.requestWriteAccess !== 'function') {
 +        logInvoice(flow, 'open');
@@ -617,23 +506,11 @@ diff --git a/a-/premiumbot.js b/a-/premiumbot.js
 +      });
 +      return;
 +    }
-     if (invoice) {
-       if (invoice.url === url) {
-         return;
 diff --git a/a-/promote.css b/a-/promote.css
-@@ -3037,7 +3037,7 @@ form > .sanim > .form-group {
-   margin: 0 -6px;
- }
- .form-group .views-per-user-group .pr-dropdown-wrap {
+@@ -3040,1 +3040,1 @@
 -  flex-grow: 1;
 +  flex-basis: 50%;
-   margin: 0 6px;
- }
- .form-group .datetime-group .date-input-wrap {
-@@ -6870,3 +6870,15 @@ a.pr-popup-account:hover {
- .pr-preview-ad-news-wrap .pr-preview-ad-news-toggle {
-   z-index: 2;
- }
+@@ -6872,0 +6873,12 @@
 +
 +.js-fiat-hosted-frame {
 +  width: 100%;
@@ -647,58 +524,19 @@ diff --git a/a-/promote.css b/a-/promote.css
 +  margin-top: 16px;
 +}
 diff --git a/a-/promote.js b/a-/promote.js
-@@ -308,6 +308,7 @@ var Ads = {
-     var $form = $(form);
-     $('.pr-form-control', $form).each(function(){ Ads.fieldInit(this); });
-     $('.js-amount-input', $form).on('keyup change input', Ads.eUpdateAmountField);
+@@ -310,0 +311,1 @@
 +    $form.on('click.curPage', '.js-cpm-use-recommended', NewAd.eUseCpmRecommendation);
-     $('input.checkbox,input.radio', $form).on('focus blur', Ads.eUpdateField);
-     $('input[data-type="schedule"]', $form).initSchedule();
-     $('input[type="date"]', $form).initDatePicker();
-@@ -328,6 +329,7 @@ var Ads = {
-     var $form = $(form);
-     $('.pr-form-control', $form).each(function(){ Ads.fieldDestroy(this); });
-     $('.js-amount-input', $form).off('keyup change input', Ads.eUpdateAmountField);
+@@ -330,0 +332,1 @@
 +    $form.off('click.curPage', '.js-cpm-use-recommended', NewAd.eUseCpmRecommendation);
-     $('input.checkbox,input.radio', $form).off('focus blur', Ads.eUpdateField);
-     $('input[data-type="schedule"]', $form).destroySchedule();
-     $('input[type="date"]', $form).destroyDatePicker();
-@@ -641,6 +643,7 @@ var NewAd = {
-       NewAd.updateAdMedia(state.mediaField);
-       NewAd.updateAdPreview(state.$form, state.previewData);
-       NewAd.updateAdTargetOverview();
+@@ -643,0 +646,1 @@
 +      NewAd.cpmRecommendationCheck(state.$form);
-       setTimeout(function() {
-         state.titleField.focusAndSelect();
-       }, 50);
-@@ -858,6 +861,7 @@ var NewAd = {
-   onIntersectTopicsChange: function() {
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -860,0 +864,1 @@
 +    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-   },
-   onExcludeChannelTopicChange: function() {
-     if ($(this).prop('checked')) {
-@@ -866,6 +870,7 @@ var NewAd = {
-     }
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -868,0 +873,1 @@
 +    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-   },
-   onOnlyChannelTopicChange: function() {
-     if ($(this).prop('checked')) {
-@@ -876,6 +881,7 @@ var NewAd = {
-     }
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -878,0 +884,1 @@
 +    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-   },
-   onActiveChange: function() {
-     var $form = $(this.form);
-@@ -962,8 +968,102 @@ var NewAd = {
-     Ads.hideFieldError(devideField);
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -964,0 +971,93 @@
 +    NewAd.cpmRecommendationCheckDelayed($form);
 +  },
 +  eUseCpmRecommendation: function(e) {
@@ -792,24 +630,11 @@ diff --git a/a-/promote.js b/a-/promote.js
 +        NewAd.updateCpmRecommendation($form, result);
 +      }
 +    });
-   },
-   adPostCheck: function($form, try_index) {
+@@ -966,0 +1066,1 @@
 +    NewAd.cpmRecommendationCheck($form);
-     var textField = $form.field('text');
-     var promoteUrlField = $form.field('promote_url');
-     var buttonField = $form.field('button');
-@@ -1360,6 +1460,7 @@ var NewAd = {
-     }
-     if (!Aj.state.adId) {
-       NewAd.updateAdTargetOverview();
+@@ -1362,0 +1463,1 @@
 +      NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-     }
-   },
-   eDeselectAll: function(e) {
-@@ -3069,6 +3170,285 @@ var Account = {
-     $form.data('disabled', true);
-     Aj.apiRequest('incrStarsBudget', params, onSuccess);
-     return false;
+@@ -3071,0 +3173,279 @@
 +  },
 +  initAddFiatPopup: function() {
 +    var cont = Aj.layer;
@@ -1089,14 +914,5 @@ diff --git a/a-/promote.js b/a-/promote.js
 +      Account.fiatForm();
 +    });
 +    return false;
-   }
- };
- 
-@@ -3882,6 +4262,7 @@ var EditAd = {
-       state.useScheduleCheckbox.fieldEl().on('change.curPage', NewAd.onUseScheduleChange);
-       NewAd.updateAdMedia(state.mediaField);
-       NewAd.updateAdPreview(state.$form, state.previewData);
+@@ -3884,0 +4265,1 @@
 +      NewAd.cpmRecommendationCheck(state.$form);
-       Aj.onLoad(function(state) {
-         state.initFormData = EditAd.getFormData(state.$form);
-         state.initPreviewFormData = NewAd.getPreviewFormData();

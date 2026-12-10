@@ -1,47 +1,23 @@
 diff --git a/a-/botfather.css b/a-/botfather.css
-@@ -3130,7 +3130,7 @@ section {display:flex;flex-direction:column;align-items:center;justify-content:c
- #schedule-input-console .tm-console-input-line {
-   align-items: center;
-   min-height: 38px;
+@@ -3133,1 +3133,1 @@
 -  padding: 6px 10px;
 +  padding: 6px 12px;
- }
- #schedule-input-console .tm-console-input-editor {
-   padding: 0;
 diff --git a/a-/botfather.html b/a-/botfather.html
-@@ -25,7 +25,7 @@
- <link href="/css/jquery-ui.min.css?1" rel="stylesheet">
- <link href="/css/codemirror.css?1" rel="stylesheet">
- <link href="/css/codemirror-show-hint.min.css?1" rel="stylesheet">
+@@ -28,1 +28,1 @@
 -<link href="/css/botfather.css?57" rel="stylesheet">
 +<link href="/css/botfather.css?58" rel="stylesheet">
- 
-   </head>
-   <body class="emoji_image no-transition">
-@@ -52,9 +52,9 @@
- <script src="/js/codemirror-guarded-region.js?1"></script>
- <script src="/js/codemirror-cloudjs.js?1"></script>
- <script src="/js/json5.min.js?1"></script>
+@@ -55,1 +55,1 @@
 -<script src="/js/botfather.js?74"></script>
 +<script src="/js/botfather.js?75"></script>
- 
+@@ -57,1 +57,1 @@
 -    <script>ajInit({"version":584,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":586,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/botfather')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/a-/botfather.js b/a-/botfather.js
-@@ -3377,8 +3377,12 @@ var BotSchedule = {
-     }
-     BotSchedule.guarded.setEditable(editable);
- 
+@@ -3379,0 +3380,4 @@
 +    var taskNames = Aj.state.scheduleTaskNames || [];
 +    var taskOptions = Object.keys(taskNames).map(function(index) {
 +      return { value: taskNames[index], data: null };
 +    });
-     $('#schedule-task-input').devbridgeAutocomplete({
+@@ -3381,1 +3385,1 @@
 -      lookup: Aj.state.scheduleTaskNames,
 +      lookup: taskOptions,
-       minChars: 0,
-       autoSelectFirst: true,
-       onSelect: function(suggestion) {

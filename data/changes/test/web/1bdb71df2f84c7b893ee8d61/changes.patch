@@ -1,8 +1,5 @@
 diff --git a/y-/promote.css b/y-/promote.css
-@@ -6613,3 +6613,252 @@ a.pr-popup-account:hover {
-   display: block;
-   margin: 0 0 16px;
- }
+@@ -6615,0 +6616,249 @@
 +
 +/* ----- News feed ad preview ----- */
 +.pr-preview-ad-news-wrap {
@@ -253,30 +250,15 @@ diff --git a/y-/promote.css b/y-/promote.css
 +  z-index: 2;
 +}
 diff --git a/y-/promote.js b/y-/promote.js
-@@ -562,6 +562,7 @@ var NewAd = {
-       state.$form.on('submit', preventDefault);
-       cont.on('click.curPage', '.js-promote-photo', NewAd.eReplacePromotePhoto);
-       cont.on('change.curPage', '.js-promote-photo > .file-upload', NewAd.eUploadPromotePhoto);
+@@ -564,0 +565,1 @@
 +      cont.on('click.curPage', '.pr-preview-ad-news-toggle', NewAd.eToggleNewsPreview);
-       cont.on('click.curPage', '.js-ad-media', NewAd.ePlayAdMedia);
-       cont.on('click.curPage', '.js-ad-media-remove', NewAd.eRemoveAdMedia);
-       cont.on('click.curPage', '.js-add-media-btn', NewAd.eReplaceAdMedia);
-@@ -799,6 +800,11 @@ var NewAd = {
-           fv.media = false;
-           fv.button = false;
-         }
+@@ -801,0 +803,5 @@
 +        if (placement == 'news_feed') {
 +          // the feed format always shows the peer photo
 +          fv.picture = false;
 +          $form.field('picture').prop('checked', false);
 +        }
-         fv.politic = placement != 'bot_banner';
-       }
-       var $mediaField = Aj.state.mediaField;
-@@ -1595,6 +1601,15 @@ var NewAd = {
-     e && e.preventDefault();
-     $('<input type="file" accept="image/jpeg,image/jpg,image/png" class="file-upload hide">').appendTo(this).click();
-   },
+@@ -1597,0 +1604,9 @@
 +  eToggleNewsPreview: function(e) {
 +    var $toggle = $(this);
 +    var $preview = $toggle.parents('.pr-preview-ad-news-wrap').find('.pr-preview-ad-news');
@@ -286,14 +268,5 @@ diff --git a/y-/promote.js b/y-/promote.js
 +    var title = $toggle.attr(collapsed ? 'data-title-expand' : 'data-title-collapse');
 +    $toggle.attr({ 'title': title, 'aria-label': title });
 +  },
-   eUploadPromotePhoto: function(e) {
-     var $fileInput = $(this);
-     var $form = $(this).parents('form');
-@@ -3802,6 +3817,7 @@ var EditAd = {
-       state.$form.on('submit', preventDefault);
-       cont.on('click.curPage', '.js-promote-photo', NewAd.eReplacePromotePhoto);
-       cont.on('change.curPage', '.js-promote-photo > .file-upload', NewAd.eUploadPromotePhoto);
+@@ -3804,0 +3820,1 @@
 +      cont.on('click.curPage', '.pr-preview-ad-news-toggle', NewAd.eToggleNewsPreview);
-       cont.on('click.curPage', '.js-ad-media', NewAd.ePlayAdMedia);
-       cont.on('click.curPage', '.js-ad-media-remove', NewAd.eRemoveAdMedia);
-       cont.on('click.curPage', '.js-add-media-btn', NewAd.eReplaceAdMedia);

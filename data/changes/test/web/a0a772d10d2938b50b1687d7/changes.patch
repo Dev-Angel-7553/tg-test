@@ -1,13 +1,7 @@
 diff --git a/i-/dsareport.css b/i-/dsareport.css
-@@ -4216,7 +4216,7 @@ button.bt-header-right-btn {
- .cd-dialog-captcha {
-   margin: 8px 0;
- }
+@@ -4219,1 +4219,1 @@
 -.cd-dialog-captcha .captchafox {
 +.cd-dialog-captcha .js-captchafox {
-   display: inline-block;
- }
- 
 diff --git a/i-/forms.css b/i-/forms.css
 @@ -0,0 +1,121 @@
 +.bt-dialog {

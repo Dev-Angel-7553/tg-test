@@ -1,38 +1,14 @@
 diff --git a/y-/promote.js b/y-/promote.js
-@@ -3113,7 +3113,7 @@ var Account = {
-     Aj.apiRequest(method, params, function(result) {
-       payment.busy = false;
-       if (payment.stopped) return;
+@@ -3116,1 +3116,1 @@
 -      if (result.error) {
 +      if (result.error && !result.ok) {
-         Account.fiatText(result.error);
-         Account.fiatFlushHostedCredentials();
-         return;
-@@ -3148,7 +3148,7 @@ var Account = {
-       Account.fiatText('Complete bank verification. The balance will update after confirmation.');
-       Account.fiatOpenFrame(result.verification_url);
-       Account.fiatPoll();
+@@ -3151,1 +3151,1 @@
 -    } else if (result.status === 'failed' || result.status === 'expired') {
 +    } else if (result.status === 'failed' || result.status === 'expired' || result.status === 'settlement_conflict') {
-       Account.fiatText('Payment was not completed. You can retry with the same locked amount.');
-       Account.fiatRetry();
-     } else if (result.status === 'credited') {
-@@ -3163,6 +3163,9 @@ var Account = {
-       Account.fiatText('Payment is being confirmed. You can close this window and return later.');
-       Account.fiatPoll();
-     }
+@@ -3165,0 +3166,3 @@
 +    if (result.error) {
 +      Account.fiatText(result.error);
 +    }
-   },
-   fiatMethods: function(methods) {
-     var payment = Aj.layerState.fiatPayment;
-@@ -3229,7 +3232,7 @@ var Account = {
-       src: url,
-       title: 'Secure payment',
-       allow: 'payment',
+@@ -3232,1 +3235,1 @@
 -      sandbox: 'allow-forms allow-scripts allow-modals'
 +      sandbox: 'allow-forms allow-scripts allow-modals allow-same-origin'
-     });
-     $('.js-fiat-payment-frame', Aj.layer).empty().append(payment.frame);
-   },

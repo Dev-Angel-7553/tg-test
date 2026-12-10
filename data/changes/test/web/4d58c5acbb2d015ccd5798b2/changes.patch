@@ -1,8 +1,5 @@
 diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
-@@ -278,6 +278,13 @@ window.Premium3D = (function() {
-       up: function(now) {
-         startBack(now);
-       },
+@@ -280,0 +281,7 @@
 +      // One whole turn about the upright axis, from where the mark stands to where it rests: a star that takes the
 +      // other star's place changes its kind in this turn (adopt). `way` is 1 or -1.
 +      turn: function(now, way) {
@@ -10,13 +7,7 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 +        idleAt = null;
 +        play(now + 16, [['angleX', [m.angleX, 360 * way], 760, EASE_DEFAULT], ['angleY', [m.angleY, 0], 400, EASE_OUT]]);
 +      },
-       tap: function(now, fx, fy) {
-         set = back = null;
-         if (Math.abs(m.angleX) > 10) {
-@@ -503,6 +510,19 @@ window.Premium3D = (function() {
-     var lastY = 0;
- 
-     return {
+@@ -505,0 +513,13 @@
 +      // The star between its two kinds: the shader's own mix of the two stars and the colours of their gradients,
 +      // `mix` of the way from `from` to `to`. At the end the icon is of the kind it has turned into.
 +      tint: function(from, to, mix) {
@@ -30,20 +21,11 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 +          kind = to;
 +        }
 +      },
-       setBackground: function(hex) {
-         background = document.createElement('canvas');
-         background.width = background.height = 50;
-@@ -969,10 +989,33 @@ window.Premium3D = (function() {
-       instance.spin = spin;
-       instance.box.setAttribute('data-spin', String(spin));
-     }
+@@ -971,0 +992,3 @@
 +    if (instance.tint) {
 +      stepTint(instance, now);
 +    }
-     turnBloom(instance, f);
-     instance.icon.draw(f, still);
-   }
- 
+@@ -975,0 +999,20 @@
 +  // A star that took the other star's place turns into its own kind over TINT_MS, eased in and out: what it refracts,
 +  // the two stars' mix in the shader and their gradients run together from one to the other. With motion reduced it
 +  // is its own kind at once.
@@ -64,30 +46,23 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 +    }
 +  }
 +
-   function update(instance) {
-     var running = !instance.dead && instance.ready && instance.seen && active && document.visibilityState !== 'hidden' && !prefersReducedMotion();
-     if (running && !instance.raf) {
-@@ -1067,39 +1110,60 @@ window.Premium3D = (function() {
-     }, PARK_MS);
-   }
- 
+@@ -1070,2 +1113,4 @@
 -  // The next page's slot takes a waiting mark of its kind as it stands: the same canvas, moved, so no frame is without
 -  // the mark and its motion goes on.
 +  // The next page's slot takes a waiting mark as it stands: the same canvas, moved, so no frame is without the mark
 +  // and its motion goes on. Where no mark of the slot's kind waits, a waiting star of the other kind is taken: the
 +  // two are one mesh under one shader, so it turns into the slot's kind where it stands (stepTint), and its own light
 +  // on a dark page, the golden star's bloom, comes up with it.
-   function adopt(box) {
-     var kind = kindOf(box);
+@@ -1073,0 +1119,1 @@
 +    var found = -1;
-     for (var i = 0; i < parked.length; i++) {
+@@ -1075,3 +1121,3 @@
 -      var instance = parked[i];
 -      if (instance.kind !== kind) {
 -        continue;
 +      if (parked[i].kind === kind) {
 +        found = i;
 +        break;
-       }
+@@ -1079,5 +1125,2 @@
 -      parked.splice(i, 1);
 -      clearTimeout(instance.parking);
 -      if (instance.gl.isContextLost()) {
@@ -95,7 +70,7 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 -        return null;
 +      if (found < 0) {
 +        found = i;
-       }
+@@ -1085,16 +1127,0 @@
 -      instance.box = box;
 -      instance.bloom = bloomOf(box, kind);
 -      instance.turned = '';
@@ -112,7 +87,7 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 -      update(instance);
 -      instance.last = 0;
 -      return instance;
-     }
+@@ -1102,1 +1129,38 @@
 -    return null;
 +    if (found < 0) {
 +      return null;
@@ -152,26 +127,14 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 +    update(instance);
 +    instance.last = 0;
 +    return instance;
-   }
- 
-   var visibilityHandler = null;
 diff --git a/i-/premiumbot-base.css b/i-/premiumbot-base.css
-@@ -76,7 +76,10 @@ img {
-   outline: none;
- }
- 
+@@ -79,1 +79,4 @@
 -.sr-only {
 +/* For screen readers only. A plan tile's saving in money is such a part with no class to say so: the tile shows it as
 +   a struck price and a percent. */
 +.sr-only,
 +.plan-total > .plan-saving {
-   position: absolute !important;
-   width: 1px;
-   height: 1px;
-@@ -106,39 +109,6 @@ img {
-   padding: var(--space-16) 0 calc(var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px) + var(--page-end, var(--space-16)) + var(--main-total-room, 0px));
- }
- 
+@@ -109,33 +111,0 @@
 -/* The native MainButton cuts the page at its top edge; a page that scrolls fades into it over 24 px instead, as the
 -   in-page bar and the total line do, its last pixel the page itself. A result fits above the button, and the total
 -   over it fades on its own. */
@@ -205,32 +168,20 @@ diff --git a/i-/premiumbot-base.css b/i-/premiumbot-base.css
 -  --page-end: initial;
 -}
 -
- /* The home indicator's inset (34 px on iOS) is off the grid; rounded up, every page ends on it. */
- @supports (padding: round(up, 1px, 4px)) {
-   .screen {
-@@ -170,48 +140,15 @@ html.has-main-button #app:has(.result-screen) .screen {
-   }
- }
- 
+@@ -173,6 +142,0 @@
 -@keyframes fade-out {
 -  to {
 -    opacity: 0;
 -  }
 -}
 -
- /* A screen on its way out stays where it was, fixed, while the document scrolls to the one coming in
-    (src/ui/shell.ts); `is-leaving` alone covers the wait for the arriving stage, before the move is chosen. */
+@@ -181,4 +145,1 @@
 -.screen.is-leaving,
 -.screen.is-leaving-push,
 -.screen.is-leaving-pop,
 -.screen.is-leaving-fade {
 +.screen.is-leaving {
-   position: fixed;
-   right: 0;
-   left: 0;
-   pointer-events: none;
- }
- 
+@@ -191,24 +151,0 @@
 -/* With motion allowed, fx.css slides pushes and pops as each client does; a replace, and every change under reduced
 -   motion, crossfades the two screens over the light field. */
 -.screen.is-entering-fade {
@@ -255,14 +206,8 @@ diff --git a/i-/premiumbot-base.css b/i-/premiumbot-base.css
 -  pointer-events: none;
 -}
 -
- /* Titles take focus by script after navigation (for screen readers). They are not in the tab order, so no ring:
-    after a MainButton tap the browser has seen no pointer and would otherwise draw one. */
- [tabindex="-1"]:focus-visible {
 diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
-@@ -64,35 +64,42 @@
-   height: var(--snap, 0px);
- }
- 
+@@ -67,3 +67,5 @@
 -/* Islands (design §11.7): every section and card is a raised surface straight on the page, with no plate, group
 -   background or tinted box behind it. Colour by background-color, so emphasis washes layer over it as images. Pressed
 -   or hovered, an island darkens in place instead of turning see-through. */
@@ -271,35 +216,23 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +   so a chosen option's wash layers over it. Pressed or hovered, a tile takes its stronger surface in place; a row
 +   inside one lies on the tile already and takes only the veil that ends on the same colour. Positioned, so a tile
 +   can host the parts laid over it (.plan-fill, .plan-tab). */
- .island {
+@@ -71,2 +73,3 @@
 -  --press: color-mix(in srgb, var(--island-surface), rgb(127 127 127) 20%);
 -  --hover-bg: color-mix(in srgb, var(--island-surface), rgb(127 127 127) 10%);
 +  --press: var(--island-press);
 +  --hover-bg: var(--island-hover);
 +  position: relative;
-   border-radius: var(--island-radius);
-   background-color: var(--island-surface);
-   box-shadow: var(--island-shadow);
- }
- 
+@@ -77,0 +81,5 @@
 +.island .is-tappable {
 +  --press: var(--pressed);
 +  --hover-bg: var(--hover);
 +}
 +
- /* Section */
- .section {
-   margin: 0 var(--section-inset) var(--section-gap);
- }
- 
+@@ -82,0 +91,3 @@
 +/* A section's label is a caption over its tiles, the same on every screen and platform: the readable grey, the
 +   caption's size and weight, in sentence case. A client's grouped-list header, in capitals or in the accent, belongs
 +   to a settings list. */
- .section-header {
-   display: flex;
-   align-items: baseline;
-   gap: var(--space-8);
-   padding: 0 var(--space-16) var(--space-8);
+@@ -88,8 +99,4 @@
 -  color: var(--section-header);
 -  font-size: var(--fs-section-header);
 -  font-weight: var(--fw-section-header);
@@ -312,13 +245,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  font-size: var(--fs-small);
 +  font-weight: var(--fw-caption);
 +  line-height: var(--lh-small);
- }
- 
- /* A header that cannot hold its line takes a second one, 16 px down, the trailing count on its first baseline. */
-@@ -121,6 +128,32 @@
-   display: none;
- }
- 
+@@ -123,0 +131,26 @@
 +/* A section whose rows are tiles of their own (section--tiles, with island on each row): 12 px apart, where the kit's
 +   rows share one island and a hairline. A row is 52 px tall on one line or as tall as its two lines, its name in the
 +   title weight, as a plan tile's, and its chevron in the caption colour whole: the one sign that the tile opens. */
@@ -345,13 +272,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  opacity: 1;
 +}
 +
- .section-footer {
-   padding: var(--space-8) var(--space-16) 0;
-   color: var(--secondary-text);
-@@ -133,30 +166,21 @@
-   color: var(--link);
- }
- 
+@@ -136,6 +169,2 @@
 -.platform-android .section-header,
 -.platform-desktop .section-header {
 -  color: var(--accent);
@@ -360,19 +281,10 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -/* Cards: each row its own island, 8 px apart, inset on every platform. */
 +/* Cards: each row its own tile, 12 px apart; inset on every platform, with 10 px over and under its content and 16
 +   at its sides, so a tile of two lines is 64 tall and a tile of one 48. */
- .section--cards {
-   margin-inline: var(--gutter);
- }
- 
- .section--cards .section-body {
-   display: flex;
-   flex-direction: column;
+@@ -149,1 +178,1 @@
 -  gap: var(--space-8);
 +  gap: var(--space-12);
-   overflow: visible;
- }
- 
- .section--cards .section-body > .cell {
+@@ -154,6 +183,1 @@
 -  padding: var(--space-12) var(--space-16);
 -}
 -
@@ -380,42 +292,18 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -.section--cards .section-body > .plan-emphasis--strong:not(:first-child) {
 -  margin-top: var(--space-4);
 +  padding: calc(var(--space-8) + 2px) var(--space-16);
- }
- 
- .section--cards .cell + .cell::before {
-@@ -177,8 +201,7 @@
-   --sep-inset: var(--space-16);
- }
- 
+@@ -180,2 +204,1 @@
 -.cell + .cell::before,
 -.cell + .cell-group::before {
 +.cell + .cell::before {
-   content: '';
-   position: absolute;
-   top: 0;
-@@ -246,6 +269,7 @@
- .cell-subtitle {
-   color: var(--secondary-text);
-   font-size: var(--fs-small);
+@@ -248,0 +272,1 @@
 +  font-weight: var(--fw-caption);
-   line-height: var(--lh-small);
-   overflow-wrap: break-word;
-   overflow-wrap: anywhere;
-@@ -256,10 +280,6 @@
-   line-height: var(--lh-small-wrap);
- }
- 
+@@ -259,4 +282,0 @@
 -.cell-subtitle.is-invalid {
 -  color: var(--destructive-ink);
 -}
 -
- .cell-trail {
-   display: inline-flex;
-   flex: none;
-@@ -308,17 +328,9 @@
-   white-space: nowrap;
- }
- 
+@@ -311,8 +330,0 @@
 -/* In a row the words beside an amount move as one run, which breaks a word only where one cannot fit; in a centred
 -   badge they stay plain text, centred as text. */
 -.cell-value .value-run {
@@ -424,34 +312,19 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  overflow-wrap: anywhere;
 -}
 -
- /* Where a word must break (a German compound in a row, a card or a header), it breaks at a hyphen the pack's language
-    allows (main.ts sets <html lang>) before it breaks anywhere. English interface copy keeps whole words, as Apple's. */
+@@ -321,1 +333,1 @@
 -:root:not(:lang(en)) :is(.cell-title, .cell-subtitle, .cell-value, .section-header, .gift-card-unit, .gift-card-saving, .pack-count, .limits-row, .limits-legend) {
 +:root:not(:lang(en)) :is(.cell-title, .cell-subtitle, .cell-value, .section-header, .gift-card-unit, .gift-card-saving, .pack-count, .limits-row) {
-   -webkit-hyphens: auto;
-   hyphens: auto;
- }
-@@ -363,10 +375,6 @@
-   width: var(--avatar);
- }
- 
+@@ -366,4 +377,0 @@
 -.cell--destructive {
 -  color: var(--destructive-ink);
 -}
 -
- .cell--quiet {
-   justify-content: center;
-   text-align: center;
-@@ -382,25 +390,10 @@
- }
- 
- .cell[aria-disabled='true'] .cell-main,
+@@ -385,2 +393,1 @@
 -.cell:disabled .cell-main,
 -.cell.is-disabled .cell-main {
 +.cell:disabled .cell-main {
-   opacity: 0.45;
- }
- 
+@@ -390,14 +396,0 @@
 -/* A plan that cannot be bought dims its name and its radio; the line under it that says why stays as readable as
 -   any. The name greys to the secondary text, which holds 4.5:1, rather than fading at the cells' 0.45, which does not. */
 -.cell--plan.is-disabled .cell-main {
@@ -466,13 +339,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  opacity: 0.3;
 -}
 -
- /* Pressed states (design §3): iOS flashes and fades on release, Android on press, desktop hovers. */
- .is-tappable {
-   cursor: pointer;
-@@ -427,23 +420,6 @@
-   background-color: var(--hover-bg, var(--hover));
- }
- 
+@@ -430,17 +422,0 @@
 -/* WebKit before 16.2 has no color-mix(): there a pressed or hovered island keeps its surface and darkens under the
 -   grey the mix takes in, as a veil, which paints the same colour. */
 -@supports not (color: color-mix(in srgb, red, red)) {
@@ -490,40 +357,16 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  }
 -}
 -
- .cell:focus-visible {
-   outline: 2px solid var(--accent);
-   outline-offset: -2px;
-@@ -465,9 +441,8 @@
-   flex: none;
-   width: 24px;
-   height: 24px;
+@@ -468,1 +444,1 @@
 -  border: var(--check-ring) solid var(--hint);
 +  border: var(--check-ring) solid var(--check-line);
-   border-radius: 50%;
+@@ -470,1 +445,0 @@
 -  opacity: 0.7;
-   --check: var(--accent-fill);
-   --check-ring: 1.5px;
- }
-@@ -484,7 +459,6 @@
- .cell-input:checked + .cell-check {
-   border-color: var(--check);
-   background: var(--check);
+@@ -487,1 +461,0 @@
 -  opacity: 1;
- }
- 
- .cell-input:checked + .cell-check .icon {
-@@ -504,7 +478,6 @@
- 
- .platform-android .cell-check {
-   --check-ring: 2px;
+@@ -507,1 +480,0 @@
 -  opacity: 1;
- }
- 
- .platform-android .cell-input:checked + .cell-check {
-@@ -516,33 +489,42 @@
-   opacity: 0;
- }
- 
+@@ -519,3 +492,19 @@
 -/* A plan's radio pops when chosen: its disc, on Android the dot inside its ring,
 -   springs out of the centre, the glyph after it. Transform and opacity alone, so the compositor runs it; the light
 -   it stands on shows through Android's gap (.plan-fill). */
@@ -546,17 +389,13 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  transform: none;
 +}
 +
- .cell--plan .cell-check::before {
-   content: '';
-   position: absolute;
+@@ -525,1 +514,1 @@
 -  inset: calc(-1 * var(--check-ring));
 +  inset: 0;
-   border-radius: 50%;
+@@ -527,1 +516,1 @@
 -  background: var(--check);
 +  background: var(--plan-disc);
-   transform: scale(0);
- }
- 
+@@ -531,9 +519,0 @@
 -.platform-android .cell--plan .cell-check::before {
 -  inset: 4px;
 -}
@@ -566,21 +405,11 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  box-shadow: none;
 -}
 -
- .cell--plan .cell-check .icon {
+@@ -540,0 +521,1 @@
 +  color: var(--plan-check);
-   transform: scale(0.4);
- }
- 
- .cell--plan .cell-input:checked + .cell-check::before,
- .cell--plan .cell-input:checked + .cell-check .icon {
+@@ -545,0 +527,1 @@
 +  opacity: 1;
-   transform: none;
- }
- 
-@@ -558,22 +540,41 @@
-   }
- }
- 
+@@ -561,5 +543,7 @@
 -/* Plan rows (design §11.5): as tall as a body line over a small one, 64 px (68 on Android, whose small line is
 -   20 px), with a saving or without. Left, on the row's centre: the radio and the plan name 17/20 regular with its
 -   pill, no per-month line; only a plan that cannot be bought says so under it. Right: the billed price 17/20 bold
@@ -593,8 +422,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +   discount is not inside: it is the pill on the tile's top edge (.plan-tab). One hue a tile, shared by its value
 +   and its chosen state: gold on the recommended plan (below); on the others the value is white and the choice blue.
 +   Isolated, so the chosen layer lies on the tile's own surface, under its content. */
- .cell--plan {
-   isolation: isolate;
+@@ -568,1 +552,8 @@
 -  min-height: calc(2 * var(--space-12) + var(--fs-body) * var(--lh-body) + var(--space-4) + var(--fs-small) * var(--lh-small));
 +  /* A price too long to stand beside the name, in a currency of many figures, goes under it, at the tile's end: the
 +     tile grows by that line and nothing overlaps or is cut. */
@@ -604,8 +432,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  --plan-disc: var(--disc-blue);
 +  --plan-check: var(--button-text);
 +  --plan-rate: var(--text);
- }
- 
+@@ -571,6 +562,16 @@
 -/* The chosen option's island lifts a little towards the screen's accent, one hue whatever its tier: one even tint
 -   over the whole surface and a faint line of the same colour on its inner edge, which a Best Value ring covers. It
 -   fades in and out in 200 ms on opacity alone; an option not chosen keeps its plain island, so a Best Value not
@@ -628,36 +455,21 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +/* The chosen option's tile: a white wash over the whole surface, with no hue in it, and, inside its edge, a 1.5 px
 +   ring, which covers the tile's hairline: blue, or a plan tile's own hue. Both lie in one layer that fades in and
 +   out in 200 ms on opacity alone; an option not chosen keeps its plain tile. */
- .plan-fill,
- .plan-fill::before,
- .plan-fill::after {
-@@ -594,13 +595,11 @@
- }
- 
- .plan-fill::before {
+@@ -597,2 +598,1 @@
 -  background: var(--tone-ink);
 -  opacity: var(--chosen-a);
 +  background: var(--chosen-veil);
- }
- 
- .plan-fill::after {
+@@ -602,2 +602,1 @@
 -  box-shadow: inset 0 0 0 1px var(--tone-ink);
 -  opacity: var(--chosen-edge);
 +  box-shadow: inset 0 0 0 1.5px var(--plan-hue, var(--accent-fill));
- }
- 
- .cell-input:checked ~ .plan-fill {
-@@ -613,100 +612,181 @@
-   }
- }
- 
+@@ -615,0 +615,2 @@
 +/* The left column keeps its width and the right one takes the rest, its block at the end. So a row too narrow for
 +   both figures drops the struck one (.plan-rate-line), and only a value that still cannot fit squeezes the name. */
- .cell--plan .cell-main {
+@@ -617,1 +618,1 @@
 -  gap: var(--space-4);
 +  flex: 0 1 auto;
- }
- 
+@@ -620,3 +621,9 @@
 -.plan-title {
 -  display: inline-flex;
 -  flex-wrap: wrap;
@@ -670,12 +482,11 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +/* The name's line is as tall as the value's, the name on its centre. */
 +.cell--plan .cell-title {
 +  display: flex;
-   align-items: center;
+@@ -624,1 +631,2 @@
 -  gap: var(--space-8);
 +  min-height: calc(var(--fs-value) * var(--lh-value));
 +  font-weight: var(--fw-title);
- }
- 
+@@ -627,2 +635,10 @@
 -.cell--plan .cell-check {
 -  --check: var(--tone);
 +/* Under the name, a caption line: the amount charged. The saving in money stays in it for screen readers only
@@ -688,8 +499,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  line-height: var(--lh-small);
 +  font-variant-numeric: tabular-nums;
 +  white-space: nowrap;
- }
- 
+@@ -631,5 +647,4 @@
 -/* The right column spans the row and centres the price with its saving as a pair, or a lone price. */
 -.cell--plan .cell-trail {
 -  align-self: stretch;
@@ -699,8 +509,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +   figures on a line and the caption under it. */
 +.cell--plan .cell-trail .cell-subtitle {
 +  display: block;
- }
- 
+@@ -638,1 +653,9 @@
 -.plan-amounts {
 +.plan-month {
 +  display: block;
@@ -711,7 +520,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +   it. Where the row cannot hold both, the struck price wraps to a second line, which the height cuts off, so it
 +   drops out and nothing overlaps. */
 +.plan-rate-line {
-   display: flex;
+@@ -640,5 +663,5 @@
 -  flex-direction: column;
 -  justify-content: center;
 -  align-items: flex-end;
@@ -722,8 +531,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  column-gap: var(--space-8);
 +  height: calc(var(--fs-value) * var(--lh-value));
 +  overflow: hidden;
- }
- 
+@@ -647,5 +670,10 @@
 -/* Plan emphasis (design §11.5, experiment plan_emphasis). Strong, Best Value, carries the ring in the bright gradient
 -   and the tab, nothing more; soft keeps only the tinted pill every row has. Any
 -   position: relative card that sets its colour with background-color can take the class (gift durations, packs). */
@@ -739,8 +547,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  letter-spacing: -0.02em;
 +  /* A price never breaks, whatever spaces its currency sets in it. */
 +  white-space: nowrap;
- }
- 
+@@ -654,3 +682,15 @@
 -/* The ring, selected or not: masked out of a full layer, so it takes no room. The tab stacks over it; the aura
 -   (fx.css .neon-aura) glows outside it. */
 -.plan-emphasis--strong::after {
@@ -759,8 +566,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +}
 +
 +.plan-was::after {
-   content: '';
-   position: absolute;
+@@ -659,8 +699,18 @@
 -  inset: 0;
 -  padding: var(--best-ring);
 -  border-radius: inherit;
@@ -787,8 +593,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +
 +.plan-lines--one .cell-check {
 +  align-self: center;
- }
- 
+@@ -669,8 +719,2 @@
 -/* The tier ladder (design §11.5, plan_emphasis graded): each rung gives its option an ink, a tint and a fill. A plan
 -   row colours its discount pill alone, tiers 1 and 2 the ink on its tint, tier 3 the fill under white; the radio keeps
 -   the screen's tone, the names and prices stay neutral. Gift cards take the rest (screens-commerce.css). */
@@ -799,8 +604,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  --tier-fill: var(--tier-1);
 +.cell--plan.plan-lines--one .cell-title {
 +  min-height: 0;
- }
- 
+@@ -679,4 +723,3 @@
 -.plan-tier--2 {
 -  --tier-ink: var(--tier-2-ink);
 -  --tier-tint: var(--tier-2-tint);
@@ -808,16 +612,14 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +.plan-lines--one .plan-month {
 +  display: flex;
 +  align-items: baseline;
- }
- 
+@@ -685,4 +728,2 @@
 -.plan-tier--3 {
 -  --tier-ink: var(--tier-3-ink);
 -  --tier-tint: var(--tier-3-tint);
 -  --tier-fill: var(--tier-3);
 +.plan-lines--one .plan-unit {
 +  display: none;
- }
- 
+@@ -691,3 +732,44 @@
 -.plan-tier--3 .badge {
 -  background: var(--tier-fill);
 -  color: #fff;
@@ -865,18 +667,13 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  --plan-disc: var(--disc-gold);
 +  --plan-check: var(--gold-ink);
 +  --plan-rate: var(--value-gold);
- }
- 
+@@ -696,1 +778,1 @@
 -/* Green on every tier, so the saving never reads as the discount. */
 +/* The saving is the price's caption, in green. */
- .plan-saving {
-   color: var(--saving-ink);
-   font-size: var(--fs-small);
-   font-weight: var(--fw-medium);
+@@ -701,1 +783,1 @@
 -  line-height: var(--lh-small);
 +  line-height: var(--lh-small-wrap);
- }
- 
+@@ -704,6 +786,4 @@
 -/* Best Value tab: a sparkle and the label on the deep gradient, 12/16, centred on the card's top edge at its end
 -   side; the line's height holds with the sparkle alone too (gift cards). The sparkle is drawn here, not in the
 -   translated label. Placed absolutely, so the card's content does not move; any position: relative card with its own
@@ -887,21 +684,9 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +   line's height holds with the sparkle alone too (gift cards). The sparkle is drawn here, not in the translated
 +   label. Placed absolutely, so the card's content does not move; any position: relative card with its own stacking
 +   context can host it. */
- .plan-tab {
-   position: absolute;
-   top: calc(var(--fs-tab) * var(--lh-tab) / -2);
-@@ -717,6 +797,7 @@
-   height: calc(var(--fs-tab) * var(--lh-tab));
-   padding: 0 var(--space-8);
-   border-radius: var(--badge-radius);
+@@ -719,0 +800,1 @@
 +  background: var(--best-fill);
-   color: var(--best-on-fill);
-   font-size: var(--fs-tab);
-   font-weight: var(--fw-tab);
-@@ -725,22 +806,43 @@
-   pointer-events: none;
- }
- 
+@@ -728,7 +809,22 @@
 -.plan-tab::before {
 -  content: '';
 -  position: absolute;
@@ -931,8 +716,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  position: relative;
 +  margin-inline-start: var(--space-4);
 +  padding-inline-start: calc(var(--space-8) + 1px);
- }
- 
+@@ -737,2 +833,9 @@
 -.plan-tab-label {
 -  z-index: 3;
 +.plan-tab-label + .badge::before {
@@ -944,18 +728,9 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  height: 12px;
 +  background: currentColor;
 +  opacity: 0.3;
- }
- 
- /* The 10 px glyph in a box 12 px tall, centred in the 16 px line, so the box keeps to the 4 px grid. */
- .plan-tab-spark {
+@@ -743,1 +845,0 @@
 -  z-index: 3;
-   flex: none;
-   width: 10px;
-   height: 12px;
-@@ -749,408 +851,91 @@
-   mask: url(../img/premiumbot/ui-sparkle.svg) center / 10px 10px no-repeat;
- }
- 
+@@ -752,20 +854,7 @@
 -/* The sparkle's flare (src/fx/light.ts bestValueGlint): the tone's light round it, white at its heart, over the fill
 -   and under the sparkle and the label, on the (1 − t²)² falloff. Still and clear until a breath's peak lights it. */
 -.plan-tab-flare {
@@ -983,8 +758,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  align-items: center;
 +  padding: var(--space-8) var(--gutter) var(--space-32);
 +  text-align: center;
- }
- 
+@@ -774,55 +863,4 @@
 -/* Best Value's glint (premiumbot-fx.js mountGlint, design.md §11.9): one light out of the sparkle, clockwise round the
 -   card's ring and back into it. Its layer covers the ring and the 8 px gap outside it in nine stretches, the sides
 -   and the corners from the sparkle on, so the light turns with the corners, never crosses the card's content and is
@@ -1044,8 +818,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +.hero-media {
 +  position: relative;
 +  margin-bottom: var(--space-16);
- }
- 
+@@ -831,4 +869,7 @@
 -/* A stretch of the band: the script sizes it and moves its light through it. */
 -.plan-glint-part {
 -  position: absolute;
@@ -1057,8 +830,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  line-height: var(--lh-hero);
 +  letter-spacing: -0.02em;
 +  text-wrap: balance;
- }
- 
+@@ -837,9 +878,10 @@
 -/* A side's light, as long as the light is: its strength along its way is the script's (--glint-run: the front, the
 -   peak, the long afterglow). The ring's colour lies over the gap alone, so on the ring the white lights the ring's own
 -   colours. Unlit it stands its own length before the side's start, out of sight. */
@@ -1078,8 +850,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +    -webkit-text-fill-color: transparent;
 +    filter: var(--title-glow);
 +  }
- }
- 
+@@ -848,2 +890,8 @@
 -.plan-glint-part.is-end > .plan-glint-beam {
 -  --glint-hue: var(--glow-to);
 +.hero-subtitle {
@@ -1090,15 +861,13 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  font-weight: var(--fw-caption);
 +  line-height: var(--lh-sub);
 +  text-wrap: balance;
- }
- 
+@@ -852,3 +900,2 @@
 -/* Down the left and the right the ring keeps one colour. */
 -.plan-glint-beam:empty {
 -  background: linear-gradient(var(--glint-across), var(--glint-hue) var(--glint-out), #0000 var(--glint-out));
 +.hero-subtitle:empty {
 +  display: none;
- }
- 
+@@ -857,5 +904,4 @@
 -/* Along the top and the bottom it changes under the light: the colours lie in the light as wide as the card, and the
 -   script moves them against it, so they stay with the ring. */
 -.plan-glint-hue {
@@ -1108,8 +877,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +:is(.hero-subtitle, .result-text) b {
 +  color: var(--text);
 +  font-weight: var(--fw-strong);
- }
- 
+@@ -864,9 +910,6 @@
 -/* The head: a round white bloom on the light's peak, where the script puts it (--glint-bloom), over the colours. */
 -.plan-glint-beam::before {
 -  content: '';
@@ -1125,8 +893,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  font-size: var(--fs-title);
 +  font-weight: var(--fw-title);
 +  line-height: var(--lh-title);
- }
- 
+@@ -875,10 +918,5 @@
 -/* The core: the head's white (tokens.css --glint-white), thinning down the tail as the script draws it. */
 -.plan-glint-beam::after {
 -  content: '';
@@ -1142,8 +909,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  position: relative;
 +  display: block;
 +  flex: none;
- }
- 
+@@ -887,8 +925,2 @@
 -/* A corner's light: the same strengths along a conic gradient, which the script turns about the corner's centre, and
 -   across the band on circles round that centre. Clear until the script lights it. */
 -.plan-glint-part.is-turn > .plan-glint-beam {
@@ -1154,16 +920,14 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  mask: conic-gradient(var(--glint-arc)) intersect, radial-gradient(circle, var(--glint-haze-turn));
 +.lottie canvas {
 +  position: relative;
- }
- 
+@@ -897,4 +929,2 @@
 -.plan-glint-part.is-turn > .plan-glint-beam::after {
 -  -webkit-mask: conic-gradient(var(--glint-arc-core)), radial-gradient(circle, var(--glint-core-turn));
 -  -webkit-mask-composite: source-in, source-over;
 -  mask: conic-gradient(var(--glint-arc-core)) intersect, radial-gradient(circle, var(--glint-core-turn));
 +.lottie.is-tappable {
 +  border-radius: 50%;
- }
- 
+@@ -903,6 +933,2 @@
 -/* The glint's way out of the tab (premiumbot-fx.js mountGlint): the same light the tab's height, over its fill from the
 -   sparkle to its end, where the ring's light takes over, so the run is seen to leave the tab. Under the flare, the
 -   sparkle and the label; clear left of the sparkle's centre, which it leaves softly, and down to --glint-tab-end of
@@ -1172,7 +936,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  --glint-hue: var(--glow-to);
 +/* No disc behind it (design §11.7): the glyph itself takes the animation's colour. */
 +.lottie-fallback {
-   position: absolute;
+@@ -910,244 +936,3 @@
 -  inset: 0;
 -  z-index: 2;
 -  overflow: hidden;
@@ -1420,13 +1184,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  inset: 16%;
 +  display: grid;
 +  place-items: center;
- }
- 
- .lottie-fallback .icon {
-@@ -1163,81 +948,88 @@
-   display: none;
- }
- 
+@@ -1166,10 +951,4 @@
 -.lottie-celebrate {
 -  position: fixed;
 -  inset: 0;
@@ -1441,46 +1199,36 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +   the banner's one hue, the strike's red for an error, and is built as .icon-tile is: the colour, the sheen over it,
 +   the rim, a white glyph on the 30 px face. Its words are the tile's own point in 15/20; under a title they step down
 +   to the secondary ink (src/ui/components/banner.ts splitLead). */
- .banner {
+@@ -1177,2 +956,1 @@
 -  --banner-line: calc(var(--fs-small) * var(--lh-small-wrap));
 -  --radio: 22px;
 +  --banner-hue: var(--accent-fill);
-   position: relative;
-   display: flex;
+@@ -1181,1 +959,1 @@
 -  align-items: flex-start;
 +  align-items: center;
-   gap: var(--space-12);
-   margin: 0 var(--gutter) var(--space-16);
+@@ -1184,2 +962,1 @@
 -  padding: var(--space-12) var(--space-16);
 -  padding-inline-start: calc(var(--space-16) + 24px + var(--space-12));
 +  padding: var(--space-16);
-   color: var(--text);
+@@ -1187,2 +964,3 @@
 -  font-size: var(--fs-small);
 -  line-height: var(--lh-small-wrap);
 +  font-size: var(--fs-sub);
 +  font-weight: var(--fw-medium);
 +  line-height: var(--lh-sub);
-   text-align: start;
- }
- 
+@@ -1192,2 +970,2 @@
 -.platform-android .banner {
 -  --radio: 24px;
 +.banner--warning {
 +  --banner-hue: var(--warning);
- }
- 
+@@ -1196,2 +974,2 @@
 -.banner--titled {
 -  --banner-line: calc(var(--fs-sub) * var(--lh-sub));
 +.banner--error {
 +  --banner-hue: var(--strike);
- }
- 
- button.banner {
-   width: calc(100% - 2 * var(--gutter));
- }
- 
+@@ -1204,1 +981,0 @@
 -/* The glyph's box is the first line, so a one-line banner is as tall as its line; the glyph overflows it. */
- .banner-mark {
+@@ -1206,5 +983,8 @@
 -  position: absolute;
 -  top: var(--space-12);
 -  inset-inline-start: var(--space-16);
@@ -1494,13 +1242,12 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  border-radius: calc(var(--tile-radius) + (var(--tile-box) - var(--tile)) / 2);
 +  background: var(--banner-hue) padding-box;
 +  isolation: isolate;
- }
- 
+@@ -1213,1 +993,3 @@
 -.banner-icon {
 +.banner-mark::before,
 +.banner-mark::after {
 +  content: '';
-   position: absolute;
+@@ -1215,7 +997,3 @@
 -  top: calc(50% - 14px);
 -  inset-inline-start: -2px;
 -  width: 28px;
@@ -1511,8 +1258,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  inset: 0;
 +  border-radius: var(--tile-radius);
 +  pointer-events: none;
- }
- 
+@@ -1224,4 +1002,3 @@
 -/* The rings: ui-warning's spans 21.9 of its 28 units, ui-info's 21.33 of 30. */
 -.banner-icon[data-icon='ui-warning'] {
 -  -webkit-mask-size: calc(var(--radio) * 28 / 21.9);
@@ -1520,16 +1266,14 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +.banner-mark::before {
 +  background: linear-gradient(rgb(255 255 255 / 0.14), rgb(255 255 255 / 0));
 +  mix-blend-mode: plus-lighter;
- }
- 
+@@ -1230,3 +1007,3 @@
 -.banner-icon[data-icon='ui-info'] {
 -  -webkit-mask-size: calc(var(--radio) * 30 / 21.33);
 -  mask-size: calc(var(--radio) * 30 / 21.33);
 +.banner-mark::after {
 +  background: url(../img/premiumbot/tile-backdrop.png) center / 100% 100% no-repeat;
 +  mix-blend-mode: overlay;
- }
- 
+@@ -1235,2 +1012,11 @@
 -.banner--warning .banner-icon {
 -  color: var(--warning);
 +/* The glyph's box is the tile's face, so its mask is centred on the tile. Its ring is 20 px across: ui-warning's
@@ -1543,8 +1287,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  color: #fff;
 +  -webkit-mask-size: 20px;
 +  mask-size: 20px;
- }
- 
+@@ -1239,2 +1025,8 @@
 -.banner--error .banner-icon {
 -  color: var(--destructive);
 +.banner-icon[data-icon='ui-warning'] {
@@ -1555,33 +1298,20 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +.banner-icon[data-icon='ui-info'] {
 +  -webkit-mask-size: calc(20px * 30 / 21.33);
 +  mask-size: calc(20px * 30 / 21.33);
- }
- 
- .banner-body {
-@@ -1248,29 +1040,22 @@ button.banner {
- }
- 
- .banner-title {
+@@ -1251,1 +1042,0 @@
 -  font-size: var(--fs-sub);
-   font-weight: var(--fw-strong);
+@@ -1253,1 +1043,0 @@
 -  line-height: var(--lh-sub);
-   text-wrap: pretty;
- }
- 
+@@ -1257,4 +1046,0 @@
 -.banner--error .banner-title {
 -  color: var(--destructive-ink);
 -}
 -
- .banner-text {
-   text-wrap: pretty;
- }
- 
- .banner--titled .banner-text {
+@@ -1266,1 +1052,2 @@
 -  color: var(--secondary-text);
 +  font-size: var(--fs-small);
 +  line-height: var(--lh-small-wrap);
- }
- 
+@@ -1269,5 +1056,3 @@
 -.banner-action {
 -  flex: none;
 -  min-height: 20px;
@@ -1590,13 +1320,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +.banner--titled .banner-text {
 +  color: var(--secondary-text);
 +  font-weight: var(--fw-caption);
- }
- 
- /* Avatars: photo or initials on the Telegram peer palette (AvatarNode.swift gradientColors). */
-@@ -1297,141 +1082,6 @@ button.banner {
-   object-fit: cover;
- }
- 
+@@ -1300,135 +1084,0 @@
 -.cell-remove {
 -  display: inline-grid;
 -  place-items: center;
@@ -1732,13 +1456,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  box-shadow: none;
 -}
 -
- /* Text area: auto-growing, four lines minimum. */
- .field {
-   display: block;
-@@ -1457,19 +1107,6 @@ button.banner {
-   opacity: 1;
- }
- 
+@@ -1460,13 +1109,0 @@
 -.field-counter {
 -  display: block;
 -  margin-top: var(--space-4);
@@ -1752,13 +1470,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  color: var(--destructive-ink);
 -}
 -
- /* Underline and outline are drawn as inset shadows: they take no room and focus moves nothing. */
- .platform-android .field textarea {
-   padding-bottom: var(--space-8);
-@@ -1490,110 +1127,6 @@ button.banner {
-   box-shadow: inset 0 0 0 1px var(--accent);
- }
- 
+@@ -1493,104 +1129,0 @@
 -/* Skeletons breathe at 1.2 s, no sweep (design §11.5); static under reduced motion. */
 -.skeleton {
 -  position: relative;
@@ -1863,22 +1575,10 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -}
 -
 -.fx-snap .skeleton,
- .fx-snap .cell-busy {
-   animation: none;
- }
-@@ -1615,7 +1148,7 @@ button.banner {
-   padding: var(--space-12) var(--space-16);
-   border-radius: var(--card-radius);
-   background: var(--toast);
+@@ -1618,1 +1151,1 @@
 -  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.24);
 +  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 4px 24px rgba(0, 0, 0, 0.24);
-   color: #fff;
-   font-size: var(--fs-sub);
-   line-height: var(--lh-sub);
-@@ -1658,38 +1191,6 @@ button.banner {
-   margin-bottom: var(--space-16);
- }
- 
+@@ -1661,32 +1193,0 @@
 -.result-title {
 -  font-family: var(--font-display);
 -  font-size: var(--fs-hero);
@@ -1911,26 +1611,14 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  margin-bottom: 0;
 -}
 -
- /* Stars */
- /* Inline amounts sit on the 20 px line: a 20 px glyph, top-aligned so the line box does not grow. The glyphs are
-    Telegram's shaded stars (Premium/Stars/StarSmall and StarLarge, in colour), not a tinted mask. */
-@@ -1709,6 +1210,12 @@ button.banner {
-   mask: none;
- }
- 
+@@ -1711,0 +1213,6 @@
 +/* An amount of Stars as a row's value takes the gold of its icon: one hue a row. */
 +.cell-value > .stars {
 +  color: var(--value-gold);
 +  font-weight: var(--fw-title);
 +}
 +
- /* The balance: rounded numerals (StarsBalanceComponent.swift, 48 rounded semibold). */
- .stars--big {
-   font-family: var(--font-rounded);
-@@ -1777,19 +1284,3 @@ button.banner {
-   background: url(../img/premiumbot/star-part.svg) 0 0 / 100% 100% no-repeat;
- }
- 
+@@ -1780,16 +1286,0 @@
 -/* Open in Telegram, outside the client: no native buttons there. */
 -.link-button {
 -  display: inline-grid;
@@ -1948,26 +1636,19 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 4px 24px rgba(0, 0, 0, 0.24);
 -}
 diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
-@@ -1,7 +1,13 @@
+@@ -1,2 +1,2 @@
 -/* Effects (design.md §10, §11): stage, the results' blocks on it, light, glow border, press, stagger, carousel, burst.
 -   src/fx sets .fx-reduce on the root when motion is reduced; the still variants key on it. */
 +/* Effects (design.md §10, §11): stage, the results' blocks on it, the light field, press, stagger, the pay
 +   button's parts, burst. */
- :root {
-   --fx-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+@@ -4,0 +5,6 @@
 +  /* The paywall's three curves, each a plain bezier fitted to its function within 0.011: out is 1 - (1 - p)^4, for
 +     what appears in place; in-out is the cubic, for what travels; soft is 1 - exp(-6p) cos(3.2p) (1 - p), a spring
 +     for icons that passes its end by 0.4% and lands without a snap. */
 +  --fx-out: cubic-bezier(0.25, 1, 0.5, 1);
 +  --fx-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 +  --fx-soft: cubic-bezier(0.17, 1.1, 0.25, 1);
- }
- 
- @supports (transition-timing-function: linear(0, 1)) {
-@@ -11,22 +17,13 @@
-   }
- }
- 
+@@ -14,6 +20,4 @@
 -/* Stage (design.md §11.2, §11.9): no surface of its own, the top of the one lit page. Its colour runs from the page's
 -   top colour (--page-top, tokens.css), which the header also claims, down to the page, with the light over it.
 -   src/fx/stage.ts sets --fx-accent, an "r g b" triplet, and --fx-cy, the hero's centre from the stage's top; --fx-mark
@@ -1978,9 +1659,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +   (--page-top, tokens.css), which the header also claims, down to the page. --fx-mark is the mark's size. The stage's
 +   box keeps to the content box, as a classic scrollbar takes its width out of 100vw; its colour spans the viewport,
 +   so a window wider than the column shows no side edge, and the body clips what passes the scrollbar. */
- :is(.fx-stage, .fx-light__stage) {
-   --fx-top: var(--page-top);
-   --fx-mark: 120px;
+@@ -23,7 +26,0 @@
 -  --fx-scale: 1;
 -  --fx-cy: 84px;
 -  /* How far the light runs up past the stage's box, and the hero's centre from the light's own top. */
@@ -1988,13 +1667,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 -  --fx-y: calc(var(--fx-cy) + var(--fx-lift));
 -  /* How far below the hero's centre the light reaches: never into the stage's last 8 px (design.md §11.9). */
 -  --fx-reach: min(200px * var(--fx-scale), 100% - var(--fx-y) - 8px);
- }
- 
- .fx-stage {
-@@ -44,124 +41,305 @@
-   pointer-events: none;
- }
- 
+@@ -47,31 +44,3 @@
 -/* The light (design.md §11.9), the screen's first source and one field from the hero down: a
 -   small accent core, in light themes over a white bloom, a wash of the tone across the top and two pools of the
 -   tone's colours beside the lower half of the mark; on dark the accent adds light. Each part ends on its own 8 px above the stage's end,
@@ -2029,8 +1702,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +/* Status screens: the 88 px mark; src/fx/stage.ts thins the field to the mark's area. */
 +.fx-stage--compact {
 +  --fx-mark: 88px;
- }
- 
+@@ -80,9 +49,6 @@
 -/* WebKit before 16.2 can mix neither the wash and the pools nor their falloff, and a field holding a mix would take
 -   the core down with it: the core shines alone there. */
 -@supports not (color: color-mix(in srgb, red, red)) {
@@ -2046,8 +1718,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  --fx-fill-top: 0.12;
 +  --fx-fill-height: calc(var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px));
 +  min-height: var(--fx-fill-height);
- }
- 
+@@ -91,8 +57,6 @@
 -/* On dark the accent adds light. The core falls off on (1 − t²)², sampled every 10 %, from 0.42 at the centre to none
 -   with no slope left, so no disc or rim shows round the mark. */
 -.fx-stage--dark::after {
@@ -2062,8 +1733,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +   its section gap, so the group ends with it. */
 +.fx-stage--result {
 +  --fx-mark: 160px;
- }
- 
+@@ -101,5 +65,2 @@
 -/* Dark Stars: the star sits in darkness, as on Telegram's own Stars screen, whose scene has no light behind it
 -   (StarsPurchaseScreen.swift, PremiumStarComponent with no backgroundColor). Its light is a bloom of its own
 -   silhouette (.fx-stage__bloom below), and the sparkles carry the rest. */
@@ -2071,8 +1741,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 -  background: none;
 +.fx-stage--result .stage-content > .section:last-child {
 +  margin-bottom: 0;
- }
- 
+@@ -108,5 +69,8 @@
 -/* Status screens: the 88 px mark and a glow scaled with it; src/fx/stage.ts thins the
 -   field to the mark's area. */
 -.fx-stage--compact {
@@ -2086,8 +1755,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +.result-screen :is(.pm-mark, .hero-media, .hero-title, .hero-subtitle, .section, .cta-bar),
 +.result-screen .lottie.is-ready > canvas {
 +  animation: fx-in-fade 200ms ease-out backwards;
- }
- 
+@@ -115,3 +79,84 @@
 -/* A failure's glyph gets no light. */
 -.fx-stage--bare::after {
 -  content: none;
@@ -2175,8 +1843,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  html:not(.fx-reduce) .result-screen .lottie--error::after {
 +    animation: pm-glint 4800ms var(--fx-in-out) 1200ms infinite;
 +  }
- }
- 
+@@ -120,6 +165,9 @@
 -/* A full-screen stage fills the viewport under the top safe areas #app pads for (base.css), so the page ends at the
 -   viewport's end and does not scroll by their height. */
 -.fx-stage--fill {
@@ -2192,8 +1859,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  to {
 +    transform: rotate(90deg);
 +  }
- }
- 
+@@ -128,6 +176,12 @@
 -/* A full-screen stage (results, full-screen states) starts its block at 12 % of the viewport at least, 16 px at the
 -   least, so what follows the hero has room under it; src/fx/stage.ts lowers a short one to sit a little above the
 -   middle. Where CSS can round, the block and the stage's end sit on the grid. A result starts at 6 %, so its list ends
@@ -2212,8 +1878,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +
 +.home--subscriber .fx-sheet > .section {
 +  animation: none;
- }
- 
+@@ -136,8 +190,36 @@
 -/* A short window, Telegram Desktop's 596 px or an iPhone mini's, cannot hold the prepaid giveaway 24 px above the
 -   MainButton under the 120 px mark. Its result takes the 88 px mark of secondary screens,
 -   capping the size a Lottie hero sets inline, and starts 24 px under the header, the stage's 16 and the hero's 8. */
@@ -2258,8 +1923,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +
 +  .home--subscriber .fx-sheet > :nth-child(2) .cell:nth-child(n + 4) {
 +    --fx-n: 4;
-   }
- 
+@@ -146,3 +228,15 @@
 -  .fx-stage--result .hero-media > .lottie {
 -    max-width: var(--fx-mark);
 -    max-height: var(--fx-mark);
@@ -2278,9 +1942,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  html:not(.fx-reduce) .home--subscriber .cta-button {
 +    --fx-in-y: 12px;
 +    animation: fx-in-slide 400ms var(--fx-out) backwards;
-   }
- }
- 
+@@ -152,7 +246,9 @@
 -/* A result's last list ends the page 16 px above the MainButton (design §11.3): it drops its section gap and its block
 -   its 24 px, and the block hangs 8 px into the stage's 24 px bottom padding, so a list that runs past the screen
 -   scrolls no further, while src/fx/stage.ts still centres a short one over the full 24 px. The gap would count as room
@@ -2297,8 +1959,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +.commerce.tone-stars :is(.pm-mark, .hero-title, .hero-subtitle),
 +.commerce.tone-stars .fx-sheet > :is(.section, .pm-picker-legacy, .cta-bar) {
 +  animation: fx-in-fade 200ms ease-out backwards;
- }
- 
+@@ -161,2 +257,81 @@
 -.fx-stage--result .stage-content > .section:last-child {
 -  margin-bottom: 0;
 +@media (prefers-reduced-motion: no-preference) {
@@ -2382,18 +2043,11 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  .commerce--stars .fx-sheet > .section:has(.pack-more) ~ .section {
 +    --fx-t: 670ms;
 +  }
- }
- 
+@@ -164,0 +340,3 @@
 +/* A full-screen stage starts its block at 12 % of the viewport at least, 16 px at the least, so what follows the hero
 +   has room under it; src/fx/stage.ts lowers a short one to sit a little above the middle. Where CSS can round, the
 +   block and the stage's end sit on the grid. */
- .fx-stage--fill .fx-stage__content {
-   justify-content: flex-start;
-   padding-top: max(16px, calc(var(--tg-viewport-stable-height, 100vh) * var(--fx-fill-top)));
-@@ -177,20 +355,7 @@
-   }
- }
- 
+@@ -180,14 +358,1 @@
 -/* A full-screen stage with its hero alone (a failure, a done state) centres it a little above the
 -   middle, over 8 % of the viewport; src/fx/stage.ts sets the top padding. */
 -.fx-stage--solo .fx-stage__content {
@@ -2409,13 +2063,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 -
 -/* The particle field (src/fx/particles.ts): the stage's width, twice the mark tall, over the glow and under the hero.
 +/* The particle field (src/fx/particles.ts): the stage's width, twice the mark tall, under the hero.
-    src/fx/stage.ts sets its top and height. Its lower part fades out above the title, so no sparkle sits behind text. */
- .fx-stage__field {
-   position: absolute;
-@@ -211,110 +376,6 @@
-   padding: 16px 0 24px;
- }
- 
+@@ -214,104 +378,0 @@
 -/* The mark's box; the canvas around it is half as large again, as the icon fills two thirds of its view. */
 -.fx-stage__hero {
 -  position: relative;
@@ -2520,13 +2168,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 -  height: 60px;
 -}
 -
- /* The stage's text follows the theme: these rules win over screen styles that set white text with two classes. */
- .fx-stage:not(.fx-stage--dark) {
-   color: var(--text);
-@@ -330,25 +391,17 @@
-   color: var(--secondary-text);
- }
- 
+@@ -333,4 +394,4 @@
 -/* First on a screen, the stage pulls up under the screen's top padding and fills the overscroll above it; its light
 -   runs up past its box under the safe areas #app pads for (base.css), so in fullscreen the field starts on the page's
 -   first row, under the status bar, while the boxes stay on the grid. Banners never sit above a stage
@@ -2535,13 +2177,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +   it and the safe areas #app pads for (base.css), so in fullscreen the page's colour starts on its first row, under
 +   the status bar, while the boxes stay on the grid. Banners never sit above a stage (src/ui/shell.ts), so only an
 +   empty banner slot may come before it. */
- .screen > :first-child > .fx-stage:first-child,
- .screen > .fx-stage:first-child,
- .screen-banner:empty + * > .fx-stage:first-child,
- .screen-banner:empty + .fx-stage {
-   margin-top: -16px;
- }
- 
+@@ -344,8 +404,0 @@
 -.screen > :first-child > .fx-stage:first-child,
 -.screen > .fx-stage:first-child,
 -.screen-banner:empty + * > .fx-stage:first-child,
@@ -2550,13 +2186,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 -  --fx-lift: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
 -}
 -
- .screen > :first-child > .fx-stage:first-child::before,
- .screen > .fx-stage:first-child::before,
- .screen-banner:empty + * > .fx-stage:first-child::before,
-@@ -358,156 +411,89 @@
-   background: linear-gradient(var(--fx-top) 100vh, var(--page));
- }
- 
+@@ -361,8 +414,6 @@
 -/* The light field (src/fx/field.ts, design.md §11.9): in the app the stages' colour and light and the page's fireflies
 -   are one layer behind the pages, which move over it, so the stages paint none of their own. Each .fx-light is the
 -   light of one page: its parts sit where the page's stages, sheets and aura card are, in its tone, over the page
@@ -2571,13 +2201,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +   script runs, so it has the first screen's height from the first paint; premiumbot-fx.js then gives the layer and
 +   its parts their places from the page. The header follows the gradient by the height of the stage's part, so the
 +   part keeps its box. */
- #app > .fx-env {
-   position: absolute;
-   inset: 0;
-   z-index: -1;
-   pointer-events: none;
- }
- 
+@@ -376,4 +427,3 @@
 -/* A page with no stage has no stage light, and one with no sheet no fireflies: what the server printed for them
 -   stays out of the first paint, until the script removes it. */
 -#app:not(:has(.fx-stage)) .fx-light__stage,
@@ -2585,28 +2209,19 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +/* A page with no stage has no stage colour: what the server printed for one stays out of the first paint, until the
 +   script removes it. */
 +#app:not(:has(.fx-stage)) .fx-light__stage {
-   display: none;
- }
- 
+@@ -383,6 +432,0 @@
 -/* A bare stage has no light. The server names the stage so and not its light's part, which stays dark in the first
 -   paint, until the script names the part after its stage. */
 -#app:has(.fx-stage--bare) .fx-light__stage::after {
 -  content: none;
 -}
 -
- .fx-light {
-   position: absolute;
-   right: 0;
-   left: 0;
+@@ -393,1 +436,0 @@
 -  isolation: isolate;
-   background: var(--page);
- }
- 
+@@ -397,1 +440,1 @@
 -:is(.fx-light__stage, .fx-light__flies) {
 +.fx-light__stage {
-   position: absolute;
- }
- 
+@@ -401,1 +444,21 @@
 -.fx-light::after {
 +/* The Premium star's own light by night: a still haze in the star's blue and violet (premiumbot-3d.js GRADIENT.star)
 +   behind it, blue under the star and violet only towards its upper right. It hugs the star: mostly spent at the star's
@@ -2629,8 +2244,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +      rgb(0 0 0 / 0.008) 90%, transparent),
 +    url(../img/premiumbot/grain.png),
 +    radial-gradient(var(--haze-at), rgb(0 0 0 / 0.012) 70%, transparent);
-   content: '';
-   position: absolute;
+@@ -404,6 +467,11 @@
 -  inset: -100vh 0 0;
 -  background:
 -    url(../img/premiumbot/grain.png) 0 0 / 64px 64px,
@@ -2648,14 +2262,11 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  -webkit-mask-composite: source-in, source-over, source-in, source-over;
 +  mask-composite: intersect, add, intersect, add;
 +  pointer-events: none;
- }
- 
+@@ -412,2 +480,1 @@
 -.screens .fx-stage::before,
 -.screens .fx-stage::after {
 +.screens .fx-stage::before {
-   content: none;
- }
- 
+@@ -417,47 +484,6 @@
 -/* The fireflies (src/fx/fireflies.ts, design.md §11.9): the page's light under the islands. Each is the tone's colour
 -   down the stage light's eased falloff, painted once; down the page its hue runs from --fly-from to --fly-to. Dark
 -   Stars and giveaways add their light to the page (--fly-blend: plus-lighter), so it lights any bg_color; Premium's
@@ -2709,13 +2320,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +.plan-tab-flare,
 +.cta-face {
 +  display: none;
- }
- 
- /* A banner on a screen with a stage but no sheet sits right under the stage. */
- .fx-stage + .screen-banner {
-   padding-top: 16px;
- }
- 
+@@ -471,40 +496,0 @@
 -/* Results: 24 px under the hero's subtitle, what
 -   the purchase did, in sections: Premium a row to all its features, a gift its recipients with what each got, a
 -   giveaway its chat, winners and prize. Stars shows the new balance as the Stars screen does: the 48 px rounded
@@ -2756,13 +2361,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 -  line-height: var(--lh-sub);
 -}
 -
- /* A name in a result's text that links takes the link's ink a step towards the text: the stage's light behind it is
-    brighter than the page and would hold the violet ink under 4.5:1. That close to the text, a hairline under it tells
-    it from a bold name without a link, which has none. */
-@@ -519,18 +505,6 @@
-   text-underline-offset: 3px;
- }
- 
+@@ -522,12 +507,0 @@
 -/* A failure's glyph on its disc (src/ui/components/result.ts errorLayout). */
 -.result-media--error {
 -  display: flex;
@@ -2775,13 +2374,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 -  background: color-mix(in srgb, var(--destructive) 12%, transparent);
 -}
 -
- /* The content after a stage rises over it, and over the stage's field and content layers. It paints no page of its
-    own, so the stage's light ends on the page itself, with no sheet edge (design.md §11.9). */
- .fx-sheet {
-@@ -588,813 +562,1016 @@
-   }
- }
- 
+@@ -591,7 +565,10 @@
 -.fx-burst {
 -  position: absolute;
 -  inset: 0;
@@ -2799,8 +2392,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +.commerce--gift.tone-premium :is(.pm-mark, .hero-media, .hero-title, .hero-subtitle, .section, .pm-picker-legacy, .cta-bar),
 +.commerce--gift.tone-premium .lottie.is-ready > canvas {
 +  animation: fx-in-fade 200ms ease-out backwards;
- }
- 
+@@ -600,8 +577,6 @@
 -.fx-confetti {
 -  position: fixed;
 -  inset: 0;
@@ -2815,14 +2407,14 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +      fx-in-fade 140ms var(--fx-out) backwards,
 +      fx-in-pop 360ms var(--fx-soft) backwards;
 +  }
- 
+@@ -609,3 +584,3 @@
 -.fx-count {
 -  font-variant-numeric: tabular-nums;
 -}
 +  html:not(.fx-reduce) .commerce--gift.tone-premium .lottie.is-ready > canvas {
 +    animation: fx-in-fade 140ms var(--fx-out) backwards;
 +  }
- 
+@@ -613,10 +588,4 @@
 -/* Press and lift share one transform so they compose: tiles and cards go to 0.97 in 120 ms and back in 240 ms,
 -   without overshoot. Rows only highlight (components.css .is-tappable). The lift has a name of its own: an element on
 -   a first stage would inherit the stage's --fx-lift, the safe areas. */
@@ -2837,7 +2429,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    --fx-in-y: 12px;
 +    animation: fx-in-slide 360ms var(--fx-out) 120ms backwards;
 +  }
- 
+@@ -624,4 +593,4 @@
 -.fx-press.is-pressed {
 -  --fx-s: 0.97;
 -  transition-duration: 120ms;
@@ -2846,14 +2438,14 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    --fx-in-y: 8px;
 +    animation: fx-in-slide 360ms var(--fx-out) 200ms backwards;
 +  }
- 
+@@ -629,3 +598,3 @@
 -.cell.fx-press.is-pressed {
 -  --fx-s: 1;
 -}
 +  html:not(.fx-reduce) .commerce--gift.tone-premium .cta-bar {
 +    animation: fx-in-fade 240ms var(--fx-out) backwards;
 +  }
- 
+@@ -633,23 +602,4 @@
 -/* The custom CTA is Telegram's Premium button (PremiumIntroScreen.swift:3919-3960): a 52 px pill, the label 17/20
 -   600 white, the amount its second line at 11/16 500, pressed at 80 %. Its skin takes the stops of :3920-3925,
 -   darkened in OKLab so white text keeps 4.5:1, drifting over 2.4 × its width, 4.5 s each way (ButtonComponent.swift
@@ -2881,7 +2473,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    --fx-in-y: 12px;
 +    animation: fx-in-slide 320ms var(--fx-out) backwards;
 +  }
- 
+@@ -657,3 +607,5 @@
 -.cta-button.cta-button--premium[aria-disabled='true'] {
 -  transition-delay: 0s;
 -}
@@ -2890,7 +2482,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    --fx-t: 320ms;
 +    animation: none;
 +  }
- 
+@@ -661,8 +613,3 @@
 -.cta-face,
 -.cta-skin,
 -.cta-ring {
@@ -2902,7 +2494,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  html:not(.fx-reduce) .commerce--gift.tone-premium .plans ~ .section {
 +    --fx-t: 600ms;
 +  }
- 
+@@ -670,4 +617,4 @@
 -.cta-skin {
 -  overflow: hidden;
 -  transition: opacity 200ms ease-out;
@@ -2911,7 +2503,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    --fx-in-y: 12px;
 +    animation: fx-in-slide 320ms var(--fx-out) var(--fx-t) backwards;
 +  }
- 
+@@ -675,8 +622,3 @@
 -.cta-skin::before {
 -  content: '';
 -  position: absolute;
@@ -2923,7 +2515,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  html:not(.fx-reduce) .commerce--gift.tone-premium .section-body > .cell:nth-child(2) {
 +    animation-delay: calc(var(--fx-t) + 70ms);
 +  }
- 
+@@ -684,8 +626,3 @@
 -.cta-skin::after,
 -.cta-ring::before {
 -  content: '';
@@ -2935,7 +2527,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  html:not(.fx-reduce) .commerce--gift.tone-premium .section-body > .cell:nth-child(n + 3) {
 +    animation-delay: calc(var(--fx-t) + 140ms);
 +  }
- 
+@@ -693,3 +630,4 @@
 -.cta-skin::after {
 -  mix-blend-mode: overlay;
 -}
@@ -2943,7 +2535,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    --fx-in-y: 6px;
 +    animation-delay: calc(var(--fx-t) + 210ms);
 +  }
- 
+@@ -697,12 +635,5 @@
 -/* The ring blends as a whole; its band inside is plain white, at 0.5 rather than Telegram's 0.75, which over the band
 -   lights the rounded end as a hard white stroke. */
 -.cta-ring {
@@ -2961,8 +2553,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    --fx-in-y: 12px;
 +    animation: fx-in-slide 320ms var(--fx-out) backwards;
 +  }
- }
- 
+@@ -711,3 +642,9 @@
 -.cta-ring::before {
 -  inset: -1.5px;
 -  background-image: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / 0.5), rgb(255 255 255 / 0));
@@ -2975,8 +2566,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +   This rule is the whole entrance under reduced motion, which the root's fx-reduce class follows: short fades. */
 +.subscription:not(.subscription--paywall) :is(.pm-mark, .hero-title, .hero-subtitle, .screen-title, .section, .cta-bar) {
 +  animation: fx-in-fade 200ms ease-out backwards;
- }
- 
+@@ -716,4 +653,5 @@
 -/* 1 px and a device pixel, as UIScreenPixel adds it. */
 -@media (-webkit-min-device-pixel-ratio: 3), (min-resolution: 3dppx) {
 -  .cta-ring {
@@ -2986,16 +2576,15 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    animation:
 +      fx-in-fade 140ms var(--fx-out) backwards,
 +      fx-in-pop 360ms var(--fx-soft) backwards;
-   }
- 
+@@ -722,2 +660,3 @@
 -  .cta-ring::before {
 -    inset: -1.333px;
 +  html:not(.fx-reduce) :is(.subscription--upgrade, .subscription--plan) .hero-title {
 +    --fx-in-y: 12px;
 +    animation: fx-in-slide 360ms var(--fx-out) 120ms backwards;
-   }
+@@ -725,1 +663,0 @@
 -}
- 
+@@ -727,9 +665,4 @@
 -.cta-button--premium > .cta-content {
 -  position: relative;
 -  display: flex;
@@ -3009,7 +2598,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    --fx-in-y: 8px;
 +    animation: fx-in-slide 360ms var(--fx-out) 200ms backwards;
 +  }
- 
+@@ -737,7 +670,4 @@
 -/* The label being replaced, over the new one while it leaves (cta.ts). */
 -.cta-button--premium > .cta-content--old {
 -  position: absolute;
@@ -3021,7 +2610,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    --fx-in-y: 12px;
 +    animation: fx-in-slide 360ms var(--fx-out) backwards;
 +  }
- 
+@@ -745,6 +675,3 @@
 -.cta-line {
 -  display: flex;
 -  align-items: center;
@@ -3031,7 +2620,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  html:not(.fx-reduce) .subscription--upgrade .cta-bar {
 +    animation: fx-in-fade 240ms var(--fx-out) backwards;
 +  }
- 
+@@ -752,3 +679,4 @@
 -.cta-line > .cta-label {
 -  min-width: 0;
 -}
@@ -3039,7 +2628,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    --fx-in-y: 12px;
 +    animation: fx-in-slide 320ms var(--fx-out) backwards;
 +  }
- 
+@@ -756,9 +684,4 @@
 -/* A right arrow drawn to the label's weight: a 2 px stroke at 17/600. */
 -.cta-arrow {
 -  flex: none;
@@ -3053,7 +2642,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  html:not(.fx-reduce) .subscription:not(.subscription--paywall) .section:not(.sub-facts) {
 +    animation: none;
 +  }
- 
+@@ -766,3 +689,4 @@
 -.cta-button.is-lit:not([aria-disabled='true']) .cta-face {
 -  animation: fx-cta-swell 8s var(--cta-delay, 0s) infinite;
 -}
@@ -3061,7 +2650,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    --fx-in-y: 12px;
 +    animation: fx-in-slide 320ms var(--fx-out) calc(var(--fx-t, 80ms) + var(--fx-i, 0) * 70ms) backwards;
 +  }
- 
+@@ -770,12 +694,4 @@
 -/* The bloom: the glow once more, a size larger, shown only as the pill swells. */
 -.cta-glow::after {
 -  --cta-bloom-a: 48%;
@@ -3078,7 +2667,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    --fx-in-y: 6px;
 +    animation: fx-in-slide 260ms var(--fx-out) calc(var(--fx-t, 80ms) + var(--fx-i, 0) * 70ms) backwards;
 +  }
- 
+@@ -783,4 +699,4 @@
 -/* Coloured light on a dark page reads weaker: the bloom burns at the tone's full colour there. */
 -:root.theme-dark .cta-glow::after {
 -  --cta-bloom-a: 100%;
@@ -3087,15 +2676,15 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    --fx-t: 320ms;
 +    --fx-n: 2;
 +  }
- 
+@@ -788,3 +704,2 @@
 -@media (prefers-color-scheme: dark) {
 -  :root:not(.theme-light) .cta-glow::after {
 -    --cta-bloom-a: 100%;
 +  .subscription--plan {
 +    --fx-t: 320ms;
-   }
+@@ -792,1 +706,0 @@
 -}
- 
+@@ -794,8 +708,2 @@
 -/* WebKit before 16.2 cannot mix the colours' strength into the shadows: they burn at full colour and a filter dims
 -   them, so the bloom's opacity is left to its animation. */
 -@supports not (color: color-mix(in srgb, red, red)) {
@@ -3106,23 +2695,23 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 -    filter: opacity(var(--cta-bloom-a));
 +  .subscription--upgrade:has(.cell--plan:nth-child(2)) {
 +    --fx-n: 3;
-   }
+@@ -803,1 +710,0 @@
 -}
- 
+@@ -805,3 +712,3 @@
 -.cta-button.is-lit:not([aria-disabled='true']) .cta-glow::after {
 -  animation: fx-cta-bloom 8s var(--cta-delay, 0s) infinite;
 -}
 +  .subscription--upgrade .cell--plan:nth-child(2) {
 +    --fx-i: 1;
 +  }
- 
+@@ -809,3 +716,3 @@
 -.cta-button.is-lit .cta-skin::before {
 -  animation: fx-cta-drift 4.5s ease-in-out infinite alternate;
 -}
 +  .subscription--upgrade .plans > .section-footer {
 +    --fx-i: calc(var(--fx-n) - 1);
 +  }
- 
+@@ -813,4 +720,3 @@
 -.cta-button.is-lit .cta-skin::after,
 -.cta-button.is-lit .cta-ring::before {
 -  animation: fx-cta-shine 8s var(--cta-delay, 0s) infinite;
@@ -3130,14 +2719,14 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  .sub-facts {
 +    --fx-i: var(--fx-n, 0);
 +  }
- 
+@@ -818,3 +724,3 @@
 -.cta-button.is-lit:not([aria-disabled='true']) .cta-arrow {
 -  animation: fx-cta-knock 8s var(--cta-delay, 0s) infinite;
 -}
 +  .subscription .section--tiles .cell {
 +    --fx-i: calc(var(--fx-n, 0) + 1);
 +  }
- 
+@@ -822,5 +728,3 @@
 -.cta-button.cta-button--premium.is-pressed {
 -  --fx-s: 1;
 -  opacity: 0.8;
@@ -3146,15 +2735,14 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  .subscription .section--tiles .cell:nth-child(n + 2) {
 +    --fx-i: calc(var(--fx-n, 0) + 2);
 +  }
- 
+@@ -828,3 +732,3 @@
 -.cta-button--premium > .cta-spinner {
 -  inset: 14px auto auto calc(50% - 12px);
 -  margin: 0;
 +  .subscription .section--tiles > .section-footer {
 +    --fx-i: calc(var(--fx-n, 0) + 3);
 +  }
- }
- 
+@@ -833,7 +737,11 @@
 -.cta-button--premium .cta-total {
 -  margin: 0;
 -  /* White, not Telegram's 70 %: on stops held to 4.5:1 for white, 70 % reads 3.1:1. */
@@ -3173,8 +2761,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +.home--paywall :is(.hero-title, .hero-subtitle, .cta-bar),
 +.home--paywall .fx-sheet > .section {
 +  animation: fx-in-fade 200ms ease-out backwards;
- }
- 
+@@ -842,3 +750,5 @@
 -.cta-button--premium[aria-disabled='true'] .cta-skin {
 -  opacity: 0;
 -}
@@ -3183,7 +2770,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  html:not(.fx-reduce) .home--paywall .fx-sheet > .section {
 +    animation: none;
 +  }
- 
+@@ -846,3 +756,4 @@
 -.cta-button--premium[aria-disabled='true'] .cta-total {
 -  color: inherit;
 -}
@@ -3191,7 +2778,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  html:not(.fx-reduce) .home--paywall .cta-bar {
 +    animation: fx-in-fade 240ms var(--fx-out) backwards;
 +  }
- 
+@@ -850,10 +761,4 @@
 -/* Reduced motion switched on while the pill is lit; one class more than any rule above that moves it, so it wins
 -   wherever it stands. */
 -.fx-reduce .cta-button.cta-button--premium.is-lit .cta-face,
@@ -3206,7 +2793,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    --fx-in-y: 12px;
 +    animation: fx-in-slide 400ms var(--fx-out) backwards;
 +  }
- 
+@@ -861,5 +766,3 @@
 -/* The swell: up in 450 ms, easing into its top as the shine crosses the middle, then down in 870 ms. */
 -@keyframes fx-cta-swell {
 -  0% {
@@ -3215,7 +2802,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  html:not(.fx-reduce) .home--paywall .hero-title {
 +    --fx-in-y: 10px;
 +    animation: fx-in-slide 420ms var(--fx-out) backwards;
-   }
+@@ -867,3 +770,4 @@
 -  5.625% {
 -    transform: scale(1.03);
 -    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
@@ -3223,7 +2810,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  html:not(.fx-reduce) .home--paywall .hero-subtitle {
 +    --fx-in-y: 8px;
 +    animation: fx-in-slide 420ms var(--fx-out) 40ms backwards;
-   }
+@@ -871,3 +775,17 @@
 -  16.5%,
 -  100% {
 -    transform: none;
@@ -3244,9 +2831,9 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    animation:
 +      fx-in-fade 120ms var(--fx-out) var(--fx-t) backwards,
 +      fx-in-open 280ms var(--fx-in-out) calc(var(--fx-t) + 60ms) backwards;
-   }
+@@ -875,1 +792,0 @@
 -}
- 
+@@ -877,5 +794,2 @@
 -/* The bloom rises with the swell and lingers a little after it. */
 -@keyframes fx-cta-bloom {
 -  0% {
@@ -3254,14 +2841,14 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 -    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
 +  html:not(.fx-reduce) .home--paywall .cell--plan:nth-child(2) {
 +    --fx-t: 170ms;
-   }
+@@ -883,3 +797,3 @@
 -  6.5% {
 -    opacity: 1;
 -    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
 +
 +  html:not(.fx-reduce) .home--paywall .cell--plan:nth-child(n + 3) {
 +    --fx-t: 260ms;
-   }
+@@ -887,2 +801,21 @@
 -  24.5%,
 -  100% {
 +
@@ -3285,12 +2872,12 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    border-radius: var(--island-radius);
 +    box-shadow: var(--island-shadow);
 +    clip-path: var(--fx-cap-clip);
-     opacity: 0;
+@@ -889,0 +823,2 @@
 +    pointer-events: none;
 +    animation: fx-in-cap 280ms var(--fx-in-out) calc(var(--fx-t) + 60ms) backwards;
-   }
+@@ -891,1 +825,0 @@
 -}
- 
+@@ -893,3 +827,4 @@
 -@keyframes fx-cta-drift {
 -  from {
 -    transform: translateX(-20.83%);
@@ -3298,7 +2885,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    --fx-in-x: calc(-6px * var(--dir, 1));
 +    --fx-in-y: 0px;
 +    animation: fx-in-slide 180ms var(--fx-out) calc(var(--fx-t) + 190ms) backwards;
-   }
+@@ -897,2 +832,71 @@
 -  to {
 -    transform: translateX(-55.83%);
 +
@@ -3372,9 +2959,9 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    animation:
 +      fx-in-roll 80ms linear calc(var(--fx-w) + 220ms) backwards,
 +      fx-in-tint 480ms var(--fx-in-out) calc(var(--fx-w) + 780ms) backwards;
-   }
+@@ -900,1 +903,0 @@
 -}
- 
+@@ -902,7 +905,2 @@
 -/* One sweep from 200 ms after the peak, as Best Value's light leaves its sparkle (premiumbot-fx.js GLINT.start), 410 ms:
 -   of ShimmerEffect.swift's ease-out over 9 widths, the stretch that crosses the button is all but linear. */
 -@keyframes fx-cta-shine {
@@ -3384,7 +2971,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 -    animation-timing-function: cubic-bezier(0.32, 0.33, 0.65, 0.67);
 +  html:not(.fx-reduce) .home--paywall .cell--plan:not(.plan-lines--one) .plan-unit {
 +    animation: fx-in-fade 180ms var(--fx-out) calc(var(--fx-w) + 640ms) backwards;
-   }
+@@ -910,3 +908,42 @@
 -  7.625%,
 -  100% {
 -    transform: translateX(100%);
@@ -3430,10 +3017,9 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    animation:
 +      fx-in-fade 140ms var(--fx-out) var(--fx-pop) backwards,
 +      fx-in-pop 280ms var(--fx-soft) var(--fx-pop) backwards;
-   }
+@@ -913,0 +951,1 @@
 +
- }
- 
+@@ -916,6 +954,14 @@
 -/* Two knocks as the band reaches the arrow: into the edge ever faster, back ever slower, the second a little softer. */
 -@keyframes fx-cta-knock {
 -  0%,
@@ -3454,7 +3040,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +@media (prefers-reduced-motion: no-preference) {
 +  html:not(.fx-reduce) .commerce--giveaway .fx-sheet > .section {
 +    animation: none;
-   }
+@@ -923,3 +969,5 @@
 -  7% {
 -    transform: translateX(5px);
 -    animation-timing-function: cubic-bezier(0, 0, 0.5, 1);
@@ -3463,7 +3049,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    animation:
 +      fx-in-fade 140ms var(--fx-out) backwards,
 +      fx-in-pop 360ms var(--fx-soft) backwards;
-   }
+@@ -927,3 +975,4 @@
 -  8.625% {
 -    transform: none;
 -    animation-timing-function: cubic-bezier(0.5, 0, 1, 1);
@@ -3471,7 +3057,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  html:not(.fx-reduce) .commerce--giveaway .hero-title {
 +    --fx-in-y: 12px;
 +    animation: fx-in-slide 360ms var(--fx-out) 120ms backwards;
-   }
+@@ -931,3 +980,4 @@
 -  9.875% {
 -    transform: translateX(4px);
 -    animation-timing-function: cubic-bezier(0, 0, 0.4, 1);
@@ -3479,7 +3065,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  html:not(.fx-reduce) .commerce--giveaway .hero-subtitle {
 +    --fx-in-y: 8px;
 +    animation: fx-in-slide 360ms var(--fx-out) 200ms backwards;
-   }
+@@ -935,3 +985,44 @@
 -  12.375%,
 -  100% {
 -    transform: none;
@@ -3527,9 +3113,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +
 +  .commerce--giveaway .section .cell:nth-child(n + 4) {
 +    --fx-i: 3;
-   }
- }
- 
+@@ -941,7 +1032,8 @@
 -/* Light (design.md §11.9). One light runs through a screen: the hero mark is its source, Best Value the second, the
 -   in-page CTA the third, and the eye follows them in that order. Every glow is a box-shadow or a gradient painted
 -   once; the sources breathe on one 8 s clock by the opacity of those layers alone, which the compositor animates.
@@ -3545,7 +3129,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +html.pm-swap .commerce--giveaway .fx-sheet > .segmented {
 +  animation: none !important;
 +}
- 
+@@ -949,9 +1041,5 @@
 -/* The aura (.neon-aura, src/fx/light.ts neonAura), for a screen's one primary card: a glow outside its rounded edge,
 -   --glow-from on the start side and --glow-to on the end, which trade places every 8 s while the whole breathes. Each
 -   halo is a tight glow on the contour over a wider one pulled in by its spread, so the light is spent within the 8 px
@@ -3560,8 +3144,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +html.pm-swap-all .commerce--giveaway .fx-sheet > .section .cell,
 +html.pm-swap-all .commerce--giveaway .cta-button {
 +  animation: none !important;
- }
- 
+@@ -960,5 +1048,5 @@
 -.neon-aura__light,
 -.neon-aura__glow,
 -.neon-aura__glow::before,
@@ -3572,13 +3155,11 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +   of its own or takes a pointer; the script moves the copies. */
 +.pm-ghost {
 +  position: fixed;
-   inset: 0;
+@@ -966,1 +1054,2 @@
 -  border-radius: inherit;
 +  z-index: 3;
 +  overflow: hidden;
-   pointer-events: none;
- }
- 
+@@ -970,2 +1059,5 @@
 -.neon-aura__light {
 -  z-index: -1;
 +.pm-ghost *,
@@ -3586,8 +3167,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +.pm-ghost *::after {
 +  animation: none !important;
 +  transition: none !important;
- }
- 
+@@ -974,4 +1066,9 @@
 -/* Out of the card, the light takes the card's radius (neonAura passes it). */
 -.fx-sheet > .neon-aura__light {
 -  inset: auto;
@@ -3601,8 +3181,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +   the copy for as long as the copy is there, so one capsule shows and not two. */
 +html.pm-swap-on .commerce--giveaway .segmented:not(.pm-ghost *) {
 +  visibility: hidden;
- }
- 
+@@ -980,6 +1077,12 @@
 -/* The still: the halos where the breath's peak finds them, halfway through their tide (src/fx/light.ts TIDE), so a
 -   breath meets it. */
 -.neon-aura__glow::before,
@@ -3621,8 +3200,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
 +  /* The box is an i element: its labels stand upright as the track's do. */
 +  font-style: normal;
- }
- 
+@@ -988,4 +1091,3 @@
 -.neon-aura__glow::before {
 -  box-shadow:
 -    calc(-1 * var(--neon-lean)) 0 var(--neon-blur) var(--neon-spread) color-mix(in srgb, var(--glow-from) var(--neon-a), transparent),
@@ -3630,23 +3208,20 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +.segment-thumb > i {
 +  position: absolute;
 +  inset: 0;
- }
- 
+@@ -994,4 +1096,2 @@
 -.neon-aura__glow::after {
 -  box-shadow:
 -    var(--neon-lean) 0 var(--neon-blur) var(--neon-spread) color-mix(in srgb, var(--glow-to) var(--neon-a), transparent),
 -    0 0 calc(var(--neon-blur) / 2) color-mix(in srgb, var(--glow-to) var(--neon-core), transparent);
 +.segment-thumb--premium {
 +  background: var(--prize-premium);
- }
- 
+@@ -1000,3 +1100,2 @@
 -/* Best Value's light is its ring's gradient. */
 -.plan-emphasis--strong {
 -  --glow-to: var(--best-glow-to);
 +.segment-thumb--stars {
 +  background: var(--prize-stars);
- }
- 
+@@ -1005,6 +1104,6 @@
 -/* The aura's breath on its glow and its halos' tide (src/fx/light.ts BREATH, TIDE), lit like every source: with the
 -   stage's light, 1 at the peak to 0.7 at the low, 4 s each way, eased. The halos trade places a quarter breath behind
 -   it and half a breath apart, so their sum holds; at the peak each stands at its still, 0.65. --neon-delay, which
@@ -3659,46 +3234,37 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  margin: 0;
 +  background: none;
 +  box-shadow: none;
- }
- 
+@@ -1013,2 +1112,2 @@
 -.neon-aura__light.neon-lit > .neon-aura__glow::before {
 -  animation: pm-aura-tide 4s ease-in-out calc(var(--neon-delay, 0s) - 2s) infinite alternate;
 +.segment-thumb .segment-face {
 +  color: var(--thumb-ink, var(--tone-solid-ink)) !important;
- }
- 
+@@ -1017,2 +1116,2 @@
 -.neon-aura__light.neon-lit > .neon-aura__glow::after {
 -  animation: pm-aura-tide 4s ease-in-out calc(var(--neon-delay, 0s) - 6s) infinite alternate;
 +.segment-thumb .segment-face::before {
 +  opacity: 0 !important;
- }
- 
+@@ -1021,1 +1120,1 @@
 -@keyframes pm-aura-breath {
 +@keyframes fx-unlock-open {
-   from {
+@@ -1023,1 +1122,2 @@
 -    opacity: 1;
 +    clip-path: inset(44% 30% 44% 30% round 16px);
 +    transform: scale(0.8);
-   }
-   to {
+@@ -1026,1 +1126,2 @@
 -    opacity: 0.7;
 +    clip-path: inset(0 round 0px);
 +    transform: none;
-   }
- }
- 
+@@ -1030,1 +1131,1 @@
 -@keyframes pm-aura-tide {
 +@keyframes fx-unlock-ring {
-   from {
+@@ -1032,1 +1133,1 @@
 -    opacity: 1;
 +    box-shadow: var(--island-shadow), 0 0 0 0 rgb(120 150 255 / 0.55);
-   }
-   to {
+@@ -1035,1 +1136,1 @@
 -    opacity: 0.3;
 +    box-shadow: var(--island-shadow), 0 0 0 26px rgb(120 150 255 / 0);
-   }
- }
- 
+@@ -1039,4 +1140,9 @@
 -.fx-reduce .neon-aura__glow,
 -.fx-reduce .neon-aura__glow::before,
 -.fx-reduce .neon-aura__glow::after {
@@ -3712,8 +3278,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    opacity: 1;
 +    transform: none;
 +  }
- }
- 
+@@ -1045,6 +1151,13 @@
 -/* The static glow (.neon-glow), for secondary islands: the aura's two halos at their core strength, without motion. */
 -.neon-glow {
 -  box-shadow:
@@ -3733,8 +3298,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    opacity: 0;
 +    transform: none;
 +  }
- }
- 
+@@ -1053,7 +1166,4 @@
 -/* Islands catch no light: the fill sets a cell apart, and the one lit edge is Best Value's ring. Where a black cell
 -   is about the page's own colour, Android and desktop dark, a hairline draws its contour (.neon-rim for any other
 -   surface): --rim-line, one colour all round, masked out
@@ -3746,8 +3310,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  from {
 +    scale: 0;
 +  }
- }
- 
+@@ -1062,11 +1172,7 @@
 -:is(.island, .neon-rim):not(.plan-emphasis--strong)::after {
 -  content: '';
 -  position: absolute;
@@ -3766,8 +3329,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  to {
 +    clip-path: var(--fx-open-to);
 +  }
- }
- 
+@@ -1075,10 +1181,4 @@
 -/* The CTA's glow (src/ui/components/cta.ts), the third source: the pill's light on the page, the tone's two colours a
 -   little under it, each leaning to its end, both of one size, so the light is even on both sides. Pulled in by its
 -   spread, it starts inside the pill's edge and is spent about 20 px below it: no rim hugs the pill and no band shows.
@@ -3782,8 +3344,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  from {
 +    opacity: 0;
 +  }
- }
- 
+@@ -1087,10 +1187,5 @@
 -.cta-glow::before {
 -  --cta-glow-a: 48%;
 -  content: '';
@@ -3799,16 +3360,14 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    opacity: 0;
 +    transform: translate(var(--fx-in-x, 0px), var(--fx-in-y, 8px));
 +  }
- }
- 
+@@ -1099,2 +1194,4 @@
 -:root.theme-dark .cta-glow::before {
 -  --cta-glow-a: 64%;
 +@keyframes fx-in-pop {
 +  from {
 +    transform: scale(0.5);
 +  }
- }
- 
+@@ -1103,3 +1200,4 @@
 -@media (prefers-color-scheme: dark) {
 -  :root:not(.theme-light) .cta-glow::before {
 -    --cta-glow-a: 64%;
@@ -3816,9 +3375,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +@keyframes fx-in-roll {
 +  from {
 +    opacity: 0;
-   }
- }
- 
+@@ -1109,7 +1207,9 @@
 -/* Before 16.2, as the bloom: full colour under a filter, so the glow's opacity is left to an inactive pill's fade. */
 -@supports not (color: color-mix(in srgb, red, red)) {
 -  .cta-glow::before {
@@ -3835,9 +3392,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  }
 +  to {
 +    transform: rotate(-8deg) translateX(calc(-50% * var(--dir, 1))) scaleX(1) translateX(calc(50% * var(--dir, 1)));
-   }
- }
- 
+@@ -1119,2 +1219,5 @@
 -.cta-button--premium[aria-disabled='true'] .cta-glow::before {
 -  opacity: 0;
 +/* A figure comes in white and settles into its own colour: the struck price dims, the recommended rate cools. */
@@ -3845,14 +3400,13 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  from {
 +    color: var(--text);
 +  }
- }
- 
+@@ -1123,4 +1226,1 @@
 -/* The bar covers the field, so it carries the field's grain itself, under the pill and its glow, wherever its page
 -   does (screens-subscription.css .cta-bar::before): the same eased rise, as a mask. */
 -.cta-bar::after {
 -  content: '';
 +.fx-burst {
-   position: absolute;
+@@ -1128,9 +1228,4 @@
 -  inset: calc(-1 * var(--space-24)) 0 0;
 -  z-index: -1;
 -  background:
@@ -3866,9 +3420,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  z-index: 2;
 +  width: 100%;
 +  height: 100%;
-   pointer-events: none;
- }
- 
+@@ -1140,7 +1235,7 @@
 -/* The breath, shared: 4 s each way from the peak. The aura breathes the same on its glow, by Web Animations started on
 -   the clock's origin, its halos trading places a quarter breath behind (src/fx/light.ts BREATH, TIDE), so a light shown
 -   again stands in phase from its first frame, where a CSS animation would start over. */
@@ -3883,15 +3435,13 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  width: 100%;
 +  height: 100%;
 +  pointer-events: none;
- }
- 
+@@ -1149,3 +1244,2 @@
 -.fx-reduce .neon-lit,
 -.fx-reduce .neon-lit::after {
 -  animation: none;
 +.fx-count {
 +  font-variant-numeric: tabular-nums;
- }
- 
+@@ -1154,7 +1248,8 @@
 -@keyframes neon-breath {
 -  from {
 -    opacity: 1;
@@ -3907,8 +3457,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    transform 240ms ease-out,
 +    box-shadow 220ms ease-out;
 +  -webkit-tap-highlight-color: transparent;
- }
- 
+@@ -1163,10 +1258,3 @@
 -/* Carousel */
 -.fx-carousel__track {
 -  display: flex;
@@ -3922,14 +3471,12 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +.fx-press.is-pressed {
 +  --fx-s: 0.97;
 +  transition-duration: 120ms;
- }
- 
+@@ -1175,2 +1263,2 @@
 -.fx-carousel__track::-webkit-scrollbar {
 -  display: none;
 +.cell.fx-press.is-pressed {
 +  --fx-s: 1;
- }
- 
+@@ -1179,4 +1267,14 @@
 -.fx-carousel__track:focus-visible {
 -  outline: 2px solid var(--tg-theme-link-color, #2481cc);
 -  outline-offset: -2px;
@@ -3948,8 +3495,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  opacity: 0;
 +  pointer-events: none;
 +  transition: opacity 320ms var(--fx-out);
- }
- 
+@@ -1185,5 +1283,2 @@
 -:where(.fx-carousel__track) > * {
 -  flex: 0 0 auto;
 -  width: min(82%, 340px);
@@ -3957,8 +3503,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 -  scroll-snap-stop: always;
 +.home--paywall .cta-button.fx-press::after {
 +  background: rgb(0 0 0 / 0.13);
- }
- 
+@@ -1192,6 +1287,22 @@
 -.fx-carousel__dots {
 -  display: flex;
 -  justify-content: center;
@@ -3987,8 +3532,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +
 +.home--paywall .plan-fill {
 +  transition: opacity 160ms ease-out;
- }
- 
+@@ -1200,6 +1311,2 @@
 -.fx-carousel__dots > i {
 -  width: 8px;
 -  height: 8px;
@@ -3997,21 +3541,19 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 -  opacity: 0.3;
 +.home--paywall .cell--plan .cell-check::before,
 +.home--paywall .cell--plan .cell-check .icon {
-   transition:
+@@ -1207,2 +1314,2 @@
 -    width 300ms ease-out,
 -    opacity 300ms ease-out;
 +    opacity 160ms ease-out,
 +    transform 0s linear 160ms;
- }
- 
+@@ -1211,3 +1318,3 @@
 -.fx-carousel__dots > .is-on {
 -  width: 24px;
 -  opacity: 0.9;
 +.home--paywall .cell--plan .cell-input:checked + .cell-check::before,
 +.home--paywall .cell--plan .cell-input:checked + .cell-check .icon {
 +  transition: opacity 160ms ease-out;
- }
- 
+@@ -1216,7 +1322,0 @@
 -/* Push and pop as each platform navigates, over the light field, which stays where it is
 -   (src/fx/field.ts). The pages paint no page of their own, so the one under a moving page shows only where that one
 -   is not; src/ui/shell.ts keeps an outgoing screen fixed in place. iOS, macOS and desktop: the new screen slides over
@@ -4019,14 +3561,13 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 -   (NavigationTransitionCoordinator.swift). The old screen's box, which clips it, travels with the new one's edge, and
 -   its content 70 % of the way back, which nets the 30 %. Android: the new screen comes 48 dp in and fades up over the
 -   old one, which holds still and fades out under it, 150 ms (ActionBarLayout.java). Pop is the reverse of each. */
- @media (prefers-reduced-motion: no-preference) {
+@@ -1224,3 +1324,2 @@
 -  .screen {
 -    --fx-push: 320ms;
 -    --fx-push-ease: cubic-bezier(0.25, 1, 0.5, 1);
 +  html:not(.fx-reduce) .home--paywall .plan-fill {
 +    transition: opacity 240ms var(--fx-out);
-   }
- 
+@@ -1229,3 +1328,5 @@
 -  html.platform-android .screen {
 -    --fx-push: 150ms;
 -    --fx-push-ease: cubic-bezier(0.33, 1, 0.68, 1);
@@ -4035,8 +3576,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    transition:
 +      opacity 200ms var(--fx-out),
 +      transform 0s linear 200ms;
-   }
- 
+@@ -1234,4 +1335,4 @@
 -  .screen.is-entering-push,
 -  .screen.is-leaving-pop {
 -    z-index: 1;
@@ -4045,8 +3585,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    transition:
 +      transform 360ms var(--fx-soft),
 +      opacity 80ms linear;
-   }
- 
+@@ -1240,3 +1341,4 @@
 -  .screen.is-entering-push {
 -    position: relative;
 -    animation: fx-slide-in var(--fx-push) var(--fx-push-ease) both;
@@ -4054,9 +3593,9 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    transition:
 +      transform 360ms var(--fx-soft) 40ms,
 +      opacity 120ms linear 40ms;
-   }
+@@ -1243,0 +1346,1 @@
 +}
- 
+@@ -1245,3 +1348,29 @@
 -  .screen.is-leaving-pop {
 -    animation: fx-slide-out var(--fx-push) var(--fx-push-ease) both;
 -  }
@@ -4089,7 +3628,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  pointer-events: none;
 +  filter: drop-shadow(0 0 2px #ffe9a8) drop-shadow(0 0 7px rgb(255 196 61 / 0.9));
 +}
- 
+@@ -1249,9 +1378,3 @@
 -  /* Its box, and with it the dim, reaches up under the safe areas #app pads for (base.css), where the light field runs
 -     on, so in fullscreen the dim has no top edge; the padding keeps the content where it was. */
 -  .screen.is-leaving-push,
@@ -4102,7 +3641,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +.fx-comet > :nth-child(n + 5) {
 +  stroke: #ffe9a8;
 +}
- 
+@@ -1259,3 +1382,5 @@
 -  .screen.is-leaving-push {
 -    animation: fx-tuck var(--fx-push) var(--fx-push-ease) both;
 -  }
@@ -4111,7 +3650,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  stroke-width: 3.5px;
 +  stroke-opacity: 1;
 +}
- 
+@@ -1263,4 +1388,7 @@
 -  .screen.is-entering-pop {
 -    position: relative;
 -    animation: fx-untuck var(--fx-push) var(--fx-push-ease) both;
@@ -4123,7 +3662,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  opacity: 0;
 +  pointer-events: none;
 +}
- 
+@@ -1268,3 +1396,5 @@
 -  .screen.is-leaving-push > * {
 -    animation: fx-recede var(--fx-push) var(--fx-push-ease) both;
 -  }
@@ -4132,7 +3671,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  overflow: hidden;
 +  border-radius: inherit;
 +}
- 
+@@ -1272,3 +1402,6 @@
 -  .screen.is-entering-pop > * {
 -    animation: fx-emerge var(--fx-push) var(--fx-push-ease) both;
 -  }
@@ -4142,7 +3681,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  bottom: 0;
 +  left: 0;
 +}
- 
+@@ -1276,9 +1409,4 @@
 -  .screen.is-leaving-push::after,
 -  .screen.is-entering-pop::after {
 -    content: '';
@@ -4156,7 +3695,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  width: 90px;
 +  background: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / 0.29) 50%, rgb(255 255 255 / 0));
 +}
- 
+@@ -1286,3 +1414,7 @@
 -  .screen.is-entering-pop::after {
 -    animation-name: fx-undim;
 -  }
@@ -4167,7 +3706,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  width: 100px;
 +  background: linear-gradient(105deg, rgb(255 255 255 / 0) 32%, rgb(255 255 255 / 0.6) 50%, rgb(255 255 255 / 0) 68%);
 +}
- 
+@@ -1290,3 +1422,10 @@
 -  html.platform-android .screen.is-entering-push {
 -    animation-name: fx-rise-in;
 -  }
@@ -4181,7 +3720,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +    color 200ms ease-out,
 +    background-color 200ms ease-out;
 +}
- 
+@@ -1294,3 +1433,9 @@
 -  html.platform-android .screen.is-leaving-pop {
 -    animation-name: fx-rise-out;
 -  }
@@ -4194,7 +3733,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  max-width: 100%;
 +  transition: opacity 200ms ease-out;
 +}
- 
+@@ -1298,4 +1443,7 @@
 -  html.platform-android .screen.is-leaving-push,
 -  html.platform-android .screen.is-entering-pop {
 -    animation-name: fx-hold;
@@ -4206,14 +3745,14 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  gap: var(--space-4);
 +  max-width: 100%;
 +}
- 
+@@ -1303,3 +1451,3 @@
 -  html.platform-android .screen.is-leaving-push > * {
 -    animation-name: fade-out;
 -  }
 +.cta-line > .cta-label {
 +  min-width: 0;
 +}
- 
+@@ -1307,3 +1455,12 @@
 -  html.platform-android .screen.is-entering-pop > * {
 -    animation-name: fade-in;
 -  }
@@ -4229,7 +3768,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +  margin: 0;
 +  pointer-events: none;
 +}
- 
+@@ -1311,4 +1468,4 @@
 -  html.platform-android .screen.is-entering-push,
 -  html.platform-android .screen.is-leaving-pop {
 -    box-shadow: none;
@@ -4238,7 +3777,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +.home--paywall .plan-rate.fx-drum-copy {
 +  color: var(--text);
 +}
- 
+@@ -1316,4 +1473,6 @@
 -  html.platform-android .screen.is-leaving-push::after,
 -  html.platform-android .screen.is-entering-pop::after {
 -    content: none;
@@ -4249,8 +3788,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +.home--paywall .plan-rate-line.fx-rolling {
 +  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 88%, transparent);
 +  mask-image: linear-gradient(transparent, #000 14%, #000 88%, transparent);
- }
- 
+@@ -1322,4 +1481,4 @@
 -@keyframes fx-tuck {
 -  to {
 -    transform: translateX(calc(-100% * var(--dir, 1)));
@@ -4259,8 +3797,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +   shows nothing in its place and keeps the label centred. */
 +.cta-arrow {
 +  display: none;
- }
- 
+@@ -1328,4 +1487,3 @@
 -@keyframes fx-untuck {
 -  from {
 -    transform: translateX(calc(-100% * var(--dir, 1)));
@@ -4268,8 +3805,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +.cta-button.cta-button--premium.is-pressed {
 +  --fx-s: 1;
 +  transition-duration: 0s;
- }
- 
+@@ -1334,5 +1492,2 @@
 -/* Inside fx-tuck's box, which travels the full width: the content recedes 30 %. */
 -@keyframes fx-recede {
 -  to {
@@ -4277,8 +3813,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 -  }
 +.cta-button.cta-button--premium.is-pressed:not([aria-disabled='true']) {
 +  background-color: var(--tone-solid-press);
- }
- 
+@@ -1341,4 +1496,3 @@
 -@keyframes fx-emerge {
 -  from {
 -    transform: translateX(calc(70% * var(--dir, 1)));
@@ -4286,8 +3821,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +.cta-button--premium > .cta-spinner {
 +  inset: 13px auto auto calc(50% - 12px);
 +  margin: 0;
- }
- 
+@@ -1347,3 +1501,12 @@
 -@keyframes fx-dim {
 -  from {
 -    opacity: 0;
@@ -4303,66 +3837,66 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +@media (prefers-reduced-motion: no-preference) {
 +  html:not(.fx-reduce) .features .cta-bar {
 +    animation: fx-in-fade 240ms var(--fx-out) backwards;
-   }
+@@ -1351,2 +1514,4 @@
 -  to {
 -    opacity: 0.1;
 +
 +  html:not(.fx-reduce) .features .cta-button {
 +    --fx-in-y: 12px;
 +    animation: fx-in-slide 400ms var(--fx-out) backwards;
-   }
+@@ -1354,1 +1518,0 @@
 -}
- 
+@@ -1356,3 +1520,3 @@
 -@keyframes fx-undim {
 -  from {
 -    opacity: 0.1;
 +  html:not(.fx-reduce) .features .screen-title {
 +    --fx-in-y: 10px;
 +    animation: fx-in-slide 420ms var(--fx-out) backwards;
-   }
+@@ -1360,2 +1524,4 @@
 -  to {
 -    opacity: 0;
 +
 +  html:not(.fx-reduce) .features :is(.section--limits, .cell--feature) {
 +    --fx-in-y: 12px;
 +    animation: fx-in-slide 320ms var(--fx-out) var(--fx-t, 80ms) backwards;
-   }
+@@ -1363,1 +1528,0 @@
 -}
- 
+@@ -1365,3 +1530,2 @@
 -@keyframes fx-slide-in {
 -  from {
 -    transform: translateX(calc(100% * var(--dir, 1)));
 +  .features .cell--feature {
 +    --fx-t: 150ms;
-   }
+@@ -1369,1 +1532,0 @@
 -}
- 
+@@ -1371,3 +1534,2 @@
 -@keyframes fx-slide-out {
 -  to {
 -    transform: translateX(calc(100% * var(--dir, 1)));
 +  .features .cell--feature:nth-child(2) {
 +    --fx-t: 220ms;
-   }
+@@ -1375,1 +1536,0 @@
 -}
- 
+@@ -1377,4 +1538,2 @@
 -@keyframes fx-rise-in {
 -  from {
 -    opacity: 0;
 -    transform: translateX(calc(48px * var(--dir, 1)));
 +  .features .cell--feature:nth-child(3) {
 +    --fx-t: 290ms;
-   }
+@@ -1382,1 +1540,0 @@
 -}
- 
+@@ -1384,4 +1542,2 @@
 -@keyframes fx-rise-out {
 -  to {
 -    opacity: 0;
 -    transform: translateX(calc(48px * var(--dir, 1)));
 +  .features .cell--feature:nth-child(4) {
 +    --fx-t: 360ms;
-   }
+@@ -1389,1 +1544,0 @@
 -}
- 
+@@ -1391,4 +1546,6 @@
 -/* The screen under an Android transition stays put; the animation only ends with the other screen's. */
 -@keyframes fx-hold {
 -  to {
@@ -4373,9 +3907,7 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +
 +  .features .cell--feature:nth-child(n + 6) {
 +    --fx-t: 500ms;
-   }
- }
- 
+@@ -1397,0 +1555,20 @@
 +/* Push and pop as each platform navigates, over the light field, which stays where it is
 +   (src/fx/field.ts). The pages paint no page of their own, so the one under a moving page shows only where that one
 +   is not; src/ui/shell.ts keeps an outgoing screen fixed in place. iOS, macOS and desktop: the new screen slides over
@@ -4396,54 +3928,32 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +
 +                            }
 +
- /* Snap mode (src/core/snap.ts): every screen in its final state at once, for screenshots. */
- .fx-snap *,
- .fx-snap *::before,
 diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
-@@ -1,12 +1,11 @@
- /* Premium Bot Mini App fx runtime: Telegram's StarParticlesView particle field (src/fx/particles.ts, stage.ts), the
+@@ -2,3 +2,3 @@
 -   page's light field and fireflies (src/fx/field.ts, fireflies.ts), the shared breath, the neon aura and Best Value's
 -   glint (src/fx/light.ts), iOS success confetti and the results burst (src/fx/confetti.ts, burst.ts),
 -   ported to plain classic JavaScript, no build step. */
 +   page's light field (src/fx/field.ts), iOS success confetti and the results burst (src/fx/confetti.ts, burst.ts),
 +   the light on the best plan and the pay button's glint, the wall of what a payment unlocked,
 +   in plain classic JavaScript, no build step. */
- window.PremiumFx = (function() {
-   'use strict';
- 
-   var stages = [];
+@@ -9,1 +8,0 @@
 -  var auras = [];
-   var raf = 0;
-   var last = 0;
-   var gate = null;
-@@ -73,12 +72,22 @@ window.PremiumFx = (function() {
- 
-   // ===== Particle field (Telegram Android's StarParticlesView, iOS colours and intro burst) =====
- 
+@@ -75,0 +75,3 @@
 +  // Premium: white with the 3D star's own blue and violet (premiumbot-3d.js GRADIENT.star). A particle takes any entry
 +  // with equal chance, so the repeats are the mix: three in seven white, three blue, one violet. A paid Stars result
 +  // has the golds with two whites in five among them.
-   var FIELD_COLORS = {
-     stars: ['#fdd219', '#f9b004', '#f09903'],
+@@ -78,1 +80,2 @@
 -    premium: ['#6a94ff', '#9472fd', '#e26bd3']
 +    starsPaid: ['#fdd219', '#f9b004', '#f09903', '#ffffff', '#ffffff'],
 +    premium: ['#ffffff', '#ffffff', '#ffffff', '#55a5ff', '#55a5ff', '#55a5ff', '#a767ff']
-   };
-   var SPRITE_SIZES = [4, 12, 10];
-   var STRIDE = 8;
+@@ -81,0 +85,6 @@
 +  // The field gathers round the mark, in mark sizes from its centre: a particle is born within REACH, more often near
 +  // the mark than far from it (GATHER), and has faded out by FAR, its longest drift further out, which is inside the
 +  // edges of a 360 px screen around the 120 px mark.
 +  var REACH = 1.2;
 +  var FAR = 1.45;
 +  var GATHER = 1.7;
-   // A particle's drift in px a ms: StarParticlesView's 4 dp in 660 ms.
-   var DRIFT = 4 / 660;
-   var sprites = {};
-@@ -188,20 +197,30 @@ window.PremiumFx = (function() {
-     var inside = function(x, y) {
-       return cx + x > -15 && cx + x < w + 15 && cy + y > -15 && cy + y < h + 15;
-     };
+@@ -190,0 +200,9 @@
 +    // No other particle within 12 px either way: particles born side by side read as one smudge.
 +    var apart = function(o, x, y) {
 +      for (var j = 0; j < n * STRIDE; j += STRIDE) {
@@ -4453,39 +3963,21 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +      }
 +      return true;
 +    };
-     var spawn = function(o) {
-       var x = 0;
-       var y = 0;
+@@ -194,2 +212,3 @@
 -      // A clipped canvas loses spawns past its edge: a few tries keep the count on screen.
 -      for (var tries = 0; tries < 4; tries++) {
 +      // A clipped canvas loses spawns past its edge, and a crowded spot makes a clump: a few tries keep the count on
 +      // screen and the field even.
 +      for (var tries = 0; tries < 6; tries++) {
-         var a = rand() * Math.PI * 2;
-         var c = Math.cos(a);
-         var s = Math.sin(a);
-         // Nothing inside the mark's circle once y is squashed.
-         var near = (0.55 * mark) / Math.hypot(c, 0.6 * s);
+@@ -201,1 +220,1 @@
 -        var r = near + rand() * Math.max(0, w / 2 - near);
 +        var r = near + Math.pow(rand(), GATHER) * Math.max(0, Math.min(w / 2, REACH * mark) - near);
-         x = r * c;
-         y = 0.6 * r * s;
+@@ -204,1 +223,1 @@
 -        if (inside(x, y)) {
 +        if (inside(x, y) && apart(o, x, y)) {
-           break;
-         }
-       }
-@@ -262,13 +281,20 @@ window.PremiumFx = (function() {
-         return;
-       }
-       ctx.clearRect(0, 0, canvas.width, canvas.height);
+@@ -264,0 +284,1 @@
 +      var far = FAR * mark;
-       for (var o = 0; o < n * STRIDE; o += STRIDE) {
-         var x = cx + p[o];
-         var y = cy + p[o + 1];
-         var age = p[o + 4];
-         var rest = p[o + 5] - age;
-         var out = rest < 200 ? clamp(1 - rest / 150, 0, 1) : 0;
+@@ -271,1 +291,7 @@
 -        var alpha = p[o + 6] * (1 - out) * Math.min(1, y / 12, (h - y) / 12, x / 24, (w - x) / 24);
 +        // Full at the mark's circle and gone at FAR, whichever way the particle lies. Distances are spawn()'s, with y
 +        // unsquashed by 0.6, where the mark's circle is `edge` away in this particle's direction.
@@ -4494,36 +3986,18 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +        var fade = clamp((far - d) / (far - edge), 0, 1);
 +        // The top 12 px stay empty: under a header, a particle on the page's first rows reads as a speck on its edge.
 +        var alpha = p[o + 6] * (1 - out) * fade * Math.min(1, (y - 12) / 12, (h - y) / 12, x / 24, (w - x) / 24);
-         var image = images[p[o + 7]];
-         if (!image) {
-           continue;
-@@ -366,7 +392,7 @@ window.PremiumFx = (function() {
-   // Particles for this client: Telegram Android names its performance class in the user agent.
-   function particleCount(density) {
-     var m = /Telegram-Android\/\S+ \([^)]*; (LOW|AVERAGE|HIGH)\)/.exec(navigator.userAgent);
+@@ -369,1 +395,1 @@
 -    return Math.max(1, Math.round((m ? (m[1] === 'HIGH' ? 120 : m[1] === 'AVERAGE' ? 80 : 40) : 100) * density));
 +    return Math.max(1, Math.round((m ? (m[1] === 'HIGH' ? 60 : m[1] === 'AVERAGE' ? 40 : 20) : 50) * density));
-   }
- 
-   // ===== Stages (fx/stage.ts): a hero's particle field and, on a full-screen stage, its centred content =====
-@@ -377,8 +403,8 @@ window.PremiumFx = (function() {
-   var STILL_COUNT = 40;
-   // What a stage centres by its box, not its contents: the mark and hero media.
-   var MEDIA = '.pm-mark, .hero-media, .result-media';
+@@ -380,2 +406,2 @@
 -  // Telegram's own colour art for a moment floats in the field; a plain glyph gets none.
 -  var HERO_ART = '[data-lottie-url*="premium-gift"], [data-lottie-url*="giveaway-results"]';
 +  // Telegram's own colour art for a moment or a wait floats in the field; a plain glyph gets none.
 +  var HERO_ART = '[data-lottie-url*="premium-gift"], [data-lottie-url*="giveaway-results"], [data-lottie-url*="/empty."]';
-   // A page change ends one page's stages and mounts the next's in one task. A field waits this long for the next
-   // stage to take it on, its canvas where it was, so its particles go on through the change; not taken, it goes.
-   var FIELD_HOLD_MS = 2000;
-@@ -412,21 +438,13 @@ window.PremiumFx = (function() {
-       seen: typeof IntersectionObserver !== 'function',
-       observers: []
-     };
+@@ -415,1 +441,1 @@
 -    // A plain glyph, such as a pending payment's, gets neither field nor glow (fx.css .fx-stage--bare).
 +    // A plain glyph, such as an error's sign, gets neither field nor glow (fx.css .fx-stage--bare).
-     stage.classList.toggle('fx-stage--bare', !anchor);
+@@ -417,8 +442,0 @@
 -    // The stage's own breath is printed lit and starts with its page: on a clock that runs on, it starts over in its
 -    // place.
 -    if (breathHeld && stage.classList.contains('neon-lit')) {
@@ -4532,29 +4006,15 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 -      stage.style.setProperty('--neon-delay', breathDelay(breathHeld));
 -      stage.classList.add('neon-lit');
 -    }
-     if (anchor) {
-       // The mark's own gradient: gold around the golden star, the Premium star's colours elsewhere.
-       var golden = anchor.classList.contains('pm-mark--stars') || stage.classList.contains('fx-stage--stars');
-       var density = stage.classList.contains('fx-stage--compact') ? COMPACT_DENSITY : 1;
+@@ -429,1 +447,1 @@
 -      var colors = golden ? FIELD_COLORS.stars : FIELD_COLORS.premium;
 +      var colors = !golden ? FIELD_COLORS.premium : stage.classList.contains('fx-stage--result') ? FIELD_COLORS.starsPaid : FIELD_COLORS.stars;
-       var count = particleCount(density);
-       var taken = heldFields.shift();
-       entry.field = taken || particleField(colors, count);
-@@ -511,289 +529,25 @@ window.PremiumFx = (function() {
-       var top = Math.max(0, cy - size);
-       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-       entry.field.canvas.style.top = top + 'px';
+@@ -514,1 +532,3 @@
 -      entry.field.layout(stage.offsetWidth, Math.max(0, Math.min(stage.offsetHeight, cy + size) - top), cx, cy - top, size, dpr);
 +      // Round a mark larger than the paywall's the field keeps the paywall's reach: by the mark's size it would run to
 +      // the screen's edges and thin out to dust.
 +      entry.field.layout(stage.offsetWidth, Math.max(0, Math.min(stage.offsetHeight, cy + size) - top), cx, cy - top, Math.min(size, 120), dpr);
-       if (reducedMotion()) {
-         entry.field.still(STILL_COUNT);
-       }
-     }
-   }
- 
+@@ -521,147 +541,2 @@
 -  // ===== Light (fx/light.ts): the sources breathe on one 8 s clock, lit only near the screen while the page is
 -  // visible and Telegram has the app active. fx.css animates .neon-lit alone; --neon-delay puts a source in phase. =====
 -
@@ -4704,13 +4164,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 -  // fireflies. The helper prints it with approximate geometry, which stands until this lays it out from the page. =====
 +  // ===== The light field (fx/field.ts): one layer behind the page with its stages' light. The helper prints it with
 +  // approximate geometry, which stands until this lays it out from the page. =====
- 
-   // The stage classes the light reads (fx.css); layout ones such as --fill stay with the stage.
-   var STAGE_LIGHT = /^fx-stage--(dark|premium|stars|gift|boost|compact|bare|result)$/;
-   // Each variant's one hue, the stage's glow, as an "r g b" triplet for fx.css --fx-accent.
-   var STAGE_ACCENTS = { premium: '92 72 255', stars: '249 176 4', gift: '92 72 255', boost: '90 111 246' };
-   // fx.css: the first stage on a screen, whose light runs up under the safe areas.
-   var FIRST_STAGE = '.screen > :first-child > .fx-stage:first-child, .screen > .fx-stage:first-child, .screen-banner:empty + * > .fx-stage:first-child, .screen-banner:empty + .fx-stage';
+@@ -675,18 +549,0 @@
 -  // fx.css .fx-fly: the scroll its keyframes span, so a px of scroll is the same travel at any page length.
 -  var FLY_RANGE = 10000;
 -  // Top to bottom: where each sits across the column (0 its left edge, 1 its right), its size and how it moves. The
@@ -4729,7 +4183,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 -  var FLY_SPACING = 240;
 -  // A shown run of fireflies giving way to a new one.
 -  var FLIES_FADE_MS = 300;
-   var light = null;
+@@ -694,103 +550,0 @@
 -  var flyFrame = 0;
 -  var flyFollowing = false;
 -
@@ -4833,13 +4287,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 -      part.appendChild(el);
 -    }
 -  }
- 
-   // An element's layout box from the light's own origin.
-   function lightBox(el, env) {
-@@ -840,56 +594,6 @@ window.PremiumFx = (function() {
-     }
-   }
- 
+@@ -843,50 +596,0 @@
 -  function placeFlies(l, run, top) {
 -    var layer = l.layer;
 -    if (!run) {
@@ -4890,40 +4338,16 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 -    s.removeProperty('bottom');
 -  }
 -
-   function layoutLight() {
-     var l = light;
-     if (!l || !l.page.isConnected) {
-@@ -909,8 +613,8 @@ window.PremiumFx = (function() {
-         bottom = Math.max(bottom, box.top + box.height);
-       }
-     }
+@@ -912,2 +616,2 @@
 -    // The fireflies run from the first sheet's top, where the stage's light ends, to the page's end, or to the
 -    // screen's on a page shorter than it, across the whole width: the column's edges are where they sit.
 +    // Under the stages the layer runs on from the first sheet's top to the page's end, or to the screen's on a page
 +    // shorter than it.
-     var sheets = l.page.querySelectorAll('.fx-sheet, .neon-field');
-     var sheet = null;
-     for (i = 0; i < sheets.length && !sheet; i++) {
-@@ -923,7 +627,6 @@ window.PremiumFx = (function() {
-       var page = lightBox(l.page, env);
-       var view = document.documentElement;
-       run = { top: sheet.top, height: Math.max(0, Math.max(page.top + page.height, env.offsetHeight) - sheet.top), width: view.clientWidth };
+@@ -926,1 +629,0 @@
 -      run.flies = flyPlan(sheet.top, sheet.left, sheet.width, run.height, view.clientHeight, reducedMotion());
-       top = Math.min(top, run.top);
-       bottom = Math.max(bottom, run.top + run.height);
-     }
-@@ -933,7 +636,6 @@ window.PremiumFx = (function() {
-     s.height = bottom - top + 'px';
-     s.removeProperty('bottom');
-     placeStageLights(l.layer, boxes, top);
+@@ -936,1 +638,0 @@
 -    placeFlies(l, run, top);
-   }
- 
-   function mountLight(root) {
-@@ -943,15 +645,8 @@ window.PremiumFx = (function() {
-     if (!layer || !page) {
-       return;
-     }
+@@ -946,6 +648,1 @@
 -    // One run of fireflies stands: a hand-over cut short by a new mount would leave two.
 -    var parts = layer.querySelectorAll('.fx-light__flies');
 -    for (var i = 0; i < parts.length - 1; i++) {
@@ -4931,16 +4355,10 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 -    }
 -    light = { env: env, layer: layer, page: page, part: parts.length ? parts[parts.length - 1] : null, flies: [], fliesKey: '', observer: null };
 +    light = { env: env, layer: layer, page: page, observer: null };
-     layoutLight();
+@@ -953,2 +649,0 @@
 -    adoptBreath(layer);
 -    lightSource(layer, followFlies);
-     if (typeof ResizeObserver === 'function') {
-       // The border box: a page's end moves with its padding too.
-       light.observer = new ResizeObserver(layoutLight);
-@@ -1166,6 +861,53 @@ window.PremiumFx = (function() {
-     });
-   }
- 
+@@ -1168,0 +864,47 @@
 +  // On a paid result the burst follows the mark's pop (fx.css, the state screens' entrance), which has all but landed
 +  // by then.
 +  var BURST_AFTER_MS = 160;
@@ -4988,28 +4406,21 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +    }
 +  }
 +
-   // ===== countUp (fx/effects.ts): a number eases up to its value, on the display's own ticks =====
- 
-   function countDuration(from, to) {
-@@ -1239,21 +981,23 @@ window.PremiumFx = (function() {
-     }
-   }
- 
+@@ -1242,2 +984,3 @@
 -  // ===== The entrance (fx.css fx-stagger) runs in CSS from the first paint. Content never waits on an animation: in a
 -  // page whose frames do not run, a hidden one, the entrance is given up, at once or when it has stalled this long =====
 +  // ===== The entrance (fx.css fx-stagger, and the paywall's fx-in- keyframes) runs in CSS from the first paint. Content
 +  // never waits on an animation: in a page whose frames do not run, a hidden one, the entrance is given up, at once or
 +  // when it has stalled this long =====
- 
+@@ -1245,1 +988,2 @@
 -  var ENTRANCE_MAX_MS = 1500;
 +  // Its last part, the recommended rate's cooling (fx.css fx-in-tint), ends 1680 ms in.
 +  var ENTRANCE_MAX_MS = 2000;
-   var entranceTimer = 0;
- 
+@@ -1248,1 +992,2 @@
 -  // The natural style is the final state, so cancelling a stalled entrance shows the content as it should be.
 +  // The natural style is the final state, so cancelling a stalled entrance shows the content as it should be. The
 +  // document lists every animation under way, those of a block's parts and of pseudo-elements among them.
-   function endEntrance(root) {
+@@ -1250,7 +995,6 @@
 -    var blocks = root.querySelectorAll('.fx-sheet > *');
 -    for (var i = 0; i < blocks.length; i++) {
 -      var running = typeof blocks[i].getAnimations === 'function' ? blocks[i].getAnimations() : [];
@@ -5023,27 +4434,21 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +      var name = running[i].animationName;
 +      if (typeof name === 'string' && (name === 'fx-stagger' || name.indexOf('fx-in-') === 0) && running[i].playState !== 'finished') {
 +        running[i].cancel();
-       }
-     }
-   }
-@@ -1268,609 +1012,990 @@ window.PremiumFx = (function() {
-     }
-   }
- 
+@@ -1271,2 +1015,4 @@
 -  // ===== The grid snap (components.css .grid-snap): text on a 2 px line step keeps what follows on the 4 px grid, an
 -  // ::after spacer taking up the 2 px an odd line count leaves =====
 +  // ===== The drum: a line that changes rolls. The line as it stood slides up and out of a window exactly one line
 +  // tall while the new one comes up from below; the window never changes size, so nothing around it moves. Every line
 +  // of the strip is moved, faded by how far out it is and cut where it passes the window's edge, on transform, opacity
 +  // and clip-path alone, as Web Animations =====
- 
+@@ -1274,1 +1020,5 @@
 -  var snapObserver = null;
 +  var ROLL_MS = 320;
 +  var ROLL_STILL_MS = 200;
 +  // The window cuts above and below only: its sides lie wide of the line.
 +  var ROLL_SIDE = '-8px';
 +  var rolls = [];
- 
+@@ -1276,7 +1026,6 @@
 -  // The spacer's own height is subtracted first, so setting it never skews a reading.
 -  function fitToGrid(el, height) {
 -    var spacer = parseFloat(el.style.getPropertyValue('--snap')) || 0;
@@ -5057,15 +4462,14 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +    var out = Math.min(Math.abs(u), 1);
 +    if (still) {
 +      return {opacity: Math.max(0, 1 - 2 * out)};
-     }
+@@ -1283,0 +1033,6 @@
 +    var cut = out * height + 'px';
 +    return {
 +      transform: 'translateY(' + u * height + 'px)',
 +      opacity: 1 - out,
 +      clipPath: u < 0 ? 'inset(' + cut + ' ' + ROLL_SIDE + ' 0 ' + ROLL_SIDE + ')' : 'inset(0 ' + ROLL_SIDE + ' ' + cut + ' ' + ROLL_SIDE + ')'
 +    };
-   }
- 
+@@ -1286,14 +1041,11 @@
 -  function mountSnaps(root) {
 -    if (typeof ResizeObserver === 'function') {
 -      snapObserver = new ResizeObserver(function(entries) {
@@ -5091,14 +4495,12 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +        var frame = rollFrame(turns[i], height, still);
 +        frame.offset = (a - turns[i]) / (a - b);
 +        frames.push(frame);
-       }
-     }
+@@ -1301,0 +1054,4 @@
 +    var last = rollFrame(b, height, still);
 +    last.offset = 1;
 +    frames.push(last);
 +    return frames;
-   }
- 
+@@ -1304,3 +1060,4 @@
 -  // ===== The neon aura around a screen's one primary card (Best Value plan, Popular pack; fx/light.ts neonAura).
 -  // In a sheet its light moves into the sheet over the card's box, under the islands and text, so it shows in the
 -  // gaps and never washes a neighbour; elsewhere it stays first in the card, on the card's own box and radius. =====
@@ -5106,7 +4508,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +    var progress = animation.effect.getComputedTiming().progress;
 +    return progress === null ? 1 : progress;
 +  }
- 
+@@ -1308,15 +1065,4 @@
 -  function mountAura(card) {
 -    var light = document.createElement('span');
 -    light.className = 'neon-aura__light';
@@ -5126,7 +4528,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +    var at = rolls.indexOf(state);
 +    if (at < 0) {
 +      return;
-     }
+@@ -1324,4 +1070,111 @@
 -    placeAura(entry);
 -    entry.glint = mountGlint(card);
 -    auras.push(entry);
@@ -5242,8 +4644,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +    }, delay + duration + 100);
 +    rolls.push(next);
 +    return delay + duration;
-   }
- 
+@@ -1330,6 +1183,10 @@
 -  // A light moving into the sheet takes on the entrance its card's block is playing (fx.css fx-stagger), so it never
 -  // shows ahead of its card.
 -  function followEntrance(light, card, sheet) {
@@ -5260,7 +4661,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +    var label = root.querySelector('.home--paywall .cta-button .cta-label');
 +    if (!label || typeof MutationObserver !== 'function') {
 +      return;
-     }
+@@ -1337,11 +1194,49 @@
 -    var running = block && typeof block.getAnimations === 'function' ? block.getAnimations() : [];
 -    for (var i = 0; i < running.length; i++) {
 -      var effect = running[i].effect;
@@ -5321,8 +4722,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +    for (var i = 0; i < path.live.length; i++) {
 +      if (path.live[i].playState !== 'finished' && path.live[i].playState !== 'idle') {
 +        return true;
-       }
-     }
+@@ -1349,0 +1245,9 @@
 +    return false;
 +  }
 +
@@ -5332,8 +4732,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +    }
 +    path.live = [];
 +    path.lights = [];
-   }
- 
+@@ -1352,5 +1256,13 @@
 -  function placeAura(entry) {
 -    var card = entry.card;
 -    var light = entry.light;
@@ -5352,8 +4751,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +
 +  function onPathChange() {
 +    if (!path || !path.tile || !path.lights.length || path.tile.querySelector('.cell-input:checked')) {
-       return;
-     }
+@@ -1359,126 +1271,6 @@
 -    if (entry.sheet !== sheet) {
 -      if (entry.observer) {
 -        entry.observer.observe(sheet);
@@ -5486,7 +4884,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +    var drop = function() {
 +      for (var i = 0; i < lights.length; i++) {
 +        lights[i].cancel();
-       }
+@@ -1485,0 +1278,26 @@
 +    };
 +    if (!layer || typeof layer.animate !== 'function') {
 +      drop();
@@ -5513,7 +4911,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +  function cometLayer(tile) {
 +    if (!document.createElementNS) {
 +      return null;
-     }
+@@ -1487,1 +1305,118 @@
 -    return steps;
 +    var layer = document.createElementNS(SVG_NS, 'svg');
 +    layer.setAttribute('class', 'fx-comet');
@@ -5633,8 +5031,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +      endCharge();
 +    }
 +    armPath();
-   }
- 
+@@ -1490,5 +1425,23 @@
 -  // The keyframes that move an element `dx`, `dy` for every px of a side's `steps`: out of sight before the side's
 -  // start until the light comes, and `gone` px on, past its end, once it has left.
 -  function glintMoves(steps, dx, dy, gone) {
@@ -5663,18 +5060,17 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +      lights: [],
 +      timer: 0,
 +      changed: 0
-     };
+@@ -1496,3 +1449,2 @@
 -    var frames = [frame(0, 0)];
 -    for (var i = 0; i < steps.length; i++) {
 -      frames.push(frame(steps[i].offset, steps[i].into));
 +    if (plan) {
 +      document.addEventListener('change', onPathChange);
-     }
+@@ -1500,2 +1452,1 @@
 -    frames.push(frame(1, gone));
 -    return frames;
 +    armPath();
-   }
- 
+@@ -1504,14 +1455,35 @@
 -  // A corner's keyframes, the corner `quarter` px long from `from` px round the ring. Its light is a conic gradient
 -  // (components.css) that turns with the run, `deg` degrees to a px: the peak stands `peak` degrees round it and its
 -  // last quarter is clear, so the corner is dark as the front comes. A gradient holds `far` px of the tail, less than
@@ -5724,7 +5120,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +  function writes(el, text) {
 +    return function() {
 +      el.textContent = text;
-     };
+@@ -1519,9 +1491,18 @@
 -    var frames = [frame(-GLINT.start, park, 0)];
 -    for (var i = 0; i < at.length; i++) {
 -      var s = at[i];
@@ -5752,7 +5148,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +        strip.push(figures[i]);
 +      } else if (!i) {
 +        break;
-       }
+@@ -1529,6 +1510,7 @@
 -      // The turning starts and stops between two steps: a keyframe at each moment keeps it on the run's pace.
 -      for (var edge = 0; edge < 2; edge++) {
 -        var to = edge ? hold : park;
@@ -5766,7 +5162,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +      rate.textContent = strip[0];
 +      for (i = 1; i <= strip.length; i++) {
 +        landed = roll(rate, writes(rate, i < strip.length ? strip[i] : now), {delay: WAS_HOLD_MS, duration: WAS_ROLL_MS});
-       }
+@@ -1536,4 +1518,4 @@
 -      var gone = s - from - quarter >= GLINT.reach * tail;
 -      frames.push(frame(times[i], s, gone ? 0 : Math.min(1, Math.exp((hold - s) / tail))));
 -      if (gone) {
@@ -5775,15 +5171,13 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +      var first = rate.parentNode.querySelector('.fx-drum-copy');
 +      if (first) {
 +        first.animate([{opacity: 0}, {opacity: 1}], WAS_HOLD_MS);
-       }
-     }
+@@ -1542,2 +1524,3 @@
 -    frames.push(frame(BREATH_MS - GLINT.start, hold, 0));
 -    return frames;
 +    if (path && path.tile && path.tile.contains(rate)) {
 +      charge(landed, false);
 +    }
-   }
- 
+@@ -1546,7 +1529,9 @@
 -  // `el`'s box in the px of `card`, itself `width` px wide: a press or an entrance scales or moves both, not one
 -  // against the other.
 -  function boxWithin(card, el, width) {
@@ -5800,8 +5194,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +      // the charge follows that.
 +      charge(0, false);
 +    }
-   }
- 
+@@ -1555,6 +1540,8 @@
 -  function mountGlint(card) {
 -    var tab = card.querySelector(':scope > .plan-tab');
 -    var spark = tab && tab.querySelector('.plan-tab-spark');
@@ -5816,7 +5209,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +      if (group.contains(rolls[r].line)) {
 +        endRoll(rolls[r]);
 +      }
-     }
+@@ -1562,22 +1549,6 @@
 -    var glint = document.createElement('span');
 -    glint.className = 'plan-glint';
 -    glint.setAttribute('aria-hidden', 'true');
@@ -5845,7 +5238,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +      var el = running[i].effect && running[i].effect.target;
 +      if (typeof name !== 'string' || name.indexOf('fx-in-') !== 0 || !el || !group.contains(el) || !el.matches('.plan-was, .plan-rate, .plan-unit')) {
 +        continue;
-       }
+@@ -1585,29 +1556,4 @@
 -      glint.appendChild(part);
 -      parts.push({ part: part, beam: beam, hue: hue });
 -    }
@@ -5879,7 +5272,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +        running[i].cancel();
 +      } else if (running[i].currentTime < running[i].effect.getTiming().delay) {
 +        running[i].currentTime = running[i].effect.getTiming().delay;
-       }
+@@ -1615,5 +1561,63 @@
 -    };
 -    var start = function() {
 -      stop();
@@ -5948,7 +5341,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +    setTimeout(function() {
 +      if (said.cloud.parentNode) {
 +        said.cloud.parentNode.removeChild(said.cloud);
-       }
+@@ -1621,111 +1625,12 @@
 -      laid = sizes();
 -      var cs = getComputedStyle(card);
 -      var own = getComputedStyle(glint);
@@ -6072,7 +5465,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +    var text = tile.getAttribute('data-perk-text');
 +    if (!section || !name) {
 +      return;
-     }
+@@ -1733,8 +1638,69 @@
 -    lightSource(glint, function(on) {
 -      lit = on;
 -      start();
@@ -6150,7 +5543,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +        if (by !== row.by[i]) {
 +          row.by[i] = by;
 +          row.tiles[i].style.transform = by === 1 ? '' : 'scale(' + by + ')';
-         }
+@@ -1742,6 +1708,2 @@
 -        stop();
 -        if (glint.parentNode) {
 -          glint.parentNode.removeChild(glint);
@@ -6159,12 +5552,10 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 -          exit.parentNode.removeChild(exit);
 +        if (by !== 1) {
 +          lens.shown = true;
-         }
-       }
+@@ -1750,1 +1712,1 @@
 -    };
 +    }
-   }
- 
+@@ -1753,15 +1715,13 @@
 -  // ===== Snap-scrolling carousels with page dots, auto-advancing until touched (fx/carousel.ts) =====
 -
 -  var CAROUSEL_AUTO_MS = 4000;
@@ -6193,8 +5584,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +      u.born = 0;
 +      for (r = 0; r < u.rows.length; r++) {
 +        u.rows[r].v = u.rows[r].drift * ROW_RUSH;
-       }
-     }
+@@ -1770,1 +1730,27 @@
 -    return best;
 +    var stand = u.born || u.said || reducedMotion();
 +    var ease = 1 - Math.exp(-dt / ROW_EASE_S);
@@ -6223,8 +5613,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +    if (lens.k || lens.shown) {
 +      unlockedLens();
 +    }
-   }
- 
+@@ -1773,5 +1759,4 @@
 -  function mountCarousel(el) {
 -    var track = el.querySelector('.fx-carousel__track');
 -    var dots = el.querySelector('.fx-carousel__dots');
@@ -6234,7 +5623,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +    var u = unlocked;
 +    if (!u) {
 +      return;
-     }
+@@ -1779,3 +1764,7 @@
 -    var items = [];
 -    for (var i = 0; i < track.children.length; i++) {
 -      items.push(track.children[i]);
@@ -6245,7 +5634,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +    } else if (!on && u.raf) {
 +      cancelAnimationFrame(u.raf);
 +      u.raf = 0;
-     }
+@@ -1783,12 +1772,26 @@
 -    var index = -1;
 -    var timer = null;
 -    var frame = 0;
@@ -6284,7 +5673,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +        for (var i = 0; i < own.length; i++) {
 +          el.appendChild(n ? own[i].cloneNode(true) : own[i]);
 +        }
-       }
+@@ -1795,0 +1799,18 @@
 +      strip.appendChild(el);
 +      var all = [].slice.call(el.children);
 +      var by = [];
@@ -6303,7 +5692,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +      strip: strip, link: strip.closest('a') || strip, rows: rows, said: null, was: null,
 +      held: null, dragged: 0, raf: 0, last: 0, lens: {x: 0, y: 0, k: 0, on: false, shown: false},
 +      born: reducedMotion() ? 0 : performance.now() + ROW_BORN_MS
-     };
+@@ -1797,2 +1818,13 @@
 -    var current = function() {
 -      return nearestIndex(items, track);
 +    var u = unlocked;
@@ -6319,7 +5708,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +          pressed.classList.remove('is-pressed');
 +        }
 +      }
-     };
+@@ -1800,4 +1832,3 @@
 -    // scrollBy moves the same way in both reading directions; scrollLeft does not.
 -    var go = function(i) {
 -      var item = items[i];
@@ -6327,8 +5716,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +    // A finger stops the wall where it is.
 +    u.down = function(event) {
 +      if (u.held || event.button) {
-         return;
-       }
+@@ -1806,3 +1837,8 @@
 -      var ir = item.getBoundingClientRect();
 -      var tr = track.getBoundingClientRect();
 -      track.scrollBy({ left: (ir.left + ir.width / 2) - (tr.left + tr.width / 2), behavior: reducedMotion() ? 'auto' : 'smooth' });
@@ -6340,7 +5728,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +      u.lens.x = event.clientX;
 +      u.lens.y = event.clientY;
 +      u.lens.on = true;
-     };
+@@ -1810,2 +1846,10 @@
 -    var schedule = function() {
 -      if (entry.dead || reducedMotion() || items.length < 2) {
 +    u.move = function(event) {
@@ -6353,8 +5741,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +        return;
 +      }
 +      if (event.pointerId !== held.id) {
-         return;
-       }
+@@ -1814,3 +1858,19 @@
 -      timer = setTimeout(function() {
 -        if (visible && document.visibilityState !== 'hidden') {
 -          go((current() + 1) % items.length);
@@ -6377,14 +5764,14 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +          for (var r = 0; r < u.rows.length; r++) {
 +            u.rows[r].v = 0;
 +          }
-         }
+@@ -1818,2 +1878,4 @@
 -        schedule();
 -      }, CAROUSEL_AUTO_MS);
 +      }
 +      if (event.pointerType !== 'mouse' || event.type === 'pointerleave') {
 +        u.lens.on = false;
 +      }
-     };
+@@ -1821,4 +1883,13 @@
 -    var stop = function() {
 -      if (timer) {
 -        clearTimeout(timer);
@@ -6402,9 +5789,9 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +          u.rows[r].v = 0;
 +        }
 +        cloudSay(tile);
-       }
+@@ -1825,0 +1897,1 @@
 +      u.was = null;
-     };
+@@ -1827,6 +1899,22 @@
 -    track.addEventListener('scroll', function() {
 -      if (!frame) {
 -        frame = requestAnimationFrame(function() {
@@ -6433,7 +5820,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +      clearTimeout(u.said.timer);
 +      if (u.said.cloud.parentNode) {
 +        u.said.cloud.parentNode.removeChild(u.said.cloud);
-       }
+@@ -1834,22 +1922,14 @@
 -    }, { passive: true });
 -    for (var t = 0; t < 3; t++) {
 -      el.addEventListener(['pointerdown', 'wheel', 'focusin'][t], function() {
@@ -6470,7 +5857,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +      for (var i = 0; i < row.own.length; i++) {
 +        row.own[i].style.transform = '';
 +        u.strip.appendChild(row.own[i]);
-       }
+@@ -1857,8 +1937,53 @@
 -      stop();
 -      e.preventDefault();
 -      go(to);
@@ -6532,9 +5919,9 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +          var size = entries[i].borderBoxSize && entries[i].borderBoxSize[0];
 +          fitToGrid(entries[i].target, size ? size.blockSize : undefined);
 +        }
-       });
+@@ -1866,1 +1990,0 @@
 -      io.observe(el);
-     }
+@@ -1868,6 +1992,7 @@
 -    entry.stop = stop;
 -    entry.io = io;
 -    carousels.push(entry);
@@ -6548,33 +5935,15 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +        snapObserver.observe(nodes[n], { box: 'border-box' });
 +      }
 +    }
-   }
- 
-   // ===== The shared frame loop =====
-@@ -1917,7 +2042,8 @@ window.PremiumFx = (function() {
- 
-   // The page went to the background or came back, or Telegram minimised or restored the app.
-   function refresh() {
+@@ -1920,1 +2045,2 @@
 -    refreshLight();
 +    refreshPath();
 +    unlockedRun();
-     update();
-   }
- 
-@@ -1946,8 +2072,8 @@ window.PremiumFx = (function() {
-     syncMotion();
-     var app = window.Telegram && window.Telegram.WebApp;
-     appActive = !app || app.isActive !== false;
+@@ -1949,1 +2074,0 @@
 -    nearObserver = watchNear();
-     mountEntrance(root);
+@@ -1950,0 +2076,1 @@
 +    mountLabel(root);
-     // Before the rest, so the page is on its grid when anything is measured from it.
-     mountSnaps(root);
-     var found = root.querySelectorAll('.fx-stage');
-@@ -1957,27 +2083,15 @@ window.PremiumFx = (function() {
-     // A field no stage of this page took on has nowhere to go.
-     dropFields();
-     mountLight(root);
+@@ -1960,12 +2085,0 @@
 -    var glows = root.querySelectorAll('.cta-glow');
 -    for (var g = 0; g < glows.length; g++) {
 -      mountCta(glows[g]);
@@ -6587,62 +5956,31 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 -    for (var c = 0; c < carouselsFound.length; c++) {
 -      mountCarousel(carouselsFound[c]);
 -    }
-     mountCounts(root);
-     if (!resizeHandler) {
-       resizeHandler = function() {
-         for (var i = 0; i < stages.length; i++) {
-           layoutStage(stages[i]);
-         }
-         layoutLight();
+@@ -1979,2 +2093,2 @@
 -        for (var j = 0; j < auras.length; j++) {
 -          placeAura(auras[j]);
 +        if (unlocked) {
 +          unlockedMeasure();
-         }
-       };
-       window.addEventListener('resize', resizeHandler);
-@@ -1987,20 +2101,20 @@ window.PremiumFx = (function() {
-         app.onEvent('deactivated', onInactive);
-       }
-     }
+@@ -1989,0 +2104,3 @@
 +    mountPath(root);
 +    mountPlans(root);
 +    mountUnlocked(root);
-     // A paid result: the field's stars burst from the mark and confetti falls over the screen.
-     var celebrate = root.querySelector('.js-celebrate');
-     if (celebrate) {
-       var host = celebrate.closest('.result-screen') || celebrate.parentNode;
-       if (host) {
-         var golden = host.querySelector('.fx-stage--stars, .pm-mark--stars');
+@@ -1996,1 +2113,1 @@
 -        burst(host, golden ? FIELD_COLORS.stars : FIELD_COLORS.premium);
 +        burstTimer = setTimeout(burst, BURST_AFTER_MS, host, golden ? FIELD_COLORS.starsPaid : FIELD_COLORS.premium);
-         confetti(host);
-       }
-     }
+@@ -2000,4 +2117,1 @@
 -    // Every source near the screen lights in this frame: the observer reports only after it paints.
 -    for (var s = 0; s < sources.length; s++) {
 -      lightNear(sources[s]);
 -    }
 +    mountLoops(root);
-     update();
-     launched = true;
-   }
-@@ -2011,6 +2125,11 @@ window.PremiumFx = (function() {
-       raf = 0;
-       last = 0;
-     }
+@@ -2013,0 +2128,5 @@
 +    clearTimeout(burstTimer);
 +    cancelAnimationFrame(loopRaf);
 +    loopRaf = 0;
 +    loopLast = 0;
 +    loops = [];
-     var left = [];
-     for (var i = 0; i < stages.length; i++) {
-       var entry = stages[i];
-@@ -2027,54 +2146,25 @@ window.PremiumFx = (function() {
-       heldFields = left;
-       heldTimer = setTimeout(dropFields, FIELD_HOLD_MS);
-     }
+@@ -2030,15 +2148,0 @@
 -    if (!breathHeld && breathes()) {
 -      breathHeld = performance.now();
 -      // What was lit since starts with this frame: the clock moves on from here.
@@ -6658,11 +5996,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 -      nearObserver.disconnect();
 -      nearObserver = null;
 -    }
-     if (light && light.observer) {
-       light.observer.disconnect();
-     }
-     light = null;
-     clearTimeout(entranceTimer);
+@@ -2049,0 +2154,10 @@
 +    if (labelWatch) {
 +      labelWatch.disconnect();
 +      labelWatch = null;
@@ -6673,10 +6007,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 +    unmountPlans();
 +    unmountPath();
 +    unmountUnlocked();
-     if (snapObserver) {
-       snapObserver.disconnect();
-       snapObserver = null;
-     }
+@@ -2054,24 +2167,0 @@
 -    for (var j = 0; j < auras.length; j++) {
 -      var aura = auras[j];
 -      if (aura.observer) {
@@ -6701,14 +6032,8 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 -      }
 -    }
 -    carousels = [];
-     if (resizeHandler) {
-       window.removeEventListener('resize', resizeHandler);
-       document.removeEventListener('visibilitychange', refresh);
 diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce.css
-@@ -32,374 +32,293 @@
-   z-index: 1;
- }
- 
+@@ -35,3 +35,4 @@
 -/* Gift: once someone is chosen, the stage shows who gets it in place of the gift, in the mark's 96 px. The box hugs
 -   the 64 px avatars, so the contact shadow (design §11.7) sits right under them. */
 -.avatar-stack {
@@ -6716,7 +6041,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +   docked bar. The block is a column as tall as the viewport under the screen's 16 px top padding, and the bar takes
 +   the far end of its sheet: the entry, which is shorter than the viewport, still docks its button. */
 +.commerce--gift.tone-premium {
-   display: flex;
+@@ -39,39 +40,2 @@
 -  align-items: center;
 -  justify-content: center;
 -  height: 64px;
@@ -6758,8 +6083,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 -  padding-bottom: var(--space-16);
 +  flex-direction: column;
 +  min-height: calc(var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px) - var(--space-16));
- }
- 
+@@ -80,7 +44,1 @@
 -/* Each card is an island (components.css) that takes the emphasis classes. The content is centred, so 12 px at the
 -   sides is only clearance; it keeps "Save 1 198 ₽" on one line. 24 px on top keeps "12" 8 px clear of the ribbon's
 -   band on the 106 px cards of a 375 pt screen; every card takes it, so the numerals line up. 24 px at the bottom keep
@@ -6768,16 +6092,15 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 -  position: relative;
 -  isolation: isolate;
 +.commerce--gift.tone-premium > .commerce-sheet {
-   display: flex;
+@@ -87,0 +46,1 @@
 +  flex: 1 0 auto;
-   flex-direction: column;
+@@ -89,5 +47,0 @@
 -  align-items: center;
 -  padding: var(--space-24) var(--space-12);
 -  color: var(--text);
 -  text-align: center;
 -  cursor: pointer;
- }
- 
+@@ -96,11 +50,2 @@
 -/* On the 88 px cards of a 320 pt screen the ribbon's band comes within 4 px of "12"; 8 px more on top keeps it 8 clear. */
 -@supports (container-type: inline-size) {
 -  .gift-cards {
@@ -6791,8 +6114,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 -  }
 +.commerce--gift.tone-premium .cta-bar {
 +  margin-top: auto;
- }
- 
+@@ -109,14 +54,4 @@
 -/* Before Safari 16 the screen stands in for the row, which is the screen less the gutters: 16 px a side, 20 on
 -   desktop. */
 -@supports not (container-type: inline-size) {
@@ -6811,8 +6133,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +   bar's hairline, as a state screen's bar does. */
 +.commerce--gift.tone-premium .pm-picker > .cta-bar {
 +  box-shadow: none;
- }
- 
+@@ -125,18 +60,5 @@
 -/* Selection draws no ring (design §11.8). The chosen card lifts a little (components.css .plan-fill), fills its
 -   price pill with its tier's opaque fill, which no lift shows through, and hangs a check on its bottom edge: the 22 px
 -   disc of Telegram's gift picker (GiftItemComponent.swift, select mode) in the tier's fill or the screen's
@@ -6836,8 +6157,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +.commerce--gift.tone-premium .hero {
 +  padding-top: 0;
 +  padding-bottom: var(--space-12);
- }
- 
+@@ -145,5 +67,3 @@
 -.gift-card-check .icon {
 -  position: absolute;
 -  inset: 0;
@@ -6846,8 +6166,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +/* Apple's Title 1 is 28/34, which leaves all that follows 2 px off the grid: here it takes a 36 px line. */
 +.platform-ios .commerce--gift.tone-premium .hero-title {
 +  line-height: calc(36.005 / 28);
- }
- 
+@@ -152,8 +72,4 @@
 -/* The server prints the check empty: its glyph is drawn on the disc as a mask. */
 -.gift-card-check:empty::before {
 -  content: '';
@@ -6860,8 +6179,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +   fallback glyph is for a box whose animation cannot play, which holds no canvas (premiumbot-lottie.js). */
 +.commerce--gift.tone-premium .lottie:has(> canvas):not(.is-ready) > .lottie-fallback {
 +  visibility: hidden;
- }
- 
+@@ -162,4 +78,9 @@
 -/* The chosen card is the one whose radio is checked; no script has to mark it (.is-selected). */
 -.gift-card.is-selected .gift-card-check,
 -.cell-input:checked ~ .gift-card-check {
@@ -6875,8 +6193,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  line-height: var(--lh-small);
 +  font-variant-numeric: tabular-nums;
 +  white-space: nowrap;
- }
- 
+@@ -168,6 +89,6 @@
 -/* The check springs in from nothing; with reduced motion it only appears. */
 -@media (prefers-reduced-motion: no-preference) {
 -  .gift-card-check {
@@ -6889,7 +6206,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +.commerce--gift.tone-premium .plans {
 +  margin-bottom: var(--space-24);
 +}
- 
+@@ -175,5 +96,2 @@
 -  .gift-card.is-selected .gift-card-check,
 -  .cell-input:checked ~ .gift-card-check {
 -    transform: none;
@@ -6897,8 +6214,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 -  }
 +.commerce--gift.tone-premium .section:has(+ .cta-bar) {
 +  margin-bottom: var(--space-12);
- }
- 
+@@ -182,3 +100,4 @@
 -.gift-card:has(.cell-input:focus-visible) {
 -  outline: 2px solid var(--tone);
 -  outline-offset: 2px;
@@ -6906,8 +6222,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +   stand on the line the durations' names start on. */
 +.commerce--gift.tone-premium .cell--peer {
 +  --avatar-size: var(--tile-box);
- }
- 
+@@ -187,11 +106,2 @@
 -/* The discount on Telegram's corner ribbon (GiftItemComponent.swift): Premium/GiftRibbon as drawn, 58 px and 2 px past
 -   the top and end edges, its text 10 px semibold in white, turned 45° on the band's centre line 22 px from the
 -   ribbon's corner. Telegram's gradient becomes the screen's solid on the neutral card, or the tier's fill. */
@@ -6921,12 +6236,11 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 -  font-size: 10px;
 +/* At that size the initials are 13 px: semibold keeps them whole on the palette's light discs. */
 +.commerce--gift.tone-premium .cell--peer .avatar {
-   font-weight: var(--fw-strong);
+@@ -199,3 +108,0 @@
 -  line-height: 12px;
 -  white-space: nowrap;
 -  pointer-events: none;
- }
- 
+@@ -204,8 +111,4 @@
 -.gift-card-ribbon::before {
 -  content: '';
 -  position: absolute;
@@ -6939,8 +6253,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +   (premiumbot.js offerBotInPage): a tile of the row's build, 16 under it. */
 +.commerce--gift.tone-premium .pm-picker-legacy {
 +  margin: calc(-1 * var(--space-16)) var(--section-inset) var(--section-gap);
- }
- 
+@@ -214,5 +117,2 @@
 -.gift-card-ribbon-text {
 -  position: absolute;
 -  top: 22px;
@@ -6948,14 +6261,12 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 -  transform: translate(-50%, -50%) rotate(45deg);
 +.commerce--gift.tone-premium .pm-picker-legacy .cell {
 +  min-height: 52px;
- }
- 
+@@ -221,2 +121,2 @@
 -[dir='rtl'] .gift-card-ribbon::before {
 -  transform: scaleX(-1);
 +.commerce--gift.tone-premium .pm-picker-legacy .cell-title {
 +  font-weight: var(--fw-title);
- }
- 
+@@ -225,3 +125,6 @@
 -[dir='rtl'] .gift-card-ribbon-text {
 -  left: 22px;
 -  transform: translate(-50%, -50%) rotate(-45deg);
@@ -6965,8 +6276,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  border-radius: 0;
 +  background: none;
 +  box-shadow: none;
- }
- 
+@@ -230,5 +133,5 @@
 -.gift-card-count {
 -  font-family: var(--font-rounded);
 -  font-size: var(--fs-num-l);
@@ -6977,8 +6287,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +.commerce.tone-stars .hero {
 +  padding-top: 0;
 +  padding-bottom: var(--space-12);
- }
- 
+@@ -237,8 +140,3 @@
 -/* Kept inside the card: a word longer than the card breaks rather than run into the next card. */
 -.gift-card-unit {
 -  max-width: 100%;
@@ -6990,8 +6299,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +/* Apple's Title 1 is 28/34, which leaves all that follows 2 px off the grid: here it takes a 36 px line. */
 +.platform-ios .commerce.tone-stars .hero-title {
 +  line-height: calc(36.005 / 28);
- }
- 
+@@ -247,18 +145,8 @@
 -/* Telegram's price pill: the ink on its 12% tint, filled under white on the chosen card; the tier's ink, tint and fill
 -   in the graded arm, else the screen's. 28 px tall with 12 px sides, the 4 px grid's nearest to Telegram's 30 and 9.
 -   One weight in both states, so nothing reflows. */
@@ -7018,8 +6326,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  --title-glow: drop-shadow(0 0 10px rgba(255, 196, 61, 0.3));
 +  color: var(--value-gold);
 +  -webkit-text-fill-color: currentColor;
- }
- 
+@@ -267,4 +155,4 @@
 -.gift-card.is-selected .gift-card-price,
 -.cell-input:checked ~ .gift-card-price {
 -  background: var(--tier-fill, var(--tone-solid));
@@ -7028,8 +6335,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  gap: var(--space-4);
 +  font: inherit;
 +  letter-spacing: inherit;
- }
- 
+@@ -273,6 +161,3 @@
 -/* A price that cannot keep 4 px inside its card's sides gives up, the whole row at once so the pills stay even
 -   (gift-cards.ts keepPrices): its 12 px sides for 8; then its type for the 13/16 step of design §11.4 (12/16 on
 -   Android and desktop); then its one line: the symbol and the amount on lines of their own, 16 px each, the pill 40 px
@@ -7039,22 +6345,20 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +.hero-title > .stars--big .star-glyph {
 +  width: 1em;
 +  height: 1em;
- }
- 
+@@ -281,3 +166,3 @@
 -.gift-cards:is(.price-type, .price-lines) .gift-card-price {
 -  font-size: var(--fs-caption);
 -  line-height: var(--lh-caption);
 +/* On Buy Stars the tile that leads to gifting is one more tile in the packs' stack, 16 px under their last row. */
 +.commerce--stars .section--tiles:not(:last-child) {
 +  margin-bottom: var(--space-16);
- }
- 
+@@ -286,1 +171,4 @@
 -.gift-cards.price-lines .gift-card-price {
 +/* Gifting Stars: the block is a column as tall as the viewport under the screen's 16 px top padding, and the docked
 +   bar takes the far end of its sheet, so the entry, which is shorter than the viewport, still docks its button. */
 +.commerce--gift.tone-stars {
 +  display: flex;
-   flex-direction: column;
+@@ -288,12 +176,1 @@
 -  height: auto;
 -  padding: var(--space-4) var(--space-8);
 -}
@@ -7068,8 +6372,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 -  overflow-wrap: break-word;
 -  overflow-wrap: anywhere;
 +  min-height: calc(var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px) - var(--space-16));
- }
- 
+@@ -302,10 +179,4 @@
 -/* A Save line whose amount is wider than the card's content box, as LBP's 1,225,000 with its symbol is, runs out to
 -   the pills' 4 px inset: the card's 12 px sides less 4, 8 px a side (gift-cards.ts keepPrices). */
 -.gift-card-saving.is-wide {
@@ -7084,8 +6387,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  display: flex;
 +  flex: 1 0 auto;
 +  flex-direction: column;
- }
- 
+@@ -314,6 +185,2 @@
 -/* On a narrow card the Best Value tab sits in the middle of the top edge, inside the card: one wider than its card
 -   shows its sparkle alone (gift-cards.ts keepTab). */
 -.gift-card .plan-tab {
@@ -7094,8 +6396,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 -  margin-inline: auto;
 +.commerce--gift.tone-stars .cta-bar {
 +  margin-top: auto;
- }
- 
+@@ -322,6 +189,4 @@
 -/* Tile sections: the tiles are the islands, straight on the page; the section's body is no surface of its own. */
 -.section--tiles .section-body {
 -  overflow: visible;
@@ -7106,8 +6407,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +   stands on the line Choose Recipient stood on. */
 +.commerce--gift.tone-stars .cell--peer {
 +  --avatar-size: var(--tile-box);
- }
- 
+@@ -330,9 +195,4 @@
 -/* Nor a rim (fx.css): on its square box it would draw an outline round the tiles. */
 -.section--tiles > .section-body.island::after {
 -  content: none;
@@ -7121,46 +6421,34 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +   screen then ends after the third row of packs, and the fourth starts under it, not on its last line. */
 +.commerce--gift.tone-stars .section--tiles + .section--tiles {
 +  margin-top: var(--space-4);
- }
- 
+@@ -341,2 +201,4 @@
 -.section--pack-rows .cell--action {
 -  padding-inline-start: var(--sep-inset);
 +/* Where the client's picker stays silent the page script offers the bot under the row: a line of words, then its
 +   link, which stands 16 px under them as one more tile of the row's build, inside the gutters. */
 +.commerce--gift.tone-stars .pm-picker-legacy {
 +  margin: calc(-1 * var(--space-16)) var(--section-inset) var(--section-gap);
- }
- 
+@@ -345,2 +207,2 @@
 -.section--pack-rows .cell-title {
 -  font-weight: var(--fw-medium);
 +.commerce--gift.tone-stars .pm-picker-legacy .cell {
 +  min-height: 52px;
- }
- 
+@@ -349,3 +211,2 @@
 -/* The popular pack's tab, on the first card, needs room under the section header. */
 -.section--pack-rows.has-top-tab .section-body {
 -  padding-top: var(--space-8);
 +.commerce--gift.tone-stars .pm-picker-legacy .cell-title {
 +  font-weight: var(--fw-title);
- }
- 
+@@ -354,1 +215,4 @@
 -/* Stars packs (design §11.5): two columns of island tiles, a small gold cluster, the amount, the price. */
 +/* Stars packs: two columns of tiles 12 px apart, each exactly as tall as its three lines with 12 px over and under
 +   them, 88 in all: the gold cluster, the amount, and under it the price. The amount is the tile's value: how many
 +   Stars, in the value's size and gold, and the word after the figure a caption. The price is a caption too, in the
 +   readable grey: what a pack costs is read second. */
- .pack-grid {
-   display: grid;
-   grid-template-columns: repeat(2, minmax(0, 1fr));
-   gap: var(--space-12);
- }
- 
+@@ -361,1 +225,1 @@
 -/* The popular pack's tab, in the first row, needs room under the section header. */
 +/* The popular pack's pill, in the first row, needs room under the section header. */
- .pack-grid.has-top-tab {
-   padding-top: var(--space-8);
- }
- 
+@@ -365,0 +230,12 @@
 +/* A press answers by tone, as a plan tile's does on the paywall, and nothing scales: the tile takes its stronger
 +   surface at once and gives it back softly. */
 +:is(.pack-tile, .pack-more).fx-press {
@@ -7173,28 +6461,21 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  transition-duration: 80ms;
 +}
 +
- .pack-tile {
-   position: relative;
-   display: flex;
-   flex-direction: column;
-   align-items: flex-start;
+@@ -371,1 +247,1 @@
 -  padding: var(--space-16);
 +  padding: var(--space-12) var(--space-16);
-   color: var(--text);
-   text-align: start;
- }
- 
+@@ -376,4 +252,1 @@
 -.pack-tile .star-cluster {
 -  margin-bottom: var(--space-12);
 -}
 -
 +/* The figure and its word sit on one baseline; a word with no room beside a long figure goes under it. */
- .pack-count {
+@@ -380,0 +254,4 @@
 +  display: flex;
 +  flex-wrap: wrap;
 +  align-items: baseline;
 +  column-gap: var(--space-4);
-   max-width: 100%;
+@@ -382,5 +259,14 @@
 -  overflow-wrap: break-word;
 -  overflow-wrap: anywhere;
 -  font-size: var(--fs-body);
@@ -7214,21 +6495,18 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  font-weight: var(--fw-caption);
 +  line-height: var(--lh-small);
 +  letter-spacing: 0;
- }
- 
+@@ -388,0 +275,1 @@
 +/* A price too long for its tile breaks onto a second line rather than run out of it. */
- .pack-price {
+@@ -389,0 +277,3 @@
 +  max-width: 100%;
 +  overflow-wrap: break-word;
 +  overflow-wrap: anywhere;
-   color: var(--secondary-text);
+@@ -391,2 +281,2 @@
 -  font-size: var(--fs-sub);
 -  line-height: var(--lh-sub);
 +  font-size: var(--fs-small);
 +  line-height: var(--lh-small);
-   font-variant-numeric: tabular-nums;
- }
- 
+@@ -395,0 +286,29 @@
 +/* The popular pack is the recommendation, and gold says so, as on the plan tile that is recommended and chosen: the
 +   white wash over the surface and the 1.5 px ring in place of the hairline, and the pill on the top edge, a full
 +   pill tall, half of it over the edge, at the tile's end: the start holds the cluster, right under the edge. */
@@ -7258,39 +6536,21 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +
 +/* While a pack's invoice opens, the spinner stands on the price's line, in its place: 20 px on a 16 px line, so 2 px
 +   past it above and below. */
- .pack-busy {
-   position: absolute;
-   inset-inline-start: var(--space-16);
+@@ -399,1 +318,1 @@
 -  bottom: var(--space-16);
 +  bottom: calc(var(--space-12) - 2px);
-   width: 20px;
-   height: 20px;
+@@ -402,1 +321,1 @@
 -  color: var(--hint);
 +  color: var(--secondary-text);
- }
- 
- .pack-tile:not([aria-busy='true']) .pack-busy {
-@@ -410,12 +329,15 @@
-   visibility: hidden;
- }
- 
+@@ -412,0 +332,2 @@
 +/* What opens the rest of the packs is a tile of its own across both columns, as tall as a one-line tile, its label
 +   in the title weight and the blue of an action. */
- .pack-more {
-   grid-column: 1 / -1;
+@@ -415,1 +336,1 @@
 -  min-height: var(--cell-min);
 +  min-height: 52px;
-   padding: 0 var(--space-16);
-   color: var(--accent);
-   font-size: var(--fs-body);
+@@ -418,0 +340,1 @@
 +  font-weight: var(--fw-title);
-   line-height: var(--lh-body);
-   text-align: center;
- }
-@@ -425,43 +347,285 @@
-   background-color: var(--hover-bg);
- }
- 
+@@ -428,2 +350,7 @@
 -/* Giveaways: all the winners chips fit the row; a longer server list still scrolls sideways. */
 -.commerce .chips {
 +/* Giveaways. The switch between the prizes (.segmented, two links) and the winners count (.chips, radios) are one
@@ -7300,9 +6560,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +   track, 40 px under the finger. All the winners counts fit the row, and a longer server list scrolls sideways. A
 +   switch with one segment is no choice and is not shown. */
 +:is(.segmented, .chips) {
-   display: grid;
-   grid-auto-columns: minmax(44px, 1fr);
-   grid-auto-flow: column;
+@@ -433,2 +360,12 @@
 -  gap: var(--space-4);
 -  padding: var(--space-8);
 +  padding-inline: var(--space-4);
@@ -7317,8 +6575,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +
 +.segmented:has(> .segment:only-child) {
 +  display: none;
- }
- 
+@@ -437,1 +374,11 @@
 -.commerce .chip {
 +.chips {
 +  overflow-x: auto;
@@ -7331,11 +6588,10 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +
 +:is(.segment, .chip) {
 +  position: relative;
-   display: block;
+@@ -438,0 +386,2 @@
 +  padding-block: var(--space-4);
 +  cursor: pointer;
- }
- 
+@@ -441,4 +390,26 @@
 -.commerce .chip-face {
 -  width: 100%;
 -  min-width: 0;
@@ -7366,8 +6622,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
 +  opacity: 0;
 +  transition: opacity 160ms ease-out;
- }
- 
+@@ -447,4 +418,4 @@
 -/* The chosen chip is the screen's tone under a veil: Telegram's own button blues carry white at 2.7:1 to 3.5:1, and
 -   the chip's number is small. This much darker holds 4.5:1 or better on every client's theme. */
 -.commerce .cell-input:checked + .chip-face {
@@ -7376,13 +6631,12 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +.segment.is-active .segment-face,
 +.cell-input:checked + :is(.segment-face, .chip-face) {
 +  color: var(--tone-solid-ink);
- }
- 
+@@ -452,0 +424,4 @@
 +.segment.is-active .segment-face::before,
 +.cell-input:checked + :is(.segment-face, .chip-face)::before {
 +  opacity: 1;
 +}
- 
+@@ -454,5 +429,6 @@
 -/* The picker return has no flow yet, so its failure sits in the middle of the page; at a grid step where CSS can
 -   round, as on the full-screen stages. */
 -.commerce--picker .result {
@@ -7394,8 +6648,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +.commerce--giveaway {
 +  --prize-premium: linear-gradient(100deg, #55a5ff, #8a80ff 60%, #a767ff);
 +  --prize-stars: linear-gradient(#ffd964, #f6a51d);
- }
- 
+@@ -461,5 +437,178 @@
 -@supports (padding-top: round(down, 100vh, 8px)) {
 -  .commerce--picker .result {
 -    justify-content: flex-start;
@@ -7579,8 +6832,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +@supports (padding: round(up, 1px, 4px)) {
 +  .commerce--giveaway {
 +    --gw-foot: round(up, calc(var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px) + var(--page-end, var(--space-16)) + var(--main-total-room, 0px)), var(--space-4));
-   }
- }
+@@ -467,0 +617,15 @@
 +
 +.commerce--giveaway:has(> .commerce-sheet > .cta-bar) {
 +  --gw-foot: 0px;
@@ -7597,40 +6849,20 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +}
 +
 diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subscription.css
-@@ -1,15 +1,14 @@
- /* Screens for Premium itself (home, features, subscription, upgrade, resume, stop, result, settings, support): the
-    layout of design §11 around the fx.css effects. Screen roots carry their tone, so every accent comes from tokens.css. */
- 
+@@ -4,1 +4,1 @@
 -/* Sheet geometry. fx.css owns it (src/fx/index.ts: the stage pulls up under the screen's top padding, its light
 +/* Sheet geometry. fx.css owns it (src/fx/index.ts: the stage pulls up under the screen's top padding, its colour
-    under the safe areas, and .fx-sheet rises over it); this zero-specificity rule only holds the layout until it does. */
- :where(.sheet) {
-   position: relative;
-   margin-top: -24px;
- }
- 
+@@ -11,2 +11,1 @@
 -.stage-content,
 -.stage-notice {
 +.stage-content {
-   position: relative;
-   width: 100%;
-   max-width: var(--column);
-@@ -26,11 +25,6 @@
-   padding-bottom: var(--space-24);
- }
- 
+@@ -29,5 +27,0 @@
 -/* A notice leads the stage, above the mark. */
 -.stage-notice {
 -  order: -1;
 -}
 -
- /* A full-screen block's title springs in: a finished result's. The pending page has no --fill block. */
- @media (prefers-reduced-motion: no-preference) {
-   .stage-content--fill .hero-title {
-@@ -45,256 +39,131 @@
-   }
- }
- 
+@@ -48,23 +42,11 @@
 -/* Feature showcase, the paywall_features carousel arm on the features screen (design §11.5): neutral cards, the glyph
 -   in the accent, under the screen title. */
 -.showcase {
@@ -7665,8 +6897,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  line-height: var(--lh-hero);
 +  letter-spacing: -0.02em;
 +  text-wrap: balance;
- }
- 
+@@ -73,4 +55,3 @@
 -.showcase-glyph {
 -  width: 64px;
 -  height: 64px;
@@ -7674,8 +6905,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +/* Apple's Title 1 is 28/34, which leaves all that follows 2 px off the grid: here it takes a 36 px line. */
 +.platform-ios .features .screen-title {
 +  line-height: calc(36.005 / 28);
- }
- 
+@@ -79,9 +60,8 @@
 -/* Doubled Limits: one split bar per limit, Free in the neutral fill, Premium in the accent; values from
 -   AppState.limits. */
 -.showcase-art--limits {
@@ -7693,8 +6923,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +    -webkit-text-fill-color: transparent;
 +    filter: var(--title-glow);
 +  }
- }
- 
+@@ -90,1 +70,8 @@
 -.limits-legend {
 +/* The limits tile, the one place on the screen where numbers add to the words: a row a limit, its name, and at the
 +   row's end what it was and what Premium makes it, 8 px apart on one baseline, the new values ending on one line.
@@ -7704,11 +6933,11 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +   step hold the table, and ruled it would read as a list of settings. A name too long for its side takes a second
 +   line. */
 +.limits-row {
-   display: flex;
+@@ -92,2 +79,1 @@
 -  flex-wrap: wrap;
 -  justify-content: flex-end;
 +  align-items: baseline;
-   gap: var(--space-12);
+@@ -95,25 +81,1 @@
 -  color: var(--secondary-text);
 -  font-size: var(--fs-caption);
 -  line-height: var(--lh-caption);
@@ -7735,19 +6964,15 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 -  align-items: start;
 -  gap: var(--space-8);
 +  padding: var(--space-8) var(--space-16);
- }
- 
+@@ -122,1 +83,0 @@
 -/* A label longer than its column takes a second line. */
- .limits-label {
+@@ -123,0 +85,1 @@
 +  flex: 1;
-   min-width: 0;
+@@ -125,2 +87,1 @@
 -  font-size: var(--fs-caption);
 -  line-height: var(--lh-pill);
 +  font-weight: var(--fw-title);
-   overflow-wrap: break-word;
-   overflow-wrap: anywhere;
- }
- 
+@@ -131,5 +92,9 @@
 -.limits-bars {
 -  display: grid;
 -  grid-template-columns: var(--share, 50%) 1fr;
@@ -7762,8 +6987,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  --tile-radius: 10px;
 +  gap: var(--space-12);
 +  padding: var(--space-12) var(--space-16);
- }
- 
+@@ -138,9 +103,7 @@
 -.limits-bar {
 -  min-width: 0;
 -  padding: 0 var(--space-8);
@@ -7780,19 +7004,17 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +   plan's name heads them as the island's first line, 24 px over the facts. */
 +.sub-facts {
 +  padding: var(--space-12) var(--space-16);
- }
- 
+@@ -149,2 +112,2 @@
 -.limits-bar--free {
 -  background: var(--fill);
 +.sub-facts > .section-header {
 +  padding: 0 0 var(--space-24);
-   color: var(--text);
+@@ -151,0 +115,4 @@
 +  font-size: var(--fs-body);
 +  font-weight: var(--fw-title);
 +  line-height: var(--lh-body);
 +  text-transform: none;
- }
- 
+@@ -154,5 +121,3 @@
 -.limits-bar--premium {
 -  background: var(--tone-solid);
 -  color: #fff;
@@ -7801,8 +7023,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +.sub-facts > .section-body {
 +  display: grid;
 +  gap: var(--space-12);
- }
- 
+@@ -161,3 +126,4 @@
 -.showcase-title {
 -  padding: 0 var(--space-16);
 -  font-weight: var(--fw-medium);
@@ -7810,8 +7031,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  align-items: baseline;
 +  min-height: 0;
 +  padding: 0;
- }
- 
+@@ -166,6 +132,2 @@
 -.showcase-text {
 -  padding: 0 var(--space-16) var(--space-16);
 -  color: var(--secondary-text);
@@ -7820,8 +7040,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 -  text-wrap: pretty;
 +.sub-facts .cell + .cell::before {
 +  display: none;
- }
- 
+@@ -174,5 +136,5 @@
 -/* The paywall and Stars subtitles read in one voice: --text throughout, bold spans at 600 in the same colour. Status
 -   subtitles elsewhere keep --hint. Written after fx.css, at its specificity. The server's Gift Stars root is the gift
 -   root in the Stars tone. */
@@ -7832,18 +7051,16 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  font-size: var(--fs-small);
 +  font-weight: var(--fw-caption);
 +  line-height: var(--lh-small);
- }
- 
+@@ -181,2 +143,1 @@
 -:is(.home--paywall, .commerce--stars, .commerce--stars-gift) .fx-stage .hero-subtitle,
 -.commerce--gift.tone-stars .fx-stage .hero-subtitle {
 +.sub-facts .value-amount {
-   color: var(--text);
+@@ -183,0 +145,4 @@
 +  font-size: var(--fs-value);
 +  font-weight: 700;
 +  line-height: var(--lh-value);
 +  letter-spacing: -0.02em;
- }
- 
+@@ -186,96 +151,5 @@
 -/* The upgrade offer on the subscriber home, the resume screen and the details (design §8.2, §8.3, §8.5):
 -   the upgrade screen's plan cards in one button. A button shrinks to fit, so it takes the cards' width. */
 -.upgrade-offer {
@@ -7945,8 +7162,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  font-weight: var(--fw-strong);
 +  line-height: var(--lh-body);
 +  letter-spacing: 0;
- }
- 
+@@ -284,5 +158,4 @@
 -/* An inset box, so the four empty lines read as one field and the hint under it as its caption. */
 -.stop-details .field textarea {
 -  padding: var(--space-8) var(--space-12);
@@ -7956,8 +7172,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +   facts on a plan with an upgrade on offer, and under the hero's words on a plan with none, centred as they are. */
 +.sub-facts + .sub-manage {
 +  margin-top: calc(-1 * var(--section-gap));
- }
- 
+@@ -291,7 +164,3 @@
 -/* The field's caption, in the reasons' column and 8 px under the field, as a footer under its island. */
 -.stop-details-hint {
 -  display: block;
@@ -7968,41 +7183,24 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +.subscription--plan .sub-manage .section-footer {
 +  padding-top: 0;
 +  text-align: center;
- }
- 
- /* Results and the resume success: the stage fills the screen (design §11), nothing scrolls under it. A rule each:
-@@ -307,13 +176,15 @@
-   padding-bottom: 0;
- }
- 
+@@ -310,3 +179,2 @@
 -/* In-page call to action (paywall_cta = custom; src/ui/components/cta.ts): Telegram's Premium pill (fx.css) in a bar
 -   that sticks to the page bottom over the safe area, 48 px on the grid, with the screen's third light under it
 -   (design §11.9). The bar brings its own bottom room, so the screen drops its padding. */
 +/* In-page call to action (paywall_cta = custom; src/ui/components/cta.ts): the pay button in a bar that sticks to the
 +   page bottom over the safe area. The bar brings its own bottom room, so the screen drops its padding. */
- .screen:has(.cta-bar:not([hidden])) {
-   padding-bottom: 0;
- }
- 
+@@ -316,0 +185,3 @@
 +/* The bar is the page's colour, solid, under a hairline inside its top edge: content ends at that line and no row
 +   rests half faded behind the button. Under the button the gap is the one at its sides, or 8 px over the safe area
 +   where that is more. */
- .cta-bar {
-   position: sticky;
-   bottom: 0;
-@@ -323,43 +194,13 @@
-   display: flex;
-   flex-direction: column;
-   justify-content: center;
+@@ -326,2 +197,4 @@
 -  --cta-bottom: calc(var(--space-8) + var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px));
 -  padding: var(--space-16) var(--gutter) var(--cta-bottom);
 +  --cta-bottom: max(var(--cta-floor, var(--gutter)), var(--cta-over, var(--space-8)) + var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px));
 +  padding: var(--cta-head, var(--space-16)) var(--gutter) var(--cta-bottom);
 +  background: var(--page);
 +  box-shadow: inset 0 1px 0 var(--island-line);
-   transform: translateY(calc(-1 * var(--cta-keyboard, 0px)));
- }
- 
+@@ -331,32 +203,0 @@
 -/* Content fades out above the pill instead of ending at an edge: the bar's page rises from 24 px above the bar to the
 -   pill's top on 1 − (1 − u²)², eased at both ends, so neither end shows a line where the light field meets it; under
 -   the pill and its glow it is the page. */
@@ -8035,13 +7233,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 -  }
 -}
 -
- @supports (padding: round(up, 1px, 4px)) {
-   .cta-bar {
-     padding-bottom: round(up, var(--cta-bottom), var(--space-4));
-@@ -370,29 +211,45 @@
-   display: none;
- }
- 
+@@ -373,3 +214,14 @@
 -/* Over the keyboard the home indicator is covered, so its inset goes. */
 -.cta-bar.has-keyboard {
 -  padding-bottom: 8px;
@@ -8059,24 +7251,15 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  --cta-floor: var(--space-12);
 +  --cta-head: var(--space-12);
 +  --cta-over: 0px;
- }
- 
+@@ -377,0 +230,4 @@
 +/* The pay button: a capsule 52 px tall in the hero title's blues, #5db8ff at the top to #2e8bff at the bottom, under
 +   a deep navy label that holds 4.5:1 or better over its whole height, and a 1 px highlight inside the top edge. The
 +   two blues are written as stops at 60% over the button's mid tone (--tone-solid), with which they add up to those
 +   values: so a press or the inactive state still changes the one colour under the light. */
- .cta-button {
-   position: relative;
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   width: 100%;
-   max-width: calc(var(--column) - 2 * var(--gutter));
+@@ -385,1 +241,1 @@
 -  min-height: 48px;
 +  min-height: 52px;
-   margin: 0 auto;
-   padding: 0 var(--space-24);
-   border: 0;
+@@ -389,4 +245,4 @@
 -  border-radius: 24px;
 -  background: var(--tone-solid);
 -  box-shadow: var(--surface-shadow);
@@ -8085,42 +7268,23 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  background: linear-gradient(rgba(108, 199, 255, 0.6), rgba(30, 124, 255, 0.6)) var(--tone-solid);
 +  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
 +  color: var(--tone-solid-ink);
-   font: inherit;
-   font-size: var(--fs-body);
+@@ -395,1 +251,2 @@
 -  font-weight: var(--fw-strong);
 +  /* Bold on every platform, also where the platform's own emphasis is lighter: the button is the page's one call. */
 +  font-weight: 700;
-   line-height: var(--lh-body);
-   cursor: pointer;
- }
-@@ -417,8 +274,8 @@
-   width: 24px;
-   height: 24px;
-   margin: auto;
+@@ -420,2 +277,2 @@
 -  border: 2px solid rgba(255, 255, 255, 0.35);
 -  border-top-color: #fff;
 +  border: 2px solid rgba(1, 11, 28, 0.35);
 +  border-top-color: var(--tone-solid-ink);
-   border-radius: 50%;
-   opacity: 0;
-   transition: opacity 200ms ease-out;
-@@ -437,28 +294,71 @@
-   animation: spin 0.8s linear infinite;
- }
- 
+@@ -439,0 +297,6 @@
 +/* The premium button places its 24 px spinner from the top (fx.css): 14 px down centres it in the 52. */
 +.cta-button--premium > .cta-spinner {
 +  top: 14px;
 +}
 +
 +/* The amount line on the button takes the label's ink: fx.css sets it white, which the fill no longer holds. */
- .cta-button[aria-disabled='true'] {
-   background: var(--fill);
-   box-shadow: none;
-   color: var(--hint);
-   cursor: default;
- }
- 
+@@ -446,0 +310,38 @@
 +/* While the recommended plan is the chosen one, the pay button is that plan's gold and glows: the gold of the plan's
 +   ring, pill and rate, so the choice and the button read as one. The gold is a layer over the blue fill and under
 +   the label, so the two cross-fade when the choice changes; the glow is that layer's shadow, and it is spent
@@ -8159,31 +7323,16 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  filter: brightness(0.9);
 +}
 +
- /* cta_copy (docs/product/experiments.md): when a short label leaves the price out of the button, the exact amount sits
-    right above it: pinned over the MainButton by the shell (src/ui/shell.ts), with room kept at the page end, or on the
-    in-page bar over the pill. A footnote, centred 8 px above the button. It names the price, so it takes the secondary
-    text (tokens.css). */
+@@ -451,2 +352,1 @@
 -.main-total,
 -.cta-total {
 +.main-total {
-   display: block;
-   color: var(--secondary-text);
-   font-size: var(--fs-small);
-   line-height: var(--lh-small);
-   text-align: center;
- }
- 
+@@ -460,2 +360,2 @@
 -/* Content scrolling under the line fades out over 24 px, as above the in-page bar, so it never crowds the amount. The
 -   page end keeps 48 px for it, so the last content stops above the fade. */
 +/* Content scrolling under the line fades out over 24 px, so it never crowds the amount. The page end keeps 48 px for
 +   it, so the last content stops above the fade. */
- .main-total {
-   position: fixed;
-   inset-inline: 0;
-@@ -469,131 +369,3 @@
-   pointer-events: none;
- }
- 
+@@ -472,128 +371,0 @@
 -.has-main-total .screen {
 -  --main-total-room: var(--space-48);
 -}
@@ -8313,15 +7462,14 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 -  cursor: default;
 -}
 diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
-@@ -1,210 +1,91 @@
+@@ -1,2 +1,4 @@
 -/* Design tokens: docs/product/design.md §2–3 and §11. Theme values come from the bridge as --tg-theme-*;
 -   the --fb-* fallbacks apply outside Telegram and before the bridge has run. */
 +/* Design tokens. The app paints its own page in one palette, the night one, whatever scheme the client is in: no
 +   colour here follows the client's theme (--tg-theme-bg-color and the other --tg-theme-* values are not read), and
 +   the theme class the page script sets changes nothing. Every text pair
 +   is measured: 4.5:1 or better at rest, pressed, hovered and chosen, 7:1 for a pill's small label on its fill. */
- 
- :root {
+@@ -5,77 +7,17 @@
 -  --fb-page: #efeff4;
 -  --fb-section: #ffffff;
 -  --fb-text: #000000;
@@ -8416,8 +7564,7 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +  --section: #191e2a;
 +  --separator: rgba(255, 255, 255, 0.08);
 +  --fill: rgba(255, 255, 255, 0.06);
-   --thumb: rgba(255, 255, 255, 0.2);
-   --toast: rgba(58, 58, 60, 0.96);
+@@ -84,19 +25,0 @@
 -  /* Dark islands: a deep drop shadow and no top highlight, so no cell catches a glint. */
 -  --island-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.55);
 -  --contact-shadow: rgba(0, 0, 0, 0.5);
@@ -8437,7 +7584,7 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 -  --glint-tab-white: 85%;
 -  --glint-tab-end: 1;
 -  --glint-a: 100%;
-   --skeleton: rgba(235, 235, 245, 0.12);
+@@ -104,22 +27,35 @@
 -  /* Dark (design.md §11.9): black cells on Premium's indigo night. The islands are the section colour 62%
 -     over bg_color, a neutral near-black (#1b1b1d on iOS) that no tone tints; the page is the tone at 18% over
 -     bg_color, and the fireflies rise to about the islands' luminance, so a cell reads as black glass on coloured light
@@ -8495,9 +7642,7 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +     upper left to the violet of its far arm. The glow behind it is the two colours' mix. */
 +  --title-gradient: linear-gradient(100deg, #6cc0ff, #55a5ff 30%, #8a80ff 68%, #a767ff);
 +  --title-glow: drop-shadow(0 0 10px rgba(110, 130, 255, 0.42));
-   color-scheme: dark;
- }
- 
+@@ -129,49 +65,5 @@
 -@media (prefers-color-scheme: dark) {
 -  :root:not(.theme-light) {
 -    --fb-page: #000000;
@@ -8552,9 +7697,7 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +.commerce--giveaway-stars {
 +  --title-gradient: linear-gradient(100deg, #ffe58a, #fec846 36%, #f0971b);
 +  --title-glow: drop-shadow(0 0 10px rgba(255, 196, 61, 0.3));
- }
- 
- :root {
+@@ -181,18 +73,14 @@
 -  --page: var(--tg-theme-secondary-bg-color, var(--fb-page));
 -  --section: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, var(--fb-section)));
 -  --text: var(--tg-theme-text-color, var(--fb-text));
@@ -8587,37 +7730,27 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +  --button: var(--tone-deep);
 +  --button-text: #ffffff;
 +  /* Section headers are secondary text. */
-   --section-header: var(--secondary-text);
+@@ -200,1 +87,0 @@
 -  --separator: var(--tg-theme-section-separator-color, var(--fb-separator));
- 
+@@ -202,6 +88,0 @@
 -  /* Neutral overlays that read on light and dark sections alike. */
 -  --pressed: rgba(127, 127, 127, 0.2);
 -  --hover: rgba(127, 127, 127, 0.1);
 -  --fill: rgba(118, 118, 128, 0.12);
 -  --thumb: #ffffff;
 -  --toast: rgba(30, 30, 32, 0.92);
-   --success: #34c759;
-   --warning: #ff9500;
- 
-@@ -219,61 +100,30 @@
-   --space-48: 48px;
-   --space-64: 64px;
- 
+@@ -222,2 +103,1 @@
 -  /* The hero gradient, PremiumUI/Sources/IncreaseLimitHeaderItem.swift. The hero mark and its glow use it; tier 3 of
 -     the ladder below is the one other place gradients live (design §11.5). */
 +  /* The hero gradient, PremiumUI/Sources/IncreaseLimitHeaderItem.swift: the flat mark's glyph is drawn in it. */
-   --brand-1: #6b93ff;
-   --brand-2: #976fff;
-   --brand-3: #e46ace;
-   --brand-gradient: linear-gradient(90deg, var(--brand-1), var(--brand-2), var(--brand-3));
+@@ -228,2 +108,1 @@
 -  /* Premium's light (design.md §11.9): one family from indigo to magenta, in both themes. Best Value's ring
 -     is its bright form and its tab the deep one, every stop of which carries its 12 px white label at 7:1 or better. */
 +  /* The two colours the flat mark's twinkles run between. */
-   --premium-from: #5c48ff;
-   --premium-to: #e03fc6;
+@@ -232,2 +110,0 @@
 -  --premium-ring: linear-gradient(90deg, #5d5cff, #8f4dff, #e64fc8);
 -  --premium-tab: linear-gradient(90deg, #3f34cc, #6436ca, #923083);
- 
+@@ -235,7 +112,3 @@
 -  /* One accent hue per screen (design §11.1): violet on Premium, gold on Stars, the theme's accent on giveaways; on
 -     Stars the gold stays in the art and the controls take the theme. Badges are the ink
 -     on its 12% tint. Stars gold: TelegramUI/Components/Stars/StarsPurchaseScreen/Sources/StarsPurchaseScreen.swift
@@ -8628,9 +7761,7 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +  /* One accent on every screen, blue; gold stays in the Stars art and in a recommended row. Stars gold:
 +     TelegramUI/Components/Stars/StarsPurchaseScreen/Sources/StarsPurchaseScreen.swift line 805. Blue-violet is ramp
 +     20, behind the boost and giveaway animations' stand-ins. */
-   --stars-gold: #f9b004;
-   --gold-tint: rgba(249, 176, 4, 0.12);
-   --blue-violet: #5b79ff;
+@@ -245,32 +118,9 @@
 -  /* The tier ladder of plan_emphasis graded (design §11.5): Best Value is tier 3, the other options step down from it
 -     by saving along Telegram's Premium spectrum (the --ramp-* tiles below). Tier 1 is its blue (ramp 23), tier 2 the
 -     violet, tier 3 its magentas (ramps 11 to 9), in light and dark. The deep gradient's blue, ramp 22 and Telegram's
@@ -8672,67 +7803,40 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +  --pill-ink: #06210e;
 +  --best-fill: #4da3ff;
 +  --best-on-fill: #021127;
- 
-   /* Icon tiles in Telegram's own colour per function, diagonal from the bottom left (PresentationResourcesSettings
-      .swift: premium, stars, premiumGift, support, faq, security). Native tiles are outside the one-accent rule. */
-@@ -312,13 +162,12 @@
-   --ramp-25: #3eb26d;
-   --ramp-26: #3dbd4a;
- 
+@@ -315,2 +165,2 @@
 -  /* Shape and layout (design §11.3). Islands (§11.7): every section and card is a raised surface, radius 20 on iOS
 -     and 16 elsewhere, on the section colour one step lighter than the page. */
 +  /* Shape and layout (design §11.3). Islands (§11.7): every section and card is a tile of one build, radius 16 with a
 +     hairline inside its edge and no shadow. */
-   --column: 560px;
-   --gutter: 16px;
+@@ -319,3 +169,2 @@
 -  --island-radius: 20px;
 -  --island-surface: var(--section);
 -  --surface-shadow: var(--island-shadow);
 +  --island-radius: 16px;
 +  --island-shadow: inset 0 0 0 1px var(--island-line);
-   --section-radius: var(--island-radius);
-   --card-radius: var(--island-radius);
-   --section-gap: var(--space-32);
-@@ -327,24 +176,25 @@
-   --tile: 30px;
-   --tile-box: 32px;
-   --tile-radius: 8px;
+@@ -330,1 +179,1 @@
 -  --badge-radius: 6px;
 +  --badge-radius: 12px;
-   --avatar: 40px;
- 
+@@ -333,1 +182,1 @@
 -  /* Type, iOS, on a 17 px root. Each line height is the target px over the font px, so it scales with Dynamic Type;
 +  /* Type, iOS, on a 17 px root. Each line height is the target px over the font px, so it scales with the root size;
-      the extra 0.005 px keeps layout's 1/64 px rounding from dropping a line below its target. Lines sit on the 4 px
+@@ -335,1 +184,1 @@
 -     grid, at 13 px and below on 2 px steps. System fonts only: SF Pro picks its Text or Display cut by size,
 +     grid, at 13 px and below on 2 px steps; the hero title takes Apple's Title 1, 28/34. System fonts only: SF Pro picks its Text or Display cut by size,
-      ui-rounded is SF Pro Rounded. Tracking stays the system's own. */
-   --font: -apple-system, system-ui, sans-serif;
-   --font-display: var(--font);
-   --font-rounded: ui-rounded, -apple-system, system-ui, sans-serif;
-   --fw-title: 700;
-   --fw-strong: 600;
-   --fw-medium: 500;
+@@ -343,2 +192,3 @@
 -  --fw-tab: var(--fw-strong);
 -  --fw-badge: var(--fw-strong);
 +  --fw-caption: var(--fw-medium);
 +  --fw-tab: var(--fw-title);
 +  --fw-badge: var(--fw-title);
-   --fw-num: var(--fw-strong);
-   --fs-hero: calc(28rem / 17);
+@@ -347,1 +197,1 @@
 -  --lh-hero: calc(32.005 / 28);
 +  --lh-hero: calc(34.005 / 28);
-   --fs-title: calc(22rem / 17);
-   --lh-title: calc(28.005 / 22);
-   --fs-body: 1rem;
-@@ -360,12 +210,12 @@
-   /* Captions in artwork (the limits chart). */
-   --fs-caption: calc(13rem / 17);
-   --lh-caption: calc(16.005 / 13);
+@@ -363,1 +213,2 @@
 -  /* Pills (badges): rounded numerals on a 20 px line, which is the pill's height. The Best Value tab: 12/16. */
 +  /* Pills: 12 px on a 20 px line, which is the pill's height. A tab on a card's edge: 12/16, on a plan tile's edge a
 +     full pill tall. */
-   --fs-badge: calc(13rem / 17);
+@@ -365,4 +216,3 @@
 -  --lh-pill: calc(20.005 / 13);
 -  --font-badge: var(--font-rounded);
 -  --fs-tab: calc(12rem / 17);
@@ -8740,24 +7844,12 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +  --lh-pill: calc(24.005 / 13);
 +  --fs-tab: calc(13rem / 17);
 +  --lh-tab: calc(16.005 / 13);
-   /* Segmented control labels, SegmentedControlNode.swift: 14 px, centred in their 28 px thumb. */
-   --fs-segment: calc(14rem / 17);
-   --lh-segment: calc(18.005 / 14);
-@@ -374,195 +224,46 @@
-   --lh-big: calc(56.005 / 48);
-   --fs-num-l: calc(28rem / 17);
-   --lh-num-l: calc(32.005 / 28);
+@@ -376,0 +227,4 @@
 +  /* A row's value: a plan's price per month. 20 px in a line of 28 on every platform: a tile of 64 holds it with
 +     air round it, where a larger figure crowds the tile. */
 +  --fs-value: calc(20rem / 17);
 +  --lh-value: calc(28.005 / 20);
-   --fs-section-header: var(--fs-small);
-   --lh-section-header: var(--lh-small);
-   --fw-section-header: 400;
-   --cell-min: calc(44rem / 17);
-   --motion-fade: 120ms;
- }
- 
+@@ -384,152 +237,0 @@
 -.tone-premium {
 -  --tone: var(--violet);
 -  --tone-ink: var(--violet-ink);
@@ -8910,102 +8002,53 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 -  }
 -}
 -
- /* Android and desktop colour section headers with the client's accent, Telegram blue: a toned screen gives them its
-    one hue, as those clients do with an accent the user picks. iOS headers stay grey. */
- html:not(.platform-ios) :is(.tone-premium, .tone-stars, .tone-giveaway) {
-   --section-header: var(--tone-ink);
- }
- 
+@@ -542,2 +244,3 @@
 -/* Root size per platform: rem follows the platform's body size, and on iOS Dynamic Type. Only touch devices take
 -   the system body size: WebKit on a Mac answers 13 px, which would shrink the iOS frame in the dev host. */
 +/* Root size per platform: rem follows the platform's body size. On iOS it is 17 px and does not follow the system
 +   text size: tiles, pills and gaps are set in px, and a type that scaled without them would stand out of proportion
 +   with them. */
- html {
-   font-size: 17px;
- }
- 
+@@ -548,6 +250,0 @@
 -@media (any-pointer: coarse) {
 -  html.platform-ios {
 -    font: -apple-system-body;
 -  }
 -}
 -
- html.platform-android {
-   font-size: 16px;
-   --font: Roboto, system-ui, sans-serif;
-   --font-display: var(--font);
-   /* No rounded system face: numerals stay Roboto, proportional. */
-   --font-rounded: var(--font);
+@@ -560,1 +256,0 @@
 -  --island-radius: 16px;
-   /* Roboto has 400, 500 and 700, so 600 would render bold; Telegram's one emphasis weight is Medium
-      (AndroidUtilities.java bold()). The type ramp on a 16 px body. */
-   --fw-title: 500;
-   --fw-strong: 500;
-   --fw-medium: 500;
+@@ -565,0 +262,5 @@
 +  --fw-caption: 400;
 +  /* A pill on a tile's edge is small dark type on a fill: in Medium it reads thin, so it is bold here as on every
 +     platform, like the pay button's label. */
 +  --fw-tab: 700;
 +  --fw-badge: 700;
-   /* Telegram's 22 dp hero title (PremiumPreviewFragment.java), on a 28 px line. */
-   --fs-hero: calc(22rem / 16);
-   --lh-hero: calc(28.005 / 22);
-@@ -577,14 +278,17 @@ html.platform-android {
-   --lh-small-wrap: calc(20.005 / 14);
-   --fs-caption: calc(12rem / 16);
-   --lh-caption: calc(16.005 / 12);
+@@ -580,3 +281,3 @@
 -  --fs-badge: calc(12rem / 16);
 -  --lh-pill: calc(20.005 / 12);
 -  --fs-tab: calc(12rem / 16);
 +  --fs-badge: calc(13rem / 16);
 +  --lh-pill: calc(24.005 / 13);
 +  --fs-tab: calc(13rem / 16);
-   --fs-segment: calc(14rem / 16);
-   --fs-big: calc(32rem / 16);
-   --lh-big: calc(40.005 / 32);
-   --fs-num-l: calc(24rem / 16);
-   --lh-num-l: calc(32.005 / 24);
+@@ -587,0 +289,3 @@
 +  /* A value keeps under the 22 px hero title. */
 +  --fs-value: calc(20rem / 16);
 +  --lh-value: calc(28.005 / 20);
-   --fs-section-header: calc(15rem / 16);
-   --lh-section-header: calc(20.005 / 15);
-   --fw-section-header: 500;
-@@ -601,9 +305,9 @@ html.platform-desktop {
-   --fw-title: 600;
-   --fw-strong: 600;
-   --fw-medium: 600;
+@@ -603,0 +308,1 @@
 +  --fw-caption: 400;
-   --gutter: 20px;
-   --section-inset: 20px;
+@@ -606,1 +310,0 @@
 -  --island-radius: 16px;
-   --fs-hero: calc(24rem / 14);
-   --lh-hero: calc(32.005 / 24);
-   --fs-title: calc(20rem / 14);
-@@ -617,114 +321,19 @@ html.platform-desktop {
-   --lh-small-wrap: calc(16.005 / 12);
-   --fs-caption: calc(12rem / 14);
-   --lh-caption: calc(16.005 / 12);
+@@ -620,3 +324,3 @@
 -  --fs-badge: calc(12rem / 14);
 -  --lh-pill: calc(20.005 / 12);
 -  --fs-tab: calc(12rem / 14);
 +  --fs-badge: calc(13rem / 14);
 +  --lh-pill: calc(24.005 / 13);
 +  --fs-tab: calc(13rem / 14);
-   --fs-segment: var(--fs-sub);
-   --lh-segment: calc(18.005 / 13);
-   --fs-big: calc(40rem / 14);
-   --lh-big: calc(48.005 / 40);
-   --fs-num-l: calc(24rem / 14);
-   --lh-num-l: calc(32.005 / 24);
+@@ -628,0 +333,2 @@
 +  --fs-value: calc(20rem / 14);
 +  --lh-value: calc(28.005 / 20);
-   --fs-section-header: calc(13rem / 14);
-   --lh-section-header: calc(16.005 / 13);
-   --fw-section-header: 600;
-   --cell-min: calc(40rem / 14);
- }
+@@ -634,97 +339,0 @@
 -
 -/* Telegram Desktop dark: all violet text takes a lighter ink, tier 2's and the pills' included, and red text a step
 -   more of the text colour, so both hold 4.5:1 on its black cells and on a pill's tint. Desktop's section colour is
@@ -9104,38 +8147,22 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 -  }
 -}
 diff --git a/i-/premiumbot.css b/i-/premiumbot.css
-@@ -14,10 +14,6 @@ a.cell--action:is(:link, :visited, :hover, :active, :focus) {
-   color: var(--accent);
- }
- 
+@@ -17,4 +16,0 @@
 -a.cell--destructive:is(:link, :visited, :hover, :active, :focus) {
 -  color: var(--destructive-ink);
 -}
 -
- a.segment:is(:link, :visited, :hover, :active, :focus) {
-   color: inherit;
-   text-decoration: none;
-@@ -141,10 +137,6 @@ button.cell {
-   line-height: var(--lh-sub);
- }
- 
+@@ -144,4 +139,0 @@
 -.pm-picker-status.is-error {
 -  color: var(--destructive, var(--fb-destructive));
 -}
 -
- .pm-picker-status:empty {
-   display: none;
- }
-@@ -159,64 +151,240 @@ button.cell {
-   margin-top: 0;
- }
- 
+@@ -162,2 +154,2 @@
 -/* Two choice cells in one row (Choose Channel / Choose Group). */
 -/* One choice under the other: side by side a label of two words wraps in a phone's column. */
 +/* Choose Channel and Choose Group, one under the other, the tiles' 16 px apart: side by side a label of two words
 +   wraps in a phone's column. Each is a tile of its section (components.css .section--tiles). */
- .pm-choice-cells {
-   display: grid;
+@@ -166,6 +158,1 @@
 -  gap: var(--space-12);
 -}
 -
@@ -9143,13 +8170,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -.pm-choice-cells .cell + .cell::before {
 -  display: none;
 +  gap: var(--space-16);
- }
- 
- /* Hidden giveaway option records; the client resolves selections against them. */
- .js-gw-matrix {
-   display: none;
- }
- 
+@@ -179,11 +165,0 @@
 -/* Error screen actions: an island each, inside the page's gutters. Islands of their own have no row separator. */
 -.pm-error-actions {
 -  display: grid;
@@ -9161,22 +8182,15 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  display: none;
 -}
 -
- /* A purchase page shorter than the screen still docks its pay bar at the bottom: the block is a column as tall as
-    the viewport under the screen's 16 px top padding, and the bar takes the far end. */
+@@ -192,1 +168,2 @@
 -.subscription--paywall {
 +.subscription--paywall,
 +.subscription--upgrade {
-   display: flex;
-   flex-direction: column;
-   min-height: calc(var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px) - var(--space-16));
- }
- 
+@@ -198,1 +175,2 @@
 -.subscription--paywall > .cta-bar {
 +.subscription--paywall > .cta-bar,
 +.subscription--upgrade > .cta-bar {
-   margin-top: auto;
- }
- 
+@@ -202,3 +180,45 @@
 -/* Results. Where the client has no native button, premiumbot.js ends a result with the page's own bar. The screen is
 -   a column as tall as the viewport under its 16 px top padding, so the stage takes what that bar leaves and the page
 -   does not scroll by the bar's height. */
@@ -9225,20 +8239,14 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +   either end, so its middle is at 45% of the free height, the optical centre. A group too tall for that starts 16
 +   under the top: the stage grows to hold it and the page scrolls. The column's height is the viewport's own, not
 +   rounded to the grid, so the bar meets the screen's end as the pay bar does. */
- .result-screen {
-   display: flex;
-   flex-direction: column;
-   min-height: calc(var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px) - var(--space-16));
- }
- 
+@@ -211,4 +231,2 @@
 -@supports (min-height: round(down, 100vh, 4px)) {
 -  .result-screen {
 -    min-height: calc(round(down, var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px), 4px) - var(--space-16));
 -  }
 +.result-screen > .fx-stage {
 +  flex: 9 0 0px;
- }
- 
+@@ -217,3 +235,153 @@
 -.result-screen > .fx-stage {
 -  flex: 1 0 auto;
 -  min-height: 0;
@@ -9395,13 +8403,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +
 +.result-screen .lottie--error > .lottie-fallback {
 +  inset: var(--space-40);
- }
- 
- /* Hero artwork: the server-rendered Lottie marks. Telegram's colour art plays as it is, with no disc behind it
-@@ -239,3 +407,538 @@ button.cell {
- .pm-gw-fixed .cell-value {
-   color: var(--secondary-text);
- }
+@@ -241,0 +410,535 @@
 +
 +/* The paywall's hero on the 4 px grid: the star 24 under the header, 16 to the title, as in every hero, 8 to the
 +   subtitle, then 36 to the first plan, of which the pill that stands 14 px above that plan's top edge leaves 22
@@ -9938,10 +8940,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  clip-path: inset(50%);
 +}
 diff --git a/i-/premiumbot.html b/i-/premiumbot.html
-@@ -19,13 +19,13 @@
-     <link href="//i-telegram.stel.com/css/font-roboto.css?1" rel="stylesheet" type="text/css">
-     <link href="//i-telegram.stel.com/css/bootstrap.min.css?3" rel="stylesheet">
-     <link href="//i-telegram.stel.com/css/bootstrap-extra.css?2" rel="stylesheet">
+@@ -22,7 +22,7 @@
 -    <link href="/css/premiumbot-tokens.css?2" rel="stylesheet">
 -<link href="/css/premiumbot-base.css?2" rel="stylesheet">
 -<link href="/css/premiumbot-components.css?3" rel="stylesheet">
@@ -9956,30 +8955,18 @@ diff --git a/i-/premiumbot.html b/i-/premiumbot.html
 +<link href="/css/premiumbot-screens-subscription.css?4" rel="stylesheet">
 +<link href="/css/premiumbot-screens-commerce.css?3" rel="stylesheet">
 +<link href="/css/premiumbot.css?6" rel="stylesheet">
- 
-   </head>
-   <body class="emoji_image no-transition">
-@@ -39,11 +39,11 @@
-     <script src="/js/telegram-web-app.js?65"></script>
- <script src="/js/webapp-common.js?5"></script>
- <script src="/js/premiumbot-lottie.js?4"></script>
+@@ -42,3 +42,3 @@
 -<script src="/js/premiumbot-3d.js?6"></script>
 -<script src="/js/premiumbot-fx.js?4"></script>
 -<script src="/js/premiumbot.js?8"></script>
 +<script src="/js/premiumbot-3d.js?7"></script>
 +<script src="/js/premiumbot-fx.js?5"></script>
 +<script src="/js/premiumbot.js?9"></script>
- 
+@@ -46,1 +46,1 @@
 -    <script>ajInit({"version":450,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":460,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/premiumbot')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/i-/premiumbot.js b/i-/premiumbot.js
-@@ -81,13 +81,12 @@ window.PremiumApp = (function() {
-     if (!app) {
-       return;
-     }
+@@ -84,4 +84,3 @@
 -    var dark = app.colorScheme === 'dark';
 -    root.classList.toggle('theme-dark', dark);
 -    root.classList.toggle('theme-light', !dark);
@@ -9987,37 +8974,18 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    // Night only: the app paints its own palette, whatever scheme the client is in.
 +    root.classList.add('theme-dark');
 +    root.classList.remove('theme-light');
-     var stages = document.querySelectorAll('.fx-light__stage, .fx-stage');
-     for (var i = 0; i < stages.length; i++) {
+@@ -90,1 +89,1 @@
 -      stages[i].classList.toggle('fx-stage--dark', dark);
 +      stages[i].classList.add('fx-stage--dark');
-     }
-     var platform = app.platform || '';
-     root.classList.remove('platform-ios', 'platform-android', 'platform-desktop');
-@@ -368,7 +367,6 @@ window.PremiumApp = (function() {
-       app.MainButton.hide();
-     }
-     mainButtonHandler = null;
+@@ -371,1 +369,0 @@
 -    document.documentElement.classList.remove('has-main-button');
-     if (resultBar && resultBar.parentNode) {
-       resultBar.parentNode.removeChild(resultBar);
-     }
-@@ -422,7 +420,7 @@ window.PremiumApp = (function() {
-       return false;
-     }
-     button.setAttribute('aria-disabled', ctaCurrentUrl() ? 'false' : 'true');
+@@ -425,1 +423,1 @@
 -    // The pill's glow breathes and its arrow knocks while the page is lit.
 +    // The pill is lit while the page is.
-     button.classList.add('is-lit');
-     return true;
-   }
-@@ -438,29 +436,27 @@ window.PremiumApp = (function() {
-     var done = function() {
-       Aj.location('/premiumbot');
-     };
+@@ -440,0 +439,2 @@
 +    // A result ends in the page's own bar and button, as every other screen does, so no screen ends in a button of
 +    // another kind. A client's native button is put away.
-     if (mainButtonAvailable()) {
+@@ -442,13 +442,3 @@
 -      mainButtonHandler = done;
 -      webApp().MainButton.setParams({
 -        text: label,
@@ -10034,30 +9002,19 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      webApp().MainButton.hide();
 +    }
 +    if (result) {
-       resultBar = document.createElement('div');
-       resultBar.className = 'cta-bar';
-       var button = document.createElement('button');
-       button.type = 'button';
+@@ -459,1 +449,5 @@
 -      button.className = 'cta-button fx-press';
 +      button.className = 'cta-button cta-button--premium fx-press';
 +      var content = document.createElement('span');
 +      content.className = 'cta-content';
 +      var line = document.createElement('span');
 +      line.className = 'cta-line';
-       var face = document.createElement('span');
-       face.className = 'cta-label';
-       face.textContent = label;
+@@ -463,1 +457,3 @@
 -      button.appendChild(face);
 +      line.appendChild(face);
 +      content.appendChild(line);
 +      button.appendChild(content);
-       button.addEventListener('click', done, false);
-       resultBar.appendChild(button);
-       result.appendChild(resultBar);
-@@ -548,6 +544,19 @@ window.PremiumApp = (function() {
-     }
-   }
- 
+@@ -550,0 +547,13 @@
 +  // A button may name a second way for when its invoice gives no payment (data-fallback-url): a link the client opens,
 +  // such as the bot's own flow. It is taken where the invoice cannot be opened and where the payment fails; a
 +  // payment the user closes is his choice and leads nowhere.
@@ -10071,32 +9028,15 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    return true;
 +  }
 +
-   function openInvoice(url, resultFlow, button) {
-     var app = webApp();
-     if (!app || !url) {
-@@ -599,14 +608,16 @@ window.PremiumApp = (function() {
-           Aj.location('/premiumbot/result/pending/' + (resultFlow || 'premium'));
-         } else if (status === 'failed') {
-           hapticNotify('error');
+@@ -602,1 +611,1 @@
 -          if (!showBanner(scriptText('pay-failed'))) {
 +          if (!invoiceFallback(current.button) && !showBanner(scriptText('pay-failed'))) {
-             showMessage(scriptText('pay-failed'), false);
-           }
-         }
-       });
-     } catch (error) {
-       releaseInvoice();
+@@ -609,1 +618,3 @@
 -      showMessage(scriptText('pay-open'), true);
 +      if (!invoiceFallback(current.button)) {
 +        showMessage(scriptText('pay-open'), true);
 +      }
-     }
-   }
- 
-@@ -1255,6 +1266,300 @@ window.PremiumApp = (function() {
-     }
-   }
- 
+@@ -1257,0 +1269,294 @@
 +  // ===== The giveaway's two prizes as one page =====
 +  // The switch between Premium and Stars is a link to the other prize's page, and the server answers it with that
 +  // page. It is shown as a change of this one. At the tap the switch's capsule slides to the tapped segment. When
@@ -10391,13 +9331,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    swap.timer = setTimeout(prizeSwapDrop, PRIZE_SLIDE_MS + 60);
 +  }
 +
-   // ===== Page lifecycle =====
- 
-   function cleanup() {
-@@ -1297,6 +1602,13 @@ window.PremiumApp = (function() {
-     applyBridgeClasses();
-     var app = webApp();
-     var i;
+@@ -1299,0 +1605,7 @@
 +    if (prizeSwapComing) {
 +      prizeSwapComing = false;
 +    } else {
@@ -10405,22 +9339,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +        document.documentElement.classList.remove(PRIZE_SWAP_CLASSES[i]);
 +      }
 +    }
-     if (app && app.onEvent) {
-       // themeChanged is user-triggered while the app stays open.
-       try {
-@@ -1309,6 +1621,7 @@ window.PremiumApp = (function() {
-     }
-     // Ahead of the tapped element's own handler: a button that turns busy on its tap is still felt.
-     on(document, 'click', onTapHaptic, true);
+@@ -1311,0 +1624,1 @@
 +    on(document, 'click', onPrizeSwitch, true);
-     on(document, 'click', onLinkClick);
-     on(window, 'scroll', onPageScroll);
-     on(window, 'resize', onResize);
-@@ -1377,6 +1690,7 @@ window.PremiumApp = (function() {
-       window.PremiumFx.mount(document);
-     }
-     Aj.onUnload(cleanup);
+@@ -1379,0 +1693,1 @@
 +    prizeSwapRun();
-   }
- 
-   function inferResultFlow() {

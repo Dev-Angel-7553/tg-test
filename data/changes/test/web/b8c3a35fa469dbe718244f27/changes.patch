@@ -1,11 +1,8 @@
 diff --git a/y-/forms.css b/y-/forms.css
-@@ -1,3 +1,9 @@
+@@ -0,0 +1,6 @@
 +.bt-dialog {
 +  max-width: 719px;
 +  margin-right: auto;
 +  margin-left: auto;
 +}
 +
- html[data-theme="dark"] .bt-dialog .cd-comment-input {
-   color: var(--text);
-   caret-color: var(--text);

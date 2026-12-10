@@ -1,12 +1,7 @@
 diff --git a/l-/forms.css b/l-/forms.css
-@@ -24,9 +24,22 @@
- 
- .support-form-dialog .cd-dialog-options .radio-item-block {
-   display: flex;
+@@ -26,0 +27,1 @@
 +  position: relative;
-   align-items: center;
- }
- 
+@@ -29,0 +31,12 @@
 +.support-form-dialog .cd-dialog-options .radio-item input.radio {
 +  position: absolute;
 +  top: 50%;
@@ -19,6 +14,3 @@ diff --git a/l-/forms.css b/l-/forms.css
 +  transform: translateY(-50%);
 +}
 +
- .support-form-dialog .cd-dialog-options .radio-item .radio-input {
-   flex: none;
- }

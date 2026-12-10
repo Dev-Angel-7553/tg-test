@@ -1,27 +1,12 @@
 diff --git a/a-/botfather.html b/a-/botfather.html
-@@ -35,7 +35,7 @@
-     <div id="aj_content">    <div class="tm-auth-expired">Session expired.<br/>Restart the app to continue.</div></div>
-     <script src="//a-telegram.stel.com/js/jquery.min.js?1"></script>
-     <script src="//a-telegram.stel.com/js/bootstrap.min.js"></script>
+@@ -38,1 +38,1 @@
 -    <script src="//a-telegram.stel.com/js/main-aj.js?77"></script>
 +    <script src="//a-telegram.stel.com/js/main-aj.js?76"></script>
-     <script src="/js/telegram-web-app.js?65"></script>
- <script src="/js/webapp-common.js?6"></script>
- <script src="/js/jquery-ui.min.js?1"></script>
-@@ -54,7 +54,7 @@
- <script src="/js/json5.min.js?1"></script>
- <script src="/js/botfather.js?71"></script>
- 
+@@ -57,1 +57,1 @@
 -    <script>ajInit({"version":581,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":580,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/botfather')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/a-/forms.css b/a-/forms.css
-@@ -119,3 +119,42 @@ html[data-theme="dark"] .turnstile-loading-spinner {
-     animation: none;
-   }
- }
+@@ -121,0 +122,39 @@
 +
 +.bt-dialog .cd-dialog-priority-payment {
 +  margin: 12px 0;
@@ -62,17 +47,13 @@ diff --git a/a-/forms.css b/a-/forms.css
 +  color: #ef9a9a;
 +}
 diff --git a/a-/health.js b/a-/health.js
-@@ -68,11 +68,22 @@ function fetchGraph(id, tokenData, retry) {
-   });
- }
- 
+@@ -71,1 +71,1 @@
 -function fyUsageLoadPartial() {
 +function fyUsageLoadPartial(retry) {
-   var wrap = document.getElementById('fy_usage_partial_wrap');
+@@ -73,1 +73,1 @@
 -  if (!wrap) {
 +  if (wrap === null) {
-     return;
-   }
+@@ -75,0 +76,11 @@
 +  retry = typeof retry === 'number' ? retry : 0;
 +  var status = function (cls, text) {
 +    wrap.innerHTML = '';
@@ -84,18 +65,11 @@ diff --git a/a-/health.js b/a-/health.js
 +  if (retry === 0) {
 +    status('text-muted', 'Loading feed usage...');
 +  }
-   var basePath = window.basePath || '';
-   fetch(basePath + '/for_you_usage', {
-     method: 'post',
-@@ -82,17 +93,28 @@ function fyUsageLoadPartial() {
-     body: 'app=' + encodeURIComponent(wrap.getAttribute('data-app') || 0) +
-       '&country=' + encodeURIComponent(wrap.getAttribute('data-country') || 0)
-   }).then(function (response) {
+@@ -84,0 +96,3 @@
 +    if (response.ok === false) {
 +      throw new Error('status ' + response.status);
 +    }
-     return response.json();
-   }).then(function (data) {
+@@ -87,1 +101,7 @@
 -    if (!data || !data.html) {
 +    if (data && data.html) {
 +      wrap.innerHTML = data.html;
@@ -104,8 +78,7 @@ diff --git a/a-/health.js b/a-/health.js
 +        script.text = data.js;
 +        document.body.appendChild(script);
 +      }
-       return;
-     }
+@@ -90,5 +110,5 @@
 -    wrap.innerHTML = data.html;
 -    if (data.js) {
 -      var script = document.createElement('script');
@@ -116,146 +89,56 @@ diff --git a/a-/health.js b/a-/health.js
 +    if (retry >= 6) {
 +      status('text-danger', 'Feed usage did not load (' + e.message + '). Reload the page to try again.');
 +      return;
-     }
+@@ -95,0 +116,2 @@
 +    status('text-muted', 'Feed usage did not load (' + e.message + '), retrying ' + (retry + 1) + ' of 6...');
 +    setTimeout(function () { fyUsageLoadPartial(retry + 1); }, 10000);
-   });
- }
- 
 diff --git a/a-/main-aj.js b/a-/main-aj.js
-@@ -118,7 +118,7 @@ function ajInit(options) {
-         withCredentials: true
-       },
-       success: function(result) {
+@@ -121,1 +121,1 @@
 -        if (result && result._dlog) {
 +        if (result._dlog) {
-           $('#dlog').append(result._dlog);
-         }
-         onSuccess && onSuccess(result);
-@@ -165,7 +165,7 @@ function ajInit(options) {
-         onProgress && onProgress(0, 1);
-       },
-       success: function(result) {
+@@ -168,1 +168,1 @@
 -        if (result && result._dlog) {
 +        if (result._dlog) {
-           $('#dlog').append(result._dlog);
-         }
-         onSuccess && onSuccess(result);
-@@ -425,7 +425,7 @@ function ajInit(options) {
-           }
-         }
-       }
+@@ -428,1 +428,1 @@
 -      if (result && result._dlog) {
 +      if (result._dlog) {
-         $('#dlog').html(result._dlog);
-       }
-       if (push_state || !Aj._useScrollHack) {
-@@ -461,7 +461,7 @@ function ajInit(options) {
-       if (result.s) {
-         $.extend(Aj.state, result.s);
-       }
+@@ -464,1 +464,1 @@
 -      if (result && result._dlog) {
 +      if (result._dlog) {
-         $('#dlog').html(result._dlog);
-       }
-       Aj.layer = $('<div class="popup-container hide" id="layer-popup-container"></div>');
 diff --git a/a-/premiumbot.html b/a-/premiumbot.html
-@@ -35,15 +35,15 @@
-     <div id="aj_content">    <div class="tm-auth-expired"></div></div>
-     <script src="//a-telegram.stel.com/js/jquery.min.js?1"></script>
-     <script src="//a-telegram.stel.com/js/bootstrap.min.js"></script>
+@@ -38,1 +38,1 @@
 -    <script src="//a-telegram.stel.com/js/main-aj.js?77"></script>
 +    <script src="//a-telegram.stel.com/js/main-aj.js?76"></script>
-     <script src="/js/telegram-web-app.js?65"></script>
- <script src="/js/webapp-common.js?6"></script>
- <script src="/js/premiumbot-lottie.js?6"></script>
- <script src="/js/premiumbot-3d.js?11"></script>
- <script src="/js/premiumbot-fx.js?9"></script>
- <script src="/js/premiumbot.js?16"></script>
- 
+@@ -46,1 +46,1 @@
 -    <script>ajInit({"version":504,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":503,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/premiumbot')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/a-/promote.js b/a-/promote.js
-@@ -82,6 +82,12 @@ var Ads = {
-     }
-     return Aj.state.ownerCurrencyDecimals;
-   },
+@@ -84,0 +85,6 @@
 +  isUserpicCostAllowed: function($form) {
 +    var target_type = $form.field('target_type').value();
 +    var placement = $form.field('placement').value();
 +    return target_type != 'search' &&
 +           !(target_type == 'users' && placement == 'news_feed');
 +  },
-   wrapAmount: function(value, no_currency, field_format, decimals) {
-     var base_decimals = Ads.ownerCurrencyDecimals();
-     if (typeof decimals === 'undefined') {
-@@ -294,7 +300,6 @@ var Ads = {
-     var $form = $(form);
-     $('.pr-form-control', $form).each(function(){ Ads.fieldInit(this); });
-     $('.js-amount-input', $form).on('keyup change input', Ads.eUpdateAmountField);
+@@ -297,1 +302,0 @@
 -    $form.on('click.curPage', '.js-cpm-use-recommended', NewAd.eUseCpmRecommendation);
-     $('input.checkbox,input.radio', $form).on('focus blur', Ads.eUpdateField);
-     $('input[data-type="schedule"]', $form).initSchedule();
-     $('input[type="date"]', $form).initDatePicker();
-@@ -315,7 +320,6 @@ var Ads = {
-     var $form = $(form);
-     $('.pr-form-control', $form).each(function(){ Ads.fieldDestroy(this); });
-     $('.js-amount-input', $form).off('keyup change input', Ads.eUpdateAmountField);
+@@ -318,1 +322,0 @@
 -    $form.off('click.curPage', '.js-cpm-use-recommended', NewAd.eUseCpmRecommendation);
-     $('input.checkbox,input.radio', $form).off('focus blur', Ads.eUpdateField);
-     $('input[data-type="schedule"]', $form).destroySchedule();
-     $('input[type="date"]', $form).destroyDatePicker();
-@@ -629,7 +633,6 @@ var NewAd = {
-       NewAd.updateAdMedia(state.mediaField);
-       NewAd.updateAdPreview(state.$form, state.previewData);
-       NewAd.updateAdTargetOverview();
+@@ -632,1 +635,0 @@
 -      NewAd.cpmRecommendationCheck(state.$form);
-       setTimeout(function() {
-         state.titleField.focusAndSelect();
-       }, 50);
-@@ -832,7 +835,10 @@ var NewAd = {
-     if (target_type == 'users' && !fv.politic) {
-       $politicWrap.find('.checkbox').prop('checked', false);
-     }
+@@ -835,1 +838,4 @@
 -    $('.js-preview', $form).toggleClass('picture', !!fv.picture && picture_checked).toggleClass('media', !!fv.media && media_on);
 +    var userpic_required = !Ads.isUserpicCostAllowed($form);
 +    $('.js-preview', $form)
 +      .toggleClass('picture', userpic_required || !!fv.picture && picture_checked)
 +      .toggleClass('media', !!fv.media && media_on);
-   },
-   onPictureChange: function() {
-     var $form = $(this.form);
-@@ -844,7 +850,6 @@ var NewAd = {
-   onIntersectTopicsChange: function() {
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -847,1 +852,0 @@
 -    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-   },
-   onExcludeChannelTopicChange: function() {
-     if ($(this).prop('checked')) {
-@@ -853,7 +858,6 @@ var NewAd = {
-     }
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -856,1 +860,0 @@
 -    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-   },
-   onOnlyChannelTopicChange: function() {
-     if ($(this).prop('checked')) {
-@@ -864,7 +868,6 @@ var NewAd = {
-     }
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -867,1 +870,0 @@
 -    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-   },
-   onActiveChange: function() {
-     var $form = $(this.form);
-@@ -951,102 +954,8 @@ var NewAd = {
-     Ads.hideFieldError(devideField);
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -954,93 +956,0 @@
 -    NewAd.cpmRecommendationCheckDelayed($form);
 -  },
 -  eUseCpmRecommendation: function(e) {
@@ -349,95 +232,37 @@ diff --git a/a-/promote.js b/a-/promote.js
 -        NewAd.updateCpmRecommendation($form, result);
 -      }
 -    });
-   },
-   adPostCheck: function($form, try_index) {
+@@ -1049,1 +958,0 @@
 -    NewAd.cpmRecommendationCheck($form);
-     var textField = $form.field('text');
-     var promoteUrlField = $form.field('promote_url');
-     var buttonField = $form.field('button');
-@@ -1084,7 +993,8 @@ var NewAd = {
-     if (Aj.state.adId) {
-       params.ad_id = Aj.state.adId;
-     }
+@@ -1087,1 +996,2 @@
 -    if ($form.field('picture').prop('checked')) {
 +    if (Ads.isUserpicCostAllowed($form) &&
 +        $form.field('picture').prop('checked')) {
-       params.picture = 1;
-     }
-     if (Aj.state.selectList) {
-@@ -1442,7 +1352,6 @@ var NewAd = {
-     }
-     if (!Aj.state.adId) {
-       NewAd.updateAdTargetOverview();
+@@ -1445,1 +1354,0 @@
 -      NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-     }
-   },
-   eDeselectAll: function(e) {
-@@ -1934,8 +1843,8 @@ var NewAd = {
-       $('.js-field-picture-label', $form).html(previewData.picture_label);
-       $('.js-preview', $form).toggleClass('picture', !!previewData.picture).toggleClass('media', !!previewData.media_on);
-       $('.js-picture-hint', $form).html(previewData.picture_hint);
+@@ -1937,2 +1846,2 @@
 -      $('.js-cpm-extra', $form).html(previewData.cpm_extra);
 -      $('.js-cpm-extra-tooltip', $form).html(previewData.cpm_extra_tooltip);
 +      $('.js-cpm-extra', $form).html(previewData.cpm_extra || '');
 +      $('.js-cpm-extra-tooltip', $form).html(previewData.cpm_extra_tooltip || '');
-       NewAd.updateAdPreviewText($form);
-     }
-     $('.js-preview', $form).each(function() {
-@@ -2482,7 +2391,8 @@ var NewAd = {
-       placement: placement,
-       device: device
-     };
+@@ -2485,1 +2394,2 @@
 -    if ($form.field('picture').prop('checked')) {
 +    if (Ads.isUserpicCostAllowed($form) &&
 +        $form.field('picture').prop('checked')) {
-       params.picture = 1;
-     }
-     if (Aj.state.selectList) {
-@@ -2602,7 +2512,8 @@ var NewAd = {
-       placement: placement,
-       device: device
-     };
+@@ -2605,1 +2515,2 @@
 -    if ($form.field('picture').prop('checked')) {
 +    if (Ads.isUserpicCostAllowed($form) &&
 +        $form.field('picture').prop('checked')) {
-       params.picture = 1;
-     }
-     if (Aj.state.selectList) {
-@@ -3958,7 +3869,6 @@ var EditAd = {
-       state.useScheduleCheckbox.fieldEl().on('change.curPage', NewAd.onUseScheduleChange);
-       NewAd.updateAdMedia(state.mediaField);
-       NewAd.updateAdPreview(state.$form, state.previewData);
+@@ -3961,1 +3871,0 @@
 -      NewAd.cpmRecommendationCheck(state.$form);
-       Aj.onLoad(function(state) {
-         state.initFormData = EditAd.getFormData(state.$form);
-         state.initPreviewFormData = NewAd.getPreviewFormData();
-@@ -4554,7 +4464,8 @@ var EditAd = {
-       active: active,
-       views_per_user: views_per_user
-     };
+@@ -4557,1 +4467,2 @@
 -    if ($form.field('picture').prop('checked')) {
 +    if (Ads.isUserpicCostAllowed($form) &&
 +        $form.field('picture').prop('checked')) {
-       params.picture = 1;
-     }
-     if (Aj.state.selectList) {
 diff --git a/a-/stickers.html b/a-/stickers.html
-@@ -33,7 +33,7 @@
-     <div id="aj_content">    <div class="tm-auth-expired">Session expired.<br/>Restart the app to continue.</div></div>
-     <script src="//a-telegram.stel.com/js/jquery.min.js?1"></script>
-     <script src="//a-telegram.stel.com/js/bootstrap.min.js"></script>
+@@ -36,1 +36,1 @@
 -    <script src="//a-telegram.stel.com/js/main-aj.js?77"></script>
 +    <script src="//a-telegram.stel.com/js/main-aj.js?76"></script>
-     <script src="/js/telegram-web-app.js?65"></script>
- <script src="/js/webapp-common.js?6"></script>
- <script src="/js/jquery-ui.min.js?1"></script>
-@@ -43,7 +43,7 @@
- <script src="/js/tgsticker.js?32"></script>
- <script src="/js/widget-frame.js?68"></script>
- <script src="/js/tchart.js?32"></script>
+@@ -46,1 +46,1 @@
 -<script src="/js/health.js?37"></script>
 +<script src="/js/health.js?38"></script>
- 
-     <script>ajInit({"version":653,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/stickers')

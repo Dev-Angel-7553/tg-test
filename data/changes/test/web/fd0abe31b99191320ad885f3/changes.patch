@@ -1,22 +1,9 @@
 diff --git a/a-/promote.css b/a-/promote.css
-@@ -6665,11 +6665,8 @@ a.pr-popup-account:hover {
- 
- .pr-preview-ad-news-wrap .pr-preview-ad-news {
-   position: relative;
+@@ -6668,2 +6667,0 @@
 -  border: 1px solid #e3e6e8;
 -  border-radius: 12px;
-   background: #fff;
-   overflow: hidden;
+@@ -6672,1 +6669,0 @@
 -  font-family: Roboto, -apple-system, "Helvetica Neue", Arial, sans-serif;
-   color: #000;
- }
- .pr-preview-ad-news-wrap .pr-preview-ad-news:before,
-@@ -6749,7 +6746,7 @@ a.pr-popup-account:hover {
-   gap: 10px;
- }
- .pr-preview-ad-news-view-full .pr-preview-ad-news-ghost .pr-preview-ad-news-post-body {
+@@ -6752,1 +6749,1 @@
 -  width: 90%;
 +  width: 80%;
- }
- .pr-preview-ad-news-wrap .pr-preview-ad-news-post {
-   padding: 12px 14px;

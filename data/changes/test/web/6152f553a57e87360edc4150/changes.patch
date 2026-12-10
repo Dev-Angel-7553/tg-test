@@ -1,8 +1,5 @@
 diff --git a/i-/premiumbot.css b/i-/premiumbot.css
-@@ -182,21 +182,6 @@ button.cell {
-   margin-top: var(--space-16);
- }
- 
+@@ -185,15 +184,0 @@
 -/* The in-page CTA fallback (clients without the native MainButton): the design's bar docks it above the safe area. */
 -.cta-bar > .cta-button {
 -  position: relative;
@@ -18,42 +15,22 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  display: none;
 -}
 -
- /* Hero artwork: the server-rendered Lottie marks (the design's 3D canvases are client-side only).
-    Telegram's white marks play over a rounded gradient disc, as they do in the clients. */
- .hero-media > .lottie,
 diff --git a/i-/premiumbot.js b/i-/premiumbot.js
-@@ -179,19 +179,24 @@ window.PremiumApp = (function() {
-     }
-   }
- 
+@@ -181,0 +182,4 @@
 +  function ctaLabel(button) {
 +    return button.querySelector('.cta-label') || button;
 +  }
 +
-   function ctaUpdate(text, url) {
-     var button = ctaButton();
-     if (!button) {
-       return;
-     }
-     if (text) {
+@@ -188,1 +192,1 @@
 -      button.textContent = text;
 +      ctaLabel(button).textContent = text;
-     }
-     if (url) {
-       button.setAttribute('data-invoice-url', url);
-     }
+@@ -193,2 +197,3 @@
 -    if (mainButtonMode) {
 -      mainButtonSet(text || button.textContent);
 +    button.setAttribute('aria-disabled', ctaCurrentUrl() ? 'false' : 'true');
 +    if (mainButtonMode === 'cta') {
 +      mainButtonSet(text || ctaLabel(button).textContent);
-     }
-   }
- 
-@@ -200,19 +205,9 @@ window.PremiumApp = (function() {
-     if (!button) {
-       return false;
-     }
+@@ -203,13 +208,3 @@
 -    if (mainButtonAvailable()) {
 -      mainButtonMode = 'cta';
 -      mainButtonSet(button.textContent);
@@ -70,23 +47,11 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    button.setAttribute('aria-disabled', ctaCurrentUrl() ? 'false' : 'true');
 +    // The pill's glow breathes and its arrow knocks while the page is lit.
 +    button.classList.add('is-lit');
-     return true;
-   }
- 
-@@ -241,7 +236,8 @@ window.PremiumApp = (function() {
-     }
-     button.disabled = !!busy;
-     button.classList.toggle('is-loading', !!busy);
+@@ -244,1 +239,2 @@
 -    if (button.classList && button.classList.contains('cell')) {
 +    button.classList.toggle('is-busy', !!busy);
 +    if (button.classList && (button.classList.contains('cell') || button.classList.contains('pack-tile'))) {
-       button.setAttribute('aria-busy', busy ? 'true' : 'false');
-       var spinner = button.querySelector('.cell-busy');
-       if (spinner) {
-@@ -252,18 +248,6 @@ window.PremiumApp = (function() {
-         value.hidden = !!busy;
-       }
-     }
+@@ -255,12 +250,0 @@
 -    if (mainButtonMode === 'cta') {
 -      var app = webApp();
 -      if (app) {
@@ -99,39 +64,18 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -        }
 -      }
 -    }
-   }
- 
-   function openInvoice(url, resultFlow) {
-@@ -703,6 +687,9 @@ window.PremiumApp = (function() {
-     if (window.Premium3D) {
-       window.Premium3D.destroy();
-     }
+@@ -705,0 +690,3 @@
 +    if (window.PremiumFx) {
 +      window.PremiumFx.destroy();
 +    }
-   }
- 
-   function init() {
-@@ -717,6 +704,9 @@ window.PremiumApp = (function() {
-       } catch (error) {}
-     }
-     bind('.js-invoice', 'click', function() {
+@@ -719,0 +707,3 @@
 +      if (this.getAttribute('aria-disabled') === 'true' || this.getAttribute('aria-busy') === 'true') {
 +        return;
 +      }
-       var flow = this.getAttribute('data-result-flow') || inferResultFlow();
-       openInvoice(this.getAttribute('data-invoice-url'), flow);
-     });
-@@ -758,6 +748,12 @@ window.PremiumApp = (function() {
-     if (window.Premium3D) {
-       window.Premium3D.mount(document);
-     }
+@@ -760,0 +751,6 @@
 +    if (window.PremiumFx) {
 +      // After the 3D marks are laid out, the fields take their boxes.
 +      requestAnimationFrame(function() {
 +        window.PremiumFx.mount(document);
 +      });
 +    }
-     Aj.onUnload(cleanup);
-   }
- 

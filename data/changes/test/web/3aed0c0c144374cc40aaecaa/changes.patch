@@ -1,21 +1,12 @@
 diff --git a/y-/premiumbot.html b/y-/premiumbot.html
-@@ -41,9 +41,9 @@
- <script src="/js/premiumbot-lottie.js?6"></script>
- <script src="/js/premiumbot-3d.js?11"></script>
- <script src="/js/premiumbot-fx.js?9"></script>
+@@ -44,1 +44,1 @@
 -<script src="/js/premiumbot.js?21"></script>
 +<script src="/js/premiumbot.js?22"></script>
- 
+@@ -46,1 +46,1 @@
 -    <script>ajInit({"version":508,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":509,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/premiumbot')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/y-/premiumbot.js b/y-/premiumbot.js
-@@ -2780,23 +2780,11 @@ window.PremiumApp = window.PremiumApp || (function() {
- 
-   function init() {
-     cleanup();
+@@ -2783,14 +2782,0 @@
 -    var app = webApp();
 -    if (!getAllowsToWritePM() && app.isVersionAtLeast('6.9') && typeof app.requestWriteAccess === 'function') {
 -      bind('.js-request-pm', 'click', function() {
@@ -30,11 +21,7 @@ diff --git a/y-/premiumbot.js b/y-/premiumbot.js
 -      });
 -      return;
 -    }
-     loaderPlain();
-     applyBridgeClasses();
+@@ -2798,0 +2785,1 @@
 +    var app = webApp();
-     var i;
+@@ -2799,0 +2787,1 @@
 +
-     var from = navArrived;
-     navArrived = null;
- 

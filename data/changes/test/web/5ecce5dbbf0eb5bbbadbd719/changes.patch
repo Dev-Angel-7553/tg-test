@@ -1,17 +1,8 @@
 diff --git a/a-/promote.css b/a-/promote.css
-@@ -6664,8 +6664,6 @@ a.pr-popup-account:hover {
- 
- .pr-preview-ad-news-wrap .nw-preview {
-   position: relative;
+@@ -6667,2 +6666,0 @@
 -  border: 1px solid #e3e6e8;
 -  border-radius: 12px;
-   background: #fff;
-   overflow: hidden;
-   font-family: Roboto, -apple-system, "Helvetica Neue", Arial, sans-serif;
-@@ -6790,26 +6788,6 @@ a.pr-popup-account:hover {
-   overflow: hidden;
-   text-overflow: ellipsis;
- }
+@@ -6793,20 +6790,0 @@
 -.pr-preview-ad-news-wrap .nw-badge {
 -  flex: none;
 -  display: inline-flex;
@@ -32,6 +23,3 @@ diff --git a/a-/promote.css b/a-/promote.css
 -  background: radial-gradient(circle, #248bda .9px, transparent 1.1px) 0 0/2px 2.7px repeat-y;
 -  opacity: .85;
 -}
- .pr-preview-ad-news-wrap .nw-ad-text {
-   font-size: 14px;
-   line-height: 19px;

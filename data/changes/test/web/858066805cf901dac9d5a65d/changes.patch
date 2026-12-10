@@ -1,8 +1,5 @@
 diff --git a/l-/promote.css b/l-/promote.css
-@@ -6591,3 +6591,8 @@ a.pr-popup-account:hover {
- .popup-button.btn-danger:active {
-   color: var(--danger-color);
- }
+@@ -6593,0 +6594,5 @@
 +
 +/* this layer has no .popup-text offset for the dialog form's -9px margins to counter */
 +.pr-layer-share-stats .pr-popup-edit-form {

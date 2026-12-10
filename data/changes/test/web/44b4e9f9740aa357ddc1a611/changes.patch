@@ -1,12 +1,6 @@
 diff --git a/a-/botfather.css b/a-/botfather.css
-@@ -2998,10 +2998,6 @@ section {display:flex;flex-direction:column;align-items:center;justify-content:c
-   transition-behavior: allow-discrete;
- }
- 
+@@ -3001,4 +3000,0 @@
 -.tm-schedule-disabled {
 -  opacity: 0.5;
 -}
 -
- .tm-console {
-   display: flex;
-   flex-direction: column;

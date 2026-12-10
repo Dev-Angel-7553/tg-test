@@ -1,40 +1,21 @@
 diff --git a/i-/forms.js b/i-/forms.js
-@@ -3,7 +3,8 @@ var Forms = {
-     promptBinding: false,
-     renderMessageExtensions: function(root, result) {},
-     startOver: false,
+@@ -6,1 +6,2 @@
 -    inputModes: {}
 +    inputModes: {},
 +    defaultInputPlaceholder: ''
-   },
-   configure: function(options) {
-     Forms.options = $.extend({}, Forms.options, options || {});
-@@ -12,6 +13,7 @@ var Forms = {
-     Forms.configure(options);
-     Forms.Dialog.init();
-     $(function() {
+@@ -14,0 +16,1 @@
 +      Forms.Dialog.localizeDates($('.bt-comments'));
-       Forms.options.renderMessageExtensions($('.bt-comments'));
-     });
-   },
-@@ -520,19 +522,30 @@ Forms.Dialog = {
-       $dialog.find('.js-start-over').toggleClass('hide', !has_answer);
-     }
-   },
+@@ -523,1 +525,1 @@
 -  updateTextInput: function(input_mode) {
 +  updateTextInput: function(input_mode, input_placeholder) {
-     var definitions = Forms.options.inputModes;
-     var definition = Object.prototype.hasOwnProperty.call(definitions, input_mode) ? definitions[input_mode] : false;
-     if (!definition) {
-       input_mode = '';
-     }
+@@ -528,0 +531,2 @@
 +    var default_placeholder = typeof Forms.options.defaultInputPlaceholder === 'string' ? Forms.options.defaultInputPlaceholder : '';
 +    var placeholder = typeof input_placeholder === 'string' && input_placeholder.length > 0 ? input_placeholder : default_placeholder;
-     var $field = $('.cd-comment-form .cd-comment-input');
+@@ -529,0 +534,3 @@
 +    if (!$field.length) {
 +      return;
 +    }
-     var current_mode = $field.attr('data-input-mode') || '';
+@@ -531,1 +538,8 @@
 -    if (!$field.length || current_mode === input_mode) {
 +    var current_placeholder = $field.attr('data-placeholder') || $field.attr('placeholder') || '';
 +    if (current_mode === input_mode) {
@@ -44,17 +25,9 @@ diff --git a/i-/forms.js b/i-/forms.js
 +          $field.attr('placeholder', placeholder);
 +        }
 +      }
-       return;
-     }
-     var value = $field.value();
+@@ -535,1 +548,0 @@
 -    var placeholder = $field.attr('data-placeholder') || $field.attr('placeholder') || '';
-     if ($field.is('[contenteditable]')) {
-       $field.destroyTextarea();
-     }
-@@ -604,17 +617,47 @@ Forms.Dialog = {
-       $('.radio', this).prop('disabled', true);
-     });
-   },
+@@ -606,0 +620,29 @@
 +  localizeDates: function(root) {
 +    $(root).find('time[data-dialog-utc-date]').each(function() {
 +      var $date = $(this);
@@ -84,64 +57,26 @@ diff --git a/i-/forms.js b/i-/forms.js
 +      } catch (e) {}
 +    });
 +  },
-   updateMessages: function(result) {
-     if (result.reset) {
-       location.reload();
-       return;
-     }
-     $('.cd-comment-form').toggleClass('hide', !result.need_text_reply);
+@@ -613,1 +655,1 @@
 -    Forms.Dialog.updateTextInput(result.input_mode || '');
 +    Forms.Dialog.updateTextInput(result.input_mode || '', result.input_placeholder);
-     $('.cd-comment-input-wrap').toggleClass('with-attach', !!result.need_file_reply);
-     $('.bt-restart-form').toggleClass('hide', !result.need_restart);
-     if (result.messages_html) {
-       var $comments = $(result.messages_html);
+@@ -617,0 +660,1 @@
 +      Forms.Dialog.localizeDates($comments);
-       var $commentsWrap = $('.bt-comments');
-       var $old_comments = $commentsWrap.find('.bt-comment');
-       $old_comments.attr('data-dialog-retired', '1').removeAttr('data-dialog-prompt');
 diff --git a/i-/main-aj.js b/i-/main-aj.js
-@@ -118,7 +118,7 @@ function ajInit(options) {
-         withCredentials: true
-       },
-       success: function(result) {
+@@ -121,1 +121,1 @@
 -        if (result._dlog) {
 +        if (result && result._dlog) {
-           $('#dlog').append(result._dlog);
-         }
-         onSuccess && onSuccess(result);
-@@ -165,7 +165,7 @@ function ajInit(options) {
-         onProgress && onProgress(0, 1);
-       },
-       success: function(result) {
+@@ -168,1 +168,1 @@
 -        if (result._dlog) {
 +        if (result && result._dlog) {
-           $('#dlog').append(result._dlog);
-         }
-         onSuccess && onSuccess(result);
-@@ -425,7 +425,7 @@ function ajInit(options) {
-           }
-         }
-       }
+@@ -428,1 +428,1 @@
 -      if (result._dlog) {
 +      if (result && result._dlog) {
-         $('#dlog').html(result._dlog);
-       }
-       if (push_state || !Aj._useScrollHack) {
-@@ -461,7 +461,7 @@ function ajInit(options) {
-       if (result.s) {
-         $.extend(Aj.state, result.s);
-       }
+@@ -464,1 +464,1 @@
 -      if (result._dlog) {
 +      if (result && result._dlog) {
-         $('#dlog').html(result._dlog);
-       }
-       Aj.layer = $('<div class="popup-container hide" id="layer-popup-container"></div>');
 diff --git a/i-/promote.css b/i-/promote.css
-@@ -3032,6 +3032,14 @@ form > .sanim > .form-group {
-   display: flex;
-   margin: 0 -6px;
- }
+@@ -3034,0 +3035,8 @@
 +.form-group .views-per-user-group {
 +  display: flex;
 +  margin: 0 -6px;
@@ -150,14 +85,8 @@ diff --git a/i-/promote.css b/i-/promote.css
 +  flex-basis: 50%;
 +  margin: 0 6px;
 +}
- .form-group .datetime-group .date-input-wrap {
-   width: 50%;
-   margin: 0 6px;
 diff --git a/i-/promote.js b/i-/promote.js
-@@ -82,6 +82,20 @@ var Ads = {
-     }
-     return Aj.state.ownerCurrencyDecimals;
-   },
+@@ -84,0 +85,14 @@
 +  isUserpicCostAllowed: function($form) {
 +    var target_type = $form.field('target_type').value();
 +    var placement = $form.field('placement').value();
@@ -172,73 +101,25 @@ diff --git a/i-/promote.js b/i-/promote.js
 +    var $fieldEl = $form.field('views_period');
 +    return $fieldEl.length ? ($fieldEl.data('value') || 'day') : '';
 +  },
-   wrapAmount: function(value, no_currency, field_format, decimals) {
-     var base_decimals = Ads.ownerCurrencyDecimals();
-     if (typeof decimals === 'undefined') {
-@@ -294,6 +308,7 @@ var Ads = {
-     var $form = $(form);
-     $('.pr-form-control', $form).each(function(){ Ads.fieldInit(this); });
-     $('.js-amount-input', $form).on('keyup change input', Ads.eUpdateAmountField);
+@@ -296,0 +311,1 @@
 +    $form.on('click.curPage', '.js-cpm-use-recommended', NewAd.eUseCpmRecommendation);
-     $('input.checkbox,input.radio', $form).on('focus blur', Ads.eUpdateField);
-     $('input[data-type="schedule"]', $form).initSchedule();
-     $('input[type="date"]', $form).initDatePicker();
-@@ -314,6 +329,7 @@ var Ads = {
-     var $form = $(form);
-     $('.pr-form-control', $form).each(function(){ Ads.fieldDestroy(this); });
-     $('.js-amount-input', $form).off('keyup change input', Ads.eUpdateAmountField);
+@@ -316,0 +332,1 @@
 +    $form.off('click.curPage', '.js-cpm-use-recommended', NewAd.eUseCpmRecommendation);
-     $('input.checkbox,input.radio', $form).off('focus blur', Ads.eUpdateField);
-     $('input[data-type="schedule"]', $form).destroySchedule();
-     $('input[type="date"]', $form).destroyDatePicker();
-@@ -627,6 +643,7 @@ var NewAd = {
-       NewAd.updateAdMedia(state.mediaField);
-       NewAd.updateAdPreview(state.$form, state.previewData);
-       NewAd.updateAdTargetOverview();
+@@ -629,0 +646,1 @@
 +      NewAd.cpmRecommendationCheck(state.$form);
-       setTimeout(function() {
-         state.titleField.focusAndSelect();
-       }, 50);
-@@ -829,7 +846,10 @@ var NewAd = {
-     if (target_type == 'users' && !fv.politic) {
-       $politicWrap.find('.checkbox').prop('checked', false);
-     }
+@@ -832,1 +849,4 @@
 -    $('.js-preview', $form).toggleClass('picture', !!fv.picture && picture_checked).toggleClass('media', !!fv.media && media_on);
 +    var userpic_required = !Ads.isUserpicCostAllowed($form);
 +    $('.js-preview', $form)
 +      .toggleClass('picture', userpic_required || !!fv.picture && picture_checked)
 +      .toggleClass('media', !!fv.media && media_on);
-   },
-   onPictureChange: function() {
-     var $form = $(this.form);
-@@ -841,6 +861,7 @@ var NewAd = {
-   onIntersectTopicsChange: function() {
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -843,0 +864,1 @@
 +    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-   },
-   onExcludeChannelTopicChange: function() {
-     if ($(this).prop('checked')) {
-@@ -849,6 +870,7 @@ var NewAd = {
-     }
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -851,0 +873,1 @@
 +    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-   },
-   onOnlyChannelTopicChange: function() {
-     if ($(this).prop('checked')) {
-@@ -859,6 +881,7 @@ var NewAd = {
-     }
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -861,0 +884,1 @@
 +    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-   },
-   onActiveChange: function() {
-     var $form = $(this.form);
-@@ -945,8 +968,102 @@ var NewAd = {
-     Ads.hideFieldError(devideField);
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -947,0 +971,93 @@
 +    NewAd.cpmRecommendationCheckDelayed($form);
 +  },
 +  eUseCpmRecommendation: function(e) {
@@ -332,154 +213,60 @@ diff --git a/i-/promote.js b/i-/promote.js
 +        NewAd.updateCpmRecommendation($form, result);
 +      }
 +    });
-   },
-   adPostCheck: function($form, try_index) {
+@@ -949,0 +1066,1 @@
 +    NewAd.cpmRecommendationCheck($form);
-     var textField = $form.field('text');
-     var promoteUrlField = $form.field('promote_url');
-     var buttonField = $form.field('button');
-@@ -984,7 +1101,8 @@ var NewAd = {
-     if (Aj.state.adId) {
-       params.ad_id = Aj.state.adId;
-     }
+@@ -987,1 +1104,2 @@
 -    if ($form.field('picture').prop('checked')) {
 +    if (Ads.isUserpicCostAllowed($form) &&
 +        $form.field('picture').prop('checked')) {
-       params.picture = 1;
-     }
-     if (Aj.state.selectList) {
-@@ -1342,6 +1460,7 @@ var NewAd = {
-     }
-     if (!Aj.state.adId) {
-       NewAd.updateAdTargetOverview();
+@@ -1344,0 +1463,1 @@
 +      NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-     }
-   },
-   eDeselectAll: function(e) {
-@@ -1833,8 +1952,8 @@ var NewAd = {
-       $('.js-field-picture-label', $form).html(previewData.picture_label);
-       $('.js-preview', $form).toggleClass('picture', !!previewData.picture).toggleClass('media', !!previewData.media_on);
-       $('.js-picture-hint', $form).html(previewData.picture_hint);
+@@ -1836,2 +1955,2 @@
 -      $('.js-cpm-extra', $form).html(previewData.cpm_extra);
 -      $('.js-cpm-extra-tooltip', $form).html(previewData.cpm_extra_tooltip);
 +      $('.js-cpm-extra', $form).html(previewData.cpm_extra || '');
 +      $('.js-cpm-extra-tooltip', $form).html(previewData.cpm_extra_tooltip || '');
-       NewAd.updateAdPreviewText($form);
-     }
-     $('.js-preview', $form).each(function() {
-@@ -2252,7 +2371,8 @@ var NewAd = {
-       $form.field('media').value(),
-       $form.field('ad_info').value(),
-       $form.field('cpm').value(),
+@@ -2255,1 +2374,2 @@
 -      $form.field('views_per_user').value(),
 +      Ads.viewsPerUserValue($form),
 +      Ads.viewsPeriodValue($form),
-       $form.field('budget').value(),
-       $form.field('daily_budget').value(),
-       $form.field('active').value(),
-@@ -2328,7 +2448,8 @@ var NewAd = {
-     var media       = $form.field('media').value();
-     var ad_info     = $form.field('ad_info').value();
-     var cpm         = Ads.amountFieldValue($form, 'cpm');
+@@ -2331,1 +2451,2 @@
 -    var views_per_user = $form.field('views_per_user').value();
 +    var views_per_user = Ads.viewsPerUserValue($form);
 +    var views_period = Ads.viewsPeriodValue($form);
-     var budget      = Ads.amountFieldValue($form, 'budget');
-     var daily_budget = Ads.amountFieldValue($form, 'daily_budget');
-     var active      = $form.field('active').value();
-@@ -2374,14 +2495,16 @@ var NewAd = {
-       ad_info: ad_info,
-       cpm: cpm,
-       views_per_user: views_per_user,
+@@ -2376,0 +2498,1 @@
 +      views_period: views_period,
-       budget: budget,
-       daily_budget: daily_budget,
-       active: active,
-       target_type: target_type,
-       placement: placement,
-       device: device
-     };
+@@ -2384,1 +2506,2 @@
 -    if ($form.field('picture').prop('checked')) {
 +    if (Ads.isUserpicCostAllowed($form) &&
 +        $form.field('picture').prop('checked')) {
-       params.picture = 1;
-     }
-     if (Aj.state.selectList) {
-@@ -2464,7 +2587,8 @@ var NewAd = {
-     var media       = $form.field('media').value();
-     var ad_info     = $form.field('ad_info').value();
-     var cpm         = Ads.amountFieldValue($form, 'cpm');
+@@ -2467,1 +2590,2 @@
 -    var views_per_user = $form.field('views_per_user').value();
 +    var views_per_user = Ads.viewsPerUserValue($form);
 +    var views_period = Ads.viewsPeriodValue($form);
-     var budget      = Ads.amountFieldValue($form, 'budget');
-     var daily_budget = Ads.amountFieldValue($form, 'daily_budget');
-     var active      = $form.field('active').value();
-@@ -2494,14 +2618,16 @@ var NewAd = {
-       ad_info: ad_info,
-       cpm: cpm,
-       views_per_user: views_per_user,
+@@ -2496,0 +2621,1 @@
 +      views_period: views_period,
-       budget: budget,
-       daily_budget: daily_budget,
-       active: active,
-       target_type: target_type,
-       placement: placement,
-       device: device
-     };
+@@ -2504,1 +2629,2 @@
 -    if ($form.field('picture').prop('checked')) {
 +    if (Ads.isUserpicCostAllowed($form) &&
 +        $form.field('picture').prop('checked')) {
-       params.picture = 1;
-     }
-     if (Aj.state.selectList) {
-@@ -3226,6 +3352,7 @@ var Account = {
-     } catch (e) {
-       return;
-     }
+@@ -3228,0 +3355,1 @@
 +    if (payment.frame && payment.frame.attr('src') === url) return;
-     Account.fiatCloseFrame();
-     payment.frameOrigin = parsed.origin;
-     payment.frame = $('<iframe class="js-fiat-hosted-frame"></iframe>').attr({
-@@ -4136,6 +4263,7 @@ var EditAd = {
-       state.useScheduleCheckbox.fieldEl().on('change.curPage', NewAd.onUseScheduleChange);
-       NewAd.updateAdMedia(state.mediaField);
-       NewAd.updateAdPreview(state.$form, state.previewData);
+@@ -4138,0 +4266,1 @@
 +      NewAd.cpmRecommendationCheck(state.$form);
-       Aj.onLoad(function(state) {
-         state.initFormData = EditAd.getFormData(state.$form);
-         state.initPreviewFormData = NewAd.getPreviewFormData();
-@@ -4188,7 +4316,8 @@ var EditAd = {
-       $form.field('schedule').value(),
-       $form.field('schedule_tz_custom').value(),
-       $form.field('schedule_tz').value(),
+@@ -4191,1 +4319,2 @@
 -      $form.field('views_per_user').value()
 +      Ads.viewsPerUserValue($form),
 +      Ads.viewsPeriodValue($form)
-     ];
-     if ($form.field('picture').prop('checked')) {
-       values.push('picture');
-@@ -4697,7 +4826,8 @@ var EditAd = {
-     var schedule    = $form.field('schedule').value();
-     var schedule_tz_custom = $form.field('schedule_tz_custom').value();
-     var schedule_tz = $form.field('schedule_tz').value();
+@@ -4700,1 +4829,2 @@
 -    var views_per_user = $form.field('views_per_user').value();
 +    var views_per_user = Ads.viewsPerUserValue($form);
 +    var views_period = Ads.viewsPeriodValue($form);
- 
-     if (!title.length) {
-       $form.field('title').focus();
-@@ -4729,9 +4859,11 @@ var EditAd = {
-       cpm: cpm,
-       daily_budget: daily_budget,
-       active: active,
+@@ -4732,1 +4862,2 @@
 -      views_per_user: views_per_user
 +      views_per_user: views_per_user,
 +      views_period: views_period
-     };
+@@ -4734,1 +4865,2 @@
 -    if ($form.field('picture').prop('checked')) {
 +    if (Ads.isUserpicCostAllowed($form) &&
 +        $form.field('picture').prop('checked')) {
-       params.picture = 1;
-     }
-     if (Aj.state.selectList) {

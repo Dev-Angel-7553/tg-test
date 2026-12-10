@@ -1,54 +1,21 @@
 diff --git a/i-/botfather.html b/i-/botfather.html
-@@ -37,7 +37,7 @@
-     <script src="//i-telegram.stel.com/js/bootstrap.min.js"></script>
-     <script src="//i-telegram.stel.com/js/main-aj.js?76"></script>
-     <script src="/js/telegram-web-app.js?65"></script>
+@@ -40,1 +40,1 @@
 -<script src="/js/webapp-common.js?6"></script>
 +<script src="/js/webapp-common.js?5"></script>
- <script src="/js/jquery-ui.min.js?1"></script>
- <script src="/js/jquery.ui.touch-punch.js?1"></script>
- <script src="/js/jquery-ex.js?22"></script>
-@@ -54,7 +54,7 @@
- <script src="/js/json5.min.js?1"></script>
- <script src="/js/botfather.js?70"></script>
- 
+@@ -57,1 +57,1 @@
 -    <script>ajInit({"version":578,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":577,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/botfather')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
-@@ -1,9 +1,7 @@
- /* Premium Bot Mini App 3D mark: Telegram's GLIcon/Icon3D (org/telegram/ui/Components/Premium/GLIcon)
-    ported to plain WebGL 1, vanilla JavaScript, no build step.
-    Source of geometry, textures and shaders: static/telegram/resources/premiumbot/3d/ (unchecked, as upstream). */
+@@ -4,3 +4,1 @@
 -/* The site's loader may run this file again in a document that already has it: the first run stays, with the marks
 -   it holds, so a page change keeps them. */
 -window.Premium3D = window.Premium3D || (function() {
 +window.Premium3D = (function() {
-   'use strict';
- 
-   // Deployments and standalone playgrounds may override the root before this script runs.
-@@ -13,6 +11,7 @@ window.Premium3D = window.Premium3D || (function() {
-   var parked = [];
-   // Both stars are drawn from the same files.
-   var assetCache = null;
+@@ -15,0 +14,1 @@
 +  var assetsLoaded = false;
- 
-   // ===== Small math and color helpers (from fx/motion.ts and fx/palette.ts) =====
- 
-@@ -76,7 +75,6 @@ window.Premium3D = window.Premium3D || (function() {
-   var EASE_OUT_QUINT = cubicBezier(0.23, 1, 0.32, 1);
-   var EASE_DEFAULT = cubicBezier(0.25, 0.1, 0.25, 1);
-   var EASE_OUT = cubicBezier(0, 0, 0.58, 1);
+@@ -79,1 +77,0 @@
 -  var EASE_IN = cubicBezier(0.42, 0, 1, 1);
-   var overshoot = function(t) {
-     return (t - 1) * (t - 1) * (3 * t - 1) + 1;
-   };
-@@ -280,33 +278,6 @@ window.Premium3D = window.Premium3D || (function() {
-       up: function(now) {
-         startBack(now);
-       },
+@@ -283,27 +280,0 @@
 -      // One whole turn about the upright axis, from where the mark stands to where it rests: a star that takes the
 -      // other star's place changes its kind in this turn (adopt). `way` is 1 or -1.
 -      turn: function(now, way) {
@@ -76,21 +43,9 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 -        m.angleY = 0;
 -        play(now + 16, [['angleX', [-90 * way, 0], ms, EASE_OUT, wait]]);
 -      },
-       tap: function(now, fx, fy) {
-         set = back = null;
-         if (Math.abs(m.angleX) > 10) {
-@@ -398,6 +369,7 @@ window.Premium3D = window.Premium3D || (function() {
-         starTexture(),
-         getImage('flecks.png')
-       ]).then(function(values) {
+@@ -400,0 +372,1 @@
 +        assetsLoaded = true;
-         return { mesh: values[0], vertex: values[1], fragment: values[2], texture: values[3], flecks: values[4] };
-       });
-       assetCache.catch(function() {
-@@ -531,19 +503,6 @@ window.Premium3D = window.Premium3D || (function() {
-     var lastY = 0;
- 
-     return {
+@@ -534,13 +505,0 @@
 -      // The star between its two kinds: the shader's own mix of the two stars and the colours of their gradients,
 -      // `mix` of the way from `from` to `to`. At the end the icon is of the kind it has turned into.
 -      tint: function(from, to, mix) {
@@ -104,22 +59,10 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 -          kind = to;
 -        }
 -      },
-       setBackground: function(hex) {
-         background = document.createElement('canvas');
-         background.width = background.height = 50;
-@@ -625,6 +584,8 @@ window.Premium3D = window.Premium3D || (function() {
- 
-   // ===== Stage instances =====
- 
+@@ -627,0 +587,2 @@
 +  // A mark that has not drawn, or has lost its context, for this long shows the flat glyph until it draws.
 +  var FLAT_AFTER_MS = 1000;
-   // One live list: every frame asks it, and destroy() can only take the listener off the list that has it.
-   var motionQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
-   // Telegram's own flag, apart from the page's visibility: a minimised Mini App stays "visible".
-@@ -655,17 +616,19 @@ window.Premium3D = window.Premium3D || (function() {
-     return document.documentElement.classList.contains('theme-dark');
-   }
- 
+@@ -658,6 +619,4 @@
 -  // The page's own ground as #rrggbb (premiumbot-tokens.css --page). The app paints one night palette whatever the
 -  // client's theme is, so the star takes this and never a colour of Telegram's theme: a light client's white would
 -  // show through the glass.
@@ -130,9 +73,7 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 +  function themeHex(name, fallback) {
 +    var value = getComputedStyle(document.documentElement).getPropertyValue('--tg-theme-' + name).trim();
 +    return parseHex(value) ? value : fallback;
-   }
- 
-   // What the glass star refracts: the centre of the stage's glow (fx/stage.ts behind).
+@@ -667,2 +626,6 @@
 -  function behindColor(kind) {
 -    return mixHex(pageHex(), ACCENT[kind] || ACCENT.star, 0.58);
 +  function behindColor(kind, dark) {
@@ -141,27 +82,15 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 +      return mixHex(themeHex('bg-color', '#000000'), accent, 0.58);
 +    }
 +    return mixHex(mixHex(themeHex('secondary-bg-color', '#ffffff'), '#ffffff', 0.95), accent, 0.28);
-   }
- 
-   // Centres `el` on the mark, at `percent` of the mark's size.
-@@ -697,18 +660,26 @@ window.Premium3D = window.Premium3D || (function() {
-     }
-   }
- 
+@@ -700,4 +663,1 @@
 -  // The slot is never empty. Until the mark is drawn it shows the mark's picture at rest, which the sheets put there
 -  // from the page's first paint (premiumbot.css .pm-mark::after); the mark, drawn whole in its first frame, takes
 -  // the picture's place under .is-3d. A mark that cannot be drawn at all gives the slot to the flat glyph
 -  // (.pm-mark.is-flat).
 +  // Without its 3D mark the slot shows the flat glyph (premiumbot.css .pm-mark.is-flat).
-   function setFlat(instance, flat) {
+@@ -704,0 +665,1 @@
 +    clearTimeout(instance.waiting);
-     instance.box.classList.toggle('is-flat', flat);
-     if (flat) {
-       instance.box.classList.remove('is-3d');
-     }
-     instance.canvas.style.visibility = flat ? 'hidden' : '';
-   }
- 
+@@ -711,0 +673,10 @@
 +  // The slot must not stay empty: the glyph stands in for a mark that is slow to draw, and leaves when it does.
 +  function awaitDraw(instance) {
 +    clearTimeout(instance.waiting);
@@ -172,13 +101,7 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 +    }, FLAT_AFTER_MS);
 +  }
 +
-   function kindOf(box) {
-     return box.getAttribute('data-icon3d') === 'golden' ? 'golden' : 'star';
-   }
-@@ -724,47 +695,8 @@ window.Premium3D = window.Premium3D || (function() {
-     return bloom;
-   }
- 
+@@ -727,41 +698,2 @@
 -  // Where a mark's slot stands in the viewport: its centre and its width.
 -  function keepRect(instance) {
 -    if (instance.box.isConnected) {
@@ -222,73 +145,36 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 -  function spawn(box) {
 +  // `taking` says the page before had a mark on screen until this one took its place.
 +  function spawn(box, taking) {
-     var kind = kindOf(box);
-     var canvas = document.createElement('canvas');
-     canvas.className = 'pm-mark-gl';
-@@ -782,11 +714,10 @@ window.Premium3D = window.Premium3D || (function() {
-       gl: null,
-       icon: null,
-       failed: false,
+@@ -785,2 +717,3 @@
 -      // The mark's picture stands in the slot until the mark is drawn, so the mark comes whole, not through a fade.
 -      instant: true,
 +      // A mark that takes another's place is there in the page's first frame. Any other fades in, as does one whose
 +      // files are still on their way.
 +      instant: !!taking && assetsLoaded,
-       motion: iconMotion(kind, 0),
+@@ -788,2 +720,0 @@
 -      rect: null,
 -      beat: 0,
-       gate: frameGate(),
-       last: 0,
-       raf: 0,
-@@ -800,8 +731,9 @@ window.Premium3D = window.Premium3D || (function() {
-       unit: 0,
-       turned: '',
-       dark: dark,
+@@ -803,1 +734,1 @@
 -      behind: behindColor(kind),
 +      behind: behindColor(kind, dark),
-       seen: typeof IntersectionObserver !== 'function',
+@@ -804,0 +736,1 @@
 +      waiting: 0,
-       tilt: { x: 0, y: 0 },
-       target: { x: 0, y: 0 },
-       press: null,
-@@ -824,6 +756,7 @@ window.Premium3D = window.Premium3D || (function() {
-         setFlat(instance, true);
-       }
-     });
+@@ -826,0 +759,1 @@
 +    awaitDraw(instance);
-     bindStage(instance);
-     layout(instance);
-     return instance;
-@@ -900,13 +833,16 @@ window.Premium3D = window.Premium3D || (function() {
-         instance.target.y = 0;
-       }
-     };
+@@ -903,1 +836,2 @@
 -    // The canvas of a lost context is blank: the slot goes back to the mark's picture until a context returns.
 +    // An engine that takes a context back for good sends no webglcontextrestored: the slot would stay empty, so the
 +    // glyph stands in until a context returns.
-     instance.onContextLost = function(e) {
-       e.preventDefault();
-       instance.icon = null;
-       instance.ready = false;
-       update(instance);
+@@ -909,1 +843,3 @@
 -      instance.box.classList.remove('is-3d');
 +      if (!instance.failed) {
 +        awaitDraw(instance);
 +      }
-     };
-     instance.onContextRestored = function() {
-       tryDraw(instance);
-@@ -1033,33 +969,10 @@ window.Premium3D = window.Premium3D || (function() {
-       instance.spin = spin;
-       instance.box.setAttribute('data-spin', String(spin));
-     }
+@@ -1036,3 +971,0 @@
 -    if (instance.tint) {
 -      stepTint(instance, now);
 -    }
-     turnBloom(instance, f);
-     instance.icon.draw(f, still);
-   }
- 
+@@ -1043,20 +975,0 @@
 -  // A star that took the other star's place turns into its own kind over TINT_MS, eased in and out: what it refracts,
 -  // the two stars' mix in the shader and their gradients run together from one to the other. With motion reduced it
 -  // is its own kind at once.
@@ -309,76 +195,40 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 -    }
 -  }
 -
-   function update(instance) {
-     var running = !instance.dead && instance.ready && instance.seen && active && document.visibilityState !== 'hidden' && !prefersReducedMotion();
-     if (running && !instance.raf) {
-@@ -1068,9 +981,6 @@ window.Premium3D = window.Premium3D || (function() {
-         instance.raf = requestAnimationFrame(loop);
-         if (instance.gate(now)) {
-           frame(instance, now);
+@@ -1071,3 +983,0 @@
 -          if (++instance.beat % 12 === 0) {
 -            keepRect(instance);
 -          }
-         }
-       };
-       instance.raf = requestAnimationFrame(loop);
-@@ -1090,7 +1000,7 @@ window.Premium3D = window.Premium3D || (function() {
-   // The theme changed: the star refracts the new page, and a frame outside the loop shows it.
-   function retheme(instance) {
-     var dark = isDark();
+@@ -1093,1 +1003,1 @@
 -    var behind = behindColor(instance.kind);
 +    var behind = behindColor(instance.kind, dark);
-     if (dark === instance.dark && behind === instance.behind) {
-       return;
-     }
-@@ -1111,10 +1021,11 @@ window.Premium3D = window.Premium3D || (function() {
-     }
-   }
- 
+@@ -1114,3 +1024,2 @@
 -  // A page change destroys and mounts in one task: the page script ends a page's marks only as the next page starts
 -  // (premiumbot.js init), however early the site's loader said the page was left. A mark that has drawn waits this
 -  // long for a slot in the page that follows, with its canvas, context and motion, and is freed when none takes it.
 +  // A page change destroys and mounts in one task. A mark that has drawn waits this long for a slot of its kind in the
 +  // next page, with its canvas, context and motion, and is freed when no page takes it.
-   var PARK_MS = 2000;
+@@ -1117,0 +1027,2 @@
 +  // Set by a destroy() that took a drawn mark off its page, for the mount() that follows: that one is a page change.
 +  var changing = false;
- 
-   function release(instance) {
-     instance.dead = true;
-@@ -1134,6 +1045,7 @@ window.Premium3D = window.Premium3D || (function() {
-       cancelAnimationFrame(instance.raf);
-       instance.raf = 0;
-     }
+@@ -1136,0 +1048,1 @@
 +    clearTimeout(instance.waiting);
-     // A finger still down will send this canvas no release: it lets go as a cancelled pointer does.
-     if (instance.press) {
-       instance.onPointerUp({ type: 'pointercancel', pointerId: instance.press.pointerId });
-@@ -1146,139 +1058,48 @@ window.Premium3D = window.Premium3D || (function() {
-     }
-     instance.spin = 0;
-     instance.target.x = instance.target.y = 0;
+@@ -1149,2 +1061,1 @@
 -    // When it left its page: a slot that takes it in the same task has it straight from the page before.
 -    instance.handed = performance.now();
 +    changing = true;
-     parked.push(instance);
-     instance.parking = setTimeout(function() {
-       parked.splice(parked.indexOf(instance), 1);
+@@ -1153,0 +1065,1 @@
 +      changing = false;
-       release(instance);
-     }, PARK_MS);
-   }
- 
+@@ -1158,4 +1070,2 @@
 -  // The next page's slot takes a waiting mark as it stands: the same canvas, moved, so no frame is without the mark
 -  // and its motion goes on. Where no mark of the slot's kind waits, a waiting star of the other kind is taken: the
 -  // two are one mesh under one shader, so it turns into the slot's kind where it stands (stepTint), and its own light
 -  // on a dark page, the golden star's bloom, comes up with it.
 +  // The next page's slot takes a waiting mark of its kind as it stands: the same canvas, moved, so no frame is without
 +  // the mark and its motion goes on.
-   function adopt(box) {
-     var kind = kindOf(box);
+@@ -1164,1 +1073,0 @@
 -    var found = -1;
-     for (var i = 0; i < parked.length; i++) {
+@@ -1166,100 +1075,3 @@
 -      if (parked[i].kind === kind) {
 -        found = i;
 -        break;
@@ -482,7 +332,7 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 +      var instance = parked[i];
 +      if (instance.kind !== kind) {
 +        continue;
-       }
+@@ -1267,12 +1079,5 @@
 -    };
 -    requestAnimationFrame(step);
 -    return true;
@@ -500,7 +350,7 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 +      if (instance.gl.isContextLost()) {
 +        release(instance);
 +        return null;
-       }
+@@ -1279,0 +1085,16 @@
 +      instance.box = box;
 +      instance.bloom = bloomOf(box, kind);
 +      instance.turned = '';
@@ -517,16 +367,10 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 +      update(instance);
 +      instance.last = 0;
 +      return instance;
-     }
+@@ -1281,1 +1102,1 @@
 -    return false;
 +    return null;
-   }
- 
-   var visibilityHandler = null;
-@@ -1289,31 +1110,17 @@ window.Premium3D = window.Premium3D || (function() {
-   var activatedHandler = null;
-   var deactivatedHandler = null;
- 
+@@ -1292,10 +1113,1 @@
 -  // The loader says the page is about to be replaced: where each mark stands is noted while it still stands there.
 -  function note() {
 -    for (var i = 0; i < instances.length; i++) {
@@ -538,43 +382,28 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 -  // is the same mark to the eye, so its slot plays no entrance.
 -  function mount(root, continued) {
 +  function mount(root) {
-     destroy();
+@@ -1302,0 +1115,2 @@
 +    var taking = changing;
 +    changing = false;
-     var app = webApp();
-     // A mount while Telegram has the app in the background hears no event until `activated`.
-     active = !app || app.isActive !== false;
-     var boxes = root.querySelectorAll('[data-icon3d]');
-     for (var i = 0; i < boxes.length; i++) {
+@@ -1308,4 +1121,0 @@
 -      // A slot the page keeps out of sight, the other prize's on a giveaway, takes no mark.
 -      if (!boxes[i].getClientRects().length) {
 -        continue;
 -      }
-       if (!adopt(boxes[i])) {
+@@ -1313,4 +1123,1 @@
 -        spawn(boxes[i]);
 -        if (continued) {
 -          boxes[i].classList.add('is-kept');
 -        }
 +        spawn(boxes[i], taking);
-       }
-     }
-     if (!instances.length) {
-@@ -1408,9 +1215,6 @@ window.Premium3D = window.Premium3D || (function() {
- 
-   return {
-     mount: mount,
+@@ -1411,4 +1218,1 @@
 -    destroy: destroy,
 -    note: note,
 -    leave: leave,
 -    arrive: arrive
 +    destroy: destroy
-   };
- })();
 diff --git a/i-/premiumbot-base.css b/i-/premiumbot-base.css
-@@ -9,15 +9,6 @@ html {
-   text-size-adjust: 100%;
-   -webkit-tap-highlight-color: transparent;
-   background: var(--page);
+@@ -12,9 +11,0 @@
 -  /* A classic scrollbar takes its width out of the page, 15 to 17 px on a desktop client, and only on a page long
 -     enough to scroll: the star and the title would stand 8 px further left there than on a short page and step
 -     sideways when one follows the other. The page scrolls without showing a bar, as it does on a phone. */
@@ -584,13 +413,7 @@ diff --git a/i-/premiumbot-base.css b/i-/premiumbot-base.css
 -html::-webkit-scrollbar,
 -body::-webkit-scrollbar {
 -  display: none;
- }
- 
- body {
-@@ -33,19 +24,6 @@ body {
-   -webkit-font-smoothing: antialiased;
-   -moz-osx-font-smoothing: grayscale;
-   overflow-x: hidden;
+@@ -36,13 +26,0 @@
 -  /* Nothing on a page is text to copy: a drag across it or a long press selects none of it. */
 -  -webkit-user-select: none;
 -  user-select: none;
@@ -604,25 +427,13 @@ diff --git a/i-/premiumbot-base.css b/i-/premiumbot-base.css
 -[contenteditable='true'] {
 -  -webkit-user-select: text;
 -  user-select: text;
- }
- 
- h1,
-@@ -98,10 +76,7 @@ img {
-   outline: none;
- }
- 
+@@ -101,4 +79,1 @@
 -/* For screen readers only. A plan tile's saving in money is such a part with no class to say so: the tile shows it as
 -   a struck price and a percent. */
 -.sr-only,
 -.plan-total > .plan-saving {
 +.sr-only {
-   position: absolute !important;
-   width: 1px;
-   height: 1px;
-@@ -131,6 +106,39 @@ img {
-   padding: var(--space-16) 0 calc(var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px) + var(--page-end, var(--space-16)) + var(--main-total-room, 0px));
- }
- 
+@@ -133,0 +109,33 @@
 +/* The native MainButton cuts the page at its top edge; a page that scrolls fades into it over 24 px instead, as the
 +   in-page bar and the total line do, its last pixel the page itself. A result fits above the button, and the total
 +   over it fades on its own. */
@@ -656,32 +467,20 @@ diff --git a/i-/premiumbot-base.css b/i-/premiumbot-base.css
 +  --page-end: initial;
 +}
 +
- /* The home indicator's inset (34 px on iOS) is off the grid; rounded up, every page ends on it. */
- @supports (padding: round(up, 1px, 4px)) {
-   .screen {
-@@ -162,15 +170,48 @@ img {
-   }
- }
- 
+@@ -164,0 +173,6 @@
 +@keyframes fade-out {
 +  to {
 +    opacity: 0;
 +  }
 +}
 +
- /* A screen on its way out stays where it was, fixed, while the document scrolls to the one coming in
-    (src/ui/shell.ts); `is-leaving` alone covers the wait for the arriving stage, before the move is chosen. */
+@@ -167,1 +181,4 @@
 -.screen.is-leaving {
 +.screen.is-leaving,
 +.screen.is-leaving-push,
 +.screen.is-leaving-pop,
 +.screen.is-leaving-fade {
-   position: fixed;
-   right: 0;
-   left: 0;
-   pointer-events: none;
- }
- 
+@@ -173,0 +191,24 @@
 +/* With motion allowed, fx.css slides pushes and pops as each client does; a replace, and every change under reduced
 +   motion, crossfades the two screens over the light field. */
 +.screen.is-entering-fade {
@@ -706,14 +505,8 @@ diff --git a/i-/premiumbot-base.css b/i-/premiumbot-base.css
 +  pointer-events: none;
 +}
 +
- /* Titles take focus by script after navigation (for screen readers). They are not in the tab order, so no ring:
-    after a MainButton tap the browser has seen no pointer and would otherwise draw one. */
- [tabindex="-1"]:focus-visible {
 diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
-@@ -64,49 +64,35 @@
-   height: var(--snap, 0px);
- }
- 
+@@ -67,5 +67,3 @@
 -/* Islands (design §11.7): every section and card is a tile straight on the page, with no plate, group background or
 -   tinted box behind it: one surface and one hairline inside its edge, its only contour. Colour by background-color,
 -   so a chosen option's wash layers over it. Pressed or hovered, a tile takes its stronger surface in place; a row
@@ -722,37 +515,26 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +/* Islands (design §11.7): every section and card is a raised surface straight on the page, with no plate, group
 +   background or tinted box behind it. Colour by background-color, so emphasis washes layer over it as images. Pressed
 +   or hovered, an island darkens in place instead of turning see-through. */
- .island {
+@@ -73,3 +71,2 @@
 -  --press: var(--island-press);
 -  --hover-bg: var(--island-hover);
 -  position: relative;
 +  --press: color-mix(in srgb, var(--island-surface), rgb(127 127 127) 20%);
 +  --hover-bg: color-mix(in srgb, var(--island-surface), rgb(127 127 127) 10%);
-   border-radius: var(--island-radius);
-   background-color: var(--island-surface);
-   box-shadow: var(--island-shadow);
- }
- 
+@@ -81,5 +77,0 @@
 -.island .is-tappable {
 -  --press: var(--pressed);
 -  --hover-bg: var(--hover);
 -}
 -
- /* Section */
- .section {
-   margin: 0 var(--section-inset) var(--section-gap);
- }
- 
+@@ -91,6 +82,0 @@
 -/* A section's label is a caption over its tiles, the same on every screen and platform: the readable grey, the
 -   caption's size and weight, in sentence case. A client's grouped-list header, in capitals or in the accent, belongs
 -   to a settings list. */
 -/* A section's name and its note start on the tiles' own left edge and end on their right one: one line down the
 -   page for the tiles and for the words between them. Set 16 px in, as a list's are, they stood on a line of their
 -   own, between the tiles' edge and the icons 12 px inside it. */
- .section-header {
-   display: flex;
-   align-items: baseline;
-   gap: var(--space-8);
+@@ -101,7 +87,8 @@
 -  padding: 0 0 var(--space-8);
 -  color: var(--secondary-text);
 -  font-size: var(--fs-small);
@@ -768,23 +550,11 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +}
 +
 +.platform-ios .section-header {
-   text-transform: uppercase;
+@@ -109,1 +95,0 @@
 -  letter-spacing: 0.04em;
- }
- 
- /* A header that cannot hold its line takes a second one, 16 px down, the trailing count on its first baseline. */
-@@ -124,7 +110,6 @@
-   overflow-wrap: anywhere;
-   text-align: end;
-   text-transform: none;
+@@ -127,1 +112,0 @@
 -  letter-spacing: 0;
- }
- 
- .section-body {
-@@ -136,34 +121,8 @@
-   display: none;
- }
- 
+@@ -139,26 +123,0 @@
 -/* A section whose rows are tiles of their own (section--tiles, with island on each row): 12 px apart, where the kit's
 -   rows share one island and a hairline. A row is 52 px tall on one line or as tall as its two lines, its name in the
 -   title weight, as a plan tile's, and its chevron in the caption colour whole: the one sign that the tile opens. */
@@ -811,16 +581,10 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  opacity: 1;
 -}
 -
- .section-footer {
+@@ -166,1 +125,1 @@
 -  padding: var(--space-8) 0 0;
 +  padding: var(--space-8) var(--space-16) 0;
-   color: var(--secondary-text);
-   font-size: var(--fs-small);
-   line-height: var(--lh-small-wrap);
-@@ -174,21 +133,30 @@
-   color: var(--link);
- }
- 
+@@ -177,2 +136,6 @@
 -/* Cards: each row its own tile, 12 px apart; inset on every platform, with 10 px over and under its content and 16
 -   at its sides, so a tile of two lines is 64 tall and a tile of one 48. */
 +.platform-android .section-header,
@@ -829,19 +593,10 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +}
 +
 +/* Cards: each row its own island, 8 px apart, inset on every platform. */
- .section--cards {
-   margin-inline: var(--gutter);
- }
- 
- .section--cards .section-body {
-   display: flex;
-   flex-direction: column;
+@@ -186,1 +149,1 @@
 -  gap: var(--space-12);
 +  gap: var(--space-8);
-   overflow: visible;
- }
- 
- .section--cards .section-body > .cell {
+@@ -191,1 +154,6 @@
 -  padding: calc(var(--space-8) + 2px) var(--space-16);
 +  padding: var(--space-12) var(--space-16);
 +}
@@ -849,42 +604,18 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +/* A tab on a card below another needs 12 px of gap for its upper half. */
 +.section--cards .section-body > .plan-emphasis--strong:not(:first-child) {
 +  margin-top: var(--space-4);
- }
- 
- .section--cards .cell + .cell::before {
-@@ -209,7 +177,8 @@
-   --sep-inset: var(--space-16);
- }
- 
+@@ -212,1 +180,2 @@
 -.cell + .cell::before {
 +.cell + .cell::before,
 +.cell + .cell-group::before {
-   content: '';
-   position: absolute;
-   top: 0;
-@@ -277,7 +246,6 @@
- .cell-subtitle {
-   color: var(--secondary-text);
-   font-size: var(--fs-small);
+@@ -280,1 +248,0 @@
 -  font-weight: var(--fw-caption);
-   line-height: var(--lh-small);
-   overflow-wrap: break-word;
-   overflow-wrap: anywhere;
-@@ -288,6 +256,10 @@
-   line-height: var(--lh-small-wrap);
- }
- 
+@@ -290,0 +259,4 @@
 +.cell-subtitle.is-invalid {
 +  color: var(--destructive-ink);
 +}
 +
- .cell-trail {
-   display: inline-flex;
-   flex: none;
-@@ -336,9 +308,17 @@
-   white-space: nowrap;
- }
- 
+@@ -338,0 +311,8 @@
 +/* In a row the words beside an amount move as one run, which breaks a word only where one cannot fit; in a centred
 +   badge they stay plain text, centred as text. */
 +.cell-value .value-run {
@@ -893,34 +624,19 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  overflow-wrap: anywhere;
 +}
 +
- /* Where a word must break (a German compound in a row, a card or a header), it breaks at a hyphen the pack's language
-    allows (main.ts sets <html lang>) before it breaks anywhere. English interface copy keeps whole words, as Apple's. */
+@@ -341,1 +321,1 @@
 -:root:not(:lang(en)) :is(.cell-title, .cell-subtitle, .cell-value, .section-header, .gift-card-unit, .gift-card-saving, .pack-count, .limits-row) {
 +:root:not(:lang(en)) :is(.cell-title, .cell-subtitle, .cell-value, .section-header, .gift-card-unit, .gift-card-saving, .pack-count, .limits-row, .limits-legend) {
-   -webkit-hyphens: auto;
-   hyphens: auto;
- }
-@@ -383,6 +363,10 @@
-   width: var(--avatar);
- }
- 
+@@ -385,0 +366,4 @@
 +.cell--destructive {
 +  color: var(--destructive-ink);
 +}
 +
- .cell--quiet {
-   justify-content: center;
-   text-align: center;
-@@ -398,10 +382,25 @@
- }
- 
- .cell[aria-disabled='true'] .cell-main,
+@@ -401,1 +385,2 @@
 -.cell:disabled .cell-main {
 +.cell:disabled .cell-main,
 +.cell.is-disabled .cell-main {
-   opacity: 0.45;
- }
- 
+@@ -404,0 +390,14 @@
 +/* A plan that cannot be bought dims its name and its radio; the line under it that says why stays as readable as
 +   any. The name greys to the secondary text, which holds 4.5:1, rather than fading at the cells' 0.45, which does not. */
 +.cell--plan.is-disabled .cell-main {
@@ -935,13 +651,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  opacity: 0.3;
 +}
 +
- /* Pressed states (design §3): iOS flashes and fades on release, Android on press, desktop hovers. */
- .is-tappable {
-   cursor: pointer;
-@@ -428,6 +427,23 @@
-   background-color: var(--hover-bg, var(--hover));
- }
- 
+@@ -430,0 +430,17 @@
 +/* WebKit before 16.2 has no color-mix(): there a pressed or hovered island keeps its surface and darkens under the
 +   grey the mix takes in, as a veil, which paints the same colour. */
 +@supports not (color: color-mix(in srgb, red, red)) {
@@ -959,40 +669,16 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  }
 +}
 +
- .cell:focus-visible {
-   outline: 2px solid var(--accent);
-   outline-offset: -2px;
-@@ -449,8 +465,9 @@
-   flex: none;
-   width: 24px;
-   height: 24px;
+@@ -452,1 +468,1 @@
 -  border: var(--check-ring) solid var(--check-line);
 +  border: var(--check-ring) solid var(--hint);
-   border-radius: 50%;
+@@ -453,0 +470,1 @@
 +  opacity: 0.7;
-   --check: var(--accent-fill);
-   --check-ring: 1.5px;
- }
-@@ -467,6 +484,7 @@
- .cell-input:checked + .cell-check {
-   border-color: var(--check);
-   background: var(--check);
+@@ -469,0 +487,1 @@
 +  opacity: 1;
- }
- 
- .cell-input:checked + .cell-check .icon {
-@@ -486,6 +504,7 @@
- 
- .platform-android .cell-check {
-   --check-ring: 2px;
+@@ -488,0 +507,1 @@
 +  opacity: 1;
- }
- 
- .platform-android .cell-input:checked + .cell-check {
-@@ -497,42 +516,33 @@
-   opacity: 0;
- }
- 
+@@ -500,19 +519,3 @@
 -/* A plan's lead is a designed disc, 28 px, the same on every platform, not the client's radio. At rest: a hollow
 -   ring, 1.5 px with nothing inside, bright enough to read as an empty choice. Chosen: a disc in the tile's hue, lit
 -   from above, springs out of the centre, the check after it; the ring stays under it, so the radio's own fill and
@@ -1015,17 +701,13 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +/* A plan's radio pops when chosen: its disc, on Android the dot inside its ring,
 +   springs out of the centre, the glyph after it. Transform and opacity alone, so the compositor runs it; the light
 +   it stands on shows through Android's gap (.plan-fill). */
- .cell--plan .cell-check::before {
-   content: '';
-   position: absolute;
+@@ -522,1 +525,1 @@
 -  inset: 0;
 +  inset: calc(-1 * var(--check-ring));
-   border-radius: 50%;
+@@ -524,1 +527,1 @@
 -  background: var(--plan-disc);
 +  background: var(--check);
-   transform: scale(0);
- }
- 
+@@ -527,0 +531,9 @@
 +.platform-android .cell--plan .cell-check::before {
 +  inset: 4px;
 +}
@@ -1035,21 +717,11 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  box-shadow: none;
 +}
 +
- .cell--plan .cell-check .icon {
+@@ -529,1 +540,0 @@
 -  color: var(--plan-check);
-   transform: scale(0.4);
- }
- 
- .cell--plan .cell-input:checked + .cell-check::before,
- .cell--plan .cell-input:checked + .cell-check .icon {
+@@ -535,1 +545,0 @@
 -  opacity: 1;
-   transform: none;
- }
- 
-@@ -548,41 +558,22 @@
-   }
- }
- 
+@@ -551,7 +561,5 @@
 -/* Plan tiles (design §11.5), one build each: 44 px of content with 10 px over and under it, one thing a line. The disc,
 -   then the name over the amount charged; at the end what a buyer compares, the price per month, large, with the
 -   monthly plan's price struck out before it, over its caption. Both columns are a value line over a caption line, so
@@ -1062,8 +734,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +   pill, no per-month line; only a plan that cannot be bought says so under it. Right: the billed price 17/20 bold
 +   with the saving under it. Chosen: the plan lights round its radio and the radio pops; nothing moves. The only
 +   outline on screen is Best Value's. Isolated, so its light lies on its own surface, under its content. */
- .cell--plan {
-   isolation: isolate;
+@@ -560,8 +568,1 @@
 -  /* A price too long to stand beside the name, in a currency of many figures, goes under it, at the tile's end: the
 -     tile grows by that line and nothing overlaps or is cut. */
 -  flex-wrap: wrap;
@@ -1073,8 +744,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  --plan-check: var(--button-text);
 -  --plan-rate: var(--text);
 +  min-height: calc(2 * var(--space-12) + var(--fs-body) * var(--lh-body) + var(--space-4) + var(--fs-small) * var(--lh-small));
- }
- 
+@@ -570,16 +571,6 @@
 -/* Plan tiles stand 20 apart: the pill on a tile's top edge stands 12 px over the edge and 12 inside it, so it
 -   clears the tile above by 8 and is nearer its own tile's name than the tile above. */
 -.plans .section-body {
@@ -1097,32 +767,18 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +   chosen never reads as chosen. Its pills lie on the plain island (Discount badge, screens-commerce.css), so no ink
 +   depends on the lift. The tint and the edge are the accent at an opacity rather than a color-mix(), which WebKit
 +   before 16.2 lacks. */
- .plan-fill,
- .plan-fill::before,
- .plan-fill::after {
-@@ -603,11 +594,13 @@
- }
- 
- .plan-fill::before {
+@@ -606,1 +597,2 @@
 -  background: var(--chosen-veil);
 +  background: var(--tone-ink);
 +  opacity: var(--chosen-a);
- }
- 
- .plan-fill::after {
+@@ -610,1 +602,2 @@
 -  box-shadow: inset 0 0 0 1.5px var(--plan-hue, var(--accent-fill));
 +  box-shadow: inset 0 0 0 1px var(--tone-ink);
 +  opacity: var(--chosen-edge);
- }
- 
- .cell-input:checked ~ .plan-fill {
-@@ -620,181 +613,100 @@
-   }
- }
- 
+@@ -623,2 +615,0 @@
 -/* The left column keeps its width and the right one takes the rest, its block at the end. So a row too narrow for
 -   both figures drops the struck one (.plan-rate-line), and only a value that still cannot fit squeezes the name. */
- .cell--plan .cell-main {
+@@ -626,7 +617,1 @@
 -  flex: 0 1 auto;
 -}
 -
@@ -1131,15 +787,14 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  justify-content: flex-end;
 -  max-width: none;
 +  gap: var(--space-4);
- }
- 
+@@ -635,3 +620,3 @@
 -/* The name's line is as tall as the value's, the name on its centre. */
 -.cell--plan .cell-title {
 -  display: flex;
 +.plan-title {
 +  display: inline-flex;
 +  flex-wrap: wrap;
-   align-items: center;
+@@ -639,14 +624,1 @@
 -  min-height: calc(var(--fs-value) * var(--lh-value));
 -  font-weight: var(--fw-title);
 -}
@@ -1155,16 +810,14 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  font-variant-numeric: tabular-nums;
 -  white-space: nowrap;
 +  gap: var(--space-8);
- }
- 
+@@ -655,4 +627,2 @@
 -/* The value block. Its hidden line keeps the price per month whole for screen readers; the shown one sets the
 -   figures on a line and the caption under it. */
 -.cell--plan .cell-trail .cell-subtitle {
 -  display: block;
 +.cell--plan .cell-check {
 +  --check: var(--tone);
- }
- 
+@@ -661,3 +631,5 @@
 -.plan-month {
 -  display: block;
 -  white-space: nowrap;
@@ -1173,14 +826,13 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  align-self: stretch;
 +  align-items: stretch;
 +  color: var(--text);
- }
- 
+@@ -666,4 +638,1 @@
 -/* The figures' line is exactly one value line tall and laid from its end: the value first, the struck price before
 -   it. Where the row cannot hold both, the struck price wraps to a second line, which the height cuts off, so it
 -   drops out and nothing overlaps. */
 -.plan-rate-line {
 +.plan-amounts {
-   display: flex;
+@@ -671,17 +640,5 @@
 -  flex-flow: row-reverse wrap;
 -  align-items: baseline;
 -  column-gap: var(--space-8);
@@ -1203,8 +855,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  align-items: flex-end;
 +  gap: var(--space-4);
 +  height: 100%;
- }
- 
+@@ -690,12 +647,5 @@
 -/* The monthly plan's price, struck out by a bar of its own and not by the type: 2 px with round ends, tilted, 2 px
 -   longer than the figure on both sides, which the padding makes room for inside the line. A size under the body on
 -   the value's baseline: it reads at a glance and stays plainly second to the value. */
@@ -1222,14 +873,12 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +   position: relative card that sets its colour with background-color can take the class (gift durations, packs). */
 +.plan-emphasis--strong {
 +  isolation: isolate;
- }
- 
+@@ -704,1 +654,3 @@
 -.plan-was::after {
 +/* The ring, selected or not: masked out of a full layer, so it takes no room. The tab stacks over it; the aura
 +   (fx.css .neon-aura) glows outside it. */
 +.plan-emphasis--strong::after {
-   content: '';
-   position: absolute;
+@@ -707,40 +659,8 @@
 -  inset-inline: 0;
 -  top: calc(50% - 1px);
 -  height: 2px;
@@ -1278,8 +927,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  -webkit-mask-composite: xor;
 +  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 +  pointer-events: none;
- }
- 
+@@ -749,6 +669,8 @@
 -.plan-amounts .plan-price {
 -  color: var(--text);
 -  font-size: var(--fs-value);
@@ -1294,8 +942,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  --tier-press-ink: var(--tier-1-press-ink);
 +  --tier-tint: var(--tier-1-tint);
 +  --tier-fill: var(--tier-1);
- }
- 
+@@ -757,11 +679,4 @@
 -.plan-title > .badge {
 -  display: inline-block;
 -  margin-inline-start: var(--space-8);
@@ -1311,8 +958,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  --tier-ink: var(--tier-2-ink);
 +  --tier-tint: var(--tier-2-tint);
 +  --tier-fill: var(--tier-2);
- }
- 
+@@ -770,7 +685,4 @@
 -/* Plan emphasis (design §11.5, experiment plan_emphasis). Strong, Best Value, is the recommendation, and gold says
 -   so: on a plan tile the pill on its edge, the value and, when chosen, the ring and the disc, whose check
 -   takes the ink that reads on gold. Unchosen it keeps the plain hairline. Any other position: relative card that
@@ -1324,8 +970,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  --tier-ink: var(--tier-3-ink);
 +  --tier-tint: var(--tier-3-tint);
 +  --tier-fill: var(--tier-3);
- }
- 
+@@ -779,5 +691,3 @@
 -.cell--plan.plan-emphasis--strong {
 -  --plan-hue: var(--value-gold);
 -  --plan-disc: var(--disc-gold);
@@ -1334,18 +979,13 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +.plan-tier--3 .badge {
 +  background: var(--tier-fill);
 +  color: #fff;
- }
- 
+@@ -786,1 +696,1 @@
 -/* The saving is the price's caption, in green. */
 +/* Green on every tier, so the saving never reads as the discount. */
- .plan-saving {
-   color: var(--saving-ink);
-   font-size: var(--fs-small);
-   font-weight: var(--fw-medium);
+@@ -791,1 +701,1 @@
 -  line-height: var(--lh-small-wrap);
 +  line-height: var(--lh-small);
- }
- 
+@@ -794,4 +704,6 @@
 -/* Best Value tab: a sparkle and the label in a solid pill, 12/16, centred on the card's top edge at its end side; the
 -   line's height holds with the sparkle alone too (gift cards). The sparkle is drawn here, not in the translated
 -   label. Placed absolutely, so the card's content does not move; any position: relative card with its own stacking
@@ -1356,21 +996,9 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +   stacking context can host it. The tab makes none of its own, so the glint and the sparkle's flare light its fill
 +   and pass under the sparkle and the label (design.md §11.9): the fill at 1, the light at 2, the sparkle and the
 +   label at 3, all over the ring. */
- .plan-tab {
-   position: absolute;
-   top: calc(var(--fs-tab) * var(--lh-tab) / -2);
-@@ -805,7 +717,6 @@
-   height: calc(var(--fs-tab) * var(--lh-tab));
-   padding: 0 var(--space-8);
-   border-radius: var(--badge-radius);
+@@ -808,1 +719,0 @@
 -  background: var(--best-fill);
-   color: var(--best-on-fill);
-   font-size: var(--fs-tab);
-   font-weight: var(--fw-tab);
-@@ -814,59 +725,22 @@
-   pointer-events: none;
- }
- 
+@@ -817,26 +728,1 @@
 -/* On a plan tile the tab is a pill a full pill tall on the middle of the top edge, so the edge runs through the
 -   middle of its words, where the minus of a percent is; its start is on the line the names start on, after the
 -   disc, and the tile's end holds the price alone. Opaque, so it covers the chosen ring under it. Best Value's is
@@ -1398,8 +1026,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -
 -.plan-tab-label + .badge::before {
 +.plan-tab::before {
-   content: '';
-   position: absolute;
+@@ -845,6 +731,4 @@
 -  inset-inline-start: 0;
 -  top: calc(50% - 6px);
 -  width: 1px;
@@ -1410,8 +1037,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  z-index: 1;
 +  border-radius: inherit;
 +  background: var(--best-fill);
- }
- 
+@@ -853,13 +737,2 @@
 -/* The label stands in the pill's middle by its capitals, where the engine can cut the line down to them: by the
 -   line's own box a face with a tall ascent, Segoe or Roboto, sets it a pixel low. */
 -@supports (text-box: trim-both cap alphabetic) {
@@ -1427,18 +1053,9 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  }
 +.plan-tab-label {
 +  z-index: 3;
- }
- 
- /* The 10 px glyph in a box 12 px tall, centred in the 16 px line, so the box keeps to the 4 px grid. */
- .plan-tab-spark {
+@@ -869,0 +743,1 @@
 +  z-index: 3;
-   flex: none;
-   width: 10px;
-   height: 12px;
-@@ -875,185 +749,495 @@
-   mask: url(../img/premiumbot/ui-sparkle.svg) center / 10px 10px no-repeat;
- }
- 
+@@ -878,7 +752,20 @@
 -/* Hero */
 -.hero {
 -  display: flex;
@@ -1466,8 +1083,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  );
 +  opacity: 0;
 +  pointer-events: none;
- }
- 
+@@ -887,4 +774,55 @@
 -/* Hero rhythm (design §11.3): 24 px under the header with the screen's 16, the mark, 16, title, 8, subtitle, 32. */
 -.hero-media {
 -  position: relative;
@@ -1527,8 +1143,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +      var(--glint-tab) no-repeat exclude,
 +    linear-gradient(#000 0 0);
 +  pointer-events: none;
- }
- 
+@@ -893,7 +831,4 @@
 -.hero-title {
 -  font-family: var(--font-display);
 -  font-size: var(--fs-hero);
@@ -1540,8 +1155,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +.plan-glint-part {
 +  position: absolute;
 +  overflow: hidden;
- }
- 
+@@ -902,10 +837,9 @@
 -/* The title is a screen's one coloured text: its star's gradient cut to its glyphs, with a soft glow of the same
 -   colours. Where the cut is missing it keeps its plain colour. */
 -@supports ((-webkit-background-clip: text) or (background-clip: text)) {
@@ -1561,8 +1175,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  -webkit-mask: linear-gradient(var(--glint-way), var(--glint-run)), linear-gradient(var(--glint-across), var(--glint-haze));
 +  -webkit-mask-composite: source-in, source-over;
 +  mask: linear-gradient(var(--glint-way), var(--glint-run)) intersect, linear-gradient(var(--glint-across), var(--glint-haze));
- }
- 
+@@ -914,8 +848,2 @@
 -.hero-subtitle {
 -  max-width: 34em;
 -  margin-top: var(--space-8);
@@ -1573,15 +1186,13 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -  text-wrap: balance;
 +.plan-glint-part.is-end > .plan-glint-beam {
 +  --glint-hue: var(--glow-to);
- }
- 
+@@ -924,2 +852,3 @@
 -.hero-subtitle:empty {
 -  display: none;
 +/* Down the left and the right the ring keeps one colour. */
 +.plan-glint-beam:empty {
 +  background: linear-gradient(var(--glint-across), var(--glint-hue) var(--glint-out), #0000 var(--glint-out));
- }
- 
+@@ -928,4 +857,5 @@
 -/* Emphasis inside subtitles is semibold in the text colour, over the caption grey of the rest. */
 -:is(.hero-subtitle, .result-text) b {
 -  color: var(--text);
@@ -1591,8 +1202,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +.plan-glint-hue {
 +  position: absolute;
 +  background: linear-gradient(90deg, var(--glow-from) var(--glint-radius), var(--glow-to) calc(100% - var(--glint-radius)));
- }
- 
+@@ -934,6 +864,9 @@
 -.screen-title {
 -  padding: 0 var(--gutter) var(--space-16);
 -  font-family: var(--font-display);
@@ -1608,8 +1218,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  background: rgb(255 255 255 / var(--glint-white));
 +  -webkit-mask: radial-gradient(circle 9px at var(--glint-bloom), #000, #000000eb 20%, #000000b5 40%, #00000069 60%, #00000021 80%, #0000);
 +  mask: radial-gradient(circle 9px at var(--glint-bloom), #000, #000000eb 20%, #000000b5 40%, #00000069 60%, #00000021 80%, #0000);
- }
- 
+@@ -942,5 +875,10 @@
 -/* Lottie */
 -.lottie {
 -  position: relative;
@@ -1625,8 +1234,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  -webkit-mask: linear-gradient(var(--glint-way), var(--glint-run-core)), linear-gradient(var(--glint-across), var(--glint-core));
 +  -webkit-mask-composite: source-in, source-over;
 +  mask: linear-gradient(var(--glint-way), var(--glint-run-core)) intersect, linear-gradient(var(--glint-across), var(--glint-core));
- }
- 
+@@ -949,2 +887,8 @@
 -.lottie canvas {
 -  position: relative;
 +/* A corner's light: the same strengths along a conic gradient, which the script turns about the corner's centre, and
@@ -1637,16 +1245,14 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  -webkit-mask: conic-gradient(var(--glint-arc)), radial-gradient(circle, var(--glint-haze-turn));
 +  -webkit-mask-composite: source-in, source-over;
 +  mask: conic-gradient(var(--glint-arc)) intersect, radial-gradient(circle, var(--glint-haze-turn));
- }
- 
+@@ -953,2 +897,4 @@
 -.lottie.is-tappable {
 -  border-radius: 50%;
 +.plan-glint-part.is-turn > .plan-glint-beam::after {
 +  -webkit-mask: conic-gradient(var(--glint-arc-core)), radial-gradient(circle, var(--glint-core-turn));
 +  -webkit-mask-composite: source-in, source-over;
 +  mask: conic-gradient(var(--glint-arc-core)) intersect, radial-gradient(circle, var(--glint-core-turn));
- }
- 
+@@ -957,2 +903,6 @@
 -/* No disc behind it (design §11.7): the glyph itself takes the animation's colour. */
 -.lottie-fallback {
 +/* The glint's way out of the tab (premiumbot-fx.js mountGlint): the same light the tab's height, over its fill from the
@@ -1655,7 +1261,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +   itself at the tab's end (tokens.css). The script sizes and moves it. */
 +.plan-tab-run {
 +  --glint-hue: var(--glow-to);
-   position: absolute;
+@@ -960,3 +910,7 @@
 -  inset: 16%;
 -  display: grid;
 -  place-items: center;
@@ -1666,8 +1272,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  -webkit-mask: linear-gradient(90deg, #0000 var(--glint-spark), #000 calc(var(--glint-spark) + 6px), #000 calc(100% - 20px), rgb(0 0 0 / var(--glint-tab-end)));
 +  mask: linear-gradient(90deg, #0000 var(--glint-spark), #000 calc(var(--glint-spark) + 6px), #000 calc(100% - 20px), rgb(0 0 0 / var(--glint-tab-end)));
 +  pointer-events: none;
- }
- 
+@@ -965,4 +919,4 @@
 -.lottie-fallback .icon {
 -  width: 100%;
 -  height: 100%;
@@ -1676,16 +1281,14 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +.plan-tab-ray::before,
 +.plan-tab-ray::after {
 +  position: absolute;
- }
- 
+@@ -971,2 +925,4 @@
 -.lottie.is-ready .lottie-fallback {
 -  display: none;
 +.plan-tab-ray::before,
 +.plan-tab-ray::after {
 +  content: '';
 +  inset: 0;
- }
- 
+@@ -975,6 +931,104 @@
 -/* Banner: a glass tile, 16 px of padding all round, with white words centred on an icon tile. The icon tile carries
 -   the banner's one hue, the strike's red for an error, and is built as .icon-tile is: the colour, the sheen over it,
 -   the rim, a white glyph on the 30 px face. Its words are the tile's own point in 15/20; under a title they step down
@@ -1796,7 +1399,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +   own light is brightest. Only the band's transform moves; the pill clips it, under the white numerals. Unlit, under
 +   reduced motion and in snap mode, the band waits outside the pill. */
 +.offer-shimmer .plan-tier--3 .badge {
-   position: relative;
+@@ -981,0 +1036,49 @@
 +  overflow: hidden;
 +  isolation: isolate;
 +}
@@ -1846,9 +1449,9 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +
 +/* Hero */
 +.hero {
-   display: flex;
+@@ -982,0 +1086,1 @@
 +  flex-direction: column;
-   align-items: center;
+@@ -984,4 +1088,23 @@
 -  gap: var(--space-12);
 -  margin: 0 var(--gutter) var(--space-16);
 -  padding: var(--space-16);
@@ -1876,26 +1479,23 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  max-width: 34em;
 +  margin-top: var(--space-8);
 +  color: var(--secondary-text);
-   font-size: var(--fs-sub);
+@@ -989,1 +1111,0 @@
 -  font-weight: var(--fw-medium);
-   line-height: var(--lh-sub);
+@@ -991,1 +1113,1 @@
 -  text-align: start;
 +  text-wrap: balance;
- }
- 
+@@ -994,2 +1116,2 @@
 -.banner--warning {
 -  --banner-hue: var(--warning);
 +.hero-subtitle:empty {
 +  display: none;
- }
- 
+@@ -998,2 +1120,3 @@
 -.banner--error {
 -  --banner-hue: var(--strike);
 +/* Emphasis inside subtitles is semibold in the subtitle's own colour (PremiumIntroScreen.swift markdown). */
 +:is(.hero-subtitle, .result-text) b {
 +  font-weight: var(--fw-strong);
- }
- 
+@@ -1002,2 +1125,6 @@
 -button.banner {
 -  width: calc(100% - 2 * var(--gutter));
 +.screen-title {
@@ -1904,22 +1504,20 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  font-size: var(--fs-title);
 +  font-weight: var(--fw-title);
 +  line-height: var(--lh-title);
- }
- 
+@@ -1006,1 +1133,2 @@
 -.banner-mark {
 +/* Lottie */
 +.lottie {
-   position: relative;
+@@ -1007,0 +1136,1 @@
 +  display: block;
-   flex: none;
+@@ -1009,6 +1137,0 @@
 -  width: var(--tile-box);
 -  height: var(--tile-box);
 -  border: calc((var(--tile-box) - var(--tile)) / 2) solid transparent;
 -  border-radius: calc(var(--tile-radius) + (var(--tile-box) - var(--tile)) / 2);
 -  background: var(--banner-hue) padding-box;
 -  isolation: isolate;
- }
- 
+@@ -1017,3 +1140,10 @@
 -.banner-mark::before,
 -.banner-mark::after {
 -  content: '';
@@ -1933,7 +1531,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +
 +/* No disc behind it (design §11.7): the glyph itself takes the animation's colour. */
 +.lottie-fallback {
-   position: absolute;
+@@ -1020,0 +1151,17 @@
 +  inset: 16%;
 +  display: grid;
 +  place-items: center;
@@ -1951,12 +1549,10 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +
 +.lottie-celebrate {
 +  position: fixed;
-   inset: 0;
+@@ -1022,1 +1169,1 @@
 -  border-radius: var(--tile-radius);
 +  z-index: 5;
-   pointer-events: none;
- }
- 
+@@ -1026,3 +1173,17 @@
 -.banner-mark::before {
 -  background: linear-gradient(rgb(255 255 255 / 0.14), rgb(255 255 255 / 0));
 -  mix-blend-mode: plus-lighter;
@@ -1977,8 +1573,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  font-size: var(--fs-small);
 +  line-height: var(--lh-small-wrap);
 +  text-align: start;
- }
- 
+@@ -1031,3 +1192,19 @@
 -.banner-mark::after {
 -  background: url(../img/premiumbot/tile-backdrop.png) center / 100% 100% no-repeat;
 -  mix-blend-mode: overlay;
@@ -2001,12 +1596,10 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  inset-inline-start: var(--space-16);
 +  width: 24px;
 +  height: var(--banner-line);
- }
- 
+@@ -1036,2 +1212,0 @@
 -/* The glyph's box is the tile's face, so its mask is centred on the tile. Its ring is 20 px across: ui-warning's
 -   spans 21.9 of its 28 units, ui-info's 21.33 of 30. */
- .banner-icon {
-   position: absolute;
+@@ -1040,7 +1215,7 @@
 -  z-index: 1;
 -  inset: 0;
 -  width: auto;
@@ -2021,17 +1614,14 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  color: var(--accent);
 +  -webkit-mask-size: var(--radio);
 +  mask-size: var(--radio);
- }
- 
+@@ -1048,0 +1224,1 @@
 +/* The rings: ui-warning's spans 21.9 of its 28 units, ui-info's 21.33 of 30. */
- .banner-icon[data-icon='ui-warning'] {
+@@ -1050,2 +1226,2 @@
 -  -webkit-mask-size: calc(20px * 28 / 21.9);
 -  mask-size: calc(20px * 28 / 21.9);
 +  -webkit-mask-size: calc(var(--radio) * 28 / 21.9);
 +  mask-size: calc(var(--radio) * 28 / 21.9);
- }
- 
- .banner-icon[data-icon='ui-info'] {
+@@ -1055,2 +1231,10 @@
 -  -webkit-mask-size: calc(20px * 30 / 21.33);
 -  mask-size: calc(20px * 30 / 21.33);
 +  -webkit-mask-size: calc(var(--radio) * 30 / 21.33);
@@ -2044,33 +1634,20 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +
 +.banner--error .banner-icon {
 +  color: var(--destructive);
- }
- 
- .banner-body {
-@@ -1064,22 +1248,29 @@ button.banner {
- }
- 
- .banner-title {
+@@ -1066,0 +1251,1 @@
 +  font-size: var(--fs-sub);
-   font-weight: var(--fw-strong);
+@@ -1067,0 +1253,1 @@
 +  line-height: var(--lh-sub);
-   text-wrap: pretty;
- }
- 
+@@ -1070,0 +1257,4 @@
 +.banner--error .banner-title {
 +  color: var(--destructive-ink);
 +}
 +
- .banner-text {
-   text-wrap: pretty;
- }
- 
- .banner--titled .banner-text {
+@@ -1076,2 +1266,1 @@
 -  font-size: var(--fs-small);
 -  line-height: var(--lh-small-wrap);
 +  color: var(--secondary-text);
- }
- 
+@@ -1080,3 +1269,5 @@
 -.banner--titled .banner-text {
 -  color: var(--secondary-text);
 -  font-weight: var(--fw-caption);
@@ -2079,13 +1656,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  min-height: 20px;
 +  color: var(--accent);
 +  font-weight: var(--fw-medium);
- }
- 
- /* Avatars: photo or initials on the Telegram peer palette (AvatarNode.swift gradientColors). */
-@@ -1106,6 +1297,141 @@ button.banner {
-   object-fit: cover;
- }
- 
+@@ -1108,0 +1300,135 @@
 +.cell-remove {
 +  display: inline-grid;
 +  place-items: center;
@@ -2221,13 +1792,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  box-shadow: none;
 +}
 +
- /* Text area: auto-growing, four lines minimum. */
- .field {
-   display: block;
-@@ -1131,6 +1457,19 @@ button.banner {
-   opacity: 1;
- }
- 
+@@ -1133,0 +1460,13 @@
 +.field-counter {
 +  display: block;
 +  margin-top: var(--space-4);
@@ -2241,13 +1806,7 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  color: var(--destructive-ink);
 +}
 +
- /* Underline and outline are drawn as inset shadows: they take no room and focus moves nothing. */
- .platform-android .field textarea {
-   padding-bottom: var(--space-8);
-@@ -1151,6 +1490,110 @@ button.banner {
-   box-shadow: inset 0 0 0 1px var(--accent);
- }
- 
+@@ -1153,0 +1493,104 @@
 +/* Skeletons breathe at 1.2 s, no sweep (design §11.5); static under reduced motion. */
 +.skeleton {
 +  position: relative;
@@ -2352,22 +1911,10 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +}
 +
 +.fx-snap .skeleton,
- .fx-snap .cell-busy {
-   animation: none;
- }
-@@ -1172,7 +1615,7 @@ button.banner {
-   padding: var(--space-12) var(--space-16);
-   border-radius: var(--card-radius);
-   background: var(--toast);
+@@ -1175,1 +1618,1 @@
 -  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 4px 24px rgba(0, 0, 0, 0.24);
 +  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.24);
-   color: #fff;
-   font-size: var(--fs-sub);
-   line-height: var(--lh-sub);
-@@ -1215,6 +1658,38 @@ button.banner {
-   margin-bottom: var(--space-16);
- }
- 
+@@ -1217,0 +1661,32 @@
 +.result-title {
 +  font-family: var(--font-display);
 +  font-size: var(--fs-hero);
@@ -2400,26 +1947,14 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 +  margin-bottom: 0;
 +}
 +
- /* Stars */
- /* Inline amounts sit on the 20 px line: a 20 px glyph, top-aligned so the line box does not grow. The glyphs are
-    Telegram's shaded stars (Premium/Stars/StarSmall and StarLarge, in colour), not a tinted mask. */
-@@ -1234,12 +1709,6 @@ button.banner {
-   mask: none;
- }
- 
+@@ -1237,6 +1711,0 @@
 -/* An amount of Stars as a row's value takes the gold of its icon: one hue a row. */
 -.cell-value > .stars {
 -  color: var(--value-gold);
 -  font-weight: var(--fw-title);
 -}
 -
- /* The balance: rounded numerals (StarsBalanceComponent.swift, 48 rounded semibold). */
- .stars--big {
-   font-family: var(--font-rounded);
-@@ -1308,3 +1777,19 @@ button.banner {
-   background: url(../img/premiumbot/star-part.svg) 0 0 / 100% 100% no-repeat;
- }
- 
+@@ -1310,0 +1780,16 @@
 +/* Open in Telegram, outside the client: no native buttons there. */
 +.link-button {
 +  display: inline-grid;
@@ -2443,10 +1978,7 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 # Patch unavailable from source; see source.json for status.
 
 diff --git a/i-/premiumbot-lottie.js b/i-/premiumbot-lottie.js
-@@ -120,27 +120,6 @@ window.PremiumLottie = (function() {
-     return enginePromise;
-   }
- 
+@@ -123,21 +122,0 @@
 -  // A sticker's file as the bytes the engine takes, asked for once in the life of the script. A page may ask ahead
 -  // of the page that shows the sticker (preload), and a second visit asks nothing.
 -  var files = {};
@@ -2468,13 +2000,7 @@ diff --git a/i-/premiumbot-lottie.js b/i-/premiumbot-lottie.js
 -    return files[url];
 -  }
 -
-   function supported(root) {
-     if (!root || !window.fetch || !window.WebAssembly || !window.TextEncoder || !window.ImageData) {
-       return false;
-@@ -265,40 +244,11 @@ window.PremiumLottie = (function() {
-     player.frameRequest = requestAnimationFrame(tick);
-   }
- 
+@@ -268,28 +246,0 @@
 -  // Ahead of the page that shows them: the engine, and the files this page names in data-lottie-preload, addresses
 -  // apart by spaces, on any element. Asked for once the page has settled, so they take nothing from its own start.
 -  // A page that names none asks for nothing, and a failure here costs nothing: the page that shows the sticker asks
@@ -2503,19 +2029,9 @@ diff --git a/i-/premiumbot-lottie.js b/i-/premiumbot-lottie.js
 -    }
 -  }
 -
-   function mount(root) {
-     destroy();
-     if (!supported(root)) {
-       return false;
-     }
+@@ -301,1 +251,0 @@
 -    preload(root);
-     var targets = root.querySelectorAll('[data-lottie-url]');
-     for (var i = 0; i < targets.length; i++) {
-       (function(target) {
-@@ -324,12 +274,21 @@ window.PremiumLottie = (function() {
-         player.canvas.className = 'js-lottie-canvas';
-         target.appendChild(player.canvas);
-         players.push(player);
+@@ -327,1 +277,9 @@
 -        Promise.all([loadEngine(), loadFile(player.url)]).then(function(values) {
 +        Promise.all([
 +          loadEngine(),
@@ -2526,21 +2042,12 @@ diff --git a/i-/premiumbot-lottie.js b/i-/premiumbot-lottie.js
 +            return response.json();
 +          })
 +        ]).then(function(values) {
-           if (player.cancelled) {
-             return;
-           }
-           player.engine = values[0];
+@@ -332,1 +290,2 @@
 -          player.handle = player.engine.create(values[1]);
 +          var bytes = new TextEncoder().encode(JSON.stringify(values[1]));
 +          player.handle = player.engine.create(bytes);
-           player.info = player.engine.info(player.handle);
-           play(player);
-           // A tap plays it again.
 diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce.css
-@@ -32,296 +32,374 @@
-   z-index: 1;
- }
- 
+@@ -35,4 +35,3 @@
 -/* Gifting Premium: its two screens take the paywall's build, the hero on the paywall's rhythm over tiles and the
 -   docked bar. The block is a column as tall as the viewport under the screen's 16 px top padding, and the bar takes
 -   the far end of its sheet: the entry, which is shorter than the viewport, still docks its button. */
@@ -2548,15 +2055,14 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +/* Gift: once someone is chosen, the stage shows who gets it in place of the gift, in the mark's 96 px. The box hugs
 +   the 64 px avatars, so the contact shadow (design §11.7) sits right under them. */
 +.avatar-stack {
-   display: flex;
+@@ -40,2 +39,4 @@
 -  flex-direction: column;
 -  min-height: calc(var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px) - var(--space-16));
 +  align-items: center;
 +  justify-content: center;
 +  height: 64px;
 +  margin: var(--space-16) 0 var(--space-32);
- }
- 
+@@ -44,4 +45,6 @@
 -.commerce--gift.tone-premium > .commerce-sheet {
 -  display: flex;
 -  flex: 1 0 auto;
@@ -2567,15 +2073,13 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  margin-inline-start: calc(-1 * var(--space-16));
 +  -webkit-mask-image: radial-gradient(circle at -16px 50%, transparent 34px, #000 34.5px);
 +  mask-image: radial-gradient(circle at -16px 50%, transparent 34px, #000 34.5px);
- }
- 
+@@ -50,2 +53,3 @@
 -.commerce--gift.tone-premium .cta-bar {
 -  margin-top: auto;
 +[dir='rtl'] .avatar-stack > * + * {
 +  -webkit-mask-image: radial-gradient(circle at 80px 50%, transparent 34px, #000 34.5px);
 +  mask-image: radial-gradient(circle at 80px 50%, transparent 34px, #000 34.5px);
- }
- 
+@@ -54,4 +58,10 @@
 -/* Nothing runs under the entry's bar, and a line over it would cut the screen's end off as a slab: it drops the pay
 -   bar's hairline, as a state screen's bar does. */
 -.commerce--gift.tone-premium .pm-picker > .cta-bar {
@@ -2590,8 +2094,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  color: var(--text);
 +  font-size: var(--fs-body);
 +  font-weight: var(--fw-medium);
- }
- 
+@@ -60,5 +70,8 @@
 -/* The hero: the object's 120 px box 16 under the header, which the screen pads, 16 to the title, 8 to the words,
 -   then 20 to the first tile or to the header over it, of which the sheet pads 8. */
 -.commerce--gift.tone-premium .hero {
@@ -2605,8 +2108,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  grid-auto-flow: column;
 +  gap: var(--space-12);
 +  padding-bottom: var(--space-16);
- }
- 
+@@ -67,3 +80,27 @@
 -/* Apple's Title 1 is 28/34, which leaves all that follows 2 px off the grid: here it takes a 36 px line. */
 -.platform-ios .commerce--gift.tone-premium .hero-title {
 -  line-height: calc(36.005 / 28);
@@ -2637,8 +2139,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +      padding-top: var(--space-32);
 +    }
 +  }
- }
- 
+@@ -72,3 +109,33 @@
 -/* The entry's object is Telegram's gift art in the mark's box. The box shows nothing until the file has drawn: the
 -   fallback glyph is for a box whose animation cannot play, which holds no canvas (premiumbot-lottie.js). */
 -.commerce--gift.tone-premium .lottie:has(> canvas):not(.is-ready) > .lottie-fallback {
@@ -2675,9 +2176,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  background: var(--tier-fill, var(--tone-solid));
 +  box-shadow: 0 0 0 2px var(--page);
 +  color: #fff;
-   visibility: hidden;
- }
- 
+@@ -78,9 +145,5 @@
 -/* A duration is the paywall's plan tile (components.css). What it has and a plan has not is its saving in money,
 -   shown: the caption under its name, on a caption's one line and in a caption's ink, as the tile's one hue belongs
 -   to its pill and its price. */
@@ -2692,8 +2191,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  inset: 0;
 +  width: 100%;
 +  height: 100%;
- }
- 
+@@ -89,5 +152,8 @@
 -/* The recipients follow the durations at 24 in place of a section's 32, and the last tile keeps the 12 px a whole
 -   tile keeps clear of the bar: on a phone with a home indicator one recipient then fits the first screen with
 -   nothing to scroll, its tile 14 clear of the bar, and a second one starts under the bar. */
@@ -2707,16 +2205,14 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  background: currentColor;
 +  -webkit-mask: url(../img/premiumbot/ui-check.svg) center / contain no-repeat;
 +  mask: url(../img/premiumbot/ui-check.svg) center / contain no-repeat;
- }
- 
+@@ -96,2 +162,4 @@
 -.commerce--gift.tone-premium .section:has(+ .cta-bar) {
 -  margin-bottom: var(--space-12);
 +/* The chosen card is the one whose radio is checked; no script has to mark it (.is-selected). */
 +.gift-card.is-selected .gift-card-check,
 +.cell-input:checked ~ .gift-card-check {
 +  visibility: visible;
- }
- 
+@@ -100,4 +168,17 @@
 -/* A recipient's tile is built as a row with an icon tile is: the avatar takes that tile's 32 px box, so the names
 -   stand on the line the durations' names start on. */
 -.commerce--gift.tone-premium .cell--peer {
@@ -2738,8 +2234,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +.gift-card:has(.cell-input:focus-visible) {
 +  outline: 2px solid var(--tone);
 +  outline-offset: 2px;
- }
- 
+@@ -106,2 +187,11 @@
 -/* At that size the initials are 13 px: semibold keeps them whole on the palette's light discs. */
 -.commerce--gift.tone-premium .cell--peer .avatar {
 +/* The discount on Telegram's corner ribbon (GiftItemComponent.swift): Premium/GiftRibbon as drawn, 58 px and 2 px past
@@ -2753,12 +2248,11 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  height: 58px;
 +  color: #fff;
 +  font-size: 10px;
-   font-weight: var(--fw-strong);
+@@ -108,0 +199,3 @@
 +  line-height: 12px;
 +  white-space: nowrap;
 +  pointer-events: none;
- }
- 
+@@ -111,4 +204,8 @@
 -/* Where the client's picker stays silent the script offers the bot in the sheet, under the row it could not serve
 -   (premiumbot.js offerBotInPage): a tile of the row's build, 16 under it. */
 -.commerce--gift.tone-premium .pm-picker-legacy {
@@ -2771,8 +2265,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  background: linear-gradient(rgb(0 0 0 / 0.24), rgb(0 0 0 / 0.24)), var(--tier-fill, var(--tone-solid));
 +  -webkit-mask: url(../img/premiumbot/gift-ribbon.svg) center / contain no-repeat;
 +  mask: url(../img/premiumbot/gift-ribbon.svg) center / contain no-repeat;
- }
- 
+@@ -117,2 +214,5 @@
 -.commerce--gift.tone-premium .pm-picker-legacy .cell {
 -  min-height: 52px;
 +.gift-card-ribbon-text {
@@ -2780,14 +2273,12 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  top: 22px;
 +  left: 36px;
 +  transform: translate(-50%, -50%) rotate(45deg);
- }
- 
+@@ -121,2 +221,2 @@
 -.commerce--gift.tone-premium .pm-picker-legacy .cell-title {
 -  font-weight: var(--fw-title);
 +[dir='rtl'] .gift-card-ribbon::before {
 +  transform: scaleX(-1);
- }
- 
+@@ -125,6 +225,3 @@
 -/* Tile sections: the tiles are the islands, straight on the page; the section's body is no surface of its own. */
 -.section--tiles .section-body {
 -  overflow: visible;
@@ -2797,8 +2288,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +[dir='rtl'] .gift-card-ribbon-text {
 +  left: 22px;
 +  transform: translate(-50%, -50%) rotate(-45deg);
- }
- 
+@@ -133,5 +230,5 @@
 -/* The Stars screens take the paywall's hero: the golden star 16 px under the header, 16 to the title, 8 to the
 -   words, then 20 to what follows, of which the sheet under the hero pads 8. Gold is their one hue. */
 -.commerce.tone-stars .hero {
@@ -2809,8 +2299,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  font-size: var(--fs-num-l);
 +  font-weight: var(--fw-num);
 +  line-height: var(--lh-num-l);
- }
- 
+@@ -140,3 +237,8 @@
 -/* Apple's Title 1 is 28/34, which leaves all that follows 2 px off the grid: here it takes a 36 px line. */
 -.platform-ios .commerce.tone-stars .hero-title {
 -  line-height: calc(36.005 / 28);
@@ -2822,8 +2311,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  line-height: var(--lh-small);
 +  overflow-wrap: break-word;
 +  overflow-wrap: anywhere;
- }
- 
+@@ -145,8 +247,18 @@
 -/* The balance is the screen's value where another screen has its title: the figure in the title's size and weight,
 -   in the values' gold and with the title's glow in that gold. Its star stands 4 px before it in a box one figure
 -   size square, of which the star fills the height of a digit. */
@@ -2850,8 +2338,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  line-height: var(--lh-sub);
 +  white-space: nowrap;
 +  transition: background-color 160ms ease-out, color 160ms ease-out;
- }
- 
+@@ -155,4 +267,4 @@
 -.hero-title > .stars--big {
 -  gap: var(--space-4);
 -  font: inherit;
@@ -2860,8 +2347,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +.cell-input:checked ~ .gift-card-price {
 +  background: var(--tier-fill, var(--tone-solid));
 +  color: #fff;
- }
- 
+@@ -161,3 +273,6 @@
 -.hero-title > .stars--big .star-glyph {
 -  width: 1em;
 -  height: 1em;
@@ -2871,27 +2357,24 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +   tall. */
 +.gift-cards:is(.price-sides, .price-type, .price-lines) .gift-card-price {
 +  padding: 0 var(--space-8);
- }
- 
+@@ -166,3 +281,3 @@
 -/* On Buy Stars the tile that leads to gifting is one more tile in the packs' stack, 16 px under their last row. */
 -.commerce--stars .section--tiles:not(:last-child) {
 -  margin-bottom: var(--space-16);
 +.gift-cards:is(.price-type, .price-lines) .gift-card-price {
 +  font-size: var(--fs-caption);
 +  line-height: var(--lh-caption);
- }
- 
+@@ -171,4 +286,1 @@
 -/* Gifting Stars: the block is a column as tall as the viewport under the screen's 16 px top padding, and the docked
 -   bar takes the far end of its sheet, so the entry, which is shorter than the viewport, still docks its button. */
 -.commerce--gift.tone-stars {
 -  display: flex;
 +.gift-cards.price-lines .gift-card-price {
-   flex-direction: column;
+@@ -176,1 +288,2 @@
 -  min-height: calc(var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px) - var(--space-16));
 +  height: auto;
 +  padding: var(--space-4) var(--space-8);
- }
- 
+@@ -179,4 +292,15 @@
 -.commerce--gift.tone-stars > .commerce-sheet {
 -  display: flex;
 -  flex: 1 0 auto;
@@ -2911,15 +2394,13 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +.gift-card-saving.is-wide {
 +  max-width: calc(100% + 2 * var(--space-8));
 +  margin-inline: calc(-1 * var(--space-8));
- }
- 
+@@ -185,2 +309,3 @@
 -.commerce--gift.tone-stars .cta-bar {
 -  margin-top: auto;
 +/* The Best Value tab's upper half needs room under the section header. */
 +.gift-cards.has-best-value {
 +  padding-top: var(--space-8);
- }
- 
+@@ -189,4 +314,6 @@
 -/* The recipient's tile is built as a row with an icon tile is: the avatar takes that tile's 32 px box, so the name
 -   stands on the line Choose Recipient stood on. */
 -.commerce--gift.tone-stars .cell--peer {
@@ -2930,8 +2411,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  inset-inline: 0;
 +  width: max-content;
 +  margin-inline: auto;
- }
- 
+@@ -195,4 +322,11 @@
 -/* The packs' header stands 36 px under the recipient's tile, a tile's 16 and a header's 20: on a phone the first
 -   screen then ends after the third row of packs, and the fourth starts under it, not on its last line. */
 -.commerce--gift.tone-stars .section--tiles + .section--tiles {
@@ -2947,8 +2427,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +/* Nor a rim (fx.css): on its square box it would draw an outline round the tiles. */
 +.section--tiles > .section-body.island::after {
 +  content: none;
- }
- 
+@@ -201,4 +335,4 @@
 -/* Where the client's picker stays silent the page script offers the bot under the row: a line of words, then its
 -   link, which stands 16 px under them as one more tile of the row's build, inside the gutters. */
 -.commerce--gift.tone-stars .pm-picker-legacy {
@@ -2957,20 +2436,17 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +   amount 17/20 medium, the price at the end. Show More starts under the labels. */
 +.section--pack-rows :is(.cell.has-tile, .cell--action) {
 +  --sep-inset: calc(var(--space-16) + var(--avatar) + var(--space-12));
- }
- 
+@@ -207,2 +341,2 @@
 -.commerce--gift.tone-stars .pm-picker-legacy .cell {
 -  min-height: 52px;
 +.section--pack-rows .cell--action {
 +  padding-inline-start: var(--sep-inset);
- }
- 
+@@ -211,2 +345,2 @@
 -.commerce--gift.tone-stars .pm-picker-legacy .cell-title {
 -  font-weight: var(--fw-title);
 +.section--pack-rows .cell-title {
 +  font-weight: var(--fw-medium);
- }
- 
+@@ -215,4 +349,6 @@
 -/* Stars packs: two columns of tiles 12 px apart, each exactly as tall as its three lines with 12 px over and under
 -   them, 88 in all: the gold cluster, the amount, and under it the price. The amount is the tile's value: how many
 -   Stars, in the value's size and gold, and the word after the figure a caption. The price is a caption too, in the
@@ -2981,18 +2457,10 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +}
 +
 +/* Stars packs (design §11.5): two columns of island tiles, a small gold cluster, the amount, the price. */
- .pack-grid {
-   display: grid;
-   grid-template-columns: repeat(2, minmax(0, 1fr));
-   gap: var(--space-12);
- }
- 
+@@ -225,1 +361,1 @@
 -/* The popular pack's pill, in the first row, needs room under the section header. */
 +/* The popular pack's tab, in the first row, needs room under the section header. */
- .pack-grid.has-top-tab {
-   padding-top: var(--space-8);
- }
- 
+@@ -230,12 +365,0 @@
 -/* A press answers by tone, as a plan tile's does on the paywall, and nothing scales: the tile takes its stronger
 -   surface at once and gives it back softly. */
 -:is(.pack-tile, .pack-more).fx-press {
@@ -3005,17 +2473,10 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 -  transition-duration: 80ms;
 -}
 -
- .pack-tile {
-   position: relative;
-   display: flex;
-   flex-direction: column;
-   align-items: flex-start;
+@@ -247,1 +371,1 @@
 -  padding: var(--space-12) var(--space-16);
 +  padding: var(--space-16);
-   color: var(--text);
-   text-align: start;
- }
- 
+@@ -252,21 +376,2 @@
 -/* The figure and its word sit on one baseline; a word with no room beside a long figure goes under it. */
 -.pack-count {
 -  display: flex;
@@ -3039,14 +2500,11 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 -  letter-spacing: 0;
 +.pack-tile .star-cluster {
 +  margin-bottom: var(--space-12);
- }
- 
+@@ -275,2 +380,1 @@
 -/* A price too long for its tile breaks onto a second line rather than run out of it. */
 -.pack-price {
 +.pack-count {
-   max-width: 100%;
-   overflow-wrap: break-word;
-   overflow-wrap: anywhere;
+@@ -280,27 +384,3 @@
 -  color: var(--secondary-text);
 -  font-size: var(--fs-small);
 -  line-height: var(--lh-small);
@@ -3077,8 +2535,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  font-size: var(--fs-body);
 +  font-weight: var(--fw-medium);
 +  line-height: var(--lh-body);
- }
- 
+@@ -309,5 +389,5 @@
 -@supports not selector(:has(*)) {
 -  .pack-tile.plan-emphasis--strong,
 -  .pack-tile.plan-emphasis--strong:nth-child(odd) + .pack-tile {
@@ -3089,44 +2546,26 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  font-size: var(--fs-sub);
 +  line-height: var(--lh-sub);
 +  font-variant-numeric: tabular-nums;
- }
- 
+@@ -316,2 +395,0 @@
 -/* While a pack's invoice opens, the spinner stands on the price's line, in its place: 20 px on a 16 px line, so 2 px
 -   past it above and below. */
- .pack-busy {
-   position: absolute;
+@@ -320,2 +398,2 @@
 -  inset-inline-start: var(--space-12);
 -  bottom: calc(var(--space-12) - 2px);
 +  inset-inline-start: var(--space-16);
 +  bottom: var(--space-16);
-   width: 20px;
-   height: 20px;
+@@ -324,1 +402,1 @@
 -  color: var(--secondary-text);
 +  color: var(--hint);
- }
- 
- .pack-tile:not([aria-busy='true']) .pack-busy {
-@@ -332,15 +410,12 @@
-   visibility: hidden;
- }
- 
+@@ -335,2 +412,0 @@
 -/* What opens the rest of the packs is a tile of its own across both columns, as tall as a one-line tile, its label
 -   in the title weight and the blue of an action. */
- .pack-more {
-   grid-column: 1 / -1;
+@@ -339,1 +415,1 @@
 -  min-height: 52px;
 +  min-height: var(--cell-min);
-   padding: 0 var(--space-16);
-   color: var(--accent);
-   font-size: var(--fs-body);
+@@ -343,1 +418,0 @@
 -  font-weight: var(--fw-title);
-   line-height: var(--lh-body);
-   text-align: center;
- }
-@@ -350,271 +425,43 @@
-   background-color: var(--hover-bg);
- }
- 
+@@ -353,7 +428,2 @@
 -/* Giveaways. The switch between the prizes (.segmented, two links) and the winners count (.chips, radios) are one
 -   control: a glass track 40 px tall with the tiles' hairline and the choices side by side in it, each a capsule 32 px
 -   tall, 4 px inside the track. The chosen one is the pay button's capsule, its blues under the navy label, a layer
@@ -3136,9 +2575,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 -:is(.segmented, .chips) {
 +/* Giveaways: all the winners chips fit the row; a longer server list still scrolls sideways. */
 +.commerce .chips {
-   display: grid;
-   grid-auto-columns: minmax(44px, 1fr);
-   grid-auto-flow: column;
+@@ -363,21 +433,2 @@
 -  padding-inline: var(--space-4);
 -  border-radius: 20px;
 -  background-color: var(--island-surface);
@@ -3162,12 +2599,11 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 -  display: none;
 +  gap: var(--space-4);
 +  padding: var(--space-8);
- }
- 
+@@ -386,2 +437,1 @@
 -:is(.segment, .chip) {
 -  position: relative;
 +.commerce .chip {
-   display: block;
+@@ -389,36 +438,0 @@
 -  padding-block: var(--space-4);
 -  cursor: pointer;
 -}
@@ -3204,8 +2640,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 -.segment.is-active .segment-face,
 -.cell-input:checked + :is(.segment-face, .chip-face) {
 -  color: var(--tone-solid-ink);
- }
- 
+@@ -427,3 +441,4 @@
 -.segment.is-active .segment-face::before,
 -.cell-input:checked + :is(.segment-face, .chip-face)::before {
 -  opacity: 1;
@@ -3213,8 +2648,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +  width: 100%;
 +  min-width: 0;
 +  padding: 0;
- }
- 
+@@ -432,6 +447,4 @@
 -/* On a giveaway the switch's capsule wears its prize: Premium's blue to violet, its star's own colours, under the
 -   navy label, or the Stars' gold under the ink that stands on gold. The two fills are named once, since the capsule
 -   that slides from one prize to the other changes from one fill to the other on its way (fx.css .segment-thumb). */
@@ -3225,8 +2659,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +   the chip's number is small. This much darker holds 4.5:1 or better on every client's theme. */
 +.commerce .cell-input:checked + .chip-face {
 +  background-image: linear-gradient(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.28));
- }
- 
+@@ -440,35 +452,0 @@
 -.commerce--giveaway-premium .segment.is-active .segment-face::before {
 -  background: var(--prize-premium);
 -}
@@ -3262,7 +2695,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 -.platform-ios .commerce--giveaway .hero-title {
 -  line-height: calc(36.005 / 28);
 -}
- 
+@@ -476,2 +454,5 @@
 -.commerce--giveaway .section {
 -  margin-bottom: var(--space-16);
 +/* The picker return has no flow yet, so its failure sits in the middle of the page; at a grid step where CSS can
@@ -3270,8 +2703,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +.commerce--picker .result {
 +  justify-content: center;
 +  min-height: calc(var(--tg-viewport-stable-height, 100vh) - 64px);
- }
- 
+@@ -480,124 +461,5 @@
 -/* The chosen channel is a fact in a tile of its own, 60 px tall. Its avatar takes an icon tile's box, so its name
 -   starts on the line the names of the tiles around it start on. */
 -.commerce--giveaway .cell--peer {
@@ -3401,8 +2833,7 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 +    justify-content: flex-start;
 +    min-height: 0;
 +    padding-top: max(var(--space-8), round(down, calc(var(--tg-viewport-stable-height, 100vh) / 2 - 176px), 8px));
-   }
- }
+@@ -606,15 +467,0 @@
 -
 -.commerce--giveaway:has(> .commerce-sheet > .cta-bar) {
 -  --gw-foot: 0px;
@@ -3419,40 +2850,20 @@ diff --git a/i-/premiumbot-screens-commerce.css b/i-/premiumbot-screens-commerce
 -}
 -
 diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subscription.css
-@@ -1,14 +1,15 @@
- /* Screens for Premium itself (home, features, subscription, upgrade, resume, stop, result, settings, support): the
-    layout of design §11 around the fx.css effects. Screen roots carry their tone, so every accent comes from tokens.css. */
- 
+@@ -4,1 +4,1 @@
 -/* Sheet geometry. fx.css owns it (src/fx/index.ts: the stage pulls up under the screen's top padding, its colour
 +/* Sheet geometry. fx.css owns it (src/fx/index.ts: the stage pulls up under the screen's top padding, its light
-    under the safe areas, and .fx-sheet rises over it); this zero-specificity rule only holds the layout until it does. */
- :where(.sheet) {
-   position: relative;
-   margin-top: -24px;
- }
- 
+@@ -11,1 +11,2 @@
 -.stage-content {
 +.stage-content,
 +.stage-notice {
-   position: relative;
-   width: 100%;
-   max-width: var(--column);
-@@ -25,6 +26,11 @@
-   padding-bottom: var(--space-24);
- }
- 
+@@ -27,0 +29,5 @@
 +/* A notice leads the stage, above the mark. */
 +.stage-notice {
 +  order: -1;
 +}
 +
- /* A full-screen block's title springs in: a finished result's. The pending page has no --fill block. */
- @media (prefers-reduced-motion: no-preference) {
-   .stage-content--fill .hero-title {
-@@ -39,131 +45,256 @@
-   }
- }
- 
+@@ -42,11 +48,4 @@
 -/* The features screen: the title, one tile of limits, every feature in a tile of its own, and the bar that leads to
 -   the plans. The title is the screen's one coloured text, cut and lit as a hero's (components.css .hero-title), on
 -   the tiles' start edge and 24 px over the first of them. Its box is its lines alone, so the gradient runs from the
@@ -3468,8 +2879,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +   in the accent, under the screen title. */
 +.showcase {
 +  margin-bottom: var(--section-gap);
- }
- 
+@@ -55,3 +54,4 @@
 -/* Apple's Title 1 is 28/34, which leaves all that follows 2 px off the grid: here it takes a 36 px line. */
 -.platform-ios .features .screen-title {
 -  line-height: calc(36.005 / 28);
@@ -3477,8 +2887,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +.showcase .fx-carousel__track {
 +  margin-block: -20px -40px;
 +  padding-block: var(--space-24) var(--space-48);
- }
- 
+@@ -60,8 +60,4 @@
 -@supports ((-webkit-background-clip: text) or (background-clip: text)) {
 -  .features .screen-title {
 -    background: var(--title-gradient);
@@ -3491,8 +2900,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  display: flex;
 +  flex-direction: column;
 +  overflow: hidden;
- }
- 
+@@ -70,8 +66,25 @@
 -/* The limits tile, the one place on the screen where numbers add to the words: a row a limit, its name, and at the
 -   row's end what it was and what Premium makes it, 8 px apart on one baseline, the new values ending on one line.
 -   It stands a section's 32 px over the list of features, a block of its own. A row is its value's 28 px line with
@@ -3526,11 +2934,11 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +}
 +
 +.limits-legend {
-   display: flex;
+@@ -79,1 +92,2 @@
 -  align-items: baseline;
 +  flex-wrap: wrap;
 +  justify-content: flex-end;
-   gap: var(--space-12);
+@@ -81,1 +95,25 @@
 -  padding: var(--space-8) var(--space-16);
 +  color: var(--secondary-text);
 +  font-size: var(--fs-caption);
@@ -3557,19 +2965,15 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  grid-template-columns: 96px 1fr;
 +  align-items: start;
 +  gap: var(--space-8);
- }
- 
+@@ -83,0 +122,1 @@
 +/* A label longer than its column takes a second line. */
- .limits-label {
+@@ -85,1 +123,0 @@
 -  flex: 1;
-   min-width: 0;
+@@ -87,1 +125,2 @@
 -  font-weight: var(--fw-title);
 +  font-size: var(--fs-caption);
 +  line-height: var(--lh-pill);
-   overflow-wrap: break-word;
-   overflow-wrap: anywhere;
- }
- 
+@@ -92,9 +131,5 @@
 -/* A feature's tile (components.css .section--tiles): its icon tile at 40 px, the face the whole box with a
 -   quarter-height radius, 16 px from the tile's start, 12 from its top and from the text; then the name, and its text
 -   under it. The tile is as tall as that text. */
@@ -3584,8 +2988,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  grid-template-columns: var(--share, 50%) 1fr;
 +  overflow: hidden;
 +  border-radius: var(--badge-radius);
- }
- 
+@@ -103,7 +138,9 @@
 -/* A plan's facts share one island, 12 px over and under and 16 at its sides: a fact a line, 12 px apart with no rule between them,
 -   its label a caption at the line's start and its value white at the line's end, both on the value's baseline; the
 -   words after an amount stay a caption, as "a month" does on a plan tile. On the plan's own screen the facts are the
@@ -3602,19 +3005,17 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  overflow-wrap: break-word;
 +  overflow-wrap: anywhere;
 +  text-align: end;
- }
- 
+@@ -112,2 +149,2 @@
 -.sub-facts > .section-header {
 -  padding: 0 0 var(--space-24);
 +.limits-bar--free {
 +  background: var(--fill);
-   color: var(--text);
+@@ -115,4 +151,0 @@
 -  font-size: var(--fs-body);
 -  font-weight: var(--fw-title);
 -  line-height: var(--lh-body);
 -  text-transform: none;
- }
- 
+@@ -121,3 +154,5 @@
 -.sub-facts > .section-body {
 -  display: grid;
 -  gap: var(--space-12);
@@ -3623,8 +3024,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  color: #fff;
 +  /* A veil over the violet, so the bar's 12 px white figure holds 7:1. */
 +  background-image: linear-gradient(rgb(0 0 0 / 0.22), rgb(0 0 0 / 0.22));
- }
- 
+@@ -126,4 +161,3 @@
 -.sub-facts .cell {
 -  align-items: baseline;
 -  min-height: 0;
@@ -3632,8 +3032,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +.showcase-title {
 +  padding: 0 var(--space-16);
 +  font-weight: var(--fw-medium);
- }
- 
+@@ -132,5 +166,2 @@
 -.sub-facts .cell + .cell::before {
 -  display: none;
 -}
@@ -3641,14 +3040,12 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 -.sub-facts :is(.cell-title, .cell-trail) {
 +.showcase-text {
 +  padding: 0 var(--space-16) var(--space-16);
-   color: var(--secondary-text);
-   font-size: var(--fs-small);
+@@ -139,2 +170,2 @@
 -  font-weight: var(--fw-caption);
 -  line-height: var(--lh-small);
 +  line-height: var(--lh-small-wrap);
 +  text-wrap: pretty;
- }
- 
+@@ -143,1 +174,9 @@
 -.sub-facts .value-amount {
 +/* The paywall and Stars subtitles read in one voice: --text throughout, bold spans at 600 in the same colour. Status
 +   subtitles elsewhere keep --hint. Written after fx.css, at its specificity. The server's Gift Stars root is the gift
@@ -3659,13 +3056,12 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +
 +:is(.home--paywall, .commerce--stars, .commerce--stars-gift) .fx-stage .hero-subtitle,
 +.commerce--gift.tone-stars .fx-stage .hero-subtitle {
-   color: var(--text);
+@@ -145,4 +183,0 @@
 -  font-size: var(--fs-value);
 -  font-weight: 700;
 -  line-height: var(--lh-value);
 -  letter-spacing: -0.02em;
- }
- 
+@@ -151,5 +186,5 @@
 -.subscription--upgrade .sub-facts .value-amount {
 -  font-size: var(--fs-body);
 -  font-weight: var(--fw-strong);
@@ -3676,8 +3072,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +.upgrade-offer {
 +  display: block;
 +  width: calc(100% - 2 * var(--gutter));
- }
- 
+@@ -158,4 +193,4 @@
 -/* A plan is managed in the bot, and the screen says so in one line with the bot's name as a link: 8 px under the
 -   facts on a plan with an upgrade on offer, and under the hero's words on a plan with none, centred as they are. */
 -.sub-facts + .sub-manage {
@@ -3686,8 +3081,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +.upgrade-offer .section-header {
 +  align-items: center;
 +  gap: var(--space-4);
- }
- 
+@@ -164,3 +199,99 @@
 -.subscription--plan .sub-manage .section-footer {
 -  padding-top: 0;
 -  text-align: center;
@@ -3790,41 +3184,24 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  color: var(--secondary-text);
 +  font-size: var(--fs-small);
 +  line-height: var(--lh-small);
- }
- 
- /* Results and the resume success: the stage fills the screen (design §11), nothing scrolls under it. A rule each:
-@@ -176,15 +307,13 @@
-   padding-bottom: 0;
- }
- 
+@@ -179,2 +310,3 @@
 -/* In-page call to action (paywall_cta = custom; src/ui/components/cta.ts): the pay button in a bar that sticks to the
 -   page bottom over the safe area. The bar brings its own bottom room, so the screen drops its padding. */
 +/* In-page call to action (paywall_cta = custom; src/ui/components/cta.ts): Telegram's Premium pill (fx.css) in a bar
 +   that sticks to the page bottom over the safe area, 48 px on the grid, with the screen's third light under it
 +   (design §11.9). The bar brings its own bottom room, so the screen drops its padding. */
- .screen:has(.cta-bar:not([hidden])) {
-   padding-bottom: 0;
- }
- 
+@@ -185,3 +316,0 @@
 -/* The bar is the page's colour, solid, under a hairline inside its top edge: content ends at that line and no row
 -   rests half faded behind the button. Under the button the gap is the one at its sides, or 8 px over the safe area
 -   where that is more. */
- .cta-bar {
-   position: sticky;
-   bottom: 0;
-@@ -194,13 +323,43 @@
-   display: flex;
-   flex-direction: column;
-   justify-content: center;
+@@ -197,4 +326,2 @@
 -  --cta-bottom: max(var(--cta-floor, var(--gutter)), var(--cta-over, var(--space-8)) + var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px));
 -  padding: var(--cta-head, var(--space-16)) var(--gutter) var(--cta-bottom);
 -  background: var(--page);
 -  box-shadow: inset 0 1px 0 var(--island-line);
 +  --cta-bottom: calc(var(--space-8) + var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px));
 +  padding: var(--space-16) var(--gutter) var(--cta-bottom);
-   transform: translateY(calc(-1 * var(--cta-keyboard, 0px)));
- }
- 
+@@ -203,0 +331,32 @@
 +/* Content fades out above the pill instead of ending at an edge: the bar's page rises from 24 px above the bar to the
 +   pill's top on 1 − (1 − u²)², eased at both ends, so neither end shows a line where the light field meets it; under
 +   the pill and its glow it is the page. */
@@ -3857,13 +3234,7 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  }
 +}
 +
- @supports (padding: round(up, 1px, 4px)) {
-   .cta-bar {
-     padding-bottom: round(up, var(--cta-bottom), var(--space-4));
-@@ -211,45 +370,29 @@
-   display: none;
- }
- 
+@@ -214,14 +373,3 @@
 -/* The legal line of a purchase stands in the bar, under the button, not among the tiles: a caption centred 8 px under
 -   the button, its top padding. The bar is as tall as its rows, so a line more makes it taller. Such a bar keeps 12 px
 -   over the button and 12 px under the text, or the safe area where that is more: a caption may end on the safe
@@ -3881,24 +3252,15 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +/* Over the keyboard the home indicator is covered, so its inset goes. */
 +.cta-bar.has-keyboard {
 +  padding-bottom: 8px;
- }
- 
+@@ -230,4 +377,0 @@
 -/* The pay button: a capsule 52 px tall in the hero title's blues, #5db8ff at the top to #2e8bff at the bottom, under
 -   a deep navy label that holds 4.5:1 or better over its whole height, and a 1 px highlight inside the top edge. The
 -   two blues are written as stops at 60% over the button's mid tone (--tone-solid), with which they add up to those
 -   values: so a press or the inactive state still changes the one colour under the light. */
- .cta-button {
-   position: relative;
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   width: 100%;
-   max-width: calc(var(--column) - 2 * var(--gutter));
+@@ -241,1 +385,1 @@
 -  min-height: 52px;
 +  min-height: 48px;
-   margin: 0 auto;
-   padding: 0 var(--space-24);
-   border: 0;
+@@ -245,4 +389,4 @@
 -  border-radius: 26px;
 -  background: linear-gradient(rgba(108, 199, 255, 0.6), rgba(30, 124, 255, 0.6)) var(--tone-solid);
 -  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
@@ -3907,42 +3269,23 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  background: var(--tone-solid);
 +  box-shadow: var(--surface-shadow);
 +  color: #fff;
-   font: inherit;
-   font-size: var(--fs-body);
+@@ -251,2 +395,1 @@
 -  /* Bold on every platform, also where the platform's own emphasis is lighter: the button is the page's one call. */
 -  font-weight: 700;
 +  font-weight: var(--fw-strong);
-   line-height: var(--lh-body);
-   cursor: pointer;
- }
-@@ -274,8 +417,8 @@
-   width: 24px;
-   height: 24px;
-   margin: auto;
+@@ -277,2 +420,2 @@
 -  border: 2px solid rgba(1, 11, 28, 0.35);
 -  border-top-color: var(--tone-solid-ink);
 +  border: 2px solid rgba(255, 255, 255, 0.35);
 +  border-top-color: #fff;
-   border-radius: 50%;
-   opacity: 0;
-   transition: opacity 200ms ease-out;
-@@ -294,71 +437,28 @@
-   animation: spin 0.8s linear infinite;
- }
- 
+@@ -297,6 +439,0 @@
 -/* The premium button places its 24 px spinner from the top (fx.css): 14 px down centres it in the 52. */
 -.cta-button--premium > .cta-spinner {
 -  top: 14px;
 -}
 -
 -/* The amount line on the button takes the label's ink: fx.css sets it white, which the fill no longer holds. */
- .cta-button[aria-disabled='true'] {
-   background: var(--fill);
-   box-shadow: none;
-   color: var(--hint);
-   cursor: default;
- }
- 
+@@ -310,38 +446,0 @@
 -/* While the recommended plan is the chosen one, the pay button is that plan's gold and glows: the gold of the plan's
 -   ring, pill and rate, so the choice and the button read as one. The gold is a layer over the blue fill and under
 -   the label, so the two cross-fade when the choice changes; the glow is that layer's shadow, and it is spent
@@ -3981,31 +3324,16 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 -  filter: brightness(0.9);
 -}
 -
- /* cta_copy (docs/product/experiments.md): when a short label leaves the price out of the button, the exact amount sits
-    right above it: pinned over the MainButton by the shell (src/ui/shell.ts), with room kept at the page end, or on the
-    in-page bar over the pill. A footnote, centred 8 px above the button. It names the price, so it takes the secondary
-    text (tokens.css). */
+@@ -352,1 +451,2 @@
 -.main-total {
 +.main-total,
 +.cta-total {
-   display: block;
-   color: var(--secondary-text);
-   font-size: var(--fs-small);
-   line-height: var(--lh-small);
-   text-align: center;
- }
- 
+@@ -360,2 +460,2 @@
 -/* Content scrolling under the line fades out over 24 px, so it never crowds the amount. The page end keeps 48 px for
 -   it, so the last content stops above the fade. */
 +/* Content scrolling under the line fades out over 24 px, as above the in-page bar, so it never crowds the amount. The
 +   page end keeps 48 px for it, so the last content stops above the fade. */
- .main-total {
-   position: fixed;
-   inset-inline: 0;
-@@ -369,3 +469,131 @@
-   pointer-events: none;
- }
- 
+@@ -371,0 +472,128 @@
 +.has-main-total .screen {
 +  --main-total-room: var(--space-48);
 +}
@@ -4135,15 +3463,14 @@ diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subs
 +  cursor: default;
 +}
 diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
-@@ -1,91 +1,210 @@
+@@ -1,4 +1,2 @@
 -/* Design tokens. The app paints its own page in one palette, the night one, whatever scheme the client is in: no
 -   colour here follows the client's theme (--tg-theme-bg-color and the other --tg-theme-* values are not read), and
 -   the theme class the page script sets changes nothing. Every text pair
 -   is measured: 4.5:1 or better at rest, pressed, hovered and chosen, 7:1 for a pill's small label on its fill. */
 +/* Design tokens: docs/product/design.md §2–3 and §11. Theme values come from the bridge as --tg-theme-*;
 +   the --fb-* fallbacks apply outside Telegram and before the bridge has run. */
- 
- :root {
+@@ -7,17 +5,77 @@
 -  /* Telegram's night blues under white type. The page runs from --page-top under the header, down the first stage, to
 -     --page. The page script hands both to the client as its header and background colours, so they stay plain hex. */
 -  --page: #0a101c;
@@ -4238,8 +3565,7 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +  --fb-destructive: #eb5545;
 +  --fb-separator: rgba(84, 84, 88, 0.65);
 +  --fill: rgba(118, 118, 128, 0.24);
-   --thumb: rgba(255, 255, 255, 0.2);
-   --toast: rgba(58, 58, 60, 0.96);
+@@ -25,0 +84,19 @@
 +  /* Dark islands: a deep drop shadow and no top highlight, so no cell catches a glint. */
 +  --island-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.55);
 +  --contact-shadow: rgba(0, 0, 0, 0.5);
@@ -4259,7 +3585,7 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +  --glint-tab-white: 85%;
 +  --glint-tab-end: 1;
 +  --glint-a: 100%;
-   --skeleton: rgba(235, 235, 245, 0.12);
+@@ -27,35 +104,22 @@
 -  --text: #ffffff;
 -  /* Captions, then the quiet text of footers: --hint holds 4.5:1 on the page and on a tile at rest, not on one pressed
 -     or chosen. Marks take it at 60%. An old price is a step lighter, so it holds 4.5:1 on a tile in every state; the
@@ -4317,9 +3643,7 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +  --page-top-a: 22%;
 +  --page-top-base: var(--page);
 +  --light-grain-a: 0.01;
-   color-scheme: dark;
- }
- 
+@@ -65,5 +129,49 @@
 -/* On a Stars screen the star is gold, and so is the title cut from it. A giveaway of Stars has that star too. */
 -.tone-stars,
 -.commerce--giveaway-stars {
@@ -4374,9 +3698,7 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +    --light-grain-a: 0.01;
 +    color-scheme: dark;
 +  }
- }
- 
- :root {
+@@ -73,14 +181,18 @@
 -  --link: var(--accent);
 -  /* Blue as a fill: under a white glyph, a radio's disc, and as a chosen tile's ring. The pay button runs through the
 -     title's blues, and --tone-solid is their mid tone: the one colour under the button's light, and the one the
@@ -4409,37 +3731,27 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +     dark #eb5545 3.9:1 on a dark island. Glyphs and fills keep --destructive. */
 +  --destructive-ink: color-mix(in srgb, var(--destructive) 70%, var(--text));
 +  /* Section headers are secondary text: iOS's #6d6d72 is 4.49:1 on #efeff4. */
-   --section-header: var(--secondary-text);
+@@ -87,0 +200,1 @@
 +  --separator: var(--tg-theme-section-separator-color, var(--fb-separator));
- 
+@@ -88,0 +202,6 @@
 +  /* Neutral overlays that read on light and dark sections alike. */
 +  --pressed: rgba(127, 127, 127, 0.2);
 +  --hover: rgba(127, 127, 127, 0.1);
 +  --fill: rgba(118, 118, 128, 0.12);
 +  --thumb: #ffffff;
 +  --toast: rgba(30, 30, 32, 0.92);
-   --success: #34c759;
-   --warning: #ff9500;
- 
-@@ -100,33 +219,61 @@
-   --space-48: 48px;
-   --space-64: 64px;
- 
+@@ -103,1 +222,2 @@
 -  /* The hero gradient, PremiumUI/Sources/IncreaseLimitHeaderItem.swift: the flat mark's glyph is drawn in it. */
 +  /* The hero gradient, PremiumUI/Sources/IncreaseLimitHeaderItem.swift. The hero mark and its glow use it; tier 3 of
 +     the ladder below is the one other place gradients live (design §11.5). */
-   --brand-1: #6b93ff;
-   --brand-2: #976fff;
-   --brand-3: #e46ace;
-   --brand-gradient: linear-gradient(90deg, var(--brand-1), var(--brand-2), var(--brand-3));
+@@ -108,1 +228,2 @@
 -  /* The two colours the flat mark's twinkles run between. */
 +  /* Premium's light (design.md §11.9): one family from indigo to magenta, in both themes. Best Value's ring
 +     is its bright form and its tab the deep one, every stop of which carries its 12 px white label at 7:1 or better. */
-   --premium-from: #5c48ff;
-   --premium-to: #e03fc6;
+@@ -110,0 +232,2 @@
 +  --premium-ring: linear-gradient(90deg, #5d5cff, #8f4dff, #e64fc8);
 +  --premium-tab: linear-gradient(90deg, #3f34cc, #6436ca, #923083);
- 
+@@ -112,3 +235,7 @@
 -  /* One accent on every screen, blue; gold stays in the Stars art and in a recommended row. Stars gold:
 -     TelegramUI/Components/Stars/StarsPurchaseScreen/Sources/StarsPurchaseScreen.swift line 805. Blue-violet is ramp
 -     20, behind the boost and giveaway animations' stand-ins. */
@@ -4450,9 +3762,7 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +     stand-ins. */
 +  --violet: #7356f6;
 +  --violet-tint: rgba(115, 86, 246, 0.12);
-   --stars-gold: #f9b004;
-   --gold-tint: rgba(249, 176, 4, 0.12);
-   --blue-violet: #5b79ff;
+@@ -118,12 +245,32 @@
 -  /* The accent by its jobs on a screen: a fill and text, the text over --tone-tint. */
 -  --tone: var(--accent-fill);
 -  --tone-ink: var(--accent);
@@ -4497,67 +3807,40 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +  /* The page's top colour, lit by the tone, where a screen opens on its stage: the header takes it (src/fx/stage.ts),
 +     and in fullscreen it runs up under the status bar. A screen without a stage starts on --page. */
 +  --page-top: color-mix(in srgb, var(--glow-from) var(--page-top-a), var(--page-top-base));
- 
-   /* Icon tiles in Telegram's own colour per function, diagonal from the bottom left (PresentationResourcesSettings
-      .swift: premium, stars, premiumGift, support, faq, security). Native tiles are outside the one-accent rule. */
-@@ -165,12 +312,13 @@
-   --ramp-25: #3eb26d;
-   --ramp-26: #3dbd4a;
- 
+@@ -168,2 +315,2 @@
 -  /* Shape and layout (design §11.3). Islands (§11.7): every section and card is a tile of one build, radius 16 with a
 -     hairline inside its edge and no shadow. */
 +  /* Shape and layout (design §11.3). Islands (§11.7): every section and card is a raised surface, radius 20 on iOS
 +     and 16 elsewhere, on the section colour one step lighter than the page. */
-   --column: 560px;
-   --gutter: 16px;
+@@ -172,2 +319,3 @@
 -  --island-radius: 16px;
 -  --island-shadow: inset 0 0 0 1px var(--island-line);
 +  --island-radius: 20px;
 +  --island-surface: var(--section);
 +  --surface-shadow: var(--island-shadow);
-   --section-radius: var(--island-radius);
-   --card-radius: var(--island-radius);
-   --section-gap: var(--space-32);
-@@ -179,25 +327,24 @@
-   --tile: 30px;
-   --tile-box: 32px;
-   --tile-radius: 8px;
+@@ -182,1 +330,1 @@
 -  --badge-radius: 12px;
 +  --badge-radius: 6px;
-   --avatar: 40px;
- 
+@@ -185,1 +333,1 @@
 -  /* Type, iOS, on a 17 px root. Each line height is the target px over the font px, so it scales with the root size;
 +  /* Type, iOS, on a 17 px root. Each line height is the target px over the font px, so it scales with Dynamic Type;
-      the extra 0.005 px keeps layout's 1/64 px rounding from dropping a line below its target. Lines sit on the 4 px
+@@ -187,1 +335,1 @@
 -     grid, at 13 px and below on 2 px steps; the hero title takes Apple's Title 1, 28/34. System fonts only: SF Pro picks its Text or Display cut by size,
 +     grid, at 13 px and below on 2 px steps. System fonts only: SF Pro picks its Text or Display cut by size,
-      ui-rounded is SF Pro Rounded. Tracking stays the system's own. */
-   --font: -apple-system, system-ui, sans-serif;
-   --font-display: var(--font);
-   --font-rounded: ui-rounded, -apple-system, system-ui, sans-serif;
-   --fw-title: 700;
-   --fw-strong: 600;
-   --fw-medium: 500;
+@@ -195,3 +343,2 @@
 -  --fw-caption: var(--fw-medium);
 -  --fw-tab: var(--fw-title);
 -  --fw-badge: var(--fw-title);
 +  --fw-tab: var(--fw-strong);
 +  --fw-badge: var(--fw-strong);
-   --fw-num: var(--fw-strong);
-   --fs-hero: calc(28rem / 17);
+@@ -200,1 +347,1 @@
 -  --lh-hero: calc(34.005 / 28);
 +  --lh-hero: calc(32.005 / 28);
-   --fs-title: calc(22rem / 17);
-   --lh-title: calc(28.005 / 22);
-   --fs-body: 1rem;
-@@ -213,12 +360,12 @@
-   /* Captions in artwork (the limits chart). */
-   --fs-caption: calc(13rem / 17);
-   --lh-caption: calc(16.005 / 13);
+@@ -216,2 +363,1 @@
 -  /* Pills: 12 px on a 20 px line, which is the pill's height. A tab on a card's edge: 12/16, on a plan tile's edge a
 -     full pill tall. */
 +  /* Pills (badges): rounded numerals on a 20 px line, which is the pill's height. The Best Value tab: 12/16. */
-   --fs-badge: calc(13rem / 17);
+@@ -219,3 +365,4 @@
 -  --lh-pill: calc(24.005 / 13);
 -  --fs-tab: calc(13rem / 17);
 -  --lh-tab: calc(16.005 / 13);
@@ -4565,24 +3848,12 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +  --font-badge: var(--font-rounded);
 +  --fs-tab: calc(12rem / 17);
 +  --lh-tab: calc(16.005 / 12);
-   /* Segmented control labels, SegmentedControlNode.swift: 14 px, centred in their 28 px thumb. */
-   --fs-segment: calc(14rem / 17);
-   --lh-segment: calc(18.005 / 14);
-@@ -227,46 +374,195 @@
-   --lh-big: calc(56.005 / 48);
-   --fs-num-l: calc(28rem / 17);
-   --lh-num-l: calc(32.005 / 28);
+@@ -230,4 +376,0 @@
 -  /* A row's value: a plan's price per month. 20 px in a line of 28 on every platform: a tile of 64 holds it with
 -     air round it, where a larger figure crowds the tile. */
 -  --fs-value: calc(20rem / 17);
 -  --lh-value: calc(28.005 / 20);
-   --fs-section-header: var(--fs-small);
-   --lh-section-header: var(--lh-small);
-   --fw-section-header: 400;
-   --cell-min: calc(44rem / 17);
-   --motion-fade: 120ms;
- }
- 
+@@ -240,0 +384,152 @@
 +.tone-premium {
 +  --tone: var(--violet);
 +  --tone-ink: var(--violet-ink);
@@ -4735,102 +4006,53 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +  }
 +}
 +
- /* Android and desktop colour section headers with the client's accent, Telegram blue: a toned screen gives them its
-    one hue, as those clients do with an accent the user picks. iOS headers stay grey. */
- html:not(.platform-ios) :is(.tone-premium, .tone-stars, .tone-giveaway) {
-   --section-header: var(--tone-ink);
- }
- 
+@@ -247,3 +542,2 @@
 -/* Root size per platform: rem follows the platform's body size. On iOS it is 17 px and does not follow the system
 -   text size: tiles, pills and gaps are set in px, and a type that scaled without them would stand out of proportion
 -   with them. */
 +/* Root size per platform: rem follows the platform's body size, and on iOS Dynamic Type. Only touch devices take
 +   the system body size: WebKit on a Mac answers 13 px, which would shrink the iOS frame in the dev host. */
- html {
-   font-size: 17px;
- }
- 
+@@ -253,0 +548,6 @@
 +@media (any-pointer: coarse) {
 +  html.platform-ios {
 +    font: -apple-system-body;
 +  }
 +}
 +
- html.platform-android {
-   font-size: 16px;
-   --font: Roboto, system-ui, sans-serif;
-   --font-display: var(--font);
-   /* No rounded system face: numerals stay Roboto, proportional. */
-   --font-rounded: var(--font);
+@@ -259,0 +560,1 @@
 +  --island-radius: 16px;
-   /* Roboto has 400, 500 and 700, so 600 would render bold; Telegram's one emphasis weight is Medium
-      (AndroidUtilities.java bold()). The type ramp on a 16 px body. */
-   --fw-title: 500;
-   --fw-strong: 500;
-   --fw-medium: 500;
+@@ -265,5 +565,0 @@
 -  --fw-caption: 400;
 -  /* A pill on a tile's edge is small dark type on a fill: in Medium it reads thin, so it is bold here as on every
 -     platform, like the pay button's label. */
 -  --fw-tab: 700;
 -  --fw-badge: 700;
-   /* Telegram's 22 dp hero title (PremiumPreviewFragment.java), on a 28 px line. */
-   --fs-hero: calc(22rem / 16);
-   --lh-hero: calc(28.005 / 22);
-@@ -281,17 +577,14 @@ html.platform-android {
-   --lh-small-wrap: calc(20.005 / 14);
-   --fs-caption: calc(12rem / 16);
-   --lh-caption: calc(16.005 / 12);
+@@ -284,3 +580,3 @@
 -  --fs-badge: calc(13rem / 16);
 -  --lh-pill: calc(24.005 / 13);
 -  --fs-tab: calc(13rem / 16);
 +  --fs-badge: calc(12rem / 16);
 +  --lh-pill: calc(20.005 / 12);
 +  --fs-tab: calc(12rem / 16);
-   --fs-segment: calc(14rem / 16);
-   --fs-big: calc(32rem / 16);
-   --lh-big: calc(40.005 / 32);
-   --fs-num-l: calc(24rem / 16);
-   --lh-num-l: calc(32.005 / 24);
+@@ -292,3 +587,0 @@
 -  /* A value keeps under the 22 px hero title. */
 -  --fs-value: calc(20rem / 16);
 -  --lh-value: calc(28.005 / 20);
-   --fs-section-header: calc(15rem / 16);
-   --lh-section-header: calc(20.005 / 15);
-   --fw-section-header: 500;
-@@ -308,9 +601,9 @@ html.platform-desktop {
-   --fw-title: 600;
-   --fw-strong: 600;
-   --fw-medium: 600;
+@@ -311,1 +603,0 @@
 -  --fw-caption: 400;
-   --gutter: 20px;
-   --section-inset: 20px;
+@@ -313,0 +606,1 @@
 +  --island-radius: 16px;
-   --fs-hero: calc(24rem / 14);
-   --lh-hero: calc(32.005 / 24);
-   --fs-title: calc(20rem / 14);
-@@ -324,19 +617,114 @@ html.platform-desktop {
-   --lh-small-wrap: calc(16.005 / 12);
-   --fs-caption: calc(12rem / 14);
-   --lh-caption: calc(16.005 / 12);
+@@ -327,3 +620,3 @@
 -  --fs-badge: calc(13rem / 14);
 -  --lh-pill: calc(24.005 / 13);
 -  --fs-tab: calc(13rem / 14);
 +  --fs-badge: calc(12rem / 14);
 +  --lh-pill: calc(20.005 / 12);
 +  --fs-tab: calc(12rem / 14);
-   --fs-segment: var(--fs-sub);
-   --lh-segment: calc(18.005 / 13);
-   --fs-big: calc(40rem / 14);
-   --lh-big: calc(48.005 / 40);
-   --fs-num-l: calc(24rem / 14);
-   --lh-num-l: calc(32.005 / 24);
+@@ -336,2 +628,0 @@
 -  --fs-value: calc(20rem / 14);
 -  --lh-value: calc(28.005 / 20);
-   --fs-section-header: calc(13rem / 14);
-   --lh-section-header: calc(16.005 / 13);
-   --fw-section-header: 600;
-   --cell-min: calc(40rem / 14);
- }
+@@ -342,0 +634,97 @@
 +
 +/* Telegram Desktop dark: all violet text takes a lighter ink, tier 2's and the pills' included, and red text a step
 +   more of the text colour, so both hold 4.5:1 on its black cells and on a pill's tint. Desktop's section colour is
@@ -4929,38 +4151,23 @@ diff --git a/i-/premiumbot-tokens.css b/i-/premiumbot-tokens.css
 +  }
 +}
 diff --git a/i-/premiumbot.css b/i-/premiumbot.css
-@@ -14,6 +14,10 @@ a.cell--action:is(:link, :visited, :hover, :active, :focus) {
-   color: var(--accent);
- }
- 
+@@ -16,0 +17,4 @@
 +a.cell--destructive:is(:link, :visited, :hover, :active, :focus) {
 +  color: var(--destructive-ink);
 +}
 +
- a.segment:is(:link, :visited, :hover, :active, :focus) {
-   color: inherit;
-   text-decoration: none;
-@@ -79,15 +83,8 @@ button.cell {
-   pointer-events: none;
- }
- 
+@@ -82,3 +86,1 @@
 -/* It stands from the page's first paint, before the script has placed it: centred on the mark at the script's own
 -   size. The app paints one night palette, so no theme class is asked for. */
 -.pm-mark:not(.is-flat) .pm-mark-bloom {
 +.theme-dark .pm-mark.is-3d .pm-mark-bloom {
-   display: block;
+@@ -86,5 +87,0 @@
 -  top: 50%;
 -  left: 50%;
 -  width: 148.8%;
 -  height: 148.8%;
 -  transform: translate(-50%, -50%);
- }
- 
- /* The WebGL mark's canvas, which premiumbot-3d.js sizes and centres on the mark. Where the mark falls back the script
-@@ -96,79 +93,6 @@ button.cell {
-   position: absolute;
- }
- 
+@@ -99,73 +95,0 @@
 -/* The mark's picture, as the 3D mark stands at rest, in the canvas's box, half as large again as the slot. It is
 -   there from the page's first paint, before any script has run, and gives way to the mark in the frame that first
 -   draws it (premiumbot-3d.js sets .is-3d), which stands just so. So the slot is never empty: not on a launch, where
@@ -5034,30 +4241,17 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  display: none;
 -}
 -
- .pm-mark.is-flat .pm-mark-glyph {
-   display: block;
- }
-@@ -217,6 +141,10 @@ button.cell {
-   line-height: var(--lh-sub);
- }
- 
+@@ -219,0 +144,4 @@
 +.pm-picker-status.is-error {
 +  color: var(--destructive, var(--fb-destructive));
 +}
 +
- .pm-picker-status:empty {
-   display: none;
- }
-@@ -231,245 +159,64 @@ button.cell {
-   margin-top: 0;
- }
- 
+@@ -234,2 +162,2 @@
 -/* Choose Channel and Choose Group, one under the other, the tiles' 16 px apart: side by side a label of two words
 -   wraps in a phone's column. Each is a tile of its section (components.css .section--tiles). */
 +/* Two choice cells in one row (Choose Channel / Choose Group). */
 +/* One choice under the other: side by side a label of two words wraps in a phone's column. */
- .pm-choice-cells {
-   display: grid;
+@@ -238,1 +166,6 @@
 -  gap: var(--space-16);
 +  gap: var(--space-12);
 +}
@@ -5065,13 +4259,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +/* Each choice is an island of its own: no row separator between them. */
 +.pm-choice-cells .cell + .cell::before {
 +  display: none;
- }
- 
- /* Hidden giveaway option records; the client resolves selections against them. */
- .js-gw-matrix {
-   display: none;
- }
- 
+@@ -245,0 +179,11 @@
 +/* Error screen actions: an island each, inside the page's gutters. Islands of their own have no row separator. */
 +.pm-error-actions {
 +  display: grid;
@@ -5083,22 +4271,15 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  display: none;
 +}
 +
- /* A purchase page shorter than the screen still docks its pay bar at the bottom: the block is a column as tall as
-    the viewport under the screen's 16 px top padding, and the bar takes the far end. */
+@@ -248,2 +192,1 @@
 -.subscription--paywall,
 -.subscription--upgrade {
 +.subscription--paywall {
-   display: flex;
-   flex-direction: column;
-   min-height: calc(var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px) - var(--space-16));
- }
- 
+@@ -255,2 +198,1 @@
 -.subscription--paywall > .cta-bar,
 -.subscription--upgrade > .cta-bar {
 +.subscription--paywall > .cta-bar {
-   margin-top: auto;
- }
- 
+@@ -260,45 +202,3 @@
 -/* A subscription screen with no hero opens on its title, in the hero title's type and blues, on the gutter's line:
 -   16 under the header, the screen's own padding, and 20 over the first tile, the tiles' own step, so a pill on that
 -   tile's top edge clears the title's line by 10, as it clears a tile above it. The room under the title is a margin:
@@ -5147,12 +4328,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +/* Results. Where the client has no native button, premiumbot.js ends a result with the page's own bar. The screen is
 +   a column as tall as the viewport under its 16 px top padding, so the stage takes what that bar leaves and the page
 +   does not scroll by the bar's height. */
- .result-screen {
-   display: flex;
-   flex-direction: column;
-   min-height: calc(var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px) - var(--space-16));
- }
- 
+@@ -311,158 +211,4 @@
 -.result-screen > .fx-stage {
 -  flex: 9 0 0px;
 -}
@@ -5315,20 +4491,13 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  .result-screen {
 +    min-height: calc(round(down, var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px), 4px) - var(--space-16));
 +  }
- }
- 
+@@ -471,2 +217,3 @@
 -.result-screen .lottie--error > .lottie-fallback {
 -  inset: var(--space-40);
 +.result-screen > .fx-stage {
 +  flex: 1 0 auto;
 +  min-height: 0;
- }
- 
- /* Hero artwork: the server-rendered Lottie marks. Telegram's colour art plays as it is, with no disc behind it
-@@ -492,777 +239,3 @@ a.cta-button.cta-button--glass:is(:link, :visited, :hover, :active, :focus) {
- .pm-gw-fixed .cell-value {
-   color: var(--secondary-text);
- }
+@@ -495,774 +241,0 @@
 -
 -/* The paywall's hero on the 4 px grid: the star 16 under the header and 16 to the title, as in every hero, so the
 -   star stands in one place on every screen and does not move when one screen follows another; 8 to the subtitle,
@@ -6104,10 +5273,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  }
 -}
 diff --git a/i-/premiumbot.html b/i-/premiumbot.html
-@@ -19,13 +19,13 @@
-     <link href="//i-telegram.stel.com/css/font-roboto.css?1" rel="stylesheet" type="text/css">
-     <link href="//i-telegram.stel.com/css/bootstrap.min.css?3" rel="stylesheet">
-     <link href="//i-telegram.stel.com/css/bootstrap-extra.css?2" rel="stylesheet">
+@@ -22,7 +22,7 @@
 -    <link href="/css/premiumbot-tokens.css?4" rel="stylesheet">
 -<link href="/css/premiumbot-base.css?4" rel="stylesheet">
 -<link href="/css/premiumbot-components.css?5" rel="stylesheet">
@@ -6122,13 +5288,7 @@ diff --git a/i-/premiumbot.html b/i-/premiumbot.html
 +<link href="/css/premiumbot-screens-subscription.css?3" rel="stylesheet">
 +<link href="/css/premiumbot-screens-commerce.css?2" rel="stylesheet">
 +<link href="/css/premiumbot.css?5" rel="stylesheet">
- 
-   </head>
-   <body class="emoji_image no-transition">
-@@ -37,13 +37,13 @@
-     <script src="//i-telegram.stel.com/js/bootstrap.min.js"></script>
-     <script src="//i-telegram.stel.com/js/main-aj.js?76"></script>
-     <script src="/js/telegram-web-app.js?65"></script>
+@@ -40,5 +40,5 @@
 -<script src="/js/webapp-common.js?6"></script>
 -<script src="/js/premiumbot-lottie.js?5"></script>
 -<script src="/js/premiumbot-3d.js?8"></script>
@@ -6139,33 +5299,17 @@ diff --git a/i-/premiumbot.html b/i-/premiumbot.html
 +<script src="/js/premiumbot-3d.js?6"></script>
 +<script src="/js/premiumbot-fx.js?4"></script>
 +<script src="/js/premiumbot.js?8"></script>
- 
+@@ -46,1 +46,1 @@
 -    <script>ajInit({"version":474,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":450,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/premiumbot')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/i-/premiumbot.js b/i-/premiumbot.js
-@@ -1,6 +1,5 @@
- /* Premium Bot Mini App: plain classic JavaScript, no build step. */
+@@ -2,2 +2,1 @@
 -/* The site's loader may run this file again in a document that already has it: the first run stays. */
 -window.PremiumApp = window.PremiumApp || (function() {
 +window.PremiumApp = (function() {
-   'use strict';
- 
-   var POLL_INTERVAL = 1500;
-@@ -36,6 +35,7 @@ window.PremiumApp = window.PremiumApp || (function() {
-   var toastTimer = 0;
-   var liveTimer = 0;
-   var pressed = null;
+@@ -38,0 +38,1 @@
 +  var cardsObserver = null;
-   var bound = [];
- 
-   function webApp() {
-@@ -81,12 +81,13 @@ window.PremiumApp = window.PremiumApp || (function() {
-     if (!app) {
-       return;
-     }
+@@ -84,3 +84,4 @@
 -    // Night only: the app paints its own palette, whatever scheme the client is in.
 -    root.classList.add('theme-dark');
 -    root.classList.remove('theme-light');
@@ -6173,48 +5317,23 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    root.classList.toggle('theme-dark', dark);
 +    root.classList.toggle('theme-light', !dark);
 +    // The light field's dark variant: the accent adds light instead of a white bloom (fx.css .fx-stage--dark).
-     var stages = document.querySelectorAll('.fx-light__stage, .fx-stage');
-     for (var i = 0; i < stages.length; i++) {
+@@ -89,1 +90,1 @@
 -      stages[i].classList.add('fx-stage--dark');
 +      stages[i].classList.toggle('fx-stage--dark', dark);
-     }
-     var platform = app.platform || '';
-     root.classList.remove('platform-ios', 'platform-android', 'platform-desktop');
-@@ -193,7 +194,6 @@ window.PremiumApp = window.PremiumApp || (function() {
-     if (!colorFrame) {
-       colorFrame = requestAnimationFrame(matchHeaderColor);
-     }
+@@ -196,1 +196,0 @@
 -    piecesSoon();
-   }
- 
-   // ===== Toasts and the banner =====
-@@ -368,6 +368,7 @@ window.PremiumApp = window.PremiumApp || (function() {
-       app.MainButton.hide();
-     }
-     mainButtonHandler = null;
+@@ -370,0 +371,1 @@
 +    document.documentElement.classList.remove('has-main-button');
-     if (resultBar && resultBar.parentNode) {
-       resultBar.parentNode.removeChild(resultBar);
-     }
-@@ -421,7 +422,7 @@ window.PremiumApp = window.PremiumApp || (function() {
-       return false;
-     }
-     button.setAttribute('aria-disabled', ctaCurrentUrl() ? 'false' : 'true');
+@@ -424,1 +425,1 @@
 -    // The pill is lit while the page is.
 +    // The pill's glow breathes and its arrow knocks while the page is lit.
-     button.classList.add('is-lit');
-     return true;
-   }
-@@ -435,29 +436,31 @@ window.PremiumApp = window.PremiumApp || (function() {
-     var result = document.querySelector('.result-screen');
-     var label = (result && result.getAttribute('data-done-text')) || 'Done';
-     var done = function() {
+@@ -438,1 +439,1 @@
 -      openPage('/premiumbot');
 +      Aj.location('/premiumbot');
-     };
+@@ -440,2 +440,0 @@
 -    // A result ends in the page's own bar and button, as every other screen does, so no screen ends in a button of
 -    // another kind. A client's native button is put away.
-     if (mainButtonAvailable()) {
+@@ -443,3 +442,13 @@
 -      webApp().MainButton.hide();
 -    }
 -    if (result) {
@@ -6231,30 +5350,19 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      document.documentElement.classList.add('has-main-button');
 +    } else if (result) {
 +      // A client without the native button gets the same action as the page's own bar.
-       resultBar = document.createElement('div');
-       resultBar.className = 'cta-bar';
-       var button = document.createElement('button');
-       button.type = 'button';
+@@ -450,5 +459,1 @@
 -      button.className = 'cta-button cta-button--premium fx-press';
 -      var content = document.createElement('span');
 -      content.className = 'cta-content';
 -      var line = document.createElement('span');
 -      line.className = 'cta-line';
 +      button.className = 'cta-button fx-press';
-       var face = document.createElement('span');
-       face.className = 'cta-label';
-       face.textContent = label;
+@@ -458,3 +463,1 @@
 -      line.appendChild(face);
 -      content.appendChild(line);
 -      button.appendChild(content);
 +      button.appendChild(face);
-       button.addEventListener('click', done, false);
-       resultBar.appendChild(button);
-       result.appendChild(resultBar);
-@@ -545,19 +548,6 @@ window.PremiumApp = window.PremiumApp || (function() {
-     }
-   }
- 
+@@ -548,13 +550,0 @@
 -  // A button may name a second way for when its invoice gives no payment (data-fallback-url): a link the client opens,
 -  // such as the bot's own flow. It is taken where the invoice cannot be opened and where the payment fails; a
 -  // payment the user closes is his choice and leads nowhere.
@@ -6268,42 +5376,24 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -    return true;
 -  }
 -
-   function openInvoice(url, resultFlow, button) {
-     var app = webApp();
-     if (!app || !url) {
-@@ -604,21 +594,19 @@ window.PremiumApp = window.PremiumApp || (function() {
-         }
-         if (status === 'paid') {
-           hapticNotify('success');
+@@ -607,1 +597,1 @@
 -          openPage('/premiumbot/result/paid/' + (resultFlow || 'premium'));
 +          Aj.location('/premiumbot/result/paid/' + (resultFlow || 'premium'));
-         } else if (status === 'pending') {
+@@ -609,1 +599,1 @@
 -          openPage('/premiumbot/result/pending/' + (resultFlow || 'premium'));
 +          Aj.location('/premiumbot/result/pending/' + (resultFlow || 'premium'));
-         } else if (status === 'failed') {
-           hapticNotify('error');
+@@ -612,1 +602,1 @@
 -          if (!invoiceFallback(current.button) && !showBanner(scriptText('pay-failed'))) {
 +          if (!showBanner(scriptText('pay-failed'))) {
-             showMessage(scriptText('pay-failed'), false);
-           }
-         }
-       });
-     } catch (error) {
-       releaseInvoice();
+@@ -619,3 +609,1 @@
 -      if (!invoiceFallback(current.button)) {
 -        showMessage(scriptText('pay-open'), true);
 -      }
 +      showMessage(scriptText('pay-open'), true);
-     }
-   }
- 
-@@ -640,21 +628,114 @@ window.PremiumApp = window.PremiumApp || (function() {
-     }
-   }
- 
+@@ -643,1 +631,1 @@
 -  // Gift prices no longer need inside-card fitting: the plan cell layout holds them.
 +  // ===== Gift cards: prices, savings and the Best Value tab stay inside their cards =====
- 
+@@ -645,1 +633,6 @@
 -  // ===== Giveaway matrix (duration or amount, then winners -> option) =====
 +  // How far `child` runs past the sides of `card` less `inset`; 0 or less is inside.
 +  function overhang(child, card, inset) {
@@ -6311,7 +5401,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    var inner = child.getBoundingClientRect();
 +    return Math.max(outer.left + inset - inner.left, inner.right - outer.right + inset);
 +  }
- 
+@@ -647,4 +640,12 @@
 -  // The visible prize group when the page carries both prizes (3.8, one-page switch); the lone matrix otherwise.
 -  function giveawayActive() {
 -    var both = document.querySelector('[data-prize-both]');
@@ -6328,8 +5418,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      return [match[2], after];
 +    }
 +    return [price];
-   }
- 
+@@ -653,4 +654,67 @@
 -  function giveawayMatrix() {
 -    var active = giveawayActive();
 -    if (active) {
@@ -6401,7 +5490,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      if (fits) {
 +        return;
 +      }
-     }
+@@ -657,0 +722,17 @@
 +  }
 +
 +  function fitGiftCards() {
@@ -6419,69 +5508,32 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +  // ===== Giveaway matrix (duration or amount, then winners -> option) =====
 +
 +  function giveawayMatrix() {
-     return document.querySelector('.js-gw-matrix');
-   }
- 
-@@ -681,8 +762,7 @@ window.PremiumApp = window.PremiumApp || (function() {
-   }
- 
-   function giveawayChecked(name) {
+@@ -684,2 +765,1 @@
 -    var scope = giveawayActive() || document;
 -    var input = scope.querySelector('.js-gw-' + name + ':checked');
 +    var input = document.querySelector('.js-gw-' + name + ':checked');
-     return input ? input.value : '';
-   }
- 
-@@ -739,7 +819,8 @@ window.PremiumApp = window.PremiumApp || (function() {
-     return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, group);
-   }
- 
+@@ -742,1 +822,2 @@
 -  function giveawayWrite(nodes, text) {
 +  function giveawayWrite(selector, text) {
 +    var nodes = document.querySelectorAll(selector);
-     for (var i = 0; i < nodes.length; i++) {
-       nodes[i].textContent = text;
-     }
-@@ -752,9 +833,8 @@ window.PremiumApp = window.PremiumApp || (function() {
-     }
-     var flow = matrix.getAttribute('data-flow') || 'premium';
-     var records = giveawayOptions();
+@@ -755,3 +836,2 @@
 -    var scope = giveawayActive() || document;
 -    var durInputs = scope.querySelectorAll('.js-gw-dur');
 -    var userInputs = scope.querySelectorAll('.js-gw-users');
 +    var durInputs = document.querySelectorAll('.js-gw-dur');
 +    var userInputs = document.querySelectorAll('.js-gw-users');
-     var i;
-     if (!giveawayChecked('dur') && durInputs.length) {
-       durInputs[0].checked = true;
-@@ -784,11 +864,11 @@ window.PremiumApp = window.PremiumApp || (function() {
-       // A row shows what choosing it gives: the current winners where it offers them, else its own.
-       var rowOffered = giveawayUsersFor(records, flow, value);
-       var record = rowOffered[giveawayUsersChoice(rowOffered, userInputs, users)];
+@@ -787,2 +867,2 @@
 -      giveawayWrite(scope.querySelectorAll('.js-gw-dur-price[data-dur="' + value + '"]'), record ? record.price : '');
 -      giveawayWrite(scope.querySelectorAll('.js-gw-dur-boosts[data-dur="' + value + '"]'), record ? giveawayFill(matrix.getAttribute('data-tpl-boosts') || '', record) : '');
 +      giveawayWrite('.js-gw-dur-price[data-dur="' + value + '"]', record ? record.price : '');
 +      giveawayWrite('.js-gw-dur-boosts[data-dur="' + value + '"]', record ? giveawayFill(matrix.getAttribute('data-tpl-boosts') || '', record) : '');
-     }
-     var picked = offered[users];
+@@ -791,1 +871,1 @@
 -    var footer = scope.querySelector('.js-gw-footer');
 +    var footer = document.querySelector('.js-gw-footer');
-     if (footer) {
-       var line = picked ? picked.footerText || giveawayFill(matrix.getAttribute('data-tpl-footer') || '', picked) : '';
-       var each = picked ? matrix.getAttribute('data-tpl-each') : '';
-@@ -886,7 +966,7 @@ window.PremiumApp = window.PremiumApp || (function() {
-       if (!result.error && result.status === 'ready' && result.url) {
-         var url = result.url;
-         stopPicker();
+@@ -889,1 +969,1 @@
 -        openPage(url);
 +        Aj.location(url);
-         return;
-       }
-       // Any other error may pass with the next check; the watch ends the wait.
-@@ -1175,1093 +1255,21 @@ window.PremiumApp = window.PremiumApp || (function() {
-     }
-   }
- 
+@@ -1178,1065 +1257,0 @@
 -  // ===== The giveaway's two prizes as one page =====
 -  // The switch between Premium and Stars is a link to the other prize's page, and the server answers it with that
 -  // page. It is shown as a change of this one. At the tap the switch's capsule slides to the tapped segment. When
@@ -7547,11 +6599,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -    }, 1000);
 -  }
 -
-   // ===== Page lifecycle =====
- 
-   function cleanup() {
-     var app = webApp();
-     pageToken++;
+@@ -2248,11 +1262,0 @@
 -    clearInterval(pageWatchTimer);
 -    pageWatchTimer = 0;
 -    clearTimeout(pieceTimer);
@@ -7563,27 +6611,14 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -    if (!prizeSwapComing) {
 -      prizeSwapDrop();
 -    }
-     stopPicker();
-     giveUpInvoice();
-     hideMainButton();
-     unbindAll();
-     clearMessage();
-     releasePress();
+@@ -2264,0 +1269,4 @@
 +    if (cardsObserver) {
 +      cardsObserver.disconnect();
 +      cardsObserver = null;
 +    }
-     if (colorFrame) {
-       cancelAnimationFrame(colorFrame);
-       colorFrame = 0;
-@@ -2286,53 +1294,9 @@ window.PremiumApp = window.PremiumApp || (function() {
- 
-   function init() {
-     cleanup();
+@@ -2289,1 +1296,0 @@
 -    loaderPlain();
-     applyBridgeClasses();
-     var app = webApp();
-     var i;
+@@ -2293,43 +1299,0 @@
 -    // What the page before left, where the browser unloaded its document: used once.
 -    var from = navArrived;
 -    navArrived = null;
@@ -7627,33 +6662,20 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -    // With the root's classes as the page will have them, so the entrances in play are the page's own.
 -    piecesKeep();
 -    var held = visits === 0 && !from ? launchHold() : 0;
-     if (app && app.onEvent) {
-       // themeChanged is user-triggered while the app stays open.
-       try {
-@@ -2345,18 +1309,10 @@ window.PremiumApp = window.PremiumApp || (function() {
-     }
-     // Ahead of the tapped element's own handler: a button that turns busy on its tap is still felt.
-     on(document, 'click', onTapHaptic, true);
+@@ -2348,2 +1311,0 @@
 -    on(document, 'click', onPieceTap, true);
 -    on(document, 'click', onPrizeSwitch, true);
-     on(document, 'click', onLinkClick);
-     on(window, 'scroll', onPageScroll);
+@@ -2352,2 +1314,1 @@
 -    on(window, 'resize', ctaFit);
 -    on(window, 'resize', piecesSoon);
 +    on(window, 'resize', onResize);
-     on(window, 'pageshow', planSync);
+@@ -2355,5 +1315,0 @@
 -    on(window, 'pagehide', navLeave);
 -    var touchEvents = ['touchstart', 'touchmove', 'touchend', 'touchcancel'];
 -    for (i = 0; i < touchEvents.length; i++) {
 -      on(document, touchEvents[i], onTouchGuard, true);
 -    }
-     bind('.js-invoice', 'click', function() {
-       if (this.getAttribute('aria-disabled') === 'true' || this.getAttribute('aria-busy') === 'true') {
-         return;
-@@ -2395,6 +1351,14 @@ window.PremiumApp = window.PremiumApp || (function() {
-     }
-     planSync();
-     giveawayUpdate();
+@@ -2397,0 +1354,8 @@
 +    fitGiftCards();
 +    var rows = document.querySelectorAll('.gift-cards');
 +    if (rows.length && window.ResizeObserver) {
@@ -7662,18 +6684,10 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +        cardsObserver.observe(rows[i]);
 +      }
 +    }
-     localizeDates();
-     // After a navigation the title takes the focus; the first page leaves it where the client put it.
-     var title = document.querySelector('.hero-title, .screen-title');
-@@ -2406,40 +1370,13 @@ window.PremiumApp = window.PremiumApp || (function() {
-       window.PremiumLottie.mount(document);
-     }
-     if (window.Premium3D) {
+@@ -2409,1 +1373,1 @@
 -      window.Premium3D.mount(document, !!from);
 +      window.Premium3D.mount(document);
-     }
-     if (window.PremiumFx) {
-       // In the same task as the page, so the light and the fields are there for its first frame.
+@@ -2413,29 +1377,1 @@
 -      window.PremiumFx.mount(document, !!from);
 -      if (held && window.PremiumFx.late) {
 -        window.PremiumFx.late(held);
@@ -7704,26 +6718,14 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -    if (link) {
 -      linkGo(link);
 +      window.PremiumFx.mount(document);
-     }
+@@ -2442,0 +1379,1 @@
 +    Aj.onUnload(cleanup);
-   }
- 
-   function inferResultFlow() {
-@@ -2452,9 +1389,7 @@ window.PremiumApp = window.PremiumApp || (function() {
-       return 'stars_gift';
-     }
-     if (route === 'giveaway/premium') {
+@@ -2455,3 +1392,1 @@
 -      // The one-page giveaway's switch says which prize the payment celebrates.
 -      var both = document.querySelector('[data-prize-both]');
 -      return both && both.getAttribute('data-prize-both') === 'stars' ? 'stars_giveaway' : 'premium_giveaway';
 +      return 'premium_giveaway';
-     }
-     if (route === 'giveaway/stars') {
-       return 'stars_giveaway';
-@@ -2468,27 +1403,6 @@ window.PremiumApp = window.PremiumApp || (function() {
-   // Theme and platform classes are wanted for the first paint, which can come before init.
-   applyBridgeClasses();
- 
+@@ -2471,21 +1405,0 @@
 -  // So is a link's place: the home page that the script is about to leave for it shows its mark alone.
 -  if (linkWaiting() && linkRoute(linkWaiting())) {
 -    document.documentElement.classList.add('pm-linking');
@@ -7745,43 +6747,17 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -    }
 -  }
 -
-   return {
-     init: init,
-     openInvoice: openInvoice,
 diff --git a/i-/stickers.html b/i-/stickers.html
-@@ -35,7 +35,7 @@
-     <script src="//i-telegram.stel.com/js/bootstrap.min.js"></script>
-     <script src="//i-telegram.stel.com/js/main-aj.js?76"></script>
-     <script src="/js/telegram-web-app.js?65"></script>
+@@ -38,1 +38,1 @@
 -<script src="/js/webapp-common.js?6"></script>
 +<script src="/js/webapp-common.js?5"></script>
- <script src="/js/jquery-ui.min.js?1"></script>
- <script src="/js/jquery.ui.touch-punch.js?1"></script>
- <script src="/js/jquery-ex.js?22"></script>
-@@ -45,7 +45,7 @@
- <script src="/js/tchart.js?32"></script>
- <script src="/js/health.js?37"></script>
- 
+@@ -48,1 +48,1 @@
 -    <script>ajInit({"version":652,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":651,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/stickers')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/i-/webapp-common.js b/i-/webapp-common.js
-@@ -1,14 +1,14 @@
- window.WebApp = window.Telegram && window.Telegram.WebApp || null;
- 
- var TWebApp = {
+@@ -4,1 +4,1 @@
 -  init(basePath = '', options = {}) {
 +  init(basePath = '') {
-     if (basePath) {
-       var hash = Aj.apiUrl.split('hash=')[1] || '';
-       Aj.apiUrl = basePath + '/api?hash=' + hash;
-       window.basePath = basePath;
-     }
-     TWebApp.initOnce();
+@@ -11,1 +11,1 @@
 -    Aj.viewTransition = options.viewTransition !== false;
 +    Aj.viewTransition = true;
- 
-     $('form').on('submit', e => e.preventDefault());
-     TBackButton.update();

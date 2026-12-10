@@ -1,16 +1,7 @@
 diff --git a/a-/promote.css b/a-/promote.css
-@@ -6367,6 +6367,7 @@ a.pr-popup-account:hover {
-   border-radius: 18px;
- }
- 
+@@ -6369,0 +6370,1 @@
 +<<<<<<< Updated upstream
- .pr-summary {
-   display: grid;
-   gap: 14px;
-@@ -6416,10 +6417,173 @@ a.pr-popup-account:hover {
- }
- 
- .pr-summary-photo img {
+@@ -6418,0 +6420,162 @@
 +=======
 +/* ----- News feed ad preview ----- */
 +.pr-preview-ad-news-wrap {
@@ -173,18 +164,9 @@ diff --git a/a-/promote.css b/a-/promote.css
 +}
 +.pr-preview-ad-news-wrap .nw-ad-ava img {
 +>>>>>>> Stashed changes
-   width: 100%;
-   height: 100%;
-   object-fit: cover;
- }
+@@ -6422,0 +6586,1 @@
 +<<<<<<< Updated upstream
- 
- .pr-summary-title {
-   margin: 0 0 3px;
-@@ -6612,4 +6776,146 @@ a.pr-popup-account:hover {
- .pr-layer-suspension .pr-popup-edit-form > .pr-summary-muted {
-   display: block;
-   margin: 0 0 16px;
+@@ -6614,0 +6779,142 @@
 +=======
 +.pr-preview-ad-news-wrap .nw-full-body {
 +  flex: 1;
@@ -327,20 +309,10 @@ diff --git a/a-/promote.css b/a-/promote.css
 +  padding-top: 0;
 +  border-radius: 10px;
 +>>>>>>> Stashed changes
- }
 diff --git a/a-/promote.js b/a-/promote.js
-@@ -562,6 +562,7 @@ var NewAd = {
-       state.$form.on('submit', preventDefault);
-       cont.on('click.curPage', '.js-promote-photo', NewAd.eReplacePromotePhoto);
-       cont.on('change.curPage', '.js-promote-photo > .file-upload', NewAd.eUploadPromotePhoto);
+@@ -564,0 +565,1 @@
 +      cont.on('click.curPage', '.nw-toggle', NewAd.eToggleNewsPreview);
-       cont.on('click.curPage', '.js-ad-media', NewAd.ePlayAdMedia);
-       cont.on('click.curPage', '.js-ad-media-remove', NewAd.eRemoveAdMedia);
-       cont.on('click.curPage', '.js-add-media-btn', NewAd.eReplaceAdMedia);
-@@ -1595,6 +1596,15 @@ var NewAd = {
-     e && e.preventDefault();
-     $('<input type="file" accept="image/jpeg,image/jpg,image/png" class="file-upload hide">').appendTo(this).click();
-   },
+@@ -1597,0 +1599,9 @@
 +  eToggleNewsPreview: function(e) {
 +    var $toggle = $(this);
 +    var $preview = $toggle.parents('.pr-preview-ad-news-wrap').find('.nw-preview');
@@ -350,14 +322,5 @@ diff --git a/a-/promote.js b/a-/promote.js
 +    var title = $toggle.attr(collapsed ? 'data-title-expand' : 'data-title-collapse');
 +    $toggle.attr({ 'title': title, 'aria-label': title });
 +  },
-   eUploadPromotePhoto: function(e) {
-     var $fileInput = $(this);
-     var $form = $(this).parents('form');
-@@ -3802,6 +3812,7 @@ var EditAd = {
-       state.$form.on('submit', preventDefault);
-       cont.on('click.curPage', '.js-promote-photo', NewAd.eReplacePromotePhoto);
-       cont.on('change.curPage', '.js-promote-photo > .file-upload', NewAd.eUploadPromotePhoto);
+@@ -3804,0 +3815,1 @@
 +      cont.on('click.curPage', '.nw-toggle', NewAd.eToggleNewsPreview);
-       cont.on('click.curPage', '.js-ad-media', NewAd.ePlayAdMedia);
-       cont.on('click.curPage', '.js-ad-media-remove', NewAd.eRemoveAdMedia);
-       cont.on('click.curPage', '.js-add-media-btn', NewAd.eReplaceAdMedia);

@@ -1,8 +1,5 @@
 diff --git a/l-/forms.css b/l-/forms.css
-@@ -13,33 +13,38 @@
- }
- 
- .support-form-start-over {
+@@ -16,4 +16,4 @@
 -  display: flex;
 -  justify-content: flex-end;
 -  min-height: 34px;
@@ -11,12 +8,7 @@ diff --git a/l-/forms.css b/l-/forms.css
 +  z-index: 900;
 +  top: 64px;
 +  right: 20px;
- }
- 
- .support-form-start-over-toggle {
-   display: inline-flex;
-   align-items: center;
-   gap: 7px;
+@@ -26,4 +26,5 @@
 -  padding: 6px 8px;
 -  border: 0;
 -  border-radius: 6px;
@@ -26,38 +18,24 @@ diff --git a/l-/forms.css b/l-/forms.css
 +  border-radius: 7px;
 +  background: rgba(255, 255, 255, .9);
 +  box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
-   color: #707070;
-   cursor: pointer;
-   font-family: inherit;
-   font-size: 14px;
-   line-height: 20px;
+@@ -34,0 +36,4 @@
 +  opacity: 1;
 +  transition: opacity .14s ease, visibility 0s, background-color .15s ease, color .15s ease;
 +  -webkit-backdrop-filter: blur(12px);
 +  backdrop-filter: blur(12px);
- }
- 
- .support-form-start-over-toggle:hover,
- .support-form-start-over-toggle:focus {
-   outline: none;
+@@ -40,1 +45,1 @@
 -  background: rgba(0, 136, 204, .08);
 +  background: rgba(255, 255, 255, .98);
-   color: #0088cc;
+@@ -42,1 +47,1 @@
 -  box-shadow: 0 0 0 2px rgba(0, 136, 204, .08);
 +  box-shadow: 0 2px 12px rgba(0, 136, 204, .12);
-   text-decoration: none;
- }
- 
-@@ -55,52 +60,138 @@
- }
- 
- .support-form-start-over-confirm {
+@@ -57,0 +63,3 @@
 +  position: absolute;
 +  top: 0;
 +  right: 0;
-   display: flex;
+@@ -59,1 +66,0 @@
 -  flex-wrap: wrap;
-   align-items: center;
+@@ -61,2 +68,29 @@
 -  justify-content: flex-end;
 -  gap: 8px;
 +  gap: 4px;
@@ -89,8 +67,7 @@ diff --git a/l-/forms.css b/l-/forms.css
 +  font-weight: 400;
 +  line-height: 18px;
 +  white-space: nowrap;
- }
- 
+@@ -65,2 +99,7 @@
 -.support-form-start-over-confirm .btn {
 -  margin: 0;
 +.support-form-start-over-confirm .btn-primary,
@@ -100,17 +77,13 @@ diff --git a/l-/forms.css b/l-/forms.css
 +  background: rgba(0, 136, 204, .1);
 +  color: #0088cc;
 +  box-shadow: none;
- }
- 
- .support-form-start-over-confirm .btn-default {
+@@ -70,1 +109,1 @@
 -  border: 1px solid rgba(0, 0, 0, .14);
 +  border: 0;
-   background: transparent;
+@@ -72,1 +111,1 @@
 -  color: #0088cc;
 +  color: #707070;
- }
- 
- .support-form-start-over-confirm .btn-default:hover,
+@@ -76,3 +115,4 @@
 -.support-form-start-over-confirm .btn-default:focus {
 -  border-color: rgba(0, 136, 204, .4);
 -  background: rgba(0, 136, 204, .08);
@@ -118,9 +91,7 @@ diff --git a/l-/forms.css b/l-/forms.css
 +.support-form-start-over-confirm .btn-primary:hover,
 +.support-form-start-over-confirm .btn-primary:focus {
 +  background: rgba(0, 136, 204, .16);
-   color: #0088cc;
- }
- 
+@@ -81,0 +122,15 @@
 +.support-form-start-over.is-confirming .support-form-start-over-toggle {
 +  opacity: 0;
 +  visibility: hidden;
@@ -136,16 +107,13 @@ diff --git a/l-/forms.css b/l-/forms.css
 +  transition: clip-path .24s cubic-bezier(.22, 1, .36, 1), opacity .12s ease, visibility 0s;
 +}
 +
- html[data-theme="dark"] .support-form-start-over-toggle {
+@@ -83,1 +138,4 @@
 -  color: #aaa;
 +  border-color: var(--d-border);
 +  background: var(--d-surface);
 +  box-shadow: 0 2px 12px rgba(0, 0, 0, .2);
 +  color: var(--d-text-muted);
- }
- 
- html[data-theme="dark"] .support-form-start-over-toggle:hover,
- html[data-theme="dark"] .support-form-start-over-toggle:focus {
+@@ -88,3 +146,9 @@
 -  background: rgba(80, 180, 255, .12);
 -  color: #80c8ff;
 -  box-shadow: 0 0 0 2px rgba(80, 180, 255, .08);
@@ -158,13 +126,12 @@ diff --git a/l-/forms.css b/l-/forms.css
 +  border-color: var(--d-border);
 +  background: var(--d-surface);
 +  box-shadow: 0 2px 12px rgba(0, 0, 0, .2);
- }
- 
+@@ -92,0 +157,1 @@
 +html[data-theme="dark"] .support-form-start-over-confirm button.btn,
- html[data-theme="dark"] .support-form-start-over-confirm .btn-default {
+@@ -94,1 +159,1 @@
 -  border-color: #555;
 +  border: 0;
-   background: transparent;
+@@ -96,1 +161,10 @@
 -  color: #80c8ff;
 +  color: var(--d-text-muted);
 +}
@@ -176,9 +143,7 @@ diff --git a/l-/forms.css b/l-/forms.css
 +  background: var(--d-accent-soft);
 +  color: var(--d-accent-bright);
 +  box-shadow: none;
- }
- 
- html[data-theme="dark"] .support-form-start-over-confirm .btn-default:hover,
+@@ -100,4 +174,21 @@
 -html[data-theme="dark"] .support-form-start-over-confirm .btn-default:focus {
 -  border-color: #777;
 -  background: rgba(80, 180, 255, .12);
@@ -204,6 +169,3 @@ diff --git a/l-/forms.css b/l-/forms.css
 +  .support-form-start-over.is-confirming .support-form-start-over-confirm {
 +    transition: none;
 +  }
- }
- 
- .support-form-dialog .bt-comment {

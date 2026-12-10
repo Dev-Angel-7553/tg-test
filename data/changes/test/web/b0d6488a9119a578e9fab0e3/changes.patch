@@ -1,8 +1,5 @@
 diff --git a/i-/auction.js b/i-/auction.js
-@@ -931,7 +931,29 @@ var Wallet = {
-           enableAndroidBackHandler: false,
-           uiPreferences: {
-             theme: 'DARK',
+@@ -934,1 +934,23 @@
 -            isCompact: true
 +            borderRadius: 's',
 +            isCompact: true,
@@ -27,21 +24,14 @@ diff --git a/i-/auction.js b/i-/auction.js
 +                }
 +              }
 +            }
-           }
-         });
-         tonConnectUI.setConnectRequestParameters({
 diff --git a/i-/health.js b/i-/health.js
-@@ -68,22 +68,11 @@ function fetchGraph(id, tokenData, retry) {
-   });
- }
- 
+@@ -71,1 +71,1 @@
 -function fyUsageLoadPartial(retry) {
 +function fyUsageLoadPartial() {
-   var wrap = document.getElementById('fy_usage_partial_wrap');
+@@ -73,1 +73,1 @@
 -  if (wrap === null) {
 +  if (!wrap) {
-     return;
-   }
+@@ -76,11 +75,0 @@
 -  retry = typeof retry === 'number' ? retry : 0;
 -  var status = function (cls, text) {
 -    wrap.innerHTML = '';
@@ -53,18 +43,11 @@ diff --git a/i-/health.js b/i-/health.js
 -  if (retry === 0) {
 -    status('text-muted', 'Loading feed usage...');
 -  }
-   var basePath = window.basePath || '';
-   fetch(basePath + '/for_you_usage', {
-     method: 'post',
-@@ -93,28 +82,17 @@ function fyUsageLoadPartial(retry) {
-     body: 'app=' + encodeURIComponent(wrap.getAttribute('data-app') || 0) +
-       '&country=' + encodeURIComponent(wrap.getAttribute('data-country') || 0)
-   }).then(function (response) {
+@@ -96,3 +84,0 @@
 -    if (response.ok === false) {
 -      throw new Error('status ' + response.status);
 -    }
-     return response.json();
-   }).then(function (data) {
+@@ -101,7 +87,1 @@
 -    if (data && data.html) {
 -      wrap.innerHTML = data.html;
 -      if (data.js) {
@@ -73,8 +56,7 @@ diff --git a/i-/health.js b/i-/health.js
 -        document.body.appendChild(script);
 -      }
 +    if (!data || !data.html) {
-       return;
-     }
+@@ -110,5 +90,5 @@
 -    throw new Error('empty answer');
 -  }).catch(function (e) {
 -    if (retry >= 6) {
@@ -85,22 +67,13 @@ diff --git a/i-/health.js b/i-/health.js
 +      var script = document.createElement('script');
 +      script.text = data.js;
 +      document.body.appendChild(script);
-     }
+@@ -116,2 +95,0 @@
 -    status('text-muted', 'Feed usage did not load (' + e.message + '), retrying ' + (retry + 1) + ' of 6...');
 -    setTimeout(function () { fyUsageLoadPartial(retry + 1); }, 10000);
-   });
- }
- 
 diff --git a/l-/premiumbot.html b/l-/premiumbot.html
-@@ -41,9 +41,9 @@
- <script src="/js/premiumbot-lottie.js?6"></script>
- <script src="/js/premiumbot-3d.js?11"></script>
- <script src="/js/premiumbot-fx.js?9"></script>
+@@ -44,1 +44,1 @@
 -<script src="/js/premiumbot.js?16"></script>
 +<script src="/js/premiumbot.js?17"></script>
- 
+@@ -46,1 +46,1 @@
 -    <script>ajInit({"version":503,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":504,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/premiumbot')
- </script>
-     <script>Aj.pageLoaded();</script>

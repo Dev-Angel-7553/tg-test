@@ -1,8 +1,5 @@
 diff --git a/i-/botfather.js b/i-/botfather.js
-@@ -455,6 +455,100 @@ var BotProfile = {
-   }
- }
- 
+@@ -457,0 +458,94 @@
 +var BotProfileWidget = {
 +  cm: null,
 +  savedHtml: '',
@@ -97,6 +94,3 @@ diff --git a/i-/botfather.js b/i-/botfather.js
 +  }
 +}
 +
- var BotCommandsList = {
-   init() {
-     $('.js-edit-command-list').sortable({items: '.js-sortable'}).on('sortchange', function( event, ui ) {

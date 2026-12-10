@@ -1,34 +1,18 @@
 diff --git a/a-/botfather.html b/a-/botfather.html
-@@ -52,9 +52,9 @@
- <script src="/js/codemirror-guarded-region.js?1"></script>
- <script src="/js/codemirror-cloudjs.js?1"></script>
- <script src="/js/json5.min.js?1"></script>
+@@ -55,1 +55,1 @@
 -<script src="/js/botfather.js?71"></script>
 +<script src="/js/botfather.js?73"></script>
- 
+@@ -57,1 +57,1 @@
 -    <script>ajInit({"version":580,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":582,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/botfather')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/a-/botfather.js b/a-/botfather.js
-@@ -3313,8 +3313,12 @@ var BotTask = {
- 
- var BotSchedule = {
-   initialSnapshot: '',
+@@ -3315,0 +3316,2 @@
 +  cm: null,
 +  guarded: null,
- 
-   init() {
+@@ -3317,0 +3320,2 @@
 +    BotSchedule.initInputEditor();
 +
-     $('#schedule-name').on('input', function() {
-       var filtered = $(this).val().replace(/[^a-zA-Z0-9_-]/g, '');
-       $(this).val(filtered);
-@@ -3344,12 +3348,57 @@ var BotSchedule = {
-     }
-   },
- 
+@@ -3346,0 +3351,45 @@
 +  initInputEditor() {
 +    var el = document.getElementById('schedule-input-editor');
 +    if (!el) return;
@@ -74,23 +58,12 @@ diff --git a/a-/botfather.js b/a-/botfather.js
 +    return editable ? '{' + editable + '}' : '{}';
 +  },
 +
-   getParams() {
-     return {
-       name: $('#schedule-name').length ? $('#schedule-name').val().trim() : Aj.state.scheduleName,
+@@ -3350,1 +3399,1 @@
 -      task: $('#schedule-task').val() || '',
 +      task: Aj.state.scheduleTask || '',
-       cron: $('#schedule-cron').val().trim(),
+@@ -3352,1 +3401,1 @@
 -      input: $('#schedule-input').val().trim() || '{}',
 +      input: BotSchedule.getInputJson(),
-       enabled: $('.js-schedule-enabled .tm-toggle').hasClass('tm-toggle-on') ? 1 : 0,
-     };
-   },
-@@ -3373,7 +3422,7 @@ var BotSchedule = {
-       }
-     } catch (e) {
-       TWebApp.showErrorToast(l('WEB_SCHEDULE_INPUT_INVALID'));
+@@ -3376,1 +3425,1 @@
 -      $('#schedule-input').focus();
 +      if (BotSchedule.cm) BotSchedule.cm.focus();
-       return;
-     }
- 

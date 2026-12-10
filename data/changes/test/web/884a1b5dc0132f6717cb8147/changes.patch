@@ -1,9 +1,3 @@
 diff --git a/y-/promote.js b/y-/promote.js
-@@ -3352,6 +3352,7 @@ var Account = {
-     } catch (e) {
-       return;
-     }
+@@ -3354,0 +3355,1 @@
 +    if (payment.frame && payment.frame.attr('src') === url) return;
-     Account.fiatCloseFrame();
-     payment.frameOrigin = parsed.origin;
-     payment.frame = $('<iframe class="js-fiat-hosted-frame"></iframe>').attr({

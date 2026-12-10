@@ -1,8 +1,5 @@
 diff --git a/l-/premiumbot.js b/l-/premiumbot.js
-@@ -560,12 +560,24 @@ window.PremiumApp = window.PremiumApp || (function() {
-     return true;
-   }
- 
+@@ -562,0 +563,10 @@
 +  // Funnel telemetry, best effort: it never blocks or disturbs the payment flow.
 +  function logInvoice(flow, status) {
 +    if (!window.Aj || !Aj.apiRequest) {
@@ -13,30 +10,11 @@ diff --git a/l-/premiumbot.js b/l-/premiumbot.js
 +    } catch (error) {}
 +  }
 +
-   function openInvoice(url, resultFlow, button) {
-     var app = webApp();
-     if (!app || !url) {
-       return;
-     }
+@@ -567,0 +578,1 @@
 +    var flow = resultFlow || inferResultFlow();
-     if (!app.isVersionAtLeast('6.1') || unanswered[url]) {
+@@ -568,0 +580,1 @@
 +      logInvoice(flow, 'open');
-       app.openTelegramLink(url);
-       return;
-     }
-@@ -590,6 +602,7 @@ window.PremiumApp = window.PremiumApp || (function() {
-     if (app.platform === 'ios') {
-       document.addEventListener('pointerdown', noteInvoiceTap, true);
-     }
+@@ -592,0 +605,1 @@
 +    logInvoice(flow, 'open');
-     try {
-       app.openInvoice(url, function(status) {
-         delete unanswered[url];
-@@ -604,6 +617,7 @@ window.PremiumApp = window.PremiumApp || (function() {
-         if (status !== 'paid' && status !== 'failed' && status !== 'cancelled') {
-           status = 'pending';
-         }
+@@ -606,0 +620,1 @@
 +        logInvoice(flow, status);
-         if (status === 'paid') {
-           hapticNotify('success');
-           openPage('/premiumbot/result/paid/' + (resultFlow || 'premium'));

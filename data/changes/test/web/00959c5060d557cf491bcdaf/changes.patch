@@ -1,58 +1,23 @@
 diff --git a/a-/promote.js b/a-/promote.js
-@@ -847,6 +847,7 @@ var NewAd = {
-   onIntersectTopicsChange: function() {
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -849,0 +850,1 @@
 +    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-   },
-   onExcludeChannelTopicChange: function() {
-     if ($(this).prop('checked')) {
-@@ -855,6 +856,7 @@ var NewAd = {
-     }
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -857,0 +859,1 @@
 +    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-   },
-   onOnlyChannelTopicChange: function() {
-     if ($(this).prop('checked')) {
-@@ -865,6 +867,7 @@ var NewAd = {
-     }
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -867,0 +870,1 @@
 +    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
-   },
-   onActiveChange: function() {
-     var $form = $(this.form);
-@@ -951,6 +954,7 @@ var NewAd = {
-     Ads.hideFieldError(devideField);
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
+@@ -953,0 +957,1 @@
 +    NewAd.cpmRecommendationCheckDelayed($form);
-   },
-   eUseCpmRecommendation: function(e) {
-     e.preventDefault();
-@@ -983,10 +987,16 @@ var NewAd = {
-     $hint.attr('title', l('WEB_AD_CPM_BASED_ON_WINNING_BIDS', {window_days: response.window_days}));
-     $hint.html(html);
-   },
+@@ -985,0 +990,6 @@
 +  cpmRecommendationCheckDelayed: function($form) {
 +    clearTimeout($form.data('cpmRecommendationTimer'));
 +    $form.data('cpmRecommendationTimer', setTimeout(function() {
 +      NewAd.cpmRecommendationCheck($form);
 +    }, 0));
 +  },
-   cpmRecommendationCheck: function($form) {
-     var target_type = $form.field('target_type').value();
-     if (Aj.state.cpmRecommendationEnabled === false ||
+@@ -989,1 +999,1 @@
 -        (target_type !== 'channels' && !Aj.state.adId)) {
 +        (['channels', 'users'].indexOf(target_type) === -1 && !Aj.state.adId)) {
-       $form.data('cpmRecommendationSignature', false);
-       NewAd.updateCpmRecommendation($form, false);
-       return;
-@@ -1003,7 +1013,19 @@ var NewAd = {
-     if ($form.field('picture').prop('checked')) {
-       params.picture = 1;
-     }
+@@ -1006,1 +1016,13 @@
 -    var supported_fields = ['langs', 'topics', 'exclude_topics', 'channels', 'exclude_channels'];
 +    if (target_type === 'users') {
 +      params.placement = $form.field('placement').value();
@@ -67,16 +32,7 @@ diff --git a/a-/promote.js b/a-/promote.js
 +    var supported_fields = ['langs', 'topics', 'exclude_topics', 'channels', 'exclude_channels',
 +      'countries', 'locations', 'user_langs', 'user_topics', 'exclude_user_topics',
 +      'user_channels', 'exclude_user_channels', 'audiences', 'exclude_audiences'];
-     if (Aj.state.selectList) {
-       for (var i = 0; i < Aj.state.selectList.length; i++) {
-         var selectData = Aj.state.selectList[i];
-@@ -1419,6 +1441,9 @@ var NewAd = {
-     }
-     if (!Aj.state.adId) {
-       NewAd.updateAdTargetOverview();
+@@ -1421,0 +1444,3 @@
 +      if (Aj.state.$form.field('target_type').value() === 'users') {
 +        NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
 +      }
-     }
-   },
-   eDeselectAll: function(e) {

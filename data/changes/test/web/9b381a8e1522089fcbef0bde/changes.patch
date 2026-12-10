@@ -1,8 +1,5 @@
 diff --git a/i-/premiumbot.js b/i-/premiumbot.js
-@@ -2780,23 +2780,11 @@ window.PremiumApp = window.PremiumApp || (function() {
- 
-   function init() {
-     cleanup();
+@@ -2783,14 +2782,0 @@
 -    var app = webApp();
 -    if (!getAllowsToWritePM() && app.isVersionAtLeast('6.9') && typeof app.requestWriteAccess === 'function') {
 -      bind('.js-request-pm', 'click', function() {
@@ -17,11 +14,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 -      });
 -      return;
 -    }
-     loaderPlain();
-     applyBridgeClasses();
+@@ -2798,0 +2785,1 @@
 +    var app = webApp();
-     var i;
+@@ -2799,0 +2787,1 @@
 +
-     var from = navArrived;
-     navArrived = null;
- 

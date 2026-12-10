@@ -1,8 +1,5 @@
 diff --git a/y-/auction.js b/y-/auction.js
-@@ -931,29 +931,7 @@ var Wallet = {
-           enableAndroidBackHandler: false,
-           uiPreferences: {
-             theme: 'DARK',
+@@ -934,23 +934,1 @@
 -            borderRadius: 's',
 -            isCompact: true,
 -            colorsSet: {
@@ -27,6 +24,3 @@ diff --git a/y-/auction.js b/y-/auction.js
 -              }
 -            }
 +            isCompact: true
-           }
-         });
-         tonConnectUI.setConnectRequestParameters({

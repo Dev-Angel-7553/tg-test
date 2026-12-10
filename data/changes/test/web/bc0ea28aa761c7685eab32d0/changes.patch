@@ -1,8 +1,5 @@
 diff --git a/a-/promote.css b/a-/promote.css
-@@ -6843,3 +6843,20 @@ a.pr-popup-account:hover {
-   padding-top: 0;
-   border-radius: 10px;
- }
+@@ -6845,0 +6846,17 @@
 +
 +/* empty-state plaque must cover the news feed post content */
 +.pr-preview-ad-news-wrap > .pr-preview-ad-empty {

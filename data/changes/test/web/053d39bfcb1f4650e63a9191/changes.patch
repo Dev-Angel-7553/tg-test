@@ -1,8 +1,5 @@
 diff --git a/l-/forms.css b/l-/forms.css
-@@ -54,3 +54,39 @@ html[data-theme="dark"] .bt-dialog .cd-comment-input {
-   color: var(--text);
-   caret-color: var(--text);
- }
+@@ -56,0 +57,36 @@
 +
 +.turnstile-loading {
 +  box-sizing: border-box;
@@ -40,19 +37,7 @@ diff --git a/l-/forms.css b/l-/forms.css
 +  }
 +}
 diff --git a/l-/turnstile.js b/l-/turnstile.js
-@@ -274,6 +274,7 @@ var Turnstile = {
-       var widget_id = el.data('cf-widget-id');
-       if (typeof widget_id !== 'undefined' || el.children().length > 0) {
-         el.removeAttr('data-cf-pending-render');
+@@ -276,0 +277,1 @@
 +        el.siblings('.turnstile-loading').remove();
-         return;
-       }
-       widget_id = turnstile.render(this, {
-@@ -288,6 +289,7 @@ var Turnstile = {
-       state.widgetId = widget_id;
-       el.data('cf-widget-id', widget_id);
-       el.removeAttr('data-cf-pending-render');
+@@ -290,0 +292,1 @@
 +      el.siblings('.turnstile-loading').remove();
-     });
-   }
- };

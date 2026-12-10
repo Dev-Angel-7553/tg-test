@@ -1,5 +1,5 @@
 diff --git a/b-/forms.css b/b-/forms.css
-@@ -1,3 +1,48 @@
+@@ -0,0 +1,45 @@
 +.bt-dialog {
 +  max-width: 719px;
 +  margin-right: auto;
@@ -45,14 +45,8 @@ diff --git a/b-/forms.css b/b-/forms.css
 +  line-height: 1.5;
 +}
 +
- html[data-theme="dark"] .bt-dialog .cd-comment-input {
-   color: var(--text);
-   caret-color: var(--text);
 diff --git a/b-/forms.js b/b-/forms.js
-@@ -137,14 +137,26 @@ var Forms = {
- 
- Forms.Login = {
-   init: function(options) {
+@@ -139,0 +140,12 @@
 +    if (options.client_id) {
 +      Telegram.Login.init(options, function(result) {
 +        if (result && result.id_token) {
@@ -65,64 +59,27 @@ diff --git a/b-/forms.js b/b-/forms.js
 +      });
 +      return;
 +    }
-     Telegram.Login.init(options, function(user) {
-       Forms.Login.authRequest(user);
-     });
-   },
-   open: function() {
-     Telegram.Login.open();
-   },
+@@ -147,1 +159,1 @@
 -  authRequest: function(data) {
 +  authRequest: function(data, onError) {
-     $.ajax(Forms.options.authUrl, {
-       type: 'POST',
-       data: data,
-@@ -155,19 +167,25 @@ Forms.Login = {
-       success: function(result, s, xhr) {
-         if (result.pending) {
-           setTimeout(function() {
+@@ -158,1 +170,1 @@
 -            Forms.Login.authRequest(data);
 +            Forms.Login.authRequest(data, onError);
-           }, 200);
-         } else {
-           if (Forms.options.authInDialog) {
-             if (result.error) {
-               showAlert(result.error);
-               return;
-             }
+@@ -165,0 +178,1 @@
 +            $('.js-web-auth').text(l('SUPPORT_FORM_AUTH_SUCCESS')).prop('disabled', true);
-             Forms.Dialog.updateMessages(result);
-           } else {
-             location.reload();
-           }
-         }
+@@ -170,0 +184,5 @@
 +      },
 +      error: function(xhr) {
 +        if (onError) {
 +          onError(xhr);
 +        }
-       }
-     });
-   },
-@@ -438,7 +456,9 @@ Forms.Dialog = {
-   init: function() {
-     var $cont = $('.bt-dialog');
-     var $form = $('.cd-comment-form');
+@@ -441,1 +459,3 @@
 -    if (Forms.options.authInDialog && Forms.options.oauthData) {
 +    if (Forms.options.authInDialog && Forms.options.oidcData) {
 +      Forms.Login.init(Forms.options.oidcData);
 +    } else if (Forms.options.authInDialog && Forms.options.oauthData) {
-       Forms.Login.init(Forms.options.oauthData);
-     }
-     $($cont).on('click.curPage', '.js-web-auth', Forms.Login.open);
-@@ -505,6 +525,10 @@ Forms.Dialog = {
-     });
-   },
-   updateMessages: function(result) {
+@@ -507,0 +528,4 @@
 +    if (result.reset) {
 +      location.reload();
 +      return;
 +    }
-     $('.cd-comment-form').toggleClass('hide', !result.need_text_reply);
-     $('.cd-comment-input-wrap').toggleClass('with-attach', !!result.need_file_reply);
-     $('.bt-restart-form').toggleClass('hide', !result.need_restart);

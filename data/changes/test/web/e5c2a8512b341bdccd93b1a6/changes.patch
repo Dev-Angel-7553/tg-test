@@ -1,7 +1,4 @@
 diff --git a/l-/forms.css b/l-/forms.css
-@@ -1,4 +1,4 @@
+@@ -1,1 +1,1 @@
 -.support-form-dialog {
 +.bt-dialog {
-   max-width: 719px;
-   margin-right: auto;
-   margin-left: auto;

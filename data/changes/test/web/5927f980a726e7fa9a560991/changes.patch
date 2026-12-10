@@ -1,10 +1,4 @@
 diff --git a/y-/promote.css b/y-/promote.css
-@@ -3037,7 +3037,7 @@ form > .sanim > .form-group {
-   margin: 0 -6px;
- }
- .form-group .views-per-user-group .pr-dropdown-wrap {
+@@ -3040,1 +3040,1 @@
 -  flex-grow: 1;
 +  flex-basis: 50%;
-   margin: 0 6px;
- }
- .form-group .datetime-group .date-input-wrap {

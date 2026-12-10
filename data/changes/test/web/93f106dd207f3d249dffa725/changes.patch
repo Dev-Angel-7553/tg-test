@@ -1,32 +1,19 @@
 diff --git a/l-/forms.js b/l-/forms.js
-@@ -3,7 +3,8 @@ var Forms = {
-     promptBinding: false,
-     renderMessageExtensions: function(root, result) {},
-     startOver: false,
+@@ -6,1 +6,2 @@
 -    inputModes: {}
 +    inputModes: {},
 +    defaultInputPlaceholder: ''
-   },
-   configure: function(options) {
-     Forms.options = $.extend({}, Forms.options, options || {});
-@@ -520,19 +521,30 @@ Forms.Dialog = {
-       $dialog.find('.js-start-over').toggleClass('hide', !has_answer);
-     }
-   },
+@@ -523,1 +524,1 @@
 -  updateTextInput: function(input_mode) {
 +  updateTextInput: function(input_mode, input_placeholder) {
-     var definitions = Forms.options.inputModes;
-     var definition = Object.prototype.hasOwnProperty.call(definitions, input_mode) ? definitions[input_mode] : false;
-     if (!definition) {
-       input_mode = '';
-     }
+@@ -528,0 +530,2 @@
 +    var default_placeholder = typeof Forms.options.defaultInputPlaceholder === 'string' ? Forms.options.defaultInputPlaceholder : '';
 +    var placeholder = typeof input_placeholder === 'string' && input_placeholder.length > 0 ? input_placeholder : default_placeholder;
-     var $field = $('.cd-comment-form .cd-comment-input');
+@@ -529,0 +533,3 @@
 +    if (!$field.length) {
 +      return;
 +    }
-     var current_mode = $field.attr('data-input-mode') || '';
+@@ -531,1 +537,8 @@
 -    if (!$field.length || current_mode === input_mode) {
 +    var current_placeholder = $field.attr('data-placeholder') || $field.attr('placeholder') || '';
 +    if (current_mode === input_mode) {
@@ -36,19 +23,8 @@ diff --git a/l-/forms.js b/l-/forms.js
 +          $field.attr('placeholder', placeholder);
 +        }
 +      }
-       return;
-     }
-     var value = $field.value();
+@@ -535,1 +547,0 @@
 -    var placeholder = $field.attr('data-placeholder') || $field.attr('placeholder') || '';
-     if ($field.is('[contenteditable]')) {
-       $field.destroyTextarea();
-     }
-@@ -610,7 +622,7 @@ Forms.Dialog = {
-       return;
-     }
-     $('.cd-comment-form').toggleClass('hide', !result.need_text_reply);
+@@ -613,1 +625,1 @@
 -    Forms.Dialog.updateTextInput(result.input_mode || '');
 +    Forms.Dialog.updateTextInput(result.input_mode || '', result.input_placeholder);
-     $('.cd-comment-input-wrap').toggleClass('with-attach', !!result.need_file_reply);
-     $('.bt-restart-form').toggleClass('hide', !result.need_restart);
-     if (result.messages_html) {

@@ -1,21 +1,12 @@
 diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
-@@ -554,8 +554,10 @@ window.Premium3D = window.Premium3D || (function() {
-     return out;
-   }
- 
+@@ -557,2 +557,4 @@
 -  function startProgram(gl, assets) {
 -    gl.getExtension('KHR_parallel_shader_compile');
 +  function createIcon(gl, kind, assets, shown) {
 +    if (gl.isContextLost()) {
 +      return null;
 +    }
-     var program = gl.createProgram();
-     [[gl.VERTEX_SHADER, assets.vertex], [gl.FRAGMENT_SHADER, assets.fragment]].forEach(function(pair) {
-       var shader = gl.createShader(pair[0]);
-@@ -564,18 +566,6 @@ window.Premium3D = window.Premium3D || (function() {
-       gl.attachShader(program, shader);
-     });
-     gl.linkProgram(program);
+@@ -567,12 +568,0 @@
 -    return program;
 -  }
 -
@@ -28,21 +19,9 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 -    if (gl.isContextLost()) {
 -      return null;
 -    }
-     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-       if (!gl.isContextLost()) {
-         console.warn('premium3d:', gl.getProgramInfoLog(program));
-@@ -1073,7 +1063,6 @@ window.Premium3D = window.Premium3D || (function() {
-     instance.onContextLost = function(e) {
-       e.preventDefault();
-       instance.icon = null;
+@@ -1076,1 +1065,0 @@
 -      instance.program = null;
-       instance.ready = false;
-       update(instance);
-       instance.box.classList.remove('is-3d');
-@@ -1139,20 +1128,7 @@ window.Premium3D = window.Premium3D || (function() {
-       instance.gl = getIconGL(instance.canvas);
-     }
-     if (instance.gl && !instance.gl.isContextLost()) {
+@@ -1142,14 +1131,1 @@
 -      if (!instance.program) {
 -        instance.program = startProgram(instance.gl, instance.assets);
 -      }
@@ -58,19 +37,13 @@ diff --git a/i-/premiumbot-3d.js b/i-/premiumbot-3d.js
 -      instance.icon = createIcon(instance.gl, instance.program, instance.kind, instance.assets, instance.instant);
 -      instance.program = null;
 +      instance.icon = createIcon(instance.gl, instance.kind, instance.assets, instance.instant);
- 
-       instance.instant = false;
-       instance.failed = !instance.icon;
 diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
-@@ -594,33 +594,7 @@
-   opacity: 1;
- }
- 
+@@ -597,4 +596,0 @@
 -.fx-ring {
 -  display: none;
 -}
 -
- @supports ((-webkit-mask-composite: xor) or (mask-composite: exclude)) {
+@@ -602,22 +597,0 @@
 -
 -  .cell--plan.plan-emphasis--strong .plan-fill.has-flow::after {
 -    content: none;
@@ -93,32 +66,16 @@ diff --git a/i-/premiumbot-components.css b/i-/premiumbot-components.css
 -    mask-composite: exclude;
 -  }
 -
-   .cell--plan.plan-emphasis--strong .plan-fill::after {
-     padding: 1.5px;
-     background: var(--premium-flow);
 diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
-@@ -788,15 +788,13 @@
-     animation: fx-in-fade 320ms var(--fx-in-out) var(--fx-drop) backwards;
-   }
- 
+@@ -791,2 +791,1 @@
 -  html:not(.fx-reduce) .home--paywall .plan-fill::after,
 -  html:not(.fx-reduce) .home--paywall .fx-ring {
 +  html:not(.fx-reduce) .home--paywall .plan-fill::after {
-     --fx-open-from: inset(0 100% 0 0);
-     --fx-open-to: inset(0 0 0 0);
-     animation: fx-in-open 380ms var(--fx-in-out) var(--fx-drop) backwards;
-   }
- 
+@@ -798,2 +797,1 @@
 -  html[dir='rtl']:not(.fx-reduce) .home--paywall .plan-fill::after,
 -  html[dir='rtl']:not(.fx-reduce) .home--paywall .fx-ring {
 +  html[dir='rtl']:not(.fx-reduce) .home--paywall .plan-fill::after {
-     --fx-open-from: inset(0 0 0 100%);
-   }
- 
-@@ -1287,53 +1285,6 @@ html.pm-swap-on .commerce--giveaway .segmented:not(.pm-ghost *) {
-   mask-image: linear-gradient(rgb(0 0 0 / var(--glass-edge)), #000 32%, #000 68%, rgb(0 0 0 / var(--glass-edge)));
- }
- 
+@@ -1290,47 +1287,0 @@
 -.fx-flow {
 -  position: absolute;
 -  inset: 0;
@@ -166,33 +123,19 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 -  content: none;
 -}
 -
- .fx-liquid > i {
-   position: absolute;
-   top: -35%;
-@@ -1447,24 +1398,27 @@ html[dir='rtl'] .fx-band {
- 
- @keyframes pm-flow {
-   from {
+@@ -1450,1 +1401,1 @@
 -    transform: translateX(0);
 +    background-position: 0 0;
-   }
- 
-   to {
+@@ -1454,1 +1405,1 @@
 -    transform: translateX(-40%);
 +    background-position: 100% 0;
-   }
- }
- 
- @media (prefers-reduced-motion: no-preference) {
-   html:not(.fx-reduce) .cta-button--premium::before,
-   html:not(.fx-reduce) .cell--plan.plan-emphasis--strong .plan-fill::after {
+@@ -1461,5 +1411,0 @@
 -    background-position: 0 0;
 -  }
 -
 -  html:not(.fx-reduce) .fx-flow > i,
 -  html:not(.fx-reduce) .fx-ring > i {
-     animation: pm-flow 4500ms ease-in-out infinite alternate;
-     animation-play-state: var(--pm-flow, paused);
+@@ -1467,0 +1414,8 @@
 +    will-change: transform;
 +  }
 +
@@ -201,14 +144,8 @@ diff --git a/i-/premiumbot-fx.css b/i-/premiumbot-fx.css
 +      fx-in-open 380ms var(--fx-in-out) var(--fx-drop) backwards,
 +      pm-flow 4500ms ease-in-out infinite alternate;
 +    animation-play-state: running, var(--pm-flow, paused);
-   }
- 
-   html:not(.fx-reduce):not(.fx-away) :is(.home--paywall, .subscription--paywall, .subscription--upgrade, .commerce--gift):has(.plan-emphasis--strong .cell-input:checked) .cta-button--premium:not([aria-disabled='true']) {
 diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
-@@ -1177,46 +1177,6 @@ window.PremiumFx = window.PremiumFx || (function() {
-     return layer;
-   }
- 
+@@ -1180,40 +1179,0 @@
 -  function mountFlow(root) {
 -    var runs = typeof document.getAnimations === 'function' ? document.getAnimations() : [];
 -    var buttons = root.querySelectorAll('.cta-button--premium');
@@ -249,25 +186,13 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 -    }
 -  }
 -
-   function pathOpen() {
-     return appActive && document.visibilityState !== 'hidden' && !reducedMotion() && !document.documentElement.classList.contains('fx-snap');
-   }
-@@ -1636,7 +1596,7 @@ window.PremiumFx = window.PremiumFx || (function() {
-       }
-       if (!el.matches('.plan-was, .plan-rate, .plan-unit')) {
- 
+@@ -1639,1 +1599,1 @@
 -        if (el.matches('.plan-tab, .plan-fill, .fx-ring, .cell-check, .cell-check .icon') && running[i].currentTime < running[i].effect.getTiming().delay) {
 +        if (el.matches('.plan-tab, .plan-fill, .cell-check, .cell-check .icon') && running[i].currentTime < running[i].effect.getTiming().delay) {
-           running[i].cancel();
-         }
-         continue;
-@@ -2726,29 +2686,16 @@ window.PremiumFx = window.PremiumFx || (function() {
-     return window.innerHeight - (screen ? parseFloat(getComputedStyle(screen).paddingBottom) || 16 : 16);
-   }
- 
+@@ -2729,1 +2689,1 @@
 -  function perksHold(p, height, scroll) {
 +  function perksHold(p, height) {
-     if (p.held === undefined) {
+@@ -2731,10 +2691,1 @@
 -      var page = scroll ? document.body : document.documentElement;
 -      p.held = { page: page, was: page.style.minHeight };
 -      if (!scroll) {
@@ -279,119 +204,60 @@ diff --git a/i-/premiumbot-fx.js b/i-/premiumbot-fx.js
 -        window.addEventListener('resize', p.held.loose);
 -      }
 +      p.held = document.body.style.minHeight;
-     }
+@@ -2742,1 +2693,1 @@
 -    p.held.page.style.minHeight = height + 'px';
 +    document.body.style.minHeight = height + 'px';
-   }
- 
-   function perksFree(p) {
-     if (p.held !== undefined) {
+@@ -2747,5 +2698,1 @@
 -      if (p.held.loose) {
 -        window.removeEventListener('scroll', p.held.loose);
 -        window.removeEventListener('resize', p.held.loose);
 -      }
 -      p.held.page.style.minHeight = p.held.was;
 +      document.body.style.minHeight = p.held;
-       p.held = undefined;
- 
-       layoutLight();
-@@ -2770,10 +2717,10 @@ window.PremiumFx = window.PremiumFx || (function() {
- 
-   function perksFollow(p, grow, foot, tall) {
-     var over = foot - perksEnd(p);
+@@ -2773,1 +2719,0 @@
 -    perksHold(p, tall, over > PERKS_NEAR);
-     if (over <= PERKS_NEAR) {
-       return;
-     }
+@@ -2776,0 +2723,1 @@
 +    perksHold(p, tall);
-     perksScroll(p, grow, window.pageYOffset + over);
-   }
- 
-@@ -3030,8 +2977,8 @@ window.PremiumFx = window.PremiumFx || (function() {
-     p.moves.push(shrink);
-     p.section.classList.add('is-closing');
-     p.busy = shrink;
+@@ -3033,1 +2979,0 @@
 -    perksHold(p, open, window.pageYOffset > most);
-     if (window.pageYOffset > most) {
+@@ -3034,0 +2981,1 @@
 +      perksHold(p, open);
-       p.back = most;
-       perksScroll(p, shrink, most);
-     }
-@@ -3331,7 +3278,6 @@ window.PremiumFx = window.PremiumFx || (function() {
-         app.onEvent('deactivated', onInactive);
-       }
-     }
+@@ -3334,1 +3280,0 @@
 -    mountFlow(root);
-     mountPath(root);
-     mountPlans(root);
-     mountPerks(root);
 diff --git a/i-/premiumbot-screens-subscription.css b/i-/premiumbot-screens-subscription.css
-@@ -286,13 +286,12 @@
-   outline-color: var(--premium-3);
- }
- 
+@@ -289,2 +289,1 @@
 -:is(.home--paywall, .subscription--paywall, .subscription--upgrade, .commerce--gift):has(.plan-emphasis--strong .cell-input:checked) .cta-button--premium:not([aria-disabled='true'])::before,
 -:is(.home--paywall, .subscription--paywall, .subscription--upgrade, .commerce--gift):has(.plan-emphasis--strong .cell-input:checked) .cta-button--premium:not([aria-disabled='true']) > .fx-flow {
 +:is(.home--paywall, .subscription--paywall, .subscription--upgrade, .commerce--gift):has(.plan-emphasis--strong .cell-input:checked) .cta-button--premium:not([aria-disabled='true'])::before {
-   opacity: 1;
- }
- 
- :is(.subscription, .commerce--gift) .cta-button--premium.is-pressed::before,
+@@ -295,1 +294,1 @@
 -:is(.subscription, .commerce--gift) .cta-button--premium.is-pressed > :is(.fx-flow, .fx-liquid) {
 +:is(.subscription, .commerce--gift) .cta-button--premium.is-pressed > .fx-liquid {
-   filter: brightness(0.9);
- }
- 
 diff --git a/i-/premiumbot.css b/i-/premiumbot.css
-@@ -779,7 +779,7 @@ html:not(.fx-reduce) .perk-strip > .icon-tile {
-   left: 0;
-   cursor: pointer;
-   pointer-events: auto;
+@@ -782,1 +782,1 @@
 -  touch-action: none;
 +  touch-action: pan-y;
-   will-change: transform;
- 
-   box-shadow: 0 calc(var(--orbit-size, 52px) / 6) calc(var(--orbit-size, 52px) / 2.8) rgb(0 0 0 / 0.4);
 diff --git a/i-/premiumbot.html b/i-/premiumbot.html
-@@ -21,11 +21,11 @@
-     <link href="//i-telegram.stel.com/css/bootstrap-extra.css?2" rel="stylesheet">
-     <link href="/css/premiumbot-tokens.css?6" rel="stylesheet">
- <link href="/css/premiumbot-base.css?6" rel="stylesheet">
+@@ -24,3 +24,3 @@
 -<link href="/css/premiumbot-components.css?8" rel="stylesheet">
 -<link href="/css/premiumbot-fx.css?8" rel="stylesheet">
 -<link href="/css/premiumbot-screens-subscription.css?7" rel="stylesheet">
 +<link href="/css/premiumbot-components.css?7" rel="stylesheet">
 +<link href="/css/premiumbot-fx.css?7" rel="stylesheet">
 +<link href="/css/premiumbot-screens-subscription.css?6" rel="stylesheet">
- <link href="/css/premiumbot-screens-commerce.css?6" rel="stylesheet">
+@@ -28,1 +28,1 @@
 -<link href="/css/premiumbot.css?11" rel="stylesheet">
 +<link href="/css/premiumbot.css?10" rel="stylesheet">
- 
-   </head>
-   <body class="emoji_image no-transition">
-@@ -39,11 +39,11 @@
-     <script src="/js/telegram-web-app.js?65"></script>
- <script src="/js/webapp-common.js?6"></script>
- <script src="/js/premiumbot-lottie.js?6"></script>
+@@ -42,3 +42,3 @@
 -<script src="/js/premiumbot-3d.js?11"></script>
 -<script src="/js/premiumbot-fx.js?9"></script>
 -<script src="/js/premiumbot.js?15"></script>
 +<script src="/js/premiumbot-3d.js?10"></script>
 +<script src="/js/premiumbot-fx.js?8"></script>
 +<script src="/js/premiumbot.js?14"></script>
- 
+@@ -46,1 +46,1 @@
 -    <script>ajInit({"version":502,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":495,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/premiumbot')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/i-/premiumbot.js b/i-/premiumbot.js
-@@ -2221,7 +2221,7 @@ window.PremiumApp = window.PremiumApp || (function() {
- 
-   function onTouchGuard(event) {
-     if (event.type === 'touchstart') {
+@@ -2224,1 +2224,1 @@
 -      touchOwn = !!(event.target && event.target.closest && event.target.closest('.perk-strip.is-live, .chips, .orbit > .icon-tile'));
 +      touchOwn = !!(event.target && event.target.closest && event.target.closest('.perk-strip.is-live, .chips'));
-     }
-     if (touchOwn) {
-       event.stopPropagation();

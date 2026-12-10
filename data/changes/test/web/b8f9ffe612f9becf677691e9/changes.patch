@@ -1,66 +1,34 @@
 diff --git a/i-/bugtracker-app.css b/i-/bugtracker-app.css
-@@ -596,12 +596,6 @@ span.bt-search-tab {
-   color: var(--text-primary);
- }
- 
+@@ -599,6 +598,0 @@
 -.bt-select-query .select .search-item .select-list-item.vt3,
 -.bt-select-query .select .selected-item.vt3 {
 -  background-color: #887feb;
 -  color: var(--text-primary);
 -}
 -
- .bt-select-query .select .search-item .select-list-item.team,
- .bt-select-query .select .selected-item.team {
-   background-color: #e6a243;
-@@ -854,7 +848,7 @@ a.bt-card-row:hover {
- 
- }
- 
+@@ -857,1 +851,1 @@
 -.bt-card-type.internal:before, .bt-card-title.internal:before, .bt-merge-card-title.internal:before, .bt-issue-title.internal:before, .select-list-item.internal:before, .selected-item.internal .label:before, .bt-card-type.private:before, .bt-card-title.private:before, .bt-merge-card-title.private:before, .bt-issue-title.private:before, .select-list-item.private:before, .selected-item.private .label:before, .bt-card-type.vt3:before, .bt-card-title.vt3:before, .bt-merge-card-title.vt3:before, .bt-issue-title.vt3:before, .select-list-item.vt3:before, .selected-item.vt3 .label:before {
 +.bt-card-type.internal:before, .bt-card-title.internal:before, .bt-merge-card-title.internal:before, .bt-issue-title.internal:before, .select-list-item.internal:before, .selected-item.internal .label:before, .bt-card-type.private:before, .bt-card-title.private:before, .bt-merge-card-title.private:before, .bt-issue-title.private:before, .select-list-item.private:before, .selected-item.private .label:before {
-   content: '';
-   display: inline-block;
-   width: 11px;
-@@ -869,20 +863,16 @@ a.bt-card-row:hover {
-   background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%23238fe1%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%23238fe1%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
- }
- 
+@@ -872,5 +866,1 @@
 -.bt-card-type.vt3:before, .bt-card-title.vt3:before, .bt-merge-card-title.vt3:before, .bt-issue-title.vt3:before, .select-list-item.vt3:before {
 -  background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%238a5cf6%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%238a5cf6%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 -}
 -
 -.bt-issue-title.internal:before, .bt-issue-title.private:before, .bt-issue-title.vt3:before {
 +.bt-issue-title.internal:before, .bt-issue-title.private:before {
-   width: 13px;
-   height: 15px;
- }
- 
+@@ -881,1 +871,1 @@
 -.select-list-item.internal:before, .select-list-item.private:before, .select-list-item.vt3:before {
 +.select-list-item.internal:before, .select-list-item.private:before {
-   margin-right: 6px;
- }
- 
+@@ -885,1 +875,1 @@
 -.selected-item.internal .label:before, .selected-item.private .label:before, .selected-item.vt3 .label:before {
 +.selected-item.internal .label:before, .selected-item.private .label:before {
-   background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%23fff%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-   margin-right: 8px;
- }
-@@ -1095,11 +1085,6 @@ a.bt-card-row:hover {
-   background-color: #d7f4cc;
- }
- 
+@@ -1098,5 +1087,0 @@
 -.bt-card-type.vt3 {
 -  color: #813dc6;
 -  background-color: #ede6fc;
 -}
 -
- .cd-issue-status-wrap {
-   margin-top: -24px;
-   display: flex;
-@@ -1757,15 +1742,6 @@ a.bt-comment-reply-content:hover, a.bt-comment-reply-content:focus {
-   fill: #54a344;
- }
- 
+@@ -1760,9 +1744,0 @@
 -.bt-type-dd.vt3 {
 -  color: #813dc6;
 -  background-color: #ede6fc;
@@ -70,34 +38,16 @@ diff --git a/i-/bugtracker-app.css b/i-/bugtracker-app.css
 -  fill: #9d7bea;
 -}
 -
- .bt-type-dd-tips {
-   display: inline-block;
-   padding: 6px 0 5px;
-@@ -1794,7 +1770,7 @@ a.bt-comment-reply-content:hover, a.bt-comment-reply-content:focus {
-   background-color: initial;
- }
- 
+@@ -1797,1 +1773,1 @@
 -.bt-card-type.internal:before, .bt-card-type.private:before, .bt-card-type.vt3:before {
 +.bt-card-type.internal:before, .bt-card-type.private:before {
-   margin-right: 8px;
- }
- 
-@@ -3018,10 +2994,6 @@ body .cd-dialog-options.disabled input.radio:checked ~ .radio-label {
- .bt-merge-target-title.internal {
-   color: #7fcfff;
- }
+@@ -3021,4 +2996,0 @@
 -.bt-merge-card-title.vt3,
 -.bt-merge-target-title.vt3 {
 -  color: #bea2ff;
 -}
- .bt-merge-card-preview-text {
-   margin-top: 4px;
-   font-size: 13px;
 diff --git a/i-/bugtracker-dark.css b/i-/bugtracker-dark.css
-@@ -649,16 +649,8 @@ html.bt-theme-dark .bt-merge-target-title.private {
-   color: var(--bt-dark-success);
-   background-color: rgba(91, 173, 87, .16);
- }
+@@ -652,7 +651,0 @@
 -html.bt-theme-dark .bt-card-type.vt3,
 -html.bt-theme-dark .bt-type-dd.vt3,
 -html.bt-theme-dark .bt-merge-card-title.vt3,
@@ -105,30 +55,18 @@ diff --git a/i-/bugtracker-dark.css b/i-/bugtracker-dark.css
 -  color: #b79cfa;
 -  background-color: rgba(138, 92, 246, .18);
 -}
- html.bt-theme-dark .bt-type-dd-wrap .bt-dropdown-item .bt-card-type.internal,
+@@ -660,2 +653,1 @@
 -html.bt-theme-dark .bt-type-dd-wrap .bt-dropdown-item .bt-card-type.private,
 -html.bt-theme-dark .bt-type-dd-wrap .bt-dropdown-item .bt-card-type.vt3 {
 +html.bt-theme-dark .bt-type-dd-wrap .bt-dropdown-item .bt-card-type.private {
-   background-color: transparent;
- }
- html.bt-theme-dark .bt-select-query .select .search-item .select-list-item.c-aqua,
-@@ -737,11 +729,6 @@ html.bt-theme-dark .bt-select-query .select .selected-item.private {
-   background-color: #5bad57;
-   color: var(--bt-dark-text-primary);
- }
+@@ -740,5 +731,0 @@
 -html.bt-theme-dark .bt-select-query .select .search-item .select-list-item.vt3,
 -html.bt-theme-dark .bt-select-query .select .selected-item.vt3 {
 -  background-color: #887feb;
 -  color: var(--bt-dark-text-primary);
 -}
- 
- html.bt-theme-dark .bt-action-btn,
- html.bt-theme-dark .bt-action-btn:hover,
 diff --git a/i-/bugtracker.css b/i-/bugtracker.css
-@@ -469,13 +469,6 @@ span.bt-search-tab {
- .bt-select-query .select .search-item.selected .select-list-item.c-green {
-   background-color: #ceedc2;
- }
+@@ -472,7 +471,0 @@
 -.bt-select-query .select .search-item .select-list-item.vt3 {
 -  background-color: #ede6fc;
 -  color: #813dc6;
@@ -136,24 +74,12 @@ diff --git a/i-/bugtracker.css b/i-/bugtracker.css
 -.bt-select-query .select .search-item.selected .select-list-item.vt3 {
 -  background-color: #e2d6fb;
 -}
- .bt-select-query .select .search-item .select-list-item.team {
-   background-color: #ffecc9;
-   color: #a86e00;
-@@ -559,10 +552,6 @@ span.bt-search-tab {
-   background-color: #5bad57;
-   color: #fff;
- }
+@@ -562,4 +554,0 @@
 -.bt-select-query .select .selected-item.vt3 {
 -  background-color: #887feb;
 -  color: #fff;
 -}
- .bt-select-query .select .selected-item.team {
-   background-color: #e6a243;
-   color: #fff;
-@@ -762,13 +751,7 @@ a.bt-card-row:hover {
- .bt-merge-card-title.private:before,
- .bt-issue-title.private:before,
- .select-list-item.private:before,
+@@ -765,7 +754,1 @@
 -.selected-item.private .label:before,
 -.bt-card-type.vt3:before,
 -.bt-card-title.vt3:before,
@@ -162,13 +88,7 @@ diff --git a/i-/bugtracker.css b/i-/bugtracker.css
 -.select-list-item.vt3:before,
 -.selected-item.vt3 .label:before {
 +.selected-item.private .label:before {
-   content: '';
-   display: inline-block;
-   width: 11px;
-@@ -785,27 +768,17 @@ a.bt-card-row:hover {
- .select-list-item.internal:before {
-   background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%23238fe1%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%23238fe1%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
- }
+@@ -788,7 +770,0 @@
 -.bt-card-type.vt3:before,
 -.bt-card-title.vt3:before,
 -.bt-merge-card-title.vt3:before,
@@ -176,41 +96,24 @@ diff --git a/i-/bugtracker.css b/i-/bugtracker.css
 -.select-list-item.vt3:before {
 -  background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%238a5cf6%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%238a5cf6%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 -}
- .bt-issue-title.internal:before,
+@@ -796,2 +772,1 @@
 -.bt-issue-title.private:before,
 -.bt-issue-title.vt3:before {
 +.bt-issue-title.private:before {
-   width: 13px;
-   height: 15px;
- }
- .select-list-item.internal:before,
+@@ -802,2 +777,1 @@
 -.select-list-item.private:before,
 -.select-list-item.vt3:before {
 +.select-list-item.private:before {
-   margin-right: 6px;
- }
- .selected-item.internal .label:before,
+@@ -807,2 +781,1 @@
 -.selected-item.private .label:before,
 -.selected-item.vt3 .label:before {
 +.selected-item.private .label:before {
-   background-image: url("data:image/svg+xml,%3Csvg%20height%3D%2213%22%20viewBox%3D%220%200%2011%2013%22%20width%3D%2211%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Crect%20fill%3D%22%23fff%22%20height%3D%227%22%20rx%3D%221.5%22%20width%3D%2211%22%20y%3D%226%22%2F%3E%3Crect%20height%3D%229%22%20rx%3D%222.5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20width%3D%225%22%20x%3D%223%22%20y%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-   margin-right: 8px;
- }
-@@ -970,10 +943,6 @@ a.bt-card-row:hover {
-   color: #1a7e0e;
-   background-color: #d7f4cc;
- }
+@@ -973,4 +945,0 @@
 -.bt-card-type.vt3 {
 -  color: #813dc6;
 -  background-color: #ede6fc;
 -}
- 
- .cd-issue-status-wrap {
-   margin-top: -24px;
-@@ -1545,13 +1514,6 @@ a.bt-comment-reply-content:focus {
- .bt-type-dd.private svg.dd use {
-   fill: #54a344;
- }
+@@ -1548,7 +1516,0 @@
 -.bt-type-dd.vt3 {
 -  color: #813dc6;
 -  background-color: #ede6fc;
@@ -218,91 +121,43 @@ diff --git a/i-/bugtracker.css b/i-/bugtracker.css
 -.bt-type-dd.vt3 svg.dd use {
 -  fill: #9d7bea;
 -}
- .bt-type-dd-tips {
-   display: inline-block;
-   padding: 6px 0 5px;
-@@ -1577,8 +1539,7 @@ a.bt-comment-reply-content:focus {
-   background-color: initial;
- }
- .bt-card-type.internal:before,
+@@ -1580,2 +1542,1 @@
 -.bt-card-type.private:before,
 -.bt-card-type.vt3:before {
 +.bt-card-type.private:before {
-   margin-right: 8px;
- }
- .bt-type-dd-wrap .bt-dropdown-item .bt-card-type:before {
-@@ -2589,10 +2550,6 @@ button.cd-edit-btn {
- .bt-merge-target-title.internal {
-   color: #0e79b2;
- }
+@@ -2592,4 +2552,0 @@
 -.bt-merge-card-title.vt3,
 -.bt-merge-target-title.vt3 {
 -  color: #7c4ddb;
 -}
- .bt-merge-card-preview-text {
-   margin-top: 4px;
-   font-size: 13px;
 diff --git a/i-/my-telegram.css b/i-/my-telegram.css
-@@ -743,11 +743,9 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
-    One grouped block: the country row on top (flag, name, chevron) opens the list; under a hairline the
-    phone row holds the dial code (own input, as wide as its text), a short divider and the number.
-    The list opens right under the country row and covers the phone row. */
+@@ -746,1 +745,0 @@
 -@property --phone-fill { syntax: '<color>'; inherits: true; initial-value: transparent; }
- .phone-group {
+@@ -748,3 +747,2 @@
 -  --phone-fill: var(--surface-2);
 -  position: relative; background: var(--phone-fill); border: 1.5px solid transparent; border-radius: 12px;
 -  transition: border-color .15s, --phone-fill .15s;
 +  position: relative; background: var(--surface-2); border: 1.5px solid transparent; border-radius: 12px;
 +  transition: border-color .15s, background .15s;
- }
- .phone-field .country-btn {
-   position: relative; display: flex; align-items: center; gap: 10px;
-@@ -765,7 +763,7 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
- .phone-field.no-country .country-btn .cname { color: var(--text-3); }
- .phone-field .country-btn .chev { position: absolute; right: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: var(--text-2); transition: transform 220ms cubic-bezier(.2, 0, 0, 1); }
- .phone-row { position: relative; display: flex; align-items: center; height: 52px; padding: 0 14px; }
+@@ -768,1 +766,1 @@
 -.phone-row::before { content: ''; position: absolute; z-index: 3; pointer-events: none; left: 14px; right: 14px; top: 0; height: 1px; background: color-mix(in srgb, var(--text) 14%, transparent); transition: opacity 160ms ease-out; }
 +.phone-row::before { content: ''; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; background: color-mix(in srgb, var(--text) 14%, transparent); transition: opacity 160ms ease-out; }
- .phone-row input { box-sizing: border-box; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; line-height: 52px; color: var(--text); padding: 0; height: 52px; }
- .phone-row input::placeholder { color: var(--text-3); }
- .phone-row input:focus::placeholder { color: transparent; }
-@@ -774,10 +772,8 @@ html.ios-chrome body { min-height: calc(100vh + 2px); }
- .phone-num { position: relative; flex: 1; min-width: 0; height: 52px; }
- .phone-num > .ghost { display: block; }
- .phone-num > input { width: 100%; position: relative; }
+@@ -777,4 +775,2 @@
 -.phone-autofill-cover { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; white-space: pre; background: var(--phone-fill); color: var(--text); font: inherit; font-size: 15px; line-height: 52px; }
 -.phone-group:has(.phone-row input:focus) { border-color: var(--accent); --phone-fill: var(--surface); }
 -.phone-field.err .phone-group, .phone-field.err .phone-group:has(.phone-row input:focus) { border-color: var(--danger); --phone-fill: var(--surface); box-shadow: none; }
 -.phone-row input:-webkit-autofill, .phone-row input[chrome-autofilled] { -webkit-text-fill-color: var(--text); box-shadow: 0 0 0 100px var(--phone-fill) inset; }
 +.phone-group:has(.phone-row input:focus) { border-color: var(--accent); background: var(--surface); }
 +.phone-field.err .phone-group, .phone-field.err .phone-group:has(.phone-row input:focus) { border-color: var(--danger); background: var(--surface); box-shadow: none; }
- .phone-field.open .country-btn, .phone-field.open .country-btn:hover {
-   background: color-mix(in srgb, var(--surface) 72%, transparent); border: 1px solid var(--win-edge); border-bottom-width: 0; border-radius: 12px 12px 0 0;
-   -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
-@@ -1100,7 +1096,6 @@ body.signed-out .page { grid-template-columns: 1fr; max-width: 640px; padding-to
-   textarea, select { font-size: 16px !important; }
-   .field > input, .field > textarea { scroll-margin: 0; }
-   .phone-group input { scroll-margin: 0; }
+@@ -1103,1 +1098,0 @@
 -  .phone-autofill-cover { font-size: 16px; }
-   #app_edit_form .field .hint { opacity: 1 !important; transform: none !important; transition: none !important; }
-   #app_edit_form .grid2 { row-gap: 36px; margin-bottom: 14px; }
- }
 diff --git a/i-/my-telegram.js b/i-/my-telegram.js
-@@ -744,10 +744,6 @@
-     var search = $('#countrySearch', field);
-     var input = $('#my_login_phone', field);
-     var codeIn = $('#my_login_code', field);
+@@ -747,4 +746,0 @@
 -    input.type = 'tel';
 -    codeIn.type = 'tel';
 -    input.autocomplete = 'tel';
 -    codeIn.autocomplete = 'tel';
-     var flagEl = $('#cFlag', field);
-     var nameEl = $('#cName', field);
-     var current = codeIn.value;
-@@ -1090,30 +1086,6 @@
- 
-     /* Writes the national number using the country mask. */
-     var lastValue = '';
+@@ -1093,24 +1088,0 @@
 -    var autofillCover = null, autofillCoverTimer = null;
 -    function clearAutofillCover() {
 -      clearTimeout(autofillCoverTimer);
@@ -327,32 +182,14 @@ diff --git a/i-/my-telegram.js b/i-/my-telegram.js
 -    input.addEventListener('change', function () {
 -      if (autofillCover) requestAnimationFrame(clearAutofillCover);
 -    });
-     function format(raw, caretDigits, caretPos) {
-       var max = maskDigits(phoneMask(maskC()));
-       var digits = raw.replace(/\D/g, '');
-@@ -1139,7 +1111,7 @@
-       }
-     }
- 
+@@ -1142,1 +1114,1 @@
 -    input.addEventListener('input', function (e) {
 +    input.addEventListener('input', function () {
-       var raw = input.value;
-       var caret = input.selectionStart == null ? raw.length : input.selectionStart;
-       var plus = raw.indexOf('+');
-@@ -1175,8 +1147,7 @@
-           return;
-         }
-       }
+@@ -1178,2 +1150,1 @@
 -      var bulk = digits.length - lastValue.replace(/\D/g, '').length > 1;
 -      if (digits.length > max && (bulk || e.inputType === 'insertReplacementText' || input.matches(':-webkit-autofill'))) {
 +      if (digits.length > max && digits.length - lastValue.replace(/\D/g, '').length > 1) {
-         // a whole number was pasted: own code without "+", "8 999..." (RU, KZ), trunk 0 -> national number
-         var dialD = current.replace(/\D/g, '');
-         var hit2 = digits.slice(0, 2) === '00' ? countryFor(digits.slice(2)) : null;
-@@ -1191,18 +1162,6 @@
-         else if (codeOk && (country[0] === 'RU' || country[0] === 'KZ') && digits.charAt(0) === '8' && digits.length === max + 1) nat = digits.slice(1);
-         else if (digits.charAt(0) === '0' && digits.length === max + 1) nat = digits.slice(1);
-         if (nat != null) { format(nat, nat.length); return; }
+@@ -1194,12 +1164,0 @@
 -        /* Autofill may omit the leading "+" while still including another country's calling code.
 -           Bulk insertions only: an IME can report a single typed digit as insertReplacementText,
 -           and the country's own digits must never re-parse as a foreign dial code. */
@@ -365,13 +202,7 @@ diff --git a/i-/my-telegram.js b/i-/my-telegram.js
 -            return;
 -          }
 -        }
-       }
-       var before = raw.slice(0, caret).replace(/\D/g, '').length;
-       var cleanCaret = raw.slice(0, caret).replace(/[^\d ]/g, '').length;
-@@ -1300,23 +1259,6 @@
-       setTimeout(function () { if (!codeOk && document.activeElement !== codeIn) setUnknown(codeIn.value); }, 0);
-     });
-     codeIn.addEventListener('input', function (e) {
+@@ -1303,17 +1261,0 @@
 -      var raw = codeIn.value;
 -      var digits = raw.replace(/\D/g, '');
 -      // A complete autofilled number replaces the old number; it is not a typed calling code.
@@ -389,95 +220,52 @@ diff --git a/i-/my-telegram.js b/i-/my-telegram.js
 -        if (e.inputType === 'insertFromPaste') { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
 -        return;
 -      }
-       onCode(!!(e.inputType && e.inputType.indexOf('insert') === 0 && e.inputType !== 'insertFromPaste'));
-     });
-     codeIn.addEventListener('keydown', function (e) {
 diff --git a/i-/premiumbot-lottie.js b/i-/premiumbot-lottie.js
-@@ -2,8 +2,9 @@
- window.PremiumLottie = (function() {
-   'use strict';
- 
+@@ -5,2 +5,3 @@
 -  var WASM_URL = '/js/premiumbot-tlottie.wasm';
 -  var NOSIMD_URL = '/js/premiumbot-tlottie.nosimd.wasm';
 +  // Deployments and standalone playgrounds may override the engines' root before this script runs.
 +  var WASM_URL = (window.PMA_LOTTIE_WASM_BASE || '/js/') + 'premiumbot-tlottie.wasm';
 +  var NOSIMD_URL = (window.PMA_LOTTIE_WASM_BASE || '/js/') + 'premiumbot-tlottie.nosimd.wasm';
-   var SIMD_PROBE = new Uint8Array([
-     0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 8, 1, 6, 0, 65, 0, 253, 15, 11
-   ]);
-@@ -53,9 +54,9 @@ window.PremiumLottie = (function() {
-     };
-   };
- 
+@@ -55,0 +57,1 @@
 +  // Where the frame's pixels lie in the engine's memory; 0 when it could not draw.
-   Engine.prototype.render = function(handle, frame, width, height) {
+@@ -57,2 +59,1 @@
 -    var pointer = this.exports.tlottie_render(handle, frame, width, height, 1);
 -    return pointer ? new Uint8ClampedArray(this.exports.memory.buffer, pointer, width * height * 4) : null;
 +    return this.exports.tlottie_render(handle, frame, width, height, 1);
-   };
- 
-   Engine.prototype.drop = function(handle) {
-@@ -123,13 +124,14 @@ window.PremiumLottie = (function() {
-     if (!root || !window.fetch || !window.WebAssembly || !window.TextEncoder || !window.ImageData) {
-       return false;
-     }
+@@ -126,3 +126,0 @@
 -    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 -      return false;
 -    }
-     var canvas = document.createElement('canvas');
-     return !!canvas.getContext && !!canvas.getContext('2d');
-   }
- 
+@@ -132,0 +131,4 @@
 +  function reducedMotion() {
 +    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 +  }
 +
-   function removePlayer(player) {
-     if (player.removed) {
-       return;
-@@ -139,6 +141,10 @@ window.PremiumLottie = (function() {
-     if (player.frameRequest) {
-       cancelAnimationFrame(player.frameRequest);
-     }
+@@ -141,0 +144,4 @@
 +    if (player.replay) {
 +      player.target.removeEventListener('click', player.replay, false);
 +      player.target.classList.remove('is-tappable');
 +    }
-     if (player.handle && player.engine) {
-       player.engine.drop(player.handle);
-       player.handle = 0;
-@@ -149,6 +155,9 @@ window.PremiumLottie = (function() {
-     if (player.poster) {
-       player.poster.style.display = '';
-     }
+@@ -151,0 +158,3 @@
 +    if (player.target.classList) {
 +      player.target.classList.remove('is-ready');
 +    }
-   }
- 
-   function destroy() {
-@@ -160,52 +169,77 @@ window.PremiumLottie = (function() {
- 
-   function draw(player, frame) {
-     var target = player.target;
+@@ -163,1 +171,0 @@
 -    var ratio = Math.min(window.devicePixelRatio || 1, 2);
-     var cssSize = target.clientWidth || 96;
+@@ -165,1 +173,5 @@
 -    var size = Math.max(1, Math.round(cssSize * ratio));
 +    var size = Math.max(1, Math.round(cssSize * (window.devicePixelRatio || 1)));
 +    // A display that refreshes faster than the file's rate asks for the same frame again.
 +    if (frame === player.frame && size === player.canvas.width) {
 +      return true;
 +    }
-     if (player.canvas.width !== size || player.canvas.height !== size) {
-       player.canvas.width = size;
-       player.canvas.height = size;
-     }
+@@ -170,2 +182,2 @@
 -    var pixels = player.engine.render(player.handle, frame, size, size);
 -    if (!pixels) {
 +    var pointer = player.engine.render(player.handle, frame, size, size);
 +    if (!pointer) {
-       return false;
-     }
+@@ -174,2 +186,9 @@
 -    var image = new ImageData(pixels, size, size);
 -    player.context.putImageData(image, 0, 0);
 +    // The pixels are read where the engine drew them: a new view only when it moved them or its memory grew.
@@ -489,15 +277,11 @@ diff --git a/i-/premiumbot-lottie.js b/i-/premiumbot-lottie.js
 +    }
 +    player.context.putImageData(player.image, 0, 0);
 +    player.frame = frame;
-     if (player.poster) {
-       player.poster.style.display = 'none';
-     }
+@@ -178,0 +198,3 @@
 +    if (player.target.classList) {
 +      player.target.classList.add('is-ready');
 +    }
-     return true;
-   }
- 
+@@ -182,7 +204,15 @@
 -  function start(player) {
 -    var loop = !/(success|error|empty)\.json$/.test(player.url);
 -    var frameRate = player.info.frameRate || 30;
@@ -520,12 +304,9 @@ diff --git a/i-/premiumbot-lottie.js b/i-/premiumbot-lottie.js
 +      }
 +      return true;
 +    }
- 
-     function tick(now) {
+@@ -190,0 +221,1 @@
 +      player.frameRequest = 0;
-       if (player.cancelled) {
-         return;
-       }
+@@ -194,13 +225,8 @@
 -      if (now - lastFrameTime >= frameDuration || !lastFrameTime) {
 -        if (!draw(player, frame)) {
 -          removePlayer(player);
@@ -547,7 +328,7 @@ diff --git a/i-/premiumbot-lottie.js b/i-/premiumbot-lottie.js
 +      var frame = Math.min(last, Math.floor(position));
 +      if (show(frame) && frame < last) {
 +        player.frameRequest = requestAnimationFrame(tick);
-       }
+@@ -208,1 +234,9 @@
 -      player.frameRequest = requestAnimationFrame(tick);
 +    }
 +
@@ -558,32 +339,16 @@ diff --git a/i-/premiumbot-lottie.js b/i-/premiumbot-lottie.js
 +    if (reducedMotion()) {
 +      show(last);
 +      return;
-     }
-     player.frameRequest = requestAnimationFrame(tick);
-   }
-@@ -227,12 +261,17 @@ window.PremiumLottie = (function() {
-           engine: null,
-           handle: 0,
-           info: null,
+@@ -229,0 +264,5 @@
 +          frame: -1,
 +          image: null,
 +          buffer: null,
 +          pointer: 0,
 +          replay: null,
-           frameRequest: 0,
-           cancelled: false,
-           removed: false
-         };
-         player.context = player.canvas.getContext('2d');
+@@ -235,1 +274,1 @@
 -        player.canvas.className = 'pm-lottie-canvas';
 +        player.canvas.className = 'js-lottie-canvas';
-         target.appendChild(player.canvas);
-         players.push(player);
-         Promise.all([
-@@ -251,7 +290,15 @@ window.PremiumLottie = (function() {
-           var bytes = new TextEncoder().encode(JSON.stringify(values[1]));
-           player.handle = player.engine.create(bytes);
-           player.info = player.engine.info(player.handle);
+@@ -254,1 +293,9 @@
 -          start(player);
 +          play(player);
 +          // A tap plays it again.
@@ -594,11 +359,8 @@ diff --git a/i-/premiumbot-lottie.js b/i-/premiumbot-lottie.js
 +          };
 +          target.addEventListener('click', player.replay, false);
 +          target.classList.add('is-tappable');
-         }).catch(function() {
-           removePlayer(player);
-         });
 diff --git a/i-/premiumbot.css b/i-/premiumbot.css
-@@ -1,542 +1,241 @@
+@@ -1,158 +1,9 @@
 -/* Premium Bot Mini App: theme-aware, responsive, no preprocessor. */
 -:root {
 -  --pm-accent: #8774e1;
@@ -766,9 +528,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +   (components.css). */
 +a.cell:is(:link, :visited, :hover, :active, :focus) {
 +  color: var(--text);
-   text-decoration: none;
- }
- 
+@@ -162,12 +13,2 @@
 -.pm-cell:active, .pm-plan:active, .pm-chip:active, .pm-primary:active, .pm-secondary:active {
 -  transform: scale(0.975);
 -}
@@ -783,8 +543,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  background: var(--pm-accent-soft);
 +a.cell--action:is(:link, :visited, :hover, :active, :focus) {
 +  color: var(--accent);
- }
- 
+@@ -176,5 +17,2 @@
 -.pm-cell-copy {
 -  display: flex;
 -  flex: 1 1 auto;
@@ -792,11 +551,10 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  min-width: 0;
 +a.cell--destructive:is(:link, :visited, :hover, :active, :focus) {
 +  color: var(--destructive-ink);
- }
- 
+@@ -183,1 +21,1 @@
 -.pm-cell-title {
 +a.segment:is(:link, :visited, :hover, :active, :focus) {
-   color: inherit;
+@@ -185,18 +23,1 @@
 -  font-size: 16px;
 -  font-weight: 650;
 -  line-height: 1.3;
@@ -816,21 +574,19 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  margin-left: 8px;
 -  opacity: 0.45;
 +  text-decoration: none;
- }
- 
+@@ -205,2 +26,3 @@
 -.pm-plans {
 -  padding: 8px;
 +a.cell:focus:not(:focus-visible),
 +a.segment:focus {
 +  outline: none;
- }
- 
+@@ -209,4 +31,1 @@
 -.pm-plan {
 -  position: relative;
 -  display: flex;
 -  align-items: center;
 +button.cell {
-   width: 100%;
+@@ -214,28 +33,1 @@
 -  min-height: 68px;
 -  margin: 0;
 -  padding: 13px 14px;
@@ -860,8 +616,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  flex-direction: column;
 -  min-width: 0;
 +  text-align: start;
- }
- 
+@@ -244,4 +36,5 @@
 -.pm-plan-title {
 -  font-size: 17px;
 -  font-weight: 680;
@@ -871,8 +626,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +.cell-subtitle:empty,
 +.cell-trail:empty {
 +  display: none;
- }
- 
+@@ -250,4 +43,5 @@
 -.pm-plan-description {
 -  margin-top: 3px;
 -  color: var(--pm-hint);
@@ -882,8 +636,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  color: var(--hint);
 +  font-size: var(--fs-small);
 +  line-height: var(--lh-small);
- }
- 
+@@ -256,6 +50,7 @@
 -.pm-plan-price {
 -  flex: 0 0 auto;
 -  margin-left: 12px;
@@ -897,8 +650,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  width: var(--fx-mark, 120px);
 +  height: var(--fx-mark, 120px);
 +  margin: 0 auto var(--space-16);
- }
- 
+@@ -264,9 +59,9 @@
 -.pm-plan.is-loading::after {
 -  width: 16px;
 -  height: 16px;
@@ -917,8 +669,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  background: var(--brand-gradient, linear-gradient(90deg, #6b93ff, #976fff, #e169a0));
 +  -webkit-mask: url(../img/premiumbot/ui-premium.svg) center / contain no-repeat;
 +  mask: url(../img/premiumbot/ui-premium.svg) center / contain no-repeat;
- }
- 
+@@ -275,7 +70,4 @@
 -.pm-filters {
 -  display: flex;
 -  gap: 8px;
@@ -930,19 +681,17 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  background: linear-gradient(180deg, #ffe071, #f5a623);
 +  -webkit-mask-image: url(../img/premiumbot/ui-star.svg);
 +  mask-image: url(../img/premiumbot/ui-star.svg);
- }
- 
+@@ -284,1 +76,4 @@
 -.pm-filters::-webkit-scrollbar {
 +/* The golden star's soft halo: the 3D star's own silhouette added as light, so in dark only and only behind that
 +   star, not the flat glyph, whose star is another shape. premiumbot-3d.js sets its box and turns it with the star. */
 +.pm-mark-bloom {
 +  position: absolute;
-   display: none;
+@@ -285,0 +81,3 @@
 +  background: url(../img/premiumbot/star-bloom.svg) center / 100% 100% no-repeat;
 +  mix-blend-mode: plus-lighter;
 +  pointer-events: none;
- }
- 
+@@ -288,18 +86,2 @@
 -.pm-chip {
 -  flex: 0 0 auto;
 -  min-height: 44px;
@@ -963,8 +712,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  color: #ffffff;
 +.theme-dark .pm-mark.is-3d .pm-mark-bloom {
 +  display: block;
- }
- 
+@@ -308,5 +90,4 @@
 -.pm-feature {
 -  display: flex;
 -  gap: 14px;
@@ -974,14 +722,12 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +   hides it, and the glyph shows in its place. */
 +.pm-mark-gl {
 +  position: absolute;
- }
- 
+@@ -315,2 +96,2 @@
 -.pm-feature:not(:last-child) {
 -  border-bottom: 1px solid var(--pm-border);
 +.pm-mark.is-flat .pm-mark-glyph {
 +  display: block;
- }
- 
+@@ -319,8 +100,9 @@
 -.pm-feature-icon {
 -  flex: 0 0 auto;
 -  width: 30px;
@@ -999,8 +745,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  opacity: 0;
 +  animation: pm-twinkle 3.1s ease-in-out infinite;
 +  pointer-events: none;
- }
- 
+@@ -329,5 +111,2 @@
 -.pm-feature h2 {
 -  margin: 0 0 4px;
 -  color: inherit;
@@ -1008,8 +753,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 -  font-weight: 650;
 +.pm-mark.is-flat .pm-twinkle {
 +  display: block;
- }
- 
+@@ -336,5 +115,9 @@
 -.pm-feature p, .pm-picker p, .pm-note {
 -  margin: 0;
 -  color: var(--pm-hint);
@@ -1024,8 +768,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +    opacity: 0.95;
 +    transform: scale(1);
 +  }
- }
- 
+@@ -343,3 +126,5 @@
 -.pm-picker {
 -  padding: 18px 16px;
 -  text-align: center;
@@ -1034,16 +777,15 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +    animation: none;
 +    opacity: 0.6;
 +  }
- }
- 
+@@ -348,4 +133,1 @@
 -.pm-picker .pm-primary, .pm-picker .pm-secondary {
 -  width: 100%;
 -  margin-top: 14px;
 -}
 +/* Toasts: created by premiumbot.js inside .toast-region (base styles live in premiumbot-components.css). */
- 
+@@ -352,0 +135,1 @@
 +/* Peer picker status line under the picker cell. */
- .pm-picker-status {
+@@ -354,22 +137,5 @@
 -  min-height: 20px;
 -  margin-top: 12px;
 -  color: var(--pm-hint);
@@ -1071,24 +813,21 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  color: var(--hint);
 +  font-size: var(--fs-sub);
 +  line-height: var(--lh-sub);
- }
- 
+@@ -378,4 +144,2 @@
 -.pm-primary {
 -  background: linear-gradient(135deg, var(--pm-accent), var(--pm-accent-strong));
 -  color: #ffffff;
 -  box-shadow: 0 7px 18px rgba(111, 84, 202, 0.2);
 +.pm-picker-status.is-error {
 +  color: var(--destructive, var(--fb-destructive));
- }
- 
+@@ -384,4 +148,2 @@
 -.pm-secondary {
 -  border: 1px solid var(--pm-border);
 -  background: var(--pm-section);
 -  color: var(--pm-link);
 +.pm-picker-status:empty {
 +  display: none;
- }
- 
+@@ -390,3 +152,4 @@
 -.pm-link {
 -  width: 100%;
 -  text-decoration: none;
@@ -1096,15 +835,13 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +   empty, and the status text starts where a footer's text does. */
 +.commerce--gift .section-footer:has(> .pm-picker-status:empty) {
 +  display: none;
- }
- 
+@@ -395,3 +158,2 @@
 -.pm-note {
 -  margin-top: 12px;
 -  text-align: center;
 +.commerce--gift .pm-picker-status {
 +  margin-top: 0;
- }
- 
+@@ -400,55 +162,5 @@
 -.pm-island > .pm-note, .pm-island > .pm-secondary {
 -  display: flex;
 -  width: calc(100% - 28px);
@@ -1165,8 +902,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +.pm-choice-cells {
 +  display: grid;
 +  gap: var(--space-12);
- }
- 
+@@ -457,4 +169,3 @@
 -.pm-cell:focus-visible, .pm-plan:focus-visible, .pm-chip:focus-visible,
 -.pm-primary:focus-visible, .pm-secondary:focus-visible {
 -  outline: 3px solid rgba(135, 116, 225, 0.45);
@@ -1174,15 +910,13 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +/* Each choice is an island of its own: no row separator between them. */
 +.pm-choice-cells .cell + .cell::before {
 +  display: none;
- }
- 
+@@ -463,2 +174,3 @@
 -.lang_rtl .pm-app {
 -  direction: rtl;
 +/* Hidden giveaway option records; the client resolves selections against them. */
 +.js-gw-matrix {
 +  display: none;
- }
- 
+@@ -467,3 +179,5 @@
 -.lang_rtl .pm-cell-icon, .lang_rtl .pm-plan-price {
 -  margin-right: 0;
 -  margin-left: 12px;
@@ -1191,16 +925,14 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  display: grid;
 +  gap: var(--space-12);
 +  margin: var(--space-16) var(--gutter) 0;
- }
- 
+@@ -472,4 +186,2 @@
 -.lang_rtl .pm-cell-chevron {
 -  margin-right: 8px;
 -  margin-left: 0;
 -  transform: scaleX(-1);
 +.pm-error-actions .cell + .cell::before {
 +  display: none;
- }
- 
+@@ -478,2 +190,6 @@
 -.lang_rtl .pm-plan {
 -  text-align: right;
 +/* A purchase page shorter than the screen still docks its pay bar at the bottom: the block is a column as tall as
@@ -1209,14 +941,12 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  display: flex;
 +  flex-direction: column;
 +  min-height: calc(var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px) - var(--space-16));
- }
- 
+@@ -482,2 +198,2 @@
 -[hidden] {
 -  display: none !important;
 +.subscription--paywall > .cta-bar {
 +  margin-top: auto;
- }
- 
+@@ -486,2 +202,7 @@
 -@keyframes pm-spin {
 -  to { transform: rotate(360deg); }
 +/* Results. Where the client has no native button, premiumbot.js ends a result with the page's own bar. The screen is
@@ -1226,8 +956,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  display: flex;
 +  flex-direction: column;
 +  min-height: calc(var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px) - var(--space-16));
- }
- 
+@@ -490,3 +211,4 @@
 -@keyframes pm-hero-in {
 -  from { opacity: 0; transform: translateY(10px) scale(0.92); }
 -  to { opacity: 1; transform: translateY(0) scale(1); }
@@ -1235,16 +964,14 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  .result-screen {
 +    min-height: calc(round(down, var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px), 4px) - var(--space-16));
 +  }
- }
- 
+@@ -495,3 +217,3 @@
 -@keyframes pm-content-in {
 -  from { opacity: 0; transform: translateY(7px); }
 -  to { opacity: 1; transform: translateY(0); }
 +.result-screen > .fx-stage {
 +  flex: 1 0 auto;
 +  min-height: 0;
- }
- 
+@@ -500,22 +222,7 @@
 -@media (max-width: 520px) {
 -  .pm-app {
 -    padding-right: 12px;
@@ -1274,8 +1001,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  width: var(--fx-mark, 120px);
 +  height: var(--fx-mark, 120px);
 +  margin-inline: auto;
- }
- 
+@@ -524,4 +231,5 @@
 -@media (min-width: 700px) {
 -  .pm-app {
 -    padding-top: 24px;
@@ -1285,8 +1011,7 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +  display: block;
 +  width: 100%;
 +  height: 100%;
- }
- 
+@@ -530,12 +238,3 @@
 -@media (prefers-reduced-motion: reduce) {
 -  .pm-hero-art, .pm-content, .pm-message {
 -    animation: none;
@@ -1302,12 +1027,8 @@ diff --git a/i-/premiumbot.css b/i-/premiumbot.css
 +/* The lone winners row states facts the user must read: its value takes the readable grey, not the hint. */
 +.pm-gw-fixed .cell-value {
 +  color: var(--secondary-text);
- }
 diff --git a/i-/premiumbot.html b/i-/premiumbot.html
-@@ -19,7 +19,13 @@
-     <link href="//i-telegram.stel.com/css/font-roboto.css?1" rel="stylesheet" type="text/css">
-     <link href="//i-telegram.stel.com/css/bootstrap.min.css?3" rel="stylesheet">
-     <link href="//i-telegram.stel.com/css/bootstrap-extra.css?2" rel="stylesheet">
+@@ -22,1 +22,7 @@
 -    <link href="/css/premiumbot.css?1" rel="stylesheet">
 +    <link href="/css/premiumbot-tokens.css?2" rel="stylesheet">
 +<link href="/css/premiumbot-base.css?2" rel="stylesheet">
@@ -1316,30 +1037,18 @@ diff --git a/i-/premiumbot.html b/i-/premiumbot.html
 +<link href="/css/premiumbot-screens-subscription.css?3" rel="stylesheet">
 +<link href="/css/premiumbot-screens-commerce.css?2" rel="stylesheet">
 +<link href="/css/premiumbot.css?5" rel="stylesheet">
- 
-   </head>
-   <body class="emoji_image no-transition">
-@@ -32,10 +38,12 @@
-     <script src="//i-telegram.stel.com/js/main-aj.js?76"></script>
-     <script src="/js/telegram-web-app.js?65"></script>
- <script src="/js/webapp-common.js?5"></script>
+@@ -35,2 +41,4 @@
 -<script src="/js/premiumbot-lottie.js?1"></script>
 -<script src="/js/premiumbot.js?1"></script>
 +<script src="/js/premiumbot-lottie.js?4"></script>
 +<script src="/js/premiumbot-3d.js?6"></script>
 +<script src="/js/premiumbot-fx.js?4"></script>
 +<script src="/js/premiumbot.js?8"></script>
- 
+@@ -38,1 +46,1 @@
 -    <script>ajInit({"version":411,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":450,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/premiumbot')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/i-/premiumbot.js b/i-/premiumbot.js
-@@ -4,219 +4,973 @@ window.PremiumApp = (function() {
- 
-   var POLL_INTERVAL = 1500;
-   var POLL_TIMEOUT = 120000;
+@@ -6,0 +7,16 @@
 +  var INVOICE_TIMEOUT = 600000;
 +  // How long a client other than Android may stay silent on a chat request before the bot is offered in the page.
 +  var PICKER_QUIET = 4000;
@@ -1356,8 +1065,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    'bot-text': 'Send {command} to {bot} to use this flow in the existing bot chat.',
 +    'bot-open': 'Open {bot}'
 +  };
-   var picker = null;
-   var pickerSequence = 0;
+@@ -9,1 +25,15 @@
 -  var mainAction = false;
 +  var silentPicker = false;
 +  var invoice = null;
@@ -1374,17 +1082,11 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +  var pressed = null;
 +  var cardsObserver = null;
 +  var bound = [];
- 
-   function webApp() {
-     return window.Telegram && window.Telegram.WebApp;
-   }
- 
+@@ -15,2 +45,1 @@
 -  function showMessage(text, isError) {
 -    var element = document.getElementById('pm-message');
 +  function on(element, eventName, handler, capture) {
-     if (!element) {
-       return;
-     }
+@@ -20,3 +49,154 @@
 -    element.textContent = text;
 -    element.className = isError ? 'pm-message pm-message-error' : 'pm-message';
 -    element.hidden = false;
@@ -1542,7 +1244,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +
 +  function showMessage(message, isError) {
 +    var region = document.querySelector('.toast-region');
-     var live = document.getElementById('pm-live');
+@@ -23,0 +204,15 @@
 +    clearMessage();
 +    if (region) {
 +      var toast = document.createElement('div');
@@ -1558,7 +1260,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +        }, 220);
 +      }, 3400);
 +    }
-     if (live) {
+@@ -25,1 +220,7 @@
 -      live.textContent = text;
 +      // A live region stays silent when its text does not change: it was cleared above and is set a beat later.
 +      liveTimer = setTimeout(function() {
@@ -1567,10 +1269,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    }
 +    if (isError) {
 +      hapticNotify('error');
-     }
-   }
- 
-   function clearMessage() {
+@@ -30,4 +231,103 @@
 -    var element = document.getElementById('pm-message');
 -    if (element) {
 -      element.hidden = true;
@@ -1678,9 +1377,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      hapticSelection();
 +    } else if (kind !== 'none') {
 +      haptic('impactOccurred', kind);
-     }
-   }
- 
+@@ -36,0 +337,135 @@
 +  // ===== Links that leave the app go through Telegram =====
 +
 +  function onLinkClick(event) {
@@ -1816,10 +1513,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +
 +  // ===== Invoices =====
 +
-   function setButtonBusy(button, busy) {
-     if (!button) {
-       return;
-     }
+@@ -41,5 +476,21 @@
 -    button.disabled = !!busy;
 -    if (busy) {
 -      button.classList.add('is-loading');
@@ -1846,9 +1540,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    var rest = trail.querySelectorAll('.cell-value, .cell-chevron');
 +    for (var i = 0; i < rest.length; i++) {
 +      rest[i].hidden = !!busy;
-     }
-   }
- 
+@@ -49,1 +500,52 @@
 -  function openInvoice(url) {
 +  function invoiceButton(url) {
 +    var buttons = document.querySelectorAll('.js-invoice');
@@ -1902,15 +1594,10 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +  }
 +
 +  function openInvoice(url, resultFlow, button) {
-     var app = webApp();
-     if (!app || !url) {
-       return;
-     }
+@@ -54,1 +556,1 @@
 -    if (!app.isVersionAtLeast('6.1')) {
 +    if (!app.isVersionAtLeast('6.1') || unanswered[url]) {
-       app.openTelegramLink(url);
-       return;
-     }
+@@ -58,6 +560,3 @@
 -    var buttons = document.querySelectorAll('.js-invoice');
 -    var button = null;
 -    for (var i = 0; i < buttons.length; i++) {
@@ -1920,9 +1607,9 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    if (invoice) {
 +      if (invoice.url === url) {
 +        return;
-       }
+@@ -64,0 +564,1 @@
 +      giveUpInvoice();
-     }
+@@ -66,1 +566,9 @@
 -    setButtonBusy(button, true);
 +    var current = {
 +      url: url,
@@ -1933,14 +1620,13 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    };
 +    invoice = current;
 +    setButtonBusy(current.button, true);
-     clearMessage();
+@@ -67,0 +576,5 @@
 +    showBanner('');
 +    closingConfirmation(true);
 +    if (app.platform === 'ios') {
 +      document.addEventListener('pointerdown', noteInvoiceTap, true);
 +    }
-     try {
-       app.openInvoice(url, function(status) {
+@@ -70,4 +583,3 @@
 -        setButtonBusy(button, false);
 -        if (status === 'paid') {
 -          Aj.location('/premiumbot/result/paid');
@@ -1948,13 +1634,12 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +        delete unanswered[url];
 +        if (invoice === current) {
 +          releaseInvoice();
-         }
+@@ -75,2 +587,2 @@
 -        if (status === 'pending') {
 -          showMessage('Payment is pending. Your selection is kept; please check again shortly.', false);
 +        // The answer can come after the page that asked has gone.
 +        if (current.page !== pageToken) {
-           return;
-         }
+@@ -79,3 +591,14 @@
 -        if (status === 'failed') {
 -          showMessage('Payment failed. You can retry with the same option.', true);
 -          return;
@@ -1972,17 +1657,14 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +          if (!showBanner(scriptText('pay-failed'))) {
 +            showMessage(scriptText('pay-failed'), false);
 +          }
-         }
+@@ -83,1 +605,0 @@
 -        showMessage('Payment was cancelled. Your selection is unchanged.', false);
-       });
-     } catch (error) {
+@@ -86,2 +608,2 @@
 -      setButtonBusy(button, false);
 -      showMessage('Unable to open this invoice. Please try again.', true);
 +      releaseInvoice();
 +      showMessage(scriptText('pay-open'), true);
-     }
-   }
- 
+@@ -91,4 +613,15 @@
 -  function fallbackToBot(flow, button) {
 -    var app = webApp();
 -    if (!app) {
@@ -2002,7 +1684,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    var input = document.querySelector('.js-plan-option:checked');
 +    if (input) {
 +      planApply(input);
-     }
+@@ -96,4 +629,49 @@
 -    var username = window.Aj && Aj.state.botUsername ? Aj.state.botUsername : 'PremiumBot';
 -    var baseUrl = 'https://t.me/' + username;
 -    if (flow === 'gift') {
@@ -2056,8 +1738,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +  function fitGiftRow(row) {
 +    var cards = row.querySelectorAll('.gift-card');
 +    if (!cards.length || !cards[0].getBoundingClientRect().width) {
-       return;
-     }
+@@ -102,20 +680,31 @@
 -    var commands = {
 -      stars_gift: '/stars',
 -      premium_giveaway: '/giveaway',
@@ -2109,7 +1790,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      for (i = 0; i < pills.length; i++) {
 +        if ((step === PRICE_STEPS.length - 1) !== split) {
 +          priceLines(pills[i][0], !split);
-         }
+@@ -122,0 +712,47 @@
 +      }
 +      split = step === PRICE_STEPS.length - 1;
 +      for (i = 0; i < pills.length; i++) {
@@ -2157,7 +1838,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +        ctaText: nodes[i].getAttribute('data-cta-text'),
 +        footerText: nodes[i].getAttribute('data-footer-text'),
 +        url: nodes[i].getAttribute('data-invoice-url')
-       });
+@@ -124,17 +760,16 @@
 -    } else {
 -      var container = button ? button.closest('.pm-picker') : null;
 -      var status = container ? container.querySelector('.pm-picker-status') : null;
@@ -2191,11 +1872,9 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      var durValue = flow === 'premium' ? records[i].months : records[i].stars;
 +      if (durValue === dur) {
 +        users[records[i].users] = records[i];
-       }
-     }
+@@ -142,0 +778,1 @@
 +    return users;
-   }
- 
+@@ -145,2 +781,51 @@
 -  function pickerText(text, isError) {
 -    if (!picker) {
 +  // The winners count a duration or an amount takes: the current one where it offers it, else the one the server
@@ -2249,8 +1928,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +  function giveawayUpdate() {
 +    var matrix = giveawayMatrix();
 +    if (!matrix) {
-       return;
-     }
+@@ -149,5 +834,7 @@
 -    var container = picker.button ? picker.button.closest('.pm-picker') : null;
 -    var status = container ? container.querySelector('.pm-picker-status') : null;
 -    if (status) {
@@ -2263,7 +1941,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    var i;
 +    if (!giveawayChecked('dur') && durInputs.length) {
 +      durInputs[0].checked = true;
-     }
+@@ -155,2 +842,48 @@
 -    if (isError) {
 -      showMessage(text, true);
 +    // The duration or the amount leads: winners are offered for it alone, so a winners tap never changes it.
@@ -2314,9 +1992,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    if (button) {
 +      button.setAttribute('data-invoice-url', '');
 +      button.setAttribute('aria-disabled', 'true');
-     }
-   }
- 
+@@ -159,0 +893,31 @@
 +  // The lone winners count as a row of facts: the count, and each winner's share when the prize is Stars.
 +  function giveawayFixedRow(island, title, value) {
 +    if (!island) {
@@ -2348,87 +2024,58 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    picker.watch = setTimeout(handler, POLL_TIMEOUT);
 +  }
 +
-   function stopPicker() {
-     if (!picker) {
-       return;
-     }
-     picker.cancelled = true;
+@@ -165,3 +929,3 @@
 -    if (picker.timer) {
 -      clearTimeout(picker.timer);
 -    }
 +    clearTimeout(picker.timer);
 +    clearTimeout(picker.watch);
 +    clearTimeout(picker.quiet);
-     setButtonBusy(picker.button, false);
-     picker = null;
-   }
- 
+@@ -172,1 +936,1 @@
 -  function finishPickerWithError(text) {
 +  function failPicker() {
-     if (!picker) {
-       return;
-     }
+@@ -176,1 +939,0 @@
 -    pickerText(text, true);
-     stopPicker();
+@@ -177,0 +941,1 @@
 +    showMessage(scriptText('picker-failed'), true);
-   }
- 
+@@ -180,3 +944,3 @@
 -  function schedulePoll(delay) {
 -    if (!picker || picker.cancelled) {
 -      return;
 +  function schedulePoll() {
 +    if (picker && !picker.cancelled) {
 +      picker.timer = setTimeout(pollPeer, POLL_INTERVAL);
-     }
+@@ -184,1 +947,0 @@
 -    picker.timer = setTimeout(pollPeer, delay || POLL_INTERVAL);
-   }
- 
-   function pollPeer() {
+@@ -188,5 +951,1 @@
 -    if (!picker || picker.cancelled || picker.inFlight) {
 -      return;
 -    }
 -    if (Date.now() - picker.startedAt >= POLL_TIMEOUT) {
 -      finishPickerWithError('Recipient selection timed out. Please try again.');
 +    if (!picker || picker.cancelled) {
-       return;
-     }
-     var current = picker;
+@@ -196,1 +954,0 @@
 -    picker.inFlight = true;
-     Aj.apiRequest('getPeerRequest', {
-       flow: current.flow,
+@@ -199,1 +957,1 @@
 -      webapp_req_id: current.requestId
 +      request_id: current.peerRequestId
-     }, function(result) {
-       if (!picker || picker.serial !== current.serial || picker.cancelled) {
-         return;
-       }
+@@ -204,1 +961,0 @@
 -      picker.inFlight = false;
-       if (result.error === 'PEER_REQUEST_EXPIRED') {
+@@ -206,5 +963,1 @@
 -        finishPickerWithError('Recipient selection expired. Please start again.');
 -        return;
 -      }
 -      if (result.error) {
 -        finishPickerWithError('Unable to read the selection. Please try again.');
 +        failPicker();
-         return;
-       }
+@@ -213,1 +966,1 @@
 -      if (result.status === 'ready' && result.url) {
 +      if (!result.error && result.status === 'ready' && result.url) {
-         var url = result.url;
-         stopPicker();
-         Aj.location(url);
-         return;
-       }
+@@ -219,1 +972,2 @@
 -      schedulePoll(POLL_INTERVAL);
 +      // Any other error may pass with the next check; the watch ends the wait.
 +      schedulePoll();
-     });
-   }
- 
-@@ -225,22 +979,48 @@ window.PremiumApp = (function() {
-       return;
-     }
-     var current = picker;
+@@ -227,0 +982,21 @@
 +    // A client that does not implement the request never answers it: the row is freed and the bot offered. An
 +    // answer that still comes, after a long pick, is taken.
 +    pickerWatch(function() {
@@ -2450,86 +2097,55 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +        }
 +      }, PICKER_QUIET);
 +    }
-     try {
+@@ -229,1 +1004,4 @@
 -      webApp().requestChat(current.requestId, function(sent) {
 +      webApp().requestChat(current.webappRequestId, function(sent) {
 +        silentPicker = false;
 +        clearTimeout(current.quiet);
 +        withdrawBotInPage(current.button);
-         if (!picker || picker.serial !== current.serial || picker.cancelled) {
-           return;
-         }
-         if (!sent) {
+@@ -234,1 +1012,1 @@
 -          pickerText('Selection was cancelled.', false);
 +          // A dismissed picker is the user's own cancel: nothing to say.
-           stopPicker();
-           return;
-         }
+@@ -238,2 +1016,4 @@
 -        pickerText('Waiting for Telegram to share the selection…', false);
 -        schedulePoll(POLL_INTERVAL);
 +        setButtonBusy(current.button, true);
 +        // The time to share the choice starts now, not when the picker opened.
 +        pickerWatch(failPicker);
 +        schedulePoll();
-       });
-     } catch (error) {
+@@ -242,1 +1021,0 @@
 -      fallbackToBot(current.flow, current.button);
-       stopPicker();
+@@ -243,0 +1023,1 @@
 +      fallbackToBot(current.flow, current.button);
-     }
-   }
- 
-@@ -249,7 +1029,8 @@ window.PremiumApp = (function() {
-     if (!app) {
-       return;
-     }
+@@ -252,1 +1032,2 @@
 -    if (!app.isVersionAtLeast('9.6')) {
 +    // A client that stayed silent on this page is not asked twice.
 +    if (!app.isVersionAtLeast('9.6') || silentPicker) {
-       fallbackToBot(flow, button);
-       return;
-     }
-@@ -259,127 +1040,369 @@ window.PremiumApp = (function() {
-       flow: flow,
-       chatType: chatType || '',
-       button: button,
+@@ -262,2 +1043,2 @@
 -      requestId: '',
 -      startedAt: Date.now(),
 +      webappRequestId: '',
 +      peerRequestId: 0,
-       serial: ++pickerSequence,
+@@ -265,2 +1046,3 @@
 -      timer: null,
 -      inFlight: false,
 +      timer: 0,
 +      watch: 0,
 +      quiet: 0,
-       cancelled: false
-     };
-     var current = picker;
-     setButtonBusy(button, true);
+@@ -271,1 +1053,1 @@
 -    pickerText('Preparing the Telegram picker…', false);
 +    pickerWatch(failPicker);
-     Aj.apiRequest('requestPeer', {
-       flow: flow,
-       chat_type: current.chatType
-     }, function(result) {
-       if (!picker || picker.serial !== current.serial || picker.cancelled) {
-         return;
-       }
+@@ -279,2 +1061,2 @@
 -      if (result.error || !result.webapp_req_id) {
 -        finishPickerWithError('Unable to prepare the Telegram picker. Please try again.');
 +      if (result.error || !result.webapp_req_id || !result.request_id) {
 +        failPicker();
-         return;
-       }
+@@ -283,2 +1065,2 @@
 -      picker.requestId = result.webapp_req_id;
 -      picker.startedAt = Date.now();
 +      picker.webappRequestId = result.webapp_req_id;
 +      picker.peerRequestId = result.request_id;
-       requestNativePeer();
-     });
-   }
- 
+@@ -289,17 +1071,69 @@
 -  function filterPlans(button) {
 -    var group = button.parentNode;
 -    var filters = group.querySelectorAll('.js-plan-filter');
@@ -2616,7 +2232,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    var app = webApp();
 +    if (!app) {
 +      return;
-     }
+@@ -307,7 +1141,26 @@
 -    var plans = document.querySelectorAll('.pm-plan');
 -    for (var j = 0; j < plans.length; j++) {
 -      var show = true;
@@ -2650,16 +2266,13 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +        // A popup that is up already is the answer; one the client refuses leaves the bot itself.
 +        if (error.message !== 'WebAppPopupOpened') {
 +          openBot();
-         }
-       }
+@@ -316,1 +1169,4 @@
 -      plans[j].hidden = !show;
 +      return;
 +    }
 +    if (!offerBotInPage(flow, button)) {
 +      openBot();
-     }
-   }
- 
+@@ -320,3 +1176,10 @@
 -  function mainButtonHandler() {
 -    if (mainAction === 'home') {
 -      Aj.location('/premiumbot');
@@ -2673,7 +2286,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +  function rise(element, index) {
 +    if (!element.animate) {
 +      return;
-     }
+@@ -323,0 +1187,7 @@
 +    var calm = reducedMotion();
 +    element.animate(calm ? [{opacity: 0}, {opacity: 1}] : [{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {
 +      duration: calm ? 200 : 320,
@@ -2681,8 +2294,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      easing: 'cubic-bezier(.2, .8, .2, 1)',
 +      fill: 'backwards'
 +    });
-   }
- 
+@@ -326,4 +1196,11 @@
 -  function bind(selector, eventName, handler) {
 -    var elements = document.querySelectorAll(selector);
 -    for (var i = 0; i < elements.length; i++) {
@@ -2698,9 +2310,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    // The button goes, so the focus moves on to the first pack it revealed.
 +    if (extras.length) {
 +      extras[0].focus({preventScroll: true});
-     }
-   }
- 
+@@ -332,0 +1210,50 @@
 +  // ===== Press effect =====
 +
 +  function releasePress() {
@@ -2751,10 +2361,10 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +
 +  // ===== Page lifecycle =====
 +
-   function cleanup() {
+@@ -334,2 +1260,0 @@
 -    stopPicker();
 -    mainAction = false;
-     var app = webApp();
+@@ -337,3 +1262,21 @@
 -    if (app && app.MainButton) {
 -      app.MainButton.offClick(mainButtonHandler);
 -      app.MainButton.hide();
@@ -2779,22 +2389,16 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      try {
 +        app.offEvent('themeChanged', applyBridgeClasses);
 +      } catch (error) {}
-     }
-     if (window.PremiumLottie) {
-       window.PremiumLottie.destroy();
-     }
+@@ -343,0 +1287,6 @@
 +    if (window.Premium3D) {
 +      window.Premium3D.destroy();
 +    }
 +    if (window.PremiumFx) {
 +      window.PremiumFx.destroy();
 +    }
-   }
- 
-   function init() {
-     cleanup();
+@@ -347,0 +1297,1 @@
 +    applyBridgeClasses();
-     var app = webApp();
+@@ -349,3 +1299,10 @@
 -    if (app) {
 -      app.setHeaderColor('bg_color');
 -      app.setBackgroundColor('bg_color');
@@ -2808,33 +2412,26 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    var pressEvents = ['pointerdown', 'pointerup', 'pointercancel', 'pointerleave', 'keydown', 'keyup', 'blur'];
 +    for (i = 0; i < pressEvents.length; i++) {
 +      on(document, pressEvents[i], onPress, true);
-     }
+@@ -352,0 +1310,6 @@
 +    // Ahead of the tapped element's own handler: a button that turns busy on its tap is still felt.
 +    on(document, 'click', onTapHaptic, true);
 +    on(document, 'click', onLinkClick);
 +    on(window, 'scroll', onPageScroll);
 +    on(window, 'resize', onResize);
 +    on(window, 'pageshow', planSync);
-     bind('.js-invoice', 'click', function() {
+@@ -354,1 +1317,5 @@
 -      openInvoice(this.getAttribute('data-invoice-url'));
 +      if (this.getAttribute('aria-disabled') === 'true' || this.getAttribute('aria-busy') === 'true') {
 +        return;
 +      }
 +      var flow = this.getAttribute('data-result-flow') || inferResultFlow();
 +      openInvoice(this.getAttribute('data-invoice-url'), flow, this);
-     });
-     bind('.js-request-peer', 'click', function() {
+@@ -357,1 +1324,3 @@
 -      startPicker(this.getAttribute('data-peer-flow'), this.getAttribute('data-peer-chat-type'), this);
 +      if (this.getAttribute('aria-busy') !== 'true') {
 +        startPicker(this.getAttribute('data-peer-flow'), this.getAttribute('data-peer-chat-type'), this);
 +      }
-     });
-     bind('.js-telegram-link', 'click', function() {
-       var appInstance = webApp();
-       if (appInstance) {
-         appInstance.openTelegramLink(this.getAttribute('data-telegram-url'));
-       }
-     });
+@@ -365,2 +1334,7 @@
 -    bind('.js-plan-filter', 'click', function() {
 -      filterPlans(this);
 +    bind('.js-plan-option', 'change', function() {
@@ -2844,7 +2441,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    bind('.js-gw-dur', 'change', function() {
 +      giveawayUpdate();
 +      hapticSelection();
-     });
+@@ -368,4 +1342,9 @@
 -    if (window.location.pathname.indexOf('/premiumbot/result/') === 0 && app && app.MainButton) {
 -      mainAction = 'home';
 -      app.MainButton.setParams({text: 'BACK TO PREMIUM', is_visible: true});
@@ -2858,7 +2455,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    });
 +    if (!ctaInit()) {
 +      resultButtonInit();
-     }
+@@ -373,3 +1352,16 @@
 -    var title = document.querySelector('.pm-title');
 -    if (title) {
 -      title.focus();
@@ -2878,10 +2475,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +    visits++;
 +    if (title && visits > 1) {
 +      title.focus({preventScroll: true});
-     }
-     if (window.PremiumLottie) {
-       window.PremiumLottie.mount(document);
-     }
+@@ -379,0 +1372,7 @@
 +    if (window.Premium3D) {
 +      window.Premium3D.mount(document);
 +    }
@@ -2889,9 +2483,7 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +      // In the same task as the page, so the light and the fields are there for its first frame.
 +      window.PremiumFx.mount(document);
 +    }
-     Aj.onUnload(cleanup);
-   }
- 
+@@ -382,0 +1382,24 @@
 +  function inferResultFlow() {
 +    var screen = document.querySelector('.screen[data-route]');
 +    var route = screen ? screen.getAttribute('data-route') : '';
@@ -2916,34 +2508,13 @@ diff --git a/i-/premiumbot.js b/i-/premiumbot.js
 +  // Theme and platform classes are wanted for the first paint, which can come before init.
 +  applyBridgeClasses();
 +
-   return {
-     init: init,
-     openInvoice: openInvoice,
 diff --git a/i-/translations.js b/i-/translations.js
-@@ -1044,7 +1044,7 @@ var Screenshots = {
-                 return showAlert(result.error);
-               }
-               if (result.row) {
+@@ -1047,1 +1047,1 @@
 -                $(result.row).insertAfter('.tr-screenshot-upload-row');
 +                $(result.row).insertBefore('.tr-screenshot-upload-row');
-                 $('.tr-screenshots').sortable('refresh');
-               }
-               if (result.id) {
-@@ -1138,7 +1138,7 @@ var Screenshots = {
-     var $selectedEls = $('.tr-screenshot-row[data-screenshot-id].selected');
-     var selectedCount = $selectedEls.size();
-     if (!selectedCount) return;
+@@ -1141,1 +1141,1 @@
 -    $selectedEls.insertAfter('.tr-screenshot-upload-row').removeClass('selected');
 +    $selectedEls.prependTo('.tr-screenshots').removeClass('selected');
-     Screenshots.orderChanged();
-     $('.tr-screenshots').sortable('refresh');
-     Screenshots.updateSelected();
-@@ -1147,7 +1147,7 @@ var Screenshots = {
-     var $selectedEls = $('.tr-screenshot-row[data-screenshot-id].selected');
-     var selectedCount = $selectedEls.size();
-     if (!selectedCount) return;
+@@ -1150,1 +1150,1 @@
 -    $selectedEls.appendTo('.tr-screenshots').removeClass('selected');
 +    $selectedEls.insertBefore('.tr-screenshot-upload-row').removeClass('selected');
-     Screenshots.orderChanged();
-     $('.tr-screenshots').sortable('refresh');
-     Screenshots.updateSelected();

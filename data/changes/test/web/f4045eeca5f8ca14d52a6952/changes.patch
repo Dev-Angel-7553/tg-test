@@ -1,24 +1,9 @@
 diff --git a/l-/auction.js b/l-/auction.js
-@@ -1407,6 +1407,7 @@ var Assets = {
-       $(document).on('submit.curPage', '.js-put-to-auction-form', Assets.ePutToAuctionSubmit);
-       $(document).on('click.curPage', '.js-cancel-auction-btn', Assets.eCancelAuction);
-       $(document).on('click.curPage', '.js-sell-username-btn', Assets.eSellUsername);
+@@ -1409,0 +1410,1 @@
 +      $(document).on('click.curPage', '.js-change-price-btn', Assets.eChangePrice);
-       $(document).on('submit.curPage', '.js-sell-username-form', Assets.eSellUsernameSubmit);
-       state.$assignPopup = $('.js-assign-popup');
-       state.$assignForm = $('.js-assign-form');
-@@ -1779,6 +1780,7 @@ var Assets = {
-           Aj.state.$sellUsernameForm.reset();
-           Aj.state.$sellUsernameForm.field('username').value(username);
-           Aj.state.$sellUsernameForm.data('item_title', item_title);
+@@ -1781,0 +1783,1 @@
 +          Aj.state.$sellUsernameForm.data('change_price', false);
-         },
-         onOpenComplete: function() {
-           Aj.state.$sellUsernameForm.field('sell_value').value(def_bid).trigger('input').focusAndSelect();
-@@ -1805,17 +1807,45 @@ var Assets = {
-       doSellUsername();
-     }
-   },
+@@ -1807,0 +1810,23 @@
 +  eChangePrice: function(e) {
 +    e.stopImmediatePropagation();
 +    e.preventDefault();
@@ -42,16 +27,9 @@ diff --git a/l-/auction.js b/l-/auction.js
 +      }
 +    });
 +  },
-   eSellUsernameSubmit: function(e) {
-     e.preventDefault();
-     var $form = $(this);
-     var username = $form.field('username').value();
-     var item_title = Aj.state.$sellUsernameForm.data('item_title');
-     var sell_amount = Main.amountFieldValue($form, 'sell_value');
+@@ -1813,0 +1839,1 @@
 +    var change_price = !!Aj.state.$sellUsernameForm.data('change_price');
-     closePopup(Aj.state.$sellUsernamePopup);
-     Wallet.sendTransaction({
-       request: {
+@@ -1817,2 +1843,6 @@
 -        method: 'getStartAuctionLink',
 -        params: {
 +        method: change_price ? 'getChangePriceLink' : 'getStartAuctionLink',
@@ -60,14 +38,8 @@ diff --git a/l-/auction.js b/l-/auction.js
 +          username: username,
 +          amount: sell_amount
 +        } : {
-           type: Aj.state.type,
-           username: username,
-           min_amount: sell_amount,
 diff --git a/l-/premiumbot.html b/l-/premiumbot.html
-@@ -19,13 +19,13 @@
-     <link href="//l-telegram.stel.com/css/font-roboto.css?1" rel="stylesheet" type="text/css">
-     <link href="//l-telegram.stel.com/css/bootstrap.min.css?3" rel="stylesheet">
-     <link href="//l-telegram.stel.com/css/bootstrap-extra.css?2" rel="stylesheet">
+@@ -22,7 +22,7 @@
 -    <link href="/css/premiumbot-tokens.css?2" rel="stylesheet">
 -<link href="/css/premiumbot-base.css?2" rel="stylesheet">
 -<link href="/css/premiumbot-components.css?3" rel="stylesheet">
@@ -82,22 +54,13 @@ diff --git a/l-/premiumbot.html b/l-/premiumbot.html
 +<link href="/css/premiumbot-screens-subscription.css?4" rel="stylesheet">
 +<link href="/css/premiumbot-screens-commerce.css?3" rel="stylesheet">
 +<link href="/css/premiumbot.css?7" rel="stylesheet">
- 
-   </head>
-   <body class="emoji_image no-transition">
-@@ -39,11 +39,11 @@
-     <script src="/js/telegram-web-app.js?65"></script>
- <script src="/js/webapp-common.js?5"></script>
- <script src="/js/premiumbot-lottie.js?4"></script>
+@@ -42,3 +42,3 @@
 -<script src="/js/premiumbot-3d.js?6"></script>
 -<script src="/js/premiumbot-fx.js?4"></script>
 -<script src="/js/premiumbot.js?8"></script>
 +<script src="/js/premiumbot-3d.js?7"></script>
 +<script src="/js/premiumbot-fx.js?5"></script>
 +<script src="/js/premiumbot.js?11"></script>
- 
+@@ -46,1 +46,1 @@
 -    <script>ajInit({"version":450,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":463,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/premiumbot')
- </script>
-     <script>Aj.pageLoaded();</script>

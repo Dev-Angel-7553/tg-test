@@ -1,24 +1,9 @@
 diff --git a/a-/auction.js b/a-/auction.js
-@@ -1407,6 +1407,7 @@ var Assets = {
-       $(document).on('submit.curPage', '.js-put-to-auction-form', Assets.ePutToAuctionSubmit);
-       $(document).on('click.curPage', '.js-cancel-auction-btn', Assets.eCancelAuction);
-       $(document).on('click.curPage', '.js-sell-username-btn', Assets.eSellUsername);
+@@ -1409,0 +1410,1 @@
 +      $(document).on('click.curPage', '.js-change-price-btn', Assets.eChangePrice);
-       $(document).on('submit.curPage', '.js-sell-username-form', Assets.eSellUsernameSubmit);
-       state.$assignPopup = $('.js-assign-popup');
-       state.$assignForm = $('.js-assign-form');
-@@ -1779,6 +1780,7 @@ var Assets = {
-           Aj.state.$sellUsernameForm.reset();
-           Aj.state.$sellUsernameForm.field('username').value(username);
-           Aj.state.$sellUsernameForm.data('item_title', item_title);
+@@ -1781,0 +1783,1 @@
 +          Aj.state.$sellUsernameForm.data('change_price', false);
-         },
-         onOpenComplete: function() {
-           Aj.state.$sellUsernameForm.field('sell_value').value(def_bid).trigger('input').focusAndSelect();
-@@ -1805,17 +1807,45 @@ var Assets = {
-       doSellUsername();
-     }
-   },
+@@ -1807,0 +1810,23 @@
 +  eChangePrice: function(e) {
 +    e.stopImmediatePropagation();
 +    e.preventDefault();
@@ -42,16 +27,9 @@ diff --git a/a-/auction.js b/a-/auction.js
 +      }
 +    });
 +  },
-   eSellUsernameSubmit: function(e) {
-     e.preventDefault();
-     var $form = $(this);
-     var username = $form.field('username').value();
-     var item_title = Aj.state.$sellUsernameForm.data('item_title');
-     var sell_amount = Main.amountFieldValue($form, 'sell_value');
+@@ -1813,0 +1839,1 @@
 +    var change_price = !!Aj.state.$sellUsernameForm.data('change_price');
-     closePopup(Aj.state.$sellUsernamePopup);
-     Wallet.sendTransaction({
-       request: {
+@@ -1817,2 +1843,6 @@
 -        method: 'getStartAuctionLink',
 -        params: {
 +        method: change_price ? 'getChangePriceLink' : 'getStartAuctionLink',
@@ -60,6 +38,3 @@ diff --git a/a-/auction.js b/a-/auction.js
 +          username: username,
 +          amount: sell_amount
 +        } : {
-           type: Aj.state.type,
-           username: username,
-           min_amount: sell_amount,

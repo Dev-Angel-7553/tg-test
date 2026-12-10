@@ -1,67 +1,43 @@
 diff --git a/aicompose.getTones.json b/aicompose.getTones.json
-@@ -3,15 +3,15 @@
-   "tones": [
-     {
-       "_": "types.AiComposeToneDefault",
+@@ -6,3 +6,3 @@
 -      "emoji_id": 4951959874809364481,
 -      "title": "Viking",
 -      "tone": "viking"
 +      "emoji_id": 4994597136143220737,
 +      "title": "Zen",
 +      "tone": "zen"
-     },
-     {
-       "_": "types.AiComposeToneDefault",
+@@ -12,3 +12,3 @@
 -      "emoji_id": 5127550331281997825,
 -      "title": "Biblical",
 -      "tone": "biblical"
 +      "emoji_id": 5062217835690852353,
 +      "title": "Tribal",
 +      "tone": "tribal"
-     },
-     {
-       "_": "types.AiComposeToneDefault",
-@@ -21,15 +21,15 @@
-     },
-     {
-       "_": "types.AiComposeToneDefault",
+@@ -24,3 +24,3 @@
 -      "emoji_id": 5062217835690852353,
 -      "title": "Tribal",
 -      "tone": "tribal"
 +      "emoji_id": 4951959874809364481,
 +      "title": "Viking",
 +      "tone": "viking"
-     },
-     {
-       "_": "types.AiComposeToneDefault",
+@@ -30,3 +30,3 @@
 -      "emoji_id": 4976731072919240705,
 -      "title": "Short",
 -      "tone": "short"
 +      "emoji_id": 5062283282402508801,
 +      "title": "Corp",
 +      "tone": "corp"
-     },
-     {
-       "_": "types.AiComposeToneDefault",
-@@ -39,15 +39,15 @@
-     },
-     {
-       "_": "types.AiComposeToneDefault",
+@@ -42,3 +42,3 @@
 -      "emoji_id": 5062283282402508801,
 -      "title": "Corp",
 -      "tone": "corp"
 +      "emoji_id": 4976731072919240705,
 +      "title": "Short",
 +      "tone": "short"
-     },
-     {
-       "_": "types.AiComposeToneDefault",
+@@ -48,3 +48,3 @@
 -      "emoji_id": 4994597136143220737,
 -      "title": "Zen",
 -      "tone": "zen"
 +      "emoji_id": 5127550331281997825,
 +      "title": "Biblical",
 +      "tone": "biblical"
-     },
-     {
-       "_": "types.AiComposeToneDefault",

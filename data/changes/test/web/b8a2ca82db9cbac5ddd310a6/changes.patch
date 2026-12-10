@@ -1,8 +1,5 @@
 diff --git a/a-/promote.css b/a-/promote.css
-@@ -6613,3 +6613,251 @@ a.pr-popup-account:hover {
-   display: block;
-   margin: 0 0 16px;
- }
+@@ -6615,0 +6616,248 @@
 +
 +/* ----- News feed ad preview ----- */
 +.pr-preview-ad-news-wrap {

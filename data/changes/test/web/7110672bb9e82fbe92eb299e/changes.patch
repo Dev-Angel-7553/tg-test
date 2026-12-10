@@ -1,39 +1,18 @@
 diff --git a/a-/premiumbot.html b/a-/premiumbot.html
-@@ -41,9 +41,9 @@
- <script src="/js/premiumbot-lottie.js?6"></script>
- <script src="/js/premiumbot-3d.js?11"></script>
- <script src="/js/premiumbot-fx.js?9"></script>
+@@ -44,1 +44,1 @@
 -<script src="/js/premiumbot.js?15"></script>
 +<script src="/js/premiumbot.js?16"></script>
- 
+@@ -46,1 +46,1 @@
 -    <script>ajInit({"version":502,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":503,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/premiumbot')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/a-/promote.js b/a-/promote.js
-@@ -198,6 +198,9 @@ var Ads = {
-       }
-     }
-     Ads.updateAmountEurValue(this);
+@@ -200,0 +201,3 @@
 +    if (this.name === 'cpm') {
 +      NewAd.updateCpmRecommendation($(this).parents('form'), $(this).parents('form').data('cpmRecommendationResponse'));
 +    }
-   },
-   updateField: function($fieldEl, focused) {
-     var $formGroup = $fieldEl.fieldEl().parents('.form-group');
-@@ -627,6 +630,7 @@ var NewAd = {
-       NewAd.updateAdMedia(state.mediaField);
-       NewAd.updateAdPreview(state.$form, state.previewData);
-       NewAd.updateAdTargetOverview();
+@@ -629,0 +633,1 @@
 +      NewAd.cpmRecommendationCheck(state.$form);
-       setTimeout(function() {
-         state.titleField.focusAndSelect();
-       }, 50);
-@@ -946,7 +950,82 @@ var NewAd = {
-     NewAd.updateAdTargetOverview();
-     NewAd.saveDraftAuto(true);
-   },
+@@ -948,0 +953,74 @@
 +  updateCpmRecommendation: function($form, response) {
 +    $form.data('cpmRecommendationResponse', response);
 +    var $hint = $form.find('.js-cpm-recommendation');
@@ -108,16 +87,7 @@ diff --git a/a-/promote.js b/a-/promote.js
 +      }
 +    });
 +  },
-   adPostCheck: function($form, try_index) {
+@@ -949,0 +1028,1 @@
 +    NewAd.cpmRecommendationCheck($form);
-     var textField = $form.field('text');
-     var promoteUrlField = $form.field('promote_url');
-     var buttonField = $form.field('button');
-@@ -3857,6 +3936,7 @@ var EditAd = {
-       state.useScheduleCheckbox.fieldEl().on('change.curPage', NewAd.onUseScheduleChange);
-       NewAd.updateAdMedia(state.mediaField);
-       NewAd.updateAdPreview(state.$form, state.previewData);
+@@ -3859,0 +3939,1 @@
 +      NewAd.cpmRecommendationCheck(state.$form);
-       Aj.onLoad(function(state) {
-         state.initFormData = EditAd.getFormData(state.$form);
-         state.initPreviewFormData = NewAd.getPreviewFormData();

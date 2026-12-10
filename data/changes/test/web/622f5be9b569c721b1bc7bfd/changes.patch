@@ -1,10 +1,4 @@
 diff --git a/i-/premiumbot.js b/i-/premiumbot.js
-@@ -614,7 +614,7 @@ window.PremiumApp = window.PremiumApp || (function() {
-     if (!getAllowsToWritePM()) {
-       requestToWritePM().then(function(granted) {
-         if (granted) {
+@@ -617,1 +617,1 @@
 -          window.location.href = window.location.href;
 +          openInvoice(url, resultFlow, button);
-         }
-       });
-       return;

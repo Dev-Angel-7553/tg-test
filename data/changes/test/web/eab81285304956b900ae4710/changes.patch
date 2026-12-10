@@ -1,8 +1,5 @@
 diff --git a/a-/botfather.css b/a-/botfather.css
-@@ -348,6 +348,32 @@ i.icon {
-   color: var(--text-color);
- }
- 
+@@ -350,0 +351,26 @@
 +.autocomplete-suggestions {
 +  background: var(--dropdown-bg-color);
 +  border-radius: var(--def-border-radius);
@@ -29,13 +26,7 @@ diff --git a/a-/botfather.css b/a-/botfather.css
 +  padding: 8px 14px;
 +}
 +
- .tm-dropdown {
-   position: relative;
- }
-@@ -3101,6 +3127,19 @@ section {display:flex;flex-direction:column;align-items:center;justify-content:c
-   background: var(--table-bg-color);
- }
- 
+@@ -3103,0 +3130,13 @@
 +#schedule-input-console .tm-console-input-line {
 +  align-items: center;
 +  min-height: 38px;
@@ -49,45 +40,21 @@ diff --git a/a-/botfather.css b/a-/botfather.css
 +  line-height: 20px;
 +}
 +
- .tm-console-input-gutter {
-   border-right: 1px solid var(--bg-color);
-   padding: 6px 8px;
 diff --git a/a-/botfather.html b/a-/botfather.html
-@@ -25,7 +25,7 @@
- <link href="/css/jquery-ui.min.css?1" rel="stylesheet">
- <link href="/css/codemirror.css?1" rel="stylesheet">
- <link href="/css/codemirror-show-hint.min.css?1" rel="stylesheet">
+@@ -28,1 +28,1 @@
 -<link href="/css/botfather.css?56" rel="stylesheet">
 +<link href="/css/botfather.css?57" rel="stylesheet">
- 
-   </head>
-   <body class="emoji_image no-transition">
-@@ -52,9 +52,9 @@
- <script src="/js/codemirror-guarded-region.js?1"></script>
- <script src="/js/codemirror-cloudjs.js?1"></script>
- <script src="/js/json5.min.js?1"></script>
+@@ -55,1 +55,1 @@
 -<script src="/js/botfather.js?73"></script>
 +<script src="/js/botfather.js?74"></script>
- 
+@@ -57,1 +57,1 @@
 -    <script>ajInit({"version":582,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
 +    <script>ajInit({"version":584,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
-     <script id="aj_script">TWebApp.init('/botfather')
- </script>
-     <script>Aj.pageLoaded();</script>
 diff --git a/a-/botfather.js b/a-/botfather.js
-@@ -3352,7 +3352,7 @@ var BotSchedule = {
-     var el = document.getElementById('schedule-input-editor');
-     if (!el) return;
- 
+@@ -3355,1 +3355,1 @@
 -    var taskName = Aj.state.scheduleTask || 'task';
 +    var taskName = $('#schedule-task-input').val().trim() || 'task';
-     BotSchedule.cm = CodeMirror(el, {
-       mode: 'javascript',
-       theme: 'custom',
-@@ -3377,14 +3377,22 @@ var BotSchedule = {
-     }
-     BotSchedule.guarded.setEditable(editable);
- 
+@@ -3380,7 +3380,8 @@
 -    $(document).on('click.curPage', '.js-schedule-task-item', function() {
 -      var taskName = this.dataset.value;
 -      Aj.state.scheduleTask = taskName;
@@ -103,7 +70,7 @@ diff --git a/a-/botfather.js b/a-/botfather.js
 +        $('#schedule-task-input').val(suggestion.value);
 +        BotSchedule.onTaskInput();
 +      }
-     });
+@@ -3387,0 +3389,7 @@
 +    $('#schedule-task-input').on('input', BotSchedule.onTaskInput);
 +  },
 +
@@ -111,27 +78,12 @@ diff --git a/a-/botfather.js b/a-/botfather.js
 +    var taskName = $('#schedule-task-input').val().trim();
 +    Aj.state.scheduleTask = taskName;
 +    BotSchedule.guarded.setPrefix((taskName || 'task') + '({');
-   },
- 
-   getInputJson() {
-@@ -3396,7 +3404,7 @@ var BotSchedule = {
-   getParams() {
-     return {
-       name: $('#schedule-name').length ? $('#schedule-name').val().trim() : Aj.state.scheduleName,
+@@ -3399,1 +3407,1 @@
 -      task: Aj.state.scheduleTask || '',
 +      task: $('#schedule-task-input').val().trim(),
-       cron: $('#schedule-cron').val().trim(),
-       input: BotSchedule.getInputJson(),
-       enabled: $('.js-schedule-enabled .tm-toggle').hasClass('tm-toggle-on') ? 1 : 0,
-@@ -3410,6 +3418,11 @@ var BotSchedule = {
-       $('#schedule-name').focus();
-       return;
-     }
+@@ -3412,0 +3421,5 @@
 +    if (Aj.state.scheduleTaskNames.indexOf(params.task) === -1) {
 +      TWebApp.showErrorToast(l('WEB_TASK_NAME_INVALID'));
 +      $('#schedule-task-input').focus();
 +      return;
 +    }
-     if (!params.cron) {
-       TWebApp.showErrorToast(l('WEB_SCHEDULE_CRON_INVALID'));
-       $('#schedule-cron').focus();

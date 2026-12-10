@@ -1,8 +1,5 @@
 diff --git a/y-/forms.css b/y-/forms.css
-@@ -12,6 +12,200 @@
-   line-height: 1.5;
- }
- 
+@@ -14,0 +15,194 @@
 +.support-form-start-over {
 +  position: fixed;
 +  z-index: 900;
@@ -197,59 +194,35 @@ diff --git a/y-/forms.css b/y-/forms.css
 +  }
 +}
 +
- .support-form-dialog .bt-comment {
-   font-size: 15px;
-   line-height: 1.5;
 diff --git a/y-/forms.js b/y-/forms.js
-@@ -544,7 +544,13 @@ Forms.Dialog = {
-       }
-       $comments.appendTo($commentsWrap);
-       Forms.Dialog.updateOptions($comments);
+@@ -546,0 +547,1 @@
 +      var previous_prompt_id = Forms.Dialog.promptMsgId;
-       Forms.Dialog.syncPrompt($comments, result.replace);
+@@ -547,0 +549,5 @@
 +      if (Forms.options.promptBinding &&
 +          previous_prompt_id &&
 +          Forms.Dialog.promptMsgId !== previous_prompt_id) {
 +        $commentsWrap.find('.bt-comment[data-comment-id="' + previous_prompt_id + '"]').attr('data-dialog-answered', '1');
 +      }
-       Forms.options.renderMessageExtensions($commentsWrap, result);
-       var $appended_comments = $comments.filter('.bt-comment').add($comments.find('.bt-comment'));
-       if ($appended_comments.length) {
-@@ -555,26 +561,31 @@ Forms.Dialog = {
-   eInitDialog: function(e) {
-     e.preventDefault();
-     var $button = $(this);
+@@ -558,1 +564,3 @@
 -    if ($button.data('refreshRequired')) {
 +    var $dialog = $button.closest('.bt-dialog');
 +    var $controls = $dialog.find('.bt-init-dialog-btn, .js-support-start-over-toggle, .js-support-start-over-cancel');
 +    if ($dialog.data('restartRefreshRequired')) {
-       Forms.Dialog.showTransportError(false);
-       return false;
-     }
-     var init_hash = $button.attr(Forms.options.initHashAttr || 'data-init-hash');
+@@ -563,1 +571,1 @@
 -    if ($button.prop('disabled')) {
 +    if ($dialog.data('restartSubmitting') || $button.prop('disabled')) {
-       return false;
-     }
+@@ -566,1 +574,2 @@
 -    $button.prop('disabled', true);
 +    $dialog.data('restartSubmitting', true);
 +    $controls.prop('disabled', true);
-     Forms.apiRequest('initDialog', {
-       init_hash: init_hash
-     }, function(result) {
+@@ -570,1 +578,0 @@
 -      $button.prop('disabled', false);
-       if (result.error) {
+@@ -571,0 +580,2 @@
 +        $dialog.data('restartSubmitting', false);
 +        $controls.prop('disabled', false);
-         return showAlert(result.error);
-       }
-       location.reload();
-     }, function() {
+@@ -576,2 +586,3 @@
 -      $button.data('refreshRequired', true);
 -      $button.prop('disabled', false);
 +      $dialog.data('restartSubmitting', false);
 +      $dialog.data('restartRefreshRequired', true);
 +      $controls.prop('disabled', false);
-       Forms.Dialog.showTransportError(false);
-     });
-     return false;

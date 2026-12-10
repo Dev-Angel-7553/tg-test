@@ -1,8 +1,5 @@
 diff --git a/y-/health.js b/y-/health.js
-@@ -68,6 +68,34 @@ function fetchGraph(id, tokenData, retry) {
-   });
- }
- 
+@@ -70,0 +71,28 @@
 +function fyUsageLoadPartial() {
 +  var wrap = document.getElementById('fy_usage_partial_wrap');
 +  if (!wrap) {
@@ -31,6 +28,3 @@ diff --git a/y-/health.js b/y-/health.js
 +  });
 +}
 +
- function renderGraph(id, json, initial) {
-   var domEl = document.getElementById(id);
-   var loadingEl = domEl.querySelector('.chart_wrap_loading');
