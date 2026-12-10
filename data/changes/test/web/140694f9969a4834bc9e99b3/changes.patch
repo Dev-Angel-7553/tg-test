@@ -1,0 +1,135 @@
+diff --git a/b-/promote.js b/b-/promote.js
+@@ -724,0 +725,12 @@
++      } else if (selectData.user_chat_search) {
++        Ads.initSelect(state.$form, selectData.field, {
++          items: Aj.state[selectData.items_key] || [],
++          pairedField: selectData.paired_field || false,
++          l_limit: (selectData.limit_error || ''),
++          renderSelectedItem: function(val, item) {
++            return '<div class="selected-item' + (item.photo ? ' has-photo' : '') + '" data-val="' + cleanHTML(val.toString()) + '">' + (item.photo ? '<div class="selected-item-photo">' + item.photo + '</div>' : '') + '<span class="close"></span><div class="label">' + item.name + '</div></div>';
++          },
++          onEnter: NewAd.onUserChatSearch,
++          onUpdate: NewAd.onSelectUpdate,
++          onChange: Ads.onSelectChange
++        });
+@@ -1044,1 +1056,1 @@
+-      'user_channels', 'exclude_user_channels', 'audiences', 'exclude_audiences',
++      'user_chats', 'exclude_user_chats', 'audiences', 'exclude_audiences',
+@@ -1273,0 +1286,38 @@
++  onUserChatSearch: function(field, value) {
++    var $fieldEl = Aj.state.$form.field(field);
++    var $formGroup = $fieldEl.fieldEl().parents('.form-group');
++    var prev_value = $fieldEl.data('prevval');
++    if (prev_value && prev_value == value) {
++      return false;
++    }
++    $fieldEl.data('prevval', value);
++    Ads.hideFieldError($fieldEl);
++    if (!value) {
++      return false;
++    }
++    var user_chats_limit = Aj.state.userChatItemsLimit;
++    if ($fieldEl.data('value').length >= user_chats_limit) {
++      var selOpts = $fieldEl.data('selOpts');
++      if (selOpts.l_limit) {
++        Ads.showFieldError($fieldEl, selOpts.l_limit);
++        return false;
++      }
++    }
++    $formGroup.addClass('field-loading');
++    Aj.apiRequest('searchUserChat', {
++      owner_id: Aj.state.ownerId,
++      query: value,
++      field: field
++    }, function(result) {
++      $formGroup.removeClass('field-loading');
++      if (result.error) {
++        Ads.showFieldError($fieldEl, result.error);
++        return false;
++      }
++      if (result.chat) {
++        var item = result.chat;
++        $fieldEl.trigger('selectval', [item, true]);
++        $fieldEl.data('prevval', '');
++      }
++    });
++  },
+@@ -2248,1 +2298,1 @@
+-        var list_or = (field == 'langs' || field == 'topics' || field == 'countries' || field == 'locations' || field == 'user_langs' || field == 'user_topics' && !Aj.state.intersectTopicsCheckbox.prop('checked') || field == 'user_channels' || field == 'audiences' || field == 'search_queries' || field == 'search_countries')
++        var list_or = (field == 'langs' || field == 'topics' || field == 'countries' || field == 'locations' || field == 'user_langs' || field == 'user_topics' && !Aj.state.intersectTopicsCheckbox.prop('checked') || field == 'user_chats' || field == 'audiences' || field == 'search_queries' || field == 'search_countries')
+@@ -2309,2 +2359,7 @@
+-        if (len.user_channels > 0) {
+-          user_targets.push(l('WEB_AD_TARGET_USER_CHANNELS', lang_params));
++        if (len.user_chats > 0) {
++          if (Aj.state.userBotsAvailable) {
++            user_targets.push(l('WEB_AD_TARGET_USER_CHATS', lang_params));
++          } else {
++            lang_params.user_channels = lang_params.user_chats;
++            user_targets.push(l('WEB_AD_TARGET_USER_CHANNELS', lang_params));
++          }
+@@ -2329,2 +2384,7 @@
+-        if (len.exclude_user_channels > 0) {
+-          overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_CHANNELS', lang_params) + '</div>';
++        if (len.exclude_user_chats > 0) {
++          if (Aj.state.userBotsAvailable) {
++            overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_CHATS', lang_params) + '</div>';
++          } else {
++            lang_params.exclude_user_channels = lang_params.exclude_user_chats;
++            overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_CHANNELS', lang_params) + '</div>';
++          }
+@@ -3186,0 +3247,2 @@
++        verificationFinished: false,
++        status: '',
+@@ -3203,0 +3266,1 @@
++          payment.verificationFinished = !!saved.verificationFinished;
+@@ -3232,2 +3295,2 @@
+-  fiatText: function(text) {
+-    $('.js-fiat-payment-status', Aj.layer).text(text);
++  fiatText: function(text, animated) {
++    $('.js-fiat-payment-status', Aj.layer).text(text).toggleClass('dots-animated', !!animated);
+@@ -3256,1 +3319,2 @@
+-        attemptId: payment.attemptId
++        attemptId: payment.attemptId,
++        verificationFinished: payment.verificationFinished
+@@ -3263,0 +3328,4 @@
++    payment.status = result.status;
++    if (result.status !== 'verification_required') {
++      payment.verificationFinished = false;
++    }
+@@ -3266,0 +3335,3 @@
++    if (result.status !== 'form_ready') {
++      $('.js-fiat-payment-methods', Aj.layer).empty();
++    }
+@@ -3270,2 +3341,5 @@
+-    } else if (result.status === 'form_pending' || result.status === 'created') {
+-      Account.fiatText('Preparing the secure checkout…');
++    } else if (result.status === 'created') {
++      Account.fiatText('Preparing the secure checkout…', true);
++      Account.fiatForm();
++    } else if (result.status === 'form_pending') {
++      Account.fiatText('Preparing the secure checkout…', true);
+@@ -3275,1 +3349,3 @@
+-      Account.fiatOpenFrame(result.verification_url);
++      if (!payment.verificationFinished) {
++        Account.fiatOpenFrame(result.verification_url);
++      }
+@@ -3283,1 +3358,0 @@
+-      $('.js-fiat-payment-methods', Aj.layer).empty();
+@@ -3289,1 +3364,1 @@
+-      Account.fiatText('Payment is being confirmed. You can close this window and return later.');
++      Account.fiatText('Payment is being confirmed. You can close this window and return later.', true);
+@@ -3386,1 +3461,1 @@
+-    if (!raw || raw.eventType !== 'payment_form_submit' || !raw.eventData || !raw.eventData.credentials) return;
++    if (!raw || !raw.eventData) return;
+@@ -3391,0 +3467,10 @@
++    if (raw.eventType === 'web_app_open_tg_link') {
++      if (payment.status !== 'verification_required' || typeof raw.eventData.path_full !== 'string' || raw.eventData.path_full.charAt(0) !== '/') return;
++      payment.verificationFinished = true;
++      Account.fiatSave();
++      Account.fiatCloseFrame();
++      Account.fiatText('Payment is being confirmed. You can close this window and return later.', true);
++      Account.fiatStatus();
++      return;
++    }
++    if (raw.eventType !== 'payment_form_submit' || !raw.eventData.credentials) return;
+
