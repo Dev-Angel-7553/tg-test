@@ -1,0 +1,4 @@
+diff --git a/a-/promote.js b/a-/promote.js
+@@ -1239,1 +1238,0 @@
+-        $fieldEl.data('prevval', '');
+
