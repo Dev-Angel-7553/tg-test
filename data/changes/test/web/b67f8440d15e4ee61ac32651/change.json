@@ -1,0 +1,51 @@
+{
+  "category": "web",
+  "change_date": "2026-12-11T10:08:47Z",
+  "change_id": "b67f8440d15e4ee61ac32651",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "i-/botfather.html",
+      "status": "modified"
+    },
+    {
+      "additions": 48,
+      "deletions": 5,
+      "filename": "i-/forms.js",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 4,
+      "filename": "i-/main-aj.js",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "i-/premiumbot.html",
+      "status": "modified"
+    },
+    {
+      "additions": 8,
+      "deletions": 0,
+      "filename": "i-/promote.css",
+      "status": "modified"
+    },
+    {
+      "additions": 250,
+      "deletions": 29,
+      "filename": "i-/promote.js",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "i-/stickers.html",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
