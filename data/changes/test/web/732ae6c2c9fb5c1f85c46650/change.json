@@ -1,0 +1,87 @@
+{
+  "category": "web",
+  "change_date": "2026-12-11T12:50:00Z",
+  "change_id": "732ae6c2c9fb5c1f85c46650",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 168,
+      "deletions": 7,
+      "filename": "a-/premiumbot-3d.js",
+      "status": "modified"
+    },
+    {
+      "additions": 14,
+      "deletions": 2,
+      "filename": "a-/premiumbot-base.css",
+      "status": "modified"
+    },
+    {
+      "additions": 138,
+      "deletions": 85,
+      "filename": "a-/premiumbot-components.css",
+      "status": "modified"
+    },
+    {
+      "additions": 109,
+      "deletions": 280,
+      "filename": "a-/premiumbot-fx.css",
+      "status": "modified"
+    },
+    {
+      "additions": 198,
+      "deletions": 325,
+      "filename": "a-/premiumbot-fx.js",
+      "status": "modified"
+    },
+    {
+      "additions": 45,
+      "deletions": 38,
+      "filename": "a-/premiumbot-screens-commerce.css",
+      "status": "modified"
+    },
+    {
+      "additions": 42,
+      "deletions": 26,
+      "filename": "a-/premiumbot-screens-subscription.css",
+      "status": "modified"
+    },
+    {
+      "additions": 26,
+      "deletions": 135,
+      "filename": "a-/premiumbot-tokens.css",
+      "status": "modified"
+    },
+    {
+      "additions": 114,
+      "deletions": 86,
+      "filename": "a-/premiumbot.css",
+      "status": "modified"
+    },
+    {
+      "additions": 11,
+      "deletions": 11,
+      "filename": "a-/premiumbot.html",
+      "status": "modified"
+    },
+    {
+      "additions": 572,
+      "deletions": 30,
+      "filename": "a-/premiumbot.js",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 0,
+      "filename": "a-/promote.css",
+      "status": "modified"
+    },
+    {
+      "additions": 15,
+      "deletions": 6,
+      "filename": "a-/promote.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
