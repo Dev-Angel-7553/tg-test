@@ -1,0 +1,2768 @@
+diff --git a/l-/premiumbot-3d.js b/l-/premiumbot-3d.js
+@@ -459,3 +459,4 @@
+-  var GRADIENT = { star: '#a767ff #55a5ff', golden: '#fec846 #ec920a' };
+-  var LIGHT_STAR = { gradient: '#3d8bff #6b4dff', rest: 0.1, turn: 2.2, glint: '#bfdeff', behind: '#5c48ff', page: 0.1 };
+-  var ACCENT = { star: '#5c48ff', golden: '#f9b004' };
++  var BEHIND = '#8878ff';
++  var GRADIENT = { star: '#e46ace #6b93ff', golden: '#fec846 #ec920a' };
++  var LIGHT_STAR = { gradient: '#476ad3 #b740a4', rest: 0.1, turn: 2.2, glint: '#bfdeff', behind: '#6f5ce0', page: 0.1 };
++  var ACCENT = { star: '#6f5ce0', golden: '#f9b004' };
+@@ -685,1 +686,1 @@
+-        ctx.fillStyle = light ? mixHex(LIGHT_STAR.behind, hex, LIGHT_STAR.page) : mixHex('#a767ff', hex, 0.5);
++        ctx.fillStyle = light ? mixHex(LIGHT_STAR.behind, hex, LIGHT_STAR.page) : mixHex(BEHIND, hex, 0.5);
+@@ -774,0 +776,148 @@
++  var STAR_LEAN = true;
++  var LEAN_MS = 40;
++  var LEAN_REST_S = 4;
++
++  var LEAN_CAP_S = 0.1;
++  var LEAN_G = 0.2;
++
++  var LEAN_GRACE_MS = 500;
++
++  var leanReaders = [];
++  var leanAllowed = null;
++  var leanOn = false;
++  var leanTimer = 0;
++  var leanBound = false;
++
++  var lean = { x: 0, y: 0, rest: null, at: 0, can: leanCan, want: leanWant };
++
++  function leanCount(beta, gamma, angle) {
++    var x = Math.cos(beta) * Math.sin(gamma);
++    var y = -Math.sin(beta);
++    var c = Math.cos(angle);
++    var s = Math.sin(angle);
++    return [x * c - y * s, x * s + y * c];
++  }
++
++  function leanSample(state, beta, gamma, angle, now) {
++    var pose = leanCount(beta, gamma, angle);
++    if (!state.rest) {
++      state.rest = pose.slice();
++    } else {
++      var settle = 1 - Math.exp(-Math.min(Math.max(now - state.at, 0) / 1000, LEAN_CAP_S) / LEAN_REST_S);
++      state.rest[0] += (pose[0] - state.rest[0]) * settle;
++      state.rest[1] += (pose[1] - state.rest[1]) * settle;
++    }
++    state.at = now;
++    state.x = pose[0] - state.rest[0];
++    state.y = pose[1] - state.rest[1];
++  }
++
++  function screenAngle() {
++    var turn = window.screen && window.screen.orientation ? window.screen.orientation.angle : window.orientation;
++    return (typeof turn === 'number' ? turn : 0) * Math.PI / 180;
++  }
++
++  function leanCan() {
++    if (leanAllowed === null) {
++      var app = webApp();
++      leanAllowed = !!app && !!app.DeviceOrientation && (app.platform === 'ios' || app.platform === 'android') &&
++        typeof app.isVersionAtLeast === 'function' && app.isVersionAtLeast('8.0');
++    }
++    return leanAllowed;
++  }
++
++  function leanWant(who, on) {
++    var at = leanReaders.indexOf(who);
++    if (on && at < 0 && leanCan()) {
++      leanReaders.push(who);
++      clearTimeout(leanTimer);
++      leanTimer = 0;
++      if (!leanOn) {
++        leanStart();
++      }
++    } else if (!on && at >= 0) {
++      leanReaders.splice(at, 1);
++      if (!leanReaders.length && leanOn) {
++        if (document.visibilityState === 'hidden' || !active || prefersReducedMotion()) {
++          leanStop();
++        } else {
++          leanTimer = setTimeout(leanStop, LEAN_GRACE_MS);
++        }
++      }
++    }
++  }
++
++  function leanStart() {
++    var app = webApp();
++    leanOn = true;
++    lean.rest = null;
++    app.onEvent('deviceOrientationChanged', leanRead);
++    app.onEvent('deviceOrientationFailed', leanFail);
++    app.DeviceOrientation.start({ refresh_rate: LEAN_MS }, function(started) {
++      if (!started) {
++        leanFail();
++      }
++    });
++    if (!leanBound) {
++      leanBound = true;
++      document.addEventListener('visibilitychange', leanHush);
++      window.addEventListener('pagehide', leanHide);
++      window.addEventListener('pageshow', leanShow);
++      app.onEvent('deactivated', leanHush);
++    }
++  }
++
++  function leanStop() {
++    var app = webApp();
++    clearTimeout(leanTimer);
++    leanTimer = 0;
++    leanOn = false;
++    app.offEvent('deviceOrientationChanged', leanRead);
++    app.offEvent('deviceOrientationFailed', leanFail);
++    app.DeviceOrientation.stop();
++    lean.x = lean.y = 0;
++    lean.rest = null;
++  }
++
++  function leanRead() {
++    var orientation = webApp().DeviceOrientation;
++    var beta = orientation.beta;
++    var gamma = orientation.gamma;
++    if (typeof beta === 'number' && typeof gamma === 'number' && isFinite(beta + gamma)) {
++      leanSample(lean, beta, gamma, screenAngle(), performance.now());
++    }
++  }
++
++  function leanFail() {
++    if (!leanAllowed) {
++      return;
++    }
++    var app = webApp();
++    leanAllowed = false;
++    leanOn = false;
++    clearTimeout(leanTimer);
++    leanTimer = 0;
++    app.offEvent('deviceOrientationChanged', leanRead);
++    app.offEvent('deviceOrientationFailed', leanFail);
++    lean.x = lean.y = 0;
++    lean.rest = null;
++  }
++
++  function leanHush() {
++    if (leanOn && !leanReaders.length) {
++      leanStop();
++    }
++  }
++
++  function leanHide() {
++    if (leanOn) {
++      leanStop();
++    }
++  }
++
++  function leanShow(event) {
++    if (event.persisted && !leanOn && leanReaders.length && leanCan()) {
++      leanStart();
++    }
++  }
++
+@@ -976,0 +1126,1 @@
++      leans: STAR_LEAN && lean.can(),
+@@ -1203,2 +1353,9 @@
+-      instance.tilt.x += (instance.target.x - instance.tilt.x) * k;
+-      instance.tilt.y += (instance.target.y - instance.tilt.y) * k;
++      var goalX = instance.target.x;
++      var goalY = instance.target.y;
++
++      if (instance.leans) {
++        goalX = Math.max(-1, Math.min(1, goalX - lean.x / LEAN_G));
++        goalY = Math.max(-1, Math.min(1, goalY + lean.y / LEAN_G));
++      }
++      instance.tilt.x += (goalX - instance.tilt.x) * k;
++      instance.tilt.y += (goalY - instance.tilt.y) * k;
+@@ -1265,0 +1423,1 @@
++    lean.want(instance, instance.leans && !!instance.raf && !instance.dead);
+@@ -1300,0 +1459,1 @@
++    lean.want(instance, false);
+@@ -1317,0 +1477,1 @@
++    lean.want(instance, false);
+@@ -1589,1 +1749,2 @@
+-    arrive: arrive
++    arrive: arrive,
++    lean: lean
+
+diff --git a/l-/premiumbot-base.css b/l-/premiumbot-base.css
+@@ -16,2 +16,7 @@
+-html::-webkit-scrollbar,
+-body::-webkit-scrollbar {
++html.platform-desktop {
++  scrollbar-width: thin;
++  scrollbar-gutter: stable;
++}
++
++html:not(.platform-desktop)::-webkit-scrollbar,
++html:not(.platform-desktop) body::-webkit-scrollbar {
+@@ -147,0 +153,7 @@
++@supports not selector(:has(*)) {
++  .screen > :is(:last-child, .pm-before-total) > .section:not(.pm-shown-after),
++  .screen > :is(:last-child, .pm-before-total) > :not(.pm-shown-after) > .section:not(.pm-shown-after) {
++    margin-bottom: 0;
++  }
++}
++
+
+diff --git a/l-/premiumbot-components.css b/l-/premiumbot-components.css
+@@ -51,6 +50,0 @@
+-.grid-snap::after {
+-  content: '';
+-  display: block;
+-  height: var(--snap, 0px);
+-}
+-
+@@ -74,0 +69,10 @@
++.section:has(+ .section--perks) {
++  margin-bottom: var(--group-gap);
++}
++
++@supports not selector(:has(*)) {
++  .section.pm-before-perks {
++    margin-bottom: var(--group-gap);
++  }
++}
++
+@@ -115,0 +120,2 @@
++
++  grid-auto-rows: min-content;
+@@ -148,0 +155,4 @@
++html:is(.platform-ios, .platform-android) .section-footer a {
++  padding-block: 14px;
++}
++
+@@ -163,0 +174,5 @@
++.section--cards .section-body > .cell--plan {
++  padding-block: var(--space-12);
++  padding-inline-start: var(--space-12);
++}
++
+@@ -203,0 +219,6 @@
++@supports not selector(:has(*)) {
++  .cell.pm-tile-lead.pm-tile-lead:not(.pm-subtitled.pm-subtitled.pm-subtitled) {
++    padding-block: var(--space-4);
++  }
++}
++
+@@ -219,0 +241,6 @@
++@supports not selector(:has(*)) {
++  .cell--radio.pm-star-lead.pm-star-lead {
++    --lead-width: 40px;
++  }
++}
++
+@@ -291,0 +319,20 @@
++@supports not selector(:has(*)) {
++  .cell-trail.pm-value-trail {
++    min-width: min-content;
++  }
++}
++
++.cell--value.is-stacked {
++  flex-wrap: wrap;
++  row-gap: 0;
++}
++
++.cell--value.is-stacked > :is(.cell-main, .cell-trail) {
++  flex: 1 0 100%;
++}
++
++.cell--value.is-stacked > .cell-trail {
++  justify-content: flex-start;
++  text-align: start;
++}
++
+@@ -301,1 +348,1 @@
+-:root:not(:lang(en)) :is(.cell-title, .cell-subtitle, .cell-value, .section-header, .gift-card-unit, .gift-card-saving, .pack-count, .limits-row) {
++:root:not(:lang(en)) :is(.cell-subtitle, .cell-value, .section-header, .gift-card-unit, .gift-card-saving, .pack-count, .limits-row) {
+@@ -306,5 +352,0 @@
+-:root:not(:lang(en)) .cell--feature .cell-title {
+-  -webkit-hyphens: manual;
+-  hyphens: manual;
+-}
+-
+@@ -523,1 +565,1 @@
+-  gap: calc(var(--space-16) + var(--space-4));
++  gap: var(--space-24);
+@@ -529,0 +572,6 @@
++@supports not selector(:has(*)) {
++  .plans .section-body.pm-tab-lead.pm-tab-lead.pm-tab-lead {
++    padding-top: var(--space-16);
++  }
++}
++
+@@ -543,1 +591,31 @@
+-    margin-top: calc(-1 * (var(--space-16) + var(--space-4)));
++    margin-top: calc(-1 * var(--space-24));
++    box-shadow: none;
++  }
++
++  :is(.home--paywall, .subscription--paywall) .cell--plan:not(.plan-emphasis--strong) + .plan-lines--one:not(.plan-emphasis--strong)::before {
++    content: '';
++    position: absolute;
++    inset: -1px 0 0;
++    z-index: -2;
++    display: block;
++    height: auto;
++    border-radius: inherit;
++    background: none;
++    box-shadow: var(--island-shadow);
++    clip-path: inset(1px 0 0);
++    pointer-events: none;
++  }
++
++  :is(.home--paywall, .subscription--paywall) .cell--plan:not(.plan-emphasis--strong) + .plan-lines--one:not(.plan-emphasis--strong) > .plan-fill {
++    top: -1px;
++  }
++}
++
++@supports not selector(:has(*)) {
++  :is(.home--paywall, .subscription--paywall) .cell--plan:not(.plan-emphasis--strong).pm-joined.pm-joined {
++    --plan-radius-bottom: 0px;
++  }
++
++  :is(.home--paywall, .subscription--paywall) .cell--plan:not(.plan-emphasis--strong) + .plan-lines--one:not(.plan-emphasis--strong) {
++    --plan-radius-top: 0px;
++    margin-top: calc(-1 * var(--space-24));
+@@ -638,4 +716,1 @@
+-  box-shadow:
+-    -6px 0 10px -6px var(--premium-glow-1),
+-    6px 0 10px -6px var(--premium-glow-3),
+-    0 0 8px var(--premium-glow-2);
++  box-shadow: 0 4px 16px -4px var(--premium-glow-soft);
+@@ -694,0 +770,8 @@
++.plan-rate-line.pm-was-under {
++  height: auto;
++}
++
++.cell--plan:has(.pm-was-under) > :is(.cell-main, .cell-trail) {
++  align-self: baseline;
++}
++
+@@ -698,1 +781,1 @@
+-  font-weight: 700;
++  font-weight: 400;
+@@ -724,1 +806,0 @@
+-  transform: rotate(-8deg);
+@@ -762,25 +844,3 @@
+-@supports (top: 1cap) {
+-  .cell--plan > .cell-main:has(> .cell-title ~ :is(.plan-total, .plan-saving)) {
+-    min-height: calc(var(--fs-value) * var(--lh-value) + var(--fs-small) * var(--lh-small));
+-  }
+-
+-  .cell--plan > .cell-main > .cell-title:has(~ :is(.plan-total, .plan-saving)) {
+-    margin-top: calc(0.5cap - 0.5 * var(--fs-value) * var(--lh-value));
+-  }
+-
+-  .cell--plan > .cell-main > .cell-title ~ :is(.plan-total, .plan-saving) {
+-    margin-bottom: calc(0.5cap - 0.5lh);
+-  }
+-
+-  .cell--plan:not(.plan-lines--one) > .cell-trail:has(.plan-month > .plan-rate-line) {
+-    min-height: calc(var(--fs-value) * var(--lh-value));
+-  }
+-
+-  .cell--plan:not(.plan-lines--one) > .cell-trail:has(.plan-unit) {
+-    min-height: calc(var(--fs-value) * var(--lh-value) + var(--fs-small) * var(--lh-small));
+-  }
+-
+-  .cell--plan:not(.plan-lines--one) .plan-month > .plan-rate-line {
+-    font-size: var(--fs-value);
+-    margin-top: calc(0.5cap - 0.5 * var(--fs-value) * var(--lh-value));
+-  }
++.cell--plan > .cell-main:has(> .cell-title ~ :is(.plan-total, .plan-saving)) {
++  min-height: calc(var(--fs-value) * var(--lh-value) + var(--fs-small) * var(--lh-small));
++}
+@@ -788,3 +848,3 @@
+-  .cell--plan:not(.plan-lines--one) .plan-month > .plan-rate-line:last-child {
+-    margin-bottom: calc(0.5cap - 0.5 * var(--fs-value) * var(--lh-value));
+-  }
++.cell--plan:not(.plan-lines--one) > .cell-trail:has(.plan-month > .plan-rate-line) {
++  min-height: calc(var(--fs-value) * var(--lh-value));
++}
+@@ -792,3 +852,2 @@
+-  .cell--plan:not(.plan-lines--one) .plan-month:has(> .plan-unit) {
+-    margin-bottom: calc(0.5cap - 0.5lh);
+-  }
++.cell--plan:not(.plan-lines--one) > .cell-trail:has(.plan-unit) {
++  min-height: calc(var(--fs-value) * var(--lh-value) + var(--fs-small) * var(--lh-small));
+@@ -820,3 +879,4 @@
+-  margin-inline-start: var(--space-8);
+-  padding: 0 var(--space-8);
+-  border-radius: var(--badge-radius);
++  vertical-align: 3px;
++  margin-inline-start: 6px;
++  padding: 0 3px;
++  border-radius: 5px;
+@@ -827,1 +887,1 @@
+-  line-height: var(--lh-pill);
++  line-height: 18px;
+@@ -830,0 +891,5 @@
++.plan-emphasis--strong .plan-title > .badge {
++  background: var(--premium-fill);
++  color: var(--button-text);
++}
++
+@@ -838,1 +902,0 @@
+-  --plan-rate: var(--premium-3);
+@@ -841,9 +905,2 @@
+-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+-  .cell--plan.plan-emphasis--strong .plan-rate:not(.fx-drum-copy) {
+-    padding-inline: 0.1em;
+-    margin-inline: -0.1em;
+-    background: var(--title-gradient);
+-    -webkit-background-clip: text;
+-    background-clip: text;
+-    -webkit-text-fill-color: transparent;
+-  }
++.cell--plan.plan-emphasis--strong {
++  padding-top: calc(var(--space-12) + var(--space-8));
+@@ -852,4 +909,11 @@
+-@media (forced-colors: active) {
+-  .cell--plan.plan-emphasis--strong .plan-rate:not(.fx-drum-copy) {
+-    background: none;
+-    -webkit-text-fill-color: currentcolor;
++.section--cards .section-body > .cell--plan.plan-emphasis--strong {
++  padding-top: var(--space-16);
++}
++
++@supports selector(:has(+ *)) {
++  .cell--plan:has(> .plan-tab) {
++    padding-top: calc(var(--space-12) + var(--space-8));
++  }
++
++  .section--cards .section-body > .cell--plan:has(> .plan-tab) {
++    padding-top: var(--space-16);
+@@ -887,1 +951,1 @@
+-  inset-inline: calc(2 * var(--space-16) + 28px) auto;
++  inset-inline: auto var(--space-16);
+@@ -932,1 +996,1 @@
+-  width: 10px;
++  width: 0;
+@@ -934,3 +998,2 @@
+-  background: currentColor;
+-  -webkit-mask: url(../img/premiumbot/ui-sparkle.svg) center / 10px 10px no-repeat;
+-  mask: url(../img/premiumbot/ui-sparkle.svg) center / 10px 10px no-repeat;
++  margin-inline-end: calc(-1 * var(--space-4));
++  visibility: hidden;
+@@ -961,10 +1023,0 @@
+-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+-  .hero-title {
+-    background: var(--title-gradient);
+-    -webkit-background-clip: text;
+-    background-clip: text;
+-    -webkit-text-fill-color: transparent;
+-    filter: var(--title-glow);
+-  }
+-}
+-
+@@ -1049,1 +1102,1 @@
+-  --banner-hue: var(--strike);
++  --banner-hue: #ff453a;
+
+diff --git a/l-/premiumbot-fx.css b/l-/premiumbot-fx.css
+@@ -120,15 +119,0 @@
+-
+-  html:not(.fx-reduce) .result-screen .lottie--error::after {
+-    animation: pm-glint 4800ms var(--fx-in-out) 1200ms infinite;
+-  }
+-}
+-
+-@keyframes pm-glint {
+-  8% {
+-    transform: rotate(45deg) scale(1.5);
+-  }
+-
+-  16%,
+-  to {
+-    transform: rotate(90deg);
+-  }
+@@ -382,1 +367,1 @@
+-  background: linear-gradient(60deg, #55a5ff calc(50% - var(--fx-mark) * 0.4), #a767ff calc(50% + var(--fx-mark) * 2.2));
++  background: linear-gradient(60deg, var(--premium-2) calc(50% - var(--fx-mark) * 0.4), var(--premium-4) calc(50% + var(--fx-mark) * 2.2));
+@@ -689,1 +674,1 @@
+-    animation: fx-in-slide 400ms var(--fx-in-out) backwards;
++    animation: fx-in-slide 300ms var(--fx-in-out) backwards;
+@@ -694,1 +679,1 @@
+-    animation: fx-in-slide 420ms var(--fx-in-out) backwards;
++    animation: fx-in-slide 300ms var(--fx-in-out) backwards;
+@@ -699,72 +684,1 @@
+-    animation: fx-in-slide 420ms var(--fx-in-out) 40ms backwards;
+-  }
+-
+-  html:not(.fx-reduce) .home--paywall .cell--plan {
+-    --fx-t: 80ms;
+-    --fx-stub: calc(2 * var(--space-16) + 28px);
+-    --fx-open-from: inset(0 calc(100% - var(--fx-stub)) 0 -1px round 0 var(--plan-radius-top) var(--plan-radius-bottom) 0);
+-    --fx-open-to: inset(0 0 0 -1px round 0 var(--plan-radius-top) var(--plan-radius-bottom) 0);
+-    --fx-cap-clip: inset(1px 0 1px calc(100% - var(--island-radius)));
+-    animation:
+-      fx-in-fade 300ms var(--fx-in-out) var(--fx-t) backwards,
+-      fx-in-open 300ms var(--fx-in-out) calc(var(--fx-t) + 60ms) backwards;
+-  }
+-
+-  html:not(.fx-reduce) .home--paywall .cell--plan:nth-child(2) {
+-    --fx-t: 150ms;
+-  }
+-
+-  html:not(.fx-reduce) .home--paywall .cell--plan:nth-child(n + 3) {
+-    --fx-t: 220ms;
+-  }
+-
+-  @supports selector(:has(+ *)) {
+-    html:not(.fx-reduce) .home--paywall .cell--plan:not(.plan-emphasis--strong):first-child + .plan-lines--one:not(.plan-emphasis--strong) {
+-      --fx-t: 80ms;
+-    }
+-
+-    html:not(.fx-reduce) .home--paywall .cell--plan:not(.plan-emphasis--strong):nth-child(2) + .plan-lines--one:not(.plan-emphasis--strong) {
+-      --fx-t: 150ms;
+-    }
+-
+-    html:not(.fx-reduce) .home--paywall .cell--plan:not(.plan-emphasis--strong) + .plan-lines--one:not(.plan-emphasis--strong) > .cell-main::after {
+-      top: -1px;
+-    }
+-  }
+-
+-  html[dir='rtl']:not(.fx-reduce) .home--paywall .cell--plan {
+-    --fx-open-from: inset(0 -1px 0 calc(100% - var(--fx-stub)) round var(--plan-radius-top) 0 0 var(--plan-radius-bottom));
+-    --fx-open-to: inset(0 -1px 0 0 round var(--plan-radius-top) 0 0 var(--plan-radius-bottom));
+-    --fx-cap-clip: inset(1px calc(100% - var(--island-radius)) 1px 0);
+-  }
+-
+-  html:not(.fx-reduce) .home--paywall .cell--plan .cell-check {
+-    animation: fx-in-pop 320ms var(--fx-in-out) var(--fx-t) backwards;
+-  }
+-
+-  html:not(.fx-reduce) .home--paywall .cell--plan > .cell-main::after {
+-    content: '';
+-    position: absolute;
+-    inset: 0;
+-    border-radius: var(--plan-radius-top) var(--plan-radius-top) var(--plan-radius-bottom) var(--plan-radius-bottom);
+-    box-shadow: var(--island-shadow);
+-    clip-path: var(--fx-cap-clip);
+-    opacity: 0;
+-    pointer-events: none;
+-    animation: fx-in-cap 300ms var(--fx-in-out) calc(var(--fx-t) + 60ms) backwards;
+-  }
+-
+-  html:not(.fx-reduce) .home--paywall .plan-title {
+-    --fx-in-x: calc(-6px * var(--dir, 1));
+-    --fx-in-y: 0px;
+-    animation: fx-in-slide 300ms var(--fx-in-out) calc(var(--fx-t) + 190ms) backwards;
+-  }
+-
+-  html:not(.fx-reduce) .home--paywall .plan-total {
+-    --fx-in-y: 4px;
+-    animation: fx-in-slide 300ms var(--fx-in-out) calc(var(--fx-t) + 240ms) backwards;
+-  }
+-
+-  html:not(.fx-reduce) .home--paywall .plan-month {
+-    --fx-in-y: 8px;
+-    animation: fx-in-slide 300ms var(--fx-in-out) calc(var(--fx-t) + 290ms) backwards;
++    animation: fx-in-slide 280ms var(--fx-in-out) 40ms backwards;
+@@ -774,1 +688,3 @@
+-    --fx-drop: 760ms;
++    --fx-in-y: 12px;
++    --fx-drop: 180ms;
++    animation: fx-in-slide 300ms var(--fx-in-out) 40ms backwards;
+@@ -788,1 +704,1 @@
+-    animation: fx-in-fade 320ms var(--fx-in-out) var(--fx-drop) backwards;
++    animation: fx-in-fade 300ms var(--fx-in-out) var(--fx-drop) backwards;
+@@ -795,1 +711,1 @@
+-    animation: fx-in-open 380ms var(--fx-in-out) var(--fx-drop) backwards;
++    animation: fx-in-open 300ms var(--fx-in-out) var(--fx-drop) backwards;
+@@ -804,1 +720,1 @@
+-    animation: fx-in-grow 360ms var(--fx-in-out) var(--fx-drop) backwards;
++    animation: fx-in-grow 300ms var(--fx-in-out) var(--fx-drop) backwards;
+@@ -808,9 +724,1 @@
+-    animation: fx-in-grow 360ms var(--fx-in-out) calc(var(--fx-drop) + 60ms) backwards;
+-  }
+-
+-  html:not(.fx-reduce) .home--paywall .cell--plan:not(.plan-lines--one) .plan-was {
+-    animation: fx-in-fade 60ms linear calc(var(--fx-drop) + 440ms) backwards;
+-  }
+-
+-  html:not(.fx-reduce) .home--paywall .cell--plan:not(.plan-lines--one) .plan-rate:not(.fx-drum-copy) {
+-    animation: fx-in-roll 80ms linear calc(var(--fx-t) + 290ms) backwards;
++    animation: fx-in-grow 260ms var(--fx-in-out) calc(var(--fx-drop) + 40ms) backwards;
+@@ -821,1 +729,1 @@
+-    animation: fx-in-slide 300ms var(--fx-in-out) 560ms backwards;
++    animation: fx-in-slide 300ms var(--fx-in-out) 100ms backwards;
+@@ -825,1 +733,1 @@
+-    --fx-t: 600ms;
++    --fx-t: 140ms;
+@@ -831,1 +739,1 @@
+-    --fx-t: 640ms;
++    --fx-t: 160ms;
+@@ -837,5 +745,1 @@
+-    --fx-t: 680ms;
+-  }
+-
+-  html:not(.fx-reduce) .home--paywall .section--actions .cell:nth-child(3) {
+-    --fx-t: 720ms;
++    --fx-t: 180ms;
+@@ -844,2 +748,2 @@
+-  html:not(.fx-reduce) .home--paywall .section--actions .cell:nth-child(n + 4) {
+-    --fx-t: 760ms;
++  html:not(.fx-reduce) .home--paywall .section--actions .cell:nth-child(n + 3) {
++    --fx-t: 200ms;
+@@ -849,1 +753,1 @@
+-    --fx-pop: calc(var(--fx-t) + 60ms);
++    --fx-pop: calc(var(--fx-t) + 20ms);
+@@ -854,2 +758,2 @@
+-      fx-in-fade 300ms var(--fx-in-out) var(--fx-pop) backwards,
+-      fx-in-pop 300ms var(--fx-in-out) var(--fx-pop) backwards;
++      fx-in-fade 280ms var(--fx-in-out) var(--fx-pop) backwards,
++      fx-in-pop 280ms var(--fx-in-out) var(--fx-pop) backwards;
+@@ -982,0 +887,6 @@
++@property --thumb-ink {
++  syntax: '<color>';
++  inherits: true;
++  initial-value: #ffffff;
++}
++
+@@ -1023,15 +932,0 @@
+-@keyframes fx-in-cap {
+-  from {
+-    opacity: 1;
+-    transform: translateX(calc((var(--fx-stub) - 100%) * var(--dir, 1)));
+-  }
+-  94% {
+-    opacity: 1;
+-    animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1);
+-  }
+-  to {
+-    opacity: 0;
+-    transform: none;
+-  }
+-}
+-
+@@ -1072,6 +966,0 @@
+-@keyframes fx-in-roll {
+-  from {
+-    opacity: 0;
+-  }
+-}
+-
+@@ -1191,40 +1079,0 @@
+-.fx-comet {
+-  position: absolute;
+-  top: 0;
+-  left: 0;
+-  width: 100%;
+-  height: 100%;
+-  overflow: visible;
+-  fill: none;
+-  stroke: #b3c2ff;
+-  stroke-width: 2px;
+-  stroke-linecap: round;
+-  stroke-dasharray: 0 9999;
+-  opacity: 0;
+-  pointer-events: none;
+-  filter: drop-shadow(0 0 2px #e4eaff) drop-shadow(0 0 7px rgb(124 140 255 / 0.9));
+-}
+-
+-.fx-comet > :nth-child(n + 49) {
+-  stroke: #e4eaff;
+-}
+-
+-.fx-comet > :last-child {
+-  stroke: #fff;
+-  stroke-width: 3.5px;
+-  stroke-opacity: 1;
+-}
+-
+-.pack-tile > .fx-comet {
+-  stroke: #ffc43d;
+-  filter: drop-shadow(0 0 2px #ffe9a8) drop-shadow(0 0 7px rgb(255 196 61 / 0.9));
+-}
+-
+-.pack-tile > .fx-comet > :nth-child(n + 49) {
+-  stroke: #ffe9a8;
+-}
+-
+-.pack-tile > .fx-comet > :last-child {
+-  stroke: #fffdf2;
+-}
+-
+@@ -1257,0 +1107,4 @@
++:is(.home--paywall, .subscription--paywall, .subscription--upgrade, .commerce--gift):has(.plan-emphasis--strong .cell-input:checked) .cta-button--premium:not([aria-disabled='true']) .fx-band {
++  mix-blend-mode: overlay;
++}
++
+@@ -1259,2 +1112,2 @@
+-  width: 140px;
+-  background: linear-gradient(var(--fx-lean, 105deg), rgb(255 255 255 / 0) 22%, rgb(255 255 255 / var(--glass-glint)) 50%, rgb(255 255 255 / 0) 78%);
++  width: 227.5px;
++  background: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / var(--glass-glint)) 50%, rgb(255 255 255 / 0));
+@@ -1265,9 +1118,11 @@
+-.cta-button--premium {
+-  --glass-light: 0.6;
+-  --glass-edge: 0.45;
+-  --glass-a: 6100ms;
+-  --glass-b: 8300ms;
+-  --glass-c: 10700ms;
+-  --glass-travel: 1;
+-  --glass-glint: 0.045;
+-  --glass-rim: 0.18;
++@supports not selector(:has(*)) {
++  :is(.home--paywall, .subscription--paywall, .subscription--upgrade, .commerce--gift).pm-strong-picked.pm-strong-picked.pm-strong-picked .cta-button--premium:not([aria-disabled='true']) .fx-band {
++    mix-blend-mode: overlay;
++  }
++
++  :is(.home--paywall, .subscription--paywall, .subscription--upgrade, .commerce--gift).pm-strong-picked.pm-strong-picked.pm-strong-picked .cta-button--premium:not([aria-disabled='true']) .fx-band > i {
++    width: 227.5px;
++    background: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / var(--glass-glint)) 50%, rgb(255 255 255 / 0));
++    -webkit-mask-image: none;
++    mask-image: none;
++  }
+@@ -1276,12 +1131,31 @@
+-.fx-liquid {
+-  position: absolute;
+-  inset: 1px;
+-  z-index: -1;
+-  overflow: hidden;
+-  border-radius: inherit;
+-  opacity: 0;
+-  pointer-events: none;
+-  mix-blend-mode: soft-light;
+-  transition: opacity 320ms var(--fx-in-out);
+-  -webkit-mask-image: linear-gradient(rgb(0 0 0 / var(--glass-edge)), #000 32%, #000 68%, rgb(0 0 0 / var(--glass-edge)));
+-  mask-image: linear-gradient(rgb(0 0 0 / var(--glass-edge)), #000 32%, #000 68%, rgb(0 0 0 / var(--glass-edge)));
++@supports ((-webkit-mask-composite: xor) or (mask-composite: exclude)) {
++  :is(.home--paywall, .subscription--paywall, .subscription--upgrade, .commerce--gift):has(.plan-emphasis--strong .cell-input:checked) .cta-button--premium:not([aria-disabled='true']) .fx-band {
++    --glass-glint: 0.75;
++    padding: 1.33px;
++    box-sizing: border-box;
++    -webkit-mask-image: linear-gradient(rgb(0 0 0 / 0.6667), rgb(0 0 0 / 0.6667)), linear-gradient(#000, #000), linear-gradient(#000, #000);
++    -webkit-mask-clip: border-box, content-box, border-box;
++    -webkit-mask-composite: source-over, xor;
++    mask-image: linear-gradient(rgb(0 0 0 / 0.6667), rgb(0 0 0 / 0.6667)), linear-gradient(#000, #000), linear-gradient(#000, #000);
++    mask-clip: border-box, content-box, border-box;
++    mask-composite: add, exclude;
++  }
++
++  @supports not selector(:has(*)) {
++    :is(.home--paywall, .subscription--paywall, .subscription--upgrade, .commerce--gift).pm-strong-picked.pm-strong-picked.pm-strong-picked .cta-button--premium:not([aria-disabled='true']) .fx-band {
++      --glass-glint: 0.75;
++      padding: 1.33px;
++      box-sizing: border-box;
++      -webkit-mask-image: linear-gradient(rgb(0 0 0 / 0.6667), rgb(0 0 0 / 0.6667)), linear-gradient(#000, #000), linear-gradient(#000, #000);
++      -webkit-mask-clip: border-box, content-box, border-box;
++      -webkit-mask-composite: source-over, xor;
++      mask-image: linear-gradient(rgb(0 0 0 / 0.6667), rgb(0 0 0 / 0.6667)), linear-gradient(#000, #000), linear-gradient(#000, #000);
++      mask-clip: border-box, content-box, border-box;
++      mask-composite: add, exclude;
++    }
++  }
++}
++
++.cta-button--premium {
++  --glass-glint: 0.5;
++  --glass-rim: 0.18;
+@@ -1309,0 +1184,1 @@
++    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+@@ -1333,5 +1208,1 @@
+-.cta-button--premium:has(> .fx-flow)::before {
+-  content: none;
+-}
+-
+-.fx-liquid > i {
++.fx-ring > .fx-ring-glint {
+@@ -1339,1 +1210,2 @@
+-  top: -35%;
++  top: 0;
++  bottom: 0;
+@@ -1341,4 +1213,3 @@
+-  width: 55%;
+-  height: 170%;
+-  background: radial-gradient(closest-side, rgb(255 255 255 / var(--glass-light)), rgb(255 255 255 / calc(var(--glass-light) * 0.7)) 45%, rgb(255 255 255 / calc(var(--glass-light) * 0.2)) 80%, rgb(255 255 255 / 0));
+-  transform: translate(20%, -2%);
++  width: 70px;
++  transform: translateX(-70px);
++  background: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / 0.75) 50%, rgb(255 255 255 / 0));
+@@ -1345,0 +1217,1 @@
++  pointer-events: none;
+@@ -1348,10 +1220,2 @@
+-.fx-liquid > i:nth-child(2) {
+-  transform: translate(110%, 0);
+-}
+-
+-.fx-liquid > i:nth-child(3) {
+-  transform: translate(70%, -1%) scale(0.95);
+-}
+-
+-:is(.home--paywall, .subscription--paywall, .subscription--upgrade, .commerce--gift):has(.plan-emphasis--strong .cell-input:checked) .cta-button--premium:not([aria-disabled='true']) > .fx-liquid {
+-  opacity: 1;
++.pack-tile > .fx-ring > .fx-ring-glint {
++  background: linear-gradient(90deg, rgb(255 233 168 / 0), rgb(255 233 168 / 0.75) 50%, rgb(255 233 168 / 0));
+@@ -1360,8 +1224,2 @@
+-@keyframes fx-liquid-a {
+-  from {
+-    transform: translate(calc(-70% * var(--glass-travel)), -14%) scale(0.9);
+-  }
+-
+-  to {
+-    transform: translate(calc(150% * var(--glass-travel)), 10%) scale(1.1);
+-  }
++.cta-button--premium:has(> .fx-flow)::before {
++  content: none;
+@@ -1370,8 +1228,2 @@
+-@keyframes fx-liquid-b {
+-  from {
+-    transform: translate(calc(170% * var(--glass-travel)), 12%) scale(1.08);
+-  }
+-
+-  to {
+-    transform: translate(calc(-40% * var(--glass-travel)), -12%) scale(0.88);
+-  }
++:is(.cell--plan.plan-emphasis--strong, .pack-tile) > .plan-tab {
++  isolation: isolate;
+@@ -1380,8 +1232,3 @@
+-@keyframes fx-liquid-c {
+-  from {
+-    transform: translate(calc(-30% * var(--glass-travel)), -16%) scale(0.85);
+-  }
+-
+-  to {
+-    transform: translate(calc(160% * var(--glass-travel)), 14%) scale(1.12);
+-  }
++.plan-tab > .fx-band {
++  --tab-glint: 0.44;
++  mix-blend-mode: overlay;
+@@ -1390,2 +1237,2 @@
+-:is(.cell--plan.plan-emphasis--strong, .pack-tile) > .plan-tab {
+-  isolation: isolate;
++.pack-tile > .plan-tab > .fx-band {
++  --tab-glint: 0.46;
+@@ -1395,4 +1242,4 @@
+-  width: 44px;
+-  background: linear-gradient(var(--fx-lean, 105deg), rgb(255 255 255 / 0) 13%, rgb(255 255 255 / 0.5) 50%, rgb(255 255 255 / 0) 87%);
+-  -webkit-mask-image: linear-gradient(#000 4%, rgb(0 0 0 / 0.08) 14.5%);
+-  mask-image: linear-gradient(#000 4%, rgb(0 0 0 / 0.08) 14.5%);
++  width: calc(var(--fs-badge) * var(--lh-pill) * 70 / 16);
++  background: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / var(--tab-glint)) 50%, rgb(255 255 255 / 0));
++  -webkit-mask-image: none;
++  mask-image: none;
+@@ -1402,5 +1249,1 @@
+-  background: linear-gradient(var(--fx-lean, 105deg), rgb(255 233 168 / 0) 13%, rgb(255 233 168 / 0.6) 50%, rgb(255 233 168 / 0) 87%);
+-}
+-
+-html[dir='rtl'] .fx-band {
+-  --fx-lean: 255deg;
++  background: linear-gradient(90deg, rgb(255 233 168 / 0), rgb(255 233 168 / var(--tab-glint)) 50%, rgb(255 233 168 / 0));
+@@ -1474,7 +1317,4 @@
+-  html:not(.fx-reduce):not(.fx-away) .cell-input:checked ~ .plan-fill {
+-    --pm-flow: running;
+-  }
+-
+-  html:not(.fx-reduce) .fx-liquid > i {
+-    animation: fx-liquid-a var(--glass-a) ease-in-out infinite alternate;
+-    animation-play-state: var(--pm-flow, paused);
++  @supports not selector(:has(*)) {
++    html:not(.fx-reduce):not(.fx-away) :is(.home--paywall, .subscription--paywall, .subscription--upgrade, .commerce--gift).pm-strong-picked.pm-strong-picked.pm-strong-picked .cta-button--premium:not([aria-disabled='true']) {
++      --pm-flow: running;
++    }
+@@ -1483,3 +1323,2 @@
+-  html:not(.fx-reduce) .fx-liquid > i:nth-child(2) {
+-    animation-name: fx-liquid-b;
+-    animation-duration: var(--glass-b);
++  html:not(.fx-reduce):not(.fx-away) .cell-input:checked ~ .plan-fill {
++    --pm-flow: running;
+@@ -1486,0 +1326,1 @@
++}
+@@ -1488,4 +1328,2 @@
+-  html:not(.fx-reduce) .fx-liquid > i:nth-child(3) {
+-    animation-name: fx-liquid-c;
+-    animation-duration: var(--glass-c);
+-  }
++.home--paywall .plan-rate-line {
++  position: relative;
+@@ -1505,1 +1342,0 @@
+-  transform: rotate(-8deg);
+@@ -1509,9 +1346,1 @@
+-.home--paywall .plan-rate.fx-drum-copy {
+-  color: var(--text);
+-}
+-
+-.home--paywall .plan-rate-line {
+-  position: relative;
+-}
+-
+-.home--paywall .plan-rate-line.fx-rolling {
++.home--paywall .plan-rate-line.fx-rolling:not(.pm-was-under) {
+@@ -1536,1 +1365,1 @@
+-  inset: 13px auto auto calc(50% - 12px);
++  inset: 14px auto auto calc(50% - 12px);
+
+diff --git a/l-/premiumbot-fx.js b/l-/premiumbot-fx.js
+@@ -954,0 +955,1 @@
++    endPrices();
+@@ -1165,1 +1166,4 @@
+-  var PATH_MS = 5000;
++  var PATH_MS = 4000;
++
++  var GLINT_MS = 1000;
++  var RING_GLINT = 70;
+@@ -1170,1 +1174,1 @@
+-  function pathLayer(host, name, count) {
++  function pathLayer(host, name) {
+@@ -1173,3 +1177,1 @@
+-    for (var i = 0; i < (count || 1); i++) {
+-      layer.appendChild(document.createElement('i'));
+-    }
++    layer.appendChild(document.createElement('i'));
+@@ -1204,0 +1207,3 @@
++      var glint = document.createElement('span');
++      glint.className = 'fx-ring-glint';
++      ring.appendChild(glint);
+@@ -1246,1 +1251,1 @@
+-  var COMET_OUT_MS = 300;
++  var OUT_MS = 300;
+@@ -1253,1 +1258,1 @@
+-    var layer = path.comet;
++    var glint = path.glint;
+@@ -1260,4 +1264,0 @@
+-    if (!layer || typeof layer.animate !== 'function') {
+-      drop();
+-      return;
+-    }
+@@ -1265,3 +1266,1 @@
+-    var glint = path.glint;
+-    var layerFrom = getComputedStyle(layer).opacity;
+-    var glintFrom = glint && getComputedStyle(glint).opacity;
++    var from = getComputedStyle(glint).opacity;
+@@ -1270,1 +1269,1 @@
+-      if (effect && (effect.target === layer || effect.target === glint) && 'opacity' in effect.getKeyframes()[0]) {
++      if (effect && effect.target === glint && 'opacity' in effect.getKeyframes()[0]) {
+@@ -1274,9 +1273,4 @@
+-    var fade = layer.animate([{opacity: layerFrom}, {opacity: 0}], {duration: COMET_OUT_MS, easing: EASE_IN_OUT, fill: 'forwards'});
+-    lights.push(fade);
+-    path.live.push(fade);
+-    if (glint) {
+-      var dim = glint.animate([{opacity: glintFrom}, {opacity: 0}], {duration: COMET_OUT_MS, easing: EASE_IN_OUT, fill: 'forwards'});
+-      lights.push(dim);
+-      path.live.push(dim);
+-    }
+-    fade.onfinish = drop;
++    var dim = glint.animate([{opacity: from}, {opacity: 0}], {duration: OUT_MS, easing: EASE_IN_OUT, fill: 'forwards'});
++    lights.push(dim);
++    path.live.push(dim);
++    dim.onfinish = drop;
+@@ -1285,23 +1279,8 @@
+-  var COMET_MS = 1500;
+-
+-  var COMET_HOME = 0.86;
+-
+-  var COMET_TAIL = 200;
+-  var COMET_LIT = 0.94;
+-
+-  var COMET_STROKES = 96;
+-  var SVG_NS = 'http://www.w3.org/2000/svg';
+-
+-  function cometLayer(tile) {
+-    if (!document.createElementNS) {
+-      return null;
+-    }
+-    var layer = document.createElementNS(SVG_NS, 'svg');
+-    layer.setAttribute('class', 'fx-comet');
+-    layer.setAttribute('aria-hidden', 'true');
+-
+-    for (var i = 0; i <= COMET_STROKES; i++) {
+-      layer.appendChild(document.createElementNS(SVG_NS, 'path'));
+-    }
+-    tile.insertBefore(layer, tile.querySelector('.plan-tab'));
+-    return layer;
++  function packRing(tile) {
++    var ring = document.createElement('i');
++    ring.className = 'fx-ring';
++    var glint = document.createElement('span');
++    glint.className = 'fx-ring-glint';
++    ring.appendChild(glint);
++    tile.insertBefore(ring, tile.querySelector('.plan-tab'));
++    return ring;
+@@ -1310,4 +1289,1 @@
+-  function runComet(box, delay) {
+-    var spark = path.spark;
+-    var layer = path.comet;
+-    var strokes = layer ? layer.childNodes : [];
++  function runGlints(box, delay) {
+@@ -1315,43 +1291,5 @@
+-    if (strokes.length && typeof strokes[0].getTotalLength === 'function') {
+-      var w = box.width;
+-      var h = box.height;
+-      var r = parseFloat(getComputedStyle(path.tile).borderTopLeftRadius) || 16;
+-      var x0 = spark ? spark.getBoundingClientRect().left + spark.offsetWidth / 2 - box.left : r;
+-      var a = r - 1;
+-      var arc = ' A' + a + ' ' + a + ' 0 0 ' + (back ? 1 : 0) + ' ';
+-
+-      var near = back ? w : 0;
+-      var far = w - near;
+-      var turn = back ? -1 : 1;
+-      var line = 'M' + x0 + ' 1 H' + (near + turn * r) + arc + (near + turn) + ' ' + r + ' V' + (h - r) + arc + (near + turn * r) + ' ' + (h - 1) +
+-        ' H' + (far - turn * r) + arc + (far - turn) + ' ' + (h - r) + ' V' + r + arc + (far - turn * r) + ' 1 H' + x0;
+-      strokes[0].setAttribute('d', line);
+-      var lap = strokes[0].getTotalLength();
+-      if (lap > 0) {
+-        var count = strokes.length - 1;
+-        var tail = Math.min(COMET_TAIL, lap / 3);
+-        var gap = lap * 2;
+-
+-        for (var i = 0; i < count; i++) {
+-          strokes[i].setAttribute('d', line);
+-          strokes[i].style.strokeDasharray = tail * Math.sqrt(1 - Math.sqrt((i + 0.5) / count)) + ' ' + gap;
+-          strokes[i].style.strokeOpacity = COMET_LIT / (count - COMET_LIT * i);
+-        }
+-        strokes[count].setAttribute('d', line);
+-        strokes[count].style.strokeDasharray = '0.5 ' + gap;
+-        lit(layer.animate(
+-          [{strokeDashoffset: -lap}, {strokeDashoffset: 0, offset: COMET_HOME}, {strokeDashoffset: tail}],
+-          {delay: delay, duration: COMET_MS, easing: EASE_IN_OUT}
+-        ));
+-        lit(layer.animate(
+-          [{opacity: 0}, {opacity: 1, offset: 0.05}, {opacity: 1, offset: 0.93}, {opacity: 0}],
+-          {delay: delay, duration: COMET_MS}
+-        ));
+-      }
+-    }
+-    if (spark) {
+-      var ink = getComputedStyle(spark).backgroundColor;
+-      lit(spark.animate(
+-        [{transform: 'scale(1)', backgroundColor: ink}, {transform: 'scale(1.8)', backgroundColor: '#fff', offset: 0.3}, {transform: 'scale(1)', backgroundColor: ink}],
+-        {delay: delay, duration: 520, easing: 'ease-out'}
+-      ));
++    var ring = path.ringGlint;
++    if (ring && ring.offsetParent) {
++      var out = 'translateX(' + -RING_GLINT + 'px)';
++      var across = 'translateX(' + box.width + 'px)';
++      path.live.push(ring.animate([{transform: back ? across : out}, {transform: back ? out : across}], {delay: delay, duration: GLINT_MS, easing: 'linear'}));
+@@ -1359,1 +1296,0 @@
+-
+@@ -1361,1 +1298,1 @@
+-    if (glint && spark && lap > 0) {
++    if (glint) {
+@@ -1364,5 +1301,4 @@
+-      var star = x0 + box.left - tab.left;
+-      if (back) {
+-        star = tab.width - star;
+-      }
+-      var way = star < tab.width / 2 ? 0 : lap;
++      var mid = RING_GLINT / 2;
++      var run = box.width + RING_GLINT;
++
++      var s = back ? box.right - tab.right : tab.left - box.left;
+@@ -1371,1 +1307,1 @@
+-      lit(glint.animate([{opacity: 1}, {opacity: 1}], {delay: delay, duration: COMET_MS}));
++      lit(glint.animate([{opacity: 1}, {opacity: 1}], {delay: delay, duration: GLINT_MS}));
+@@ -1374,2 +1310,2 @@
+-        {transform: before, offset: clamp((way - half - star) * COMET_HOME / lap, 0, 1)},
+-        {transform: after, offset: clamp((way + tab.width + half - star) * COMET_HOME / lap, 0, 1)},
++        {transform: before, offset: clamp((s - half + mid) / run, 0, 1)},
++        {transform: after, offset: clamp((s + tab.width + half + mid) / run, 0, 1)},
+@@ -1377,1 +1313,1 @@
+-      ], {delay: delay, duration: COMET_MS, easing: EASE_IN_OUT}));
++      ], {delay: delay, duration: GLINT_MS, easing: 'linear'}));
+@@ -1391,1 +1327,1 @@
+-        runComet(tile, delay);
++        runGlints(tile, delay);
+@@ -1402,5 +1338,2 @@
+-        path.band.animate([{opacity: 1}, {opacity: 1}], {delay: delay, duration: COMET_MS}),
+-        path.band.firstChild.animate(
+-          [{transform: enter}, {transform: leave, offset: COMET_HOME}, {transform: leave}],
+-          {delay: delay, duration: COMET_MS, easing: 'linear'}
+-        )
++        path.band.animate([{opacity: 1}, {opacity: 1}], {delay: delay, duration: GLINT_MS}),
++        path.band.firstChild.animate([{transform: enter}, {transform: leave}], {delay: delay, duration: GLINT_MS, easing: 'linear'})
+@@ -1440,0 +1374,1 @@
++    var ring = tile && !plan && typeof tile.animate === 'function' ? packRing(tile) : null;
+@@ -1448,2 +1382,2 @@
+-      spark: tile ? tile.querySelector('.plan-tab-spark') : null,
+-      comet: tile ? cometLayer(tile) : null,
++      ring: ring,
++      ringGlint: ring ? ring.firstChild : plan ? plan.querySelector('.fx-ring-glint') : null,
+@@ -1451,1 +1384,0 @@
+-      liquid: button && button.classList.contains('cta-button--premium') ? pathLayer(button, 'fx-liquid', 3) : null,
+@@ -1473,1 +1406,1 @@
+-    var layers = [path.comet, path.glint, path.liquid, path.band];
++    var layers = [path.ring, path.glint, path.band];
+@@ -1482,2 +1415,2 @@
+-  var WAS_HOLD_MS = 300;
+-  var WAS_ROLL_MS = 520;
++  var planGroups = [];
++  var plansAt = 0;
+@@ -1488,0 +1422,18 @@
++  var WAS_ROLL_MS = 520;
++  var prices = null;
++
++  function priceSettles(rate) {
++    var running = typeof document.getAnimations === 'function' ? document.getAnimations() : [];
++    var entering = false;
++    var wait = 0;
++    for (var i = 0; i < running.length; i++) {
++      var name = running[i].animationName;
++      var el = running[i].effect && running[i].effect.target;
++      var timing = el && !running[i].effect.pseudoElement && el.contains(rate) && running[i].playState !== 'finished' ? running[i].effect.getComputedTiming() : null;
++      if (timing && timing.endTime !== Infinity) {
++        entering = entering || (typeof name === 'string' && (name === 'fx-stagger' || name.indexOf('fx-in-') === 0));
++        wait = Math.max(wait, timing.endTime - (running[i].currentTime || 0));
++      }
++    }
++    return entering ? wait : null;
++  }
+@@ -1490,1 +1441,1 @@
+-  function wasGhost(rate, was, hold) {
++  function wasGhost(rate, was, hold, runs) {
+@@ -1493,1 +1444,1 @@
+-    if (!from.width || !to.width || Math.abs(to.top + to.height / 2 - from.top - from.height / 2) > from.height / 2) {
++    if (!from.width || !to.width) {
+@@ -1496,0 +1448,1 @@
++    ghost.textContent = was.textContent;
+@@ -1501,1 +1453,8 @@
+-    ghost.style.left = from.left - at.left + 'px';
++    if (at.width > from.width + 0.5) {
++      rate.parentNode.removeChild(ghost);
++      return null;
++    }
++    var mine = getComputedStyle(ghost);
++    var rtl = mine.direction === 'rtl';
++    var left = rtl ? from.left : from.right - at.width;
++    ghost.style.left = left - at.left + 'px';
+@@ -1506,1 +1464,0 @@
+-    var mine = getComputedStyle(ghost);
+@@ -1515,6 +1473,6 @@
+-    var back = mine.direction === 'rtl' ? '50%' : '-50%';
+-    var on = mine.direction === 'rtl' ? '-50%' : '50%';
+-    bar.animate([
+-      {transform: 'rotate(-8deg) translateX(' + back + ') scaleX(0) translateX(' + on + ')'},
+-      {transform: 'rotate(-8deg) translateX(' + back + ') scaleX(1) translateX(' + on + ')'}
+-    ], {delay: hold, duration: WAS_STRIKE_MS, easing: EASE_IN_OUT, fill: 'backwards'});
++    var back = rtl ? '50%' : '-50%';
++    var on = rtl ? '-50%' : '50%';
++    runs.push(bar.animate([
++      {transform: 'translateX(' + back + ') scaleX(0) translateX(' + on + ')'},
++      {transform: 'translateX(' + back + ') scaleX(1) translateX(' + on + ')'}
++    ], {delay: hold, duration: WAS_STRIKE_MS, easing: EASE_IN_OUT, fill: 'backwards'}));
+@@ -1522,3 +1480,3 @@
+-    var endX = to.left + to.width / 2 - from.left - words.getBoundingClientRect().width / 2;
+-    var endY = to.top + to.height / 2 - from.top - to.height / 2;
+-    ghost.animate([
++    var endX = to.left + to.width / 2 - left - words.getBoundingClientRect().width / 2;
++    var endY = to.top - from.top;
++    runs.push(ghost.animate([
+@@ -1533,5 +1491,4 @@
+-    ], {delay: leave, duration: WAS_MOVE_MS, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'forwards'});
+-    var gone = function() {
+-      if (ghost.parentNode) {
+-        ghost.parentNode.removeChild(ghost);
+-      }
++    ], {delay: leave, duration: WAS_MOVE_MS, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'forwards'}));
++    var fade = ghost.animate([{opacity: 1}, {opacity: 0}], {delay: leave + WAS_MOVE_MS, duration: WAS_SWAP_MS, fill: 'forwards'});
++    fade.onfinish = function() {
++      dropGhost(ghost);
+@@ -1539,3 +1496,2 @@
+-    ghost.animate([{opacity: 1}, {opacity: 0}], {delay: leave + WAS_MOVE_MS, duration: WAS_SWAP_MS, fill: 'forwards'}).onfinish = gone;
+-
+-    setTimeout(gone, leave + WAS_MOVE_MS + WAS_SWAP_MS + 200);
++    runs.push(fade);
++    runs.push(was.animate([{opacity: 0}, {opacity: 1}], {delay: leave + WAS_MOVE_MS - WAS_SWAP_MS, duration: WAS_SWAP_MS, fill: 'backwards'}));
+@@ -1544,1 +1499,0 @@
+-  var planGroups = [];
+@@ -1546,7 +1501,5 @@
+-  function dropHold(rate) {
+-    var drop = parseFloat(getComputedStyle(rate).getPropertyValue('--fx-drop'));
+-    var runs = drop && typeof rate.getAnimations === 'function' ? rate.getAnimations() : [];
+-    for (var i = 0; i < runs.length; i++) {
+-      if (runs[i].animationName === 'fx-in-roll') {
+-        return Math.max(WAS_HOLD_MS, drop - (runs[i].currentTime || 0));
+-      }
++  function dropGhost(ghost) {
++    var line = ghost.parentNode;
++    if (line) {
++      line.removeChild(ghost);
++      line.classList.toggle('fx-rolling', !!line.querySelector('.fx-drum-copy'));
+@@ -1554,5 +1506,0 @@
+-    return WAS_HOLD_MS;
+-  }
+-
+-  function figuresBetween(wasText, nowText) {
+-    return wasText === nowText ? [] : [wasText];
+@@ -1561,19 +1509,15 @@
+-  function writes(el, text) {
+-    return function() {
+-      el.textContent = text;
+-    };
+-  }
+-
+-  function wasNow(rate) {
+-    var was = rate.parentNode.querySelector('.plan-was');
+-    var now = rate.textContent;
+-    var figures = was ? figuresBetween(was.textContent, now) : [];
+-
+-    var room = rate.getBoundingClientRect().width + 0.5;
+-    var strip = [];
+-    for (var i = 0; i < figures.length; i++) {
+-      rate.textContent = figures[i];
+-      if (rate.getBoundingClientRect().width <= room) {
+-        strip.push(figures[i]);
+-      } else if (!i) {
+-        break;
++  function mountPrices(root) {
++    var html = document.documentElement;
++    if (reducedMotion() || html.classList.contains('fx-reduce') || html.classList.contains('fx-snap') || document.visibilityState === 'hidden' || typeof document.createRange !== 'function') {
++      return;
++    }
++    var rates = root.querySelectorAll('.home--paywall .plans .plan-rate-line > .plan-rate');
++    var steps = [];
++    var hold = 0;
++    var i;
++    for (i = 0; i < rates.length; i++) {
++      var was = rates[i].parentNode.querySelector('.plan-was');
++      var wait = was && was.textContent !== rates[i].textContent ? priceSettles(rates[i]) : null;
++      if (wait !== null) {
++        steps.push([rates[i], was]);
++        hold = Math.max(hold, wait);
+@@ -1582,5 +1525,0 @@
+-    rate.textContent = now;
+-    var hold = dropHold(rate);
+-    var landed = hold;
+-    if (strip.length) {
+-      rate.textContent = strip[0];
+@@ -1588,4 +1527,7 @@
+-      var ghost = wasGhost(rate, was, hold);
+-      for (i = 1; i <= strip.length; i++) {
+-        landed = roll(rate, writes(rate, i < strip.length ? strip[i] : now), {delay: hold, duration: WAS_ROLL_MS});
+-      }
++    hold = Math.ceil(hold);
++    var state = {ghosts: [], rates: [], runs: [], timer: 0};
++    for (i = 0; i < steps.length; i++) {
++      var ghost = wasGhost(steps[i][0], steps[i][1], hold, state.runs);
++      if (ghost) {
++        state.ghosts.push(ghost);
++        state.rates.push(steps[i][0]);
+@@ -1593,4 +1535,4 @@
+-      var runs = rate.parentNode.classList.contains('fx-rolling') && typeof rate.getAnimations === 'function' ? rate.getAnimations() : [];
+-      for (var r = 0; r < runs.length; r++) {
+-        if (runs[r].animationName === 'fx-in-roll') {
+-          runs[r].cancel();
++        roll(steps[i][0], function() {}, {delay: hold, duration: WAS_ROLL_MS});
++        var copies = steps[i][0].parentNode.querySelectorAll('.fx-drum-copy:not(.fx-was-ghost)');
++        for (var c = 0; c < copies.length; c++) {
++          copies[c].style.visibility = 'hidden';
+@@ -1599,3 +1541,22 @@
+-      var first = rate.parentNode.querySelector('.fx-drum-copy:not(.fx-was-ghost)');
+-      if (first && ghost) {
+-        first.style.visibility = 'hidden';
++    }
++    if (state.ghosts.length) {
++      prices = state;
++
++      state.timer = setTimeout(endPrices, hold + WAS_MOVE_AFTER_MS + WAS_MOVE_MS + WAS_SWAP_MS + 200);
++    }
++  }
++
++  function endPrices() {
++    var state = prices;
++    if (!state) {
++      return;
++    }
++    prices = null;
++    clearTimeout(state.timer);
++    var i;
++    for (i = 0; i < state.ghosts.length; i++) {
++      dropGhost(state.ghosts[i]);
++    }
++    for (i = rolls.length - 1; i >= 0; i--) {
++      if (state.rates.indexOf(rolls[i].line) >= 0) {
++        endRoll(rolls[i]);
+@@ -1604,2 +1565,2 @@
+-    if (path && path.tile && path.tile.contains(rate)) {
+-      charge(landed, false);
++    for (i = 0; i < state.runs.length; i++) {
++      state.runs[i].cancel();
+@@ -1610,6 +1571,3 @@
+-    var el = event.target;
+-    if (event.type === 'animationstart' && event.animationName === 'fx-in-roll') {
+-      wasNow(el);
+-    } else if (event.type === 'animationend' && event.animationName === 'fx-in-slide' && path && path.tile && el === path.tile && getComputedStyle(path.tile.querySelector('.plan-rate')).animationName.indexOf('fx-in-roll') < 0) {
+-
+-      charge(0, false);
++    if (event.animationName === 'fx-in-open' && path && path.tile && event.target.classList.contains('fx-ring') && path.tile.contains(event.target) &&
++      performance.now() - plansAt >= event.elapsedTime * 1000) {
++      charge(barSettled(), true);
+@@ -1619,9 +1577,8 @@
+-  function endWasNow(event) {
+-    var group = event.currentTarget;
+-    var ghosts = group.querySelectorAll('.fx-was-ghost');
+-    for (var g = 0; g < ghosts.length; g++) {
+-      ghosts[g].parentNode.removeChild(ghosts[g]);
+-    }
+-    for (var r = rolls.length - 1; r >= 0; r--) {
+-      if (group.contains(rolls[r].line)) {
+-        endRoll(rolls[r]);
++  function barSettled() {
++    var running = path.bar && typeof document.getAnimations === 'function' ? document.getAnimations() : [];
++    var wait = 0;
++    for (var i = 0; i < running.length; i++) {
++      var name = running[i].animationName;
++      var el = running[i].effect && running[i].effect.target;
++      if (typeof name === 'string' && name.indexOf('fx-in-') === 0 && el && path.bar.contains(el) && running[i].playState === 'running') {
++        wait = Math.max(wait, running[i].effect.getComputedTiming().endTime - running[i].currentTime);
+@@ -1629,0 +1587,6 @@
++    return Math.ceil(wait);
++  }
++
++  function endPlanEntrance(event) {
++    endPrices();
++    var group = event.currentTarget;
+@@ -1634,9 +1597,3 @@
+-      if (typeof name !== 'string' || name.indexOf('fx-in-') !== 0 || !el || !group.contains(el)) {
+-        continue;
+-      }
+-      if (!el.matches('.plan-was, .plan-rate, .plan-unit')) {
+-
+-        if (el.matches('.plan-tab, .plan-fill, .fx-ring, .cell-check, .cell-check .icon') && running[i].currentTime < running[i].effect.getTiming().delay) {
+-          running[i].cancel();
+-        }
+-        continue;
++      if (typeof name === 'string' && name.indexOf('fx-in-') === 0 && el && group.contains(el) &&
++        el.matches('.plan-tab, .plan-fill, .fx-ring, .cell-check, .cell-check .icon') && running[i].currentTime < running[i].effect.getTiming().delay) {
++        running[i].cancel();
+@@ -1644,5 +1600,0 @@
+-      running[i].cancel();
+-    }
+-
+-    if (path && path.live.length && path.live[0].currentTime < path.live[0].effect.getTiming().delay) {
+-      endCharge();
+@@ -1658,1 +1610,1 @@
+-      charge(0, false);
++      charge(barSettled(), true);
+@@ -1856,0 +1809,3 @@
++      if (u.lean && u.lean.on) {
++        orbitTilt(u, false);
++      }
+@@ -2094,1 +2048,0 @@
+-  var ORBIT_TILT_MS = 40;
+@@ -2096,1 +2049,0 @@
+-  var ORBIT_TILT_REST_S = 4;
+@@ -2287,10 +2240,7 @@
+-    var app = window.Telegram.WebApp;
+-    u.lean.on = on;
+-    u.lean.x = null;
+-    u.lean.rest = null;
+-    if (on) {
+-      app.onEvent('deviceOrientationChanged', u.tilt);
+-      app.DeviceOrientation.start({refresh_rate: ORBIT_TILT_MS});
+-    } else {
+-      app.offEvent('deviceOrientationChanged', u.tilt);
+-      app.DeviceOrientation.stop();
++    var lean = u.lean;
++    if (!lean.src) {
++      lean.src = window.Premium3D && window.Premium3D.lean;
++      if (!lean.src) {
++        return;
++      }
++      lean.can = lean.src.can();
+@@ -2297,0 +2248,2 @@
++    lean.on = on && lean.can;
++    lean.src.want(u, lean.on);
+@@ -2341,10 +2293,3 @@
+-        if (lean.on && lean.x !== null) {
+-
+-          if (!lean.rest || !dt) {
+-            lean.rest = [lean.x, lean.y];
+-          }
+-          var settle = 1 - Math.exp(-dt / ORBIT_TILT_REST_S);
+-          lean.rest[0] += (lean.x - lean.rest[0]) * settle;
+-          lean.rest[1] += (lean.y - lean.rest[1]) * settle;
+-          leanX = (lean.x - lean.rest[0]) / ORBIT_TILT_G;
+-          leanY = (lean.y - lean.rest[1]) / ORBIT_TILT_G;
++        if (lean.on) {
++          leanX = lean.src.x / ORBIT_TILT_G;
++          leanY = lean.src.y / ORBIT_TILT_G;
+@@ -2537,1 +2482,1 @@
+-      lean: {can: false, on: false, x: null, y: null, rest: null, px: 0, py: 0}, clock: 0, flow: 0,
++      lean: {can: ORBIT_TILT, on: false, src: null, px: 0, py: 0}, clock: 0, flow: 0,
+@@ -2541,12 +2485,0 @@
+-    var app = window.Telegram && window.Telegram.WebApp;
+-    u.lean.can = ORBIT_TILT && !!app && !!app.DeviceOrientation && (app.platform === 'ios' || app.platform === 'android') &&
+-      typeof app.isVersionAtLeast === 'function' && app.isVersionAtLeast('8.0');
+-
+-    u.tilt = function() {
+-      if (unlocked !== u || !u.raf) {
+-        orbitTilt(u, false);
+-        return;
+-      }
+-      u.lean.x = Math.cos(app.DeviceOrientation.beta) * Math.sin(app.DeviceOrientation.gamma);
+-      u.lean.y = -Math.sin(app.DeviceOrientation.beta);
+-    };
+@@ -3146,1 +3079,2 @@
+-    var groups = root.querySelectorAll('.home--paywall .plans .section-body');
++    var groups = root.querySelectorAll('.plans .section-body');
++    plansAt = performance.now();
+@@ -3148,4 +3082,1 @@
+-      groups[i].addEventListener('animationstart', onPlanMotion);
+-      groups[i].addEventListener('animationend', onPlanMotion);
+-      groups[i].addEventListener('pointerdown', endWasNow);
+-      groups[i].addEventListener('click', endWasNow);
++
+@@ -3152,0 +3084,5 @@
++      if (groups[i].closest('.home--paywall')) {
++        groups[i].addEventListener('animationend', onPlanMotion);
++        groups[i].addEventListener('pointerdown', endPlanEntrance);
++        groups[i].addEventListener('click', endPlanEntrance);
++      }
+@@ -3154,0 +3091,1 @@
++    mountPrices(root);
+@@ -3157,0 +3095,1 @@
++    endPrices();
+@@ -3160,1 +3097,0 @@
+-      group.removeEventListener('animationstart', onPlanMotion);
+@@ -3162,2 +3099,2 @@
+-      group.removeEventListener('pointerdown', endWasNow);
+-      group.removeEventListener('click', endWasNow);
++      group.removeEventListener('pointerdown', endPlanEntrance);
++      group.removeEventListener('click', endPlanEntrance);
+@@ -3168,56 +3104,0 @@
+-  var snapObserver = null;
+-  var snaps = [];
+-
+-  function fitToGrid(el, height) {
+-    var spacer = parseFloat(el.style.getPropertyValue('--snap')) || 0;
+-    var rest = ((height === undefined ? el.getBoundingClientRect().height : height) - spacer) % 4;
+-    var next = rest < 0.05 || 4 - rest < 0.05 ? 0 : 4 - rest;
+-    if (Math.abs(next - spacer) > 0.01) {
+-      el.style.setProperty('--snap', next + 'px');
+-      return true;
+-    }
+-    return false;
+-  }
+-
+-  function mountSnaps(root) {
+-    if (typeof ResizeObserver === 'function') {
+-      snapObserver = new ResizeObserver(function(entries) {
+-        var moved = false;
+-        for (var i = 0; i < entries.length; i++) {
+-          var size = entries[i].borderBoxSize && entries[i].borderBoxSize[0];
+-          moved = fitToGrid(entries[i].target, size ? size.blockSize : undefined) || moved;
+-        }
+-        if (moved) {
+-          lightAfterSnap();
+-        }
+-      });
+-    }
+-    snaps = root.querySelectorAll('.grid-snap');
+-    for (var n = 0; n < snaps.length; n++) {
+-      fitToGrid(snaps[n]);
+-      if (snapObserver) {
+-        snapObserver.observe(snaps[n], { box: 'border-box' });
+-      }
+-    }
+-  }
+-
+-  function fitSnaps() {
+-    for (var i = 0; i < snaps.length; i++) {
+-      fitToGrid(snaps[i]);
+-    }
+-  }
+-
+-  function lightAfterSnap() {
+-    var l = light;
+-    if (!l || !l.observer) {
+-      return;
+-    }
+-    l.observer.unobserve(l.page);
+-    layoutLight();
+-    requestAnimationFrame(function() {
+-      if (light === l) {
+-        l.observer.observe(l.page, { box: 'border-box' });
+-      }
+-    });
+-  }
+-
+@@ -3306,2 +3186,0 @@
+-
+-    mountSnaps(root);
+@@ -3318,1 +3196,0 @@
+-        fitSnaps();
+@@ -3417,5 +3294,0 @@
+-    if (snapObserver) {
+-      snapObserver.disconnect();
+-      snapObserver = null;
+-    }
+-    snaps = [];
+
+diff --git a/l-/premiumbot-screens-commerce.css b/l-/premiumbot-screens-commerce.css
+@@ -49,4 +48,0 @@
+-.platform-ios .commerce--gift.tone-premium .hero-title {
+-  line-height: calc(36.005 / 28);
+-}
+-
+@@ -65,4 +60,0 @@
+-.commerce--gift.tone-premium .plans {
+-  margin-bottom: var(--space-24);
+-}
+-
+@@ -72,0 +65,6 @@
++@supports not selector(:has(*)) {
++  .commerce--gift.tone-premium .section.pm-before-bar {
++    margin-bottom: var(--space-12);
++  }
++}
++
+@@ -105,4 +102,0 @@
+-.platform-ios .commerce.tone-stars .hero-title {
+-  line-height: calc(36.005 / 28);
+-}
+-
+@@ -110,2 +103,0 @@
+-  --title-gradient: none;
+-  --title-glow: drop-shadow(0 0 10px rgba(255, 196, 61, 0.3));
+@@ -113,1 +104,0 @@
+-  -webkit-text-fill-color: currentColor;
+@@ -128,1 +119,1 @@
+-  margin-bottom: var(--space-16);
++  margin-bottom: var(--group-gap);
+@@ -151,4 +141,0 @@
+-.commerce--gift.tone-stars .section--tiles + .section--tiles {
+-  margin-top: var(--space-4);
+-}
+-
+@@ -231,1 +218,1 @@
+-  box-shadow: inset 0 0 0 1.5px var(--value-gold);
++  box-shadow: inset 0 0 0 1.5px var(--value-gold), 0 4px 16px -4px var(--gold-glow-soft);
+@@ -239,1 +226,1 @@
+-  color: var(--button-text);
++  color: var(--gold-label-ink);
+@@ -248,3 +235,2 @@
+-  .pack-tile.plan-emphasis--strong,
+-  .pack-tile.plan-emphasis--strong:nth-child(odd) + .pack-tile {
+-    margin-top: var(--space-8);
++  .pack-grid.pm-popular {
++    row-gap: calc(var(--space-16) + var(--space-4));
+@@ -257,3 +243,3 @@
+-  bottom: calc(var(--space-12) - 2px);
+-  width: 20px;
+-  height: 20px;
++  bottom: var(--space-12);
++  width: 16px;
++  height: 16px;
+@@ -304,0 +291,6 @@
++@supports not selector(:has(*)) {
++  .segmented.pm-one-segment.pm-one-segment {
++    display: none;
++  }
++}
++
+@@ -317,1 +309,1 @@
+-  padding-block: var(--space-4);
++  padding-block: 6px;
+@@ -371,1 +363,2 @@
+-.commerce--giveaway-stars .segment.is-active {
++.commerce--giveaway-stars .segment.is-active .segment-face {
++  color: var(--gold-label-ink);
+@@ -391,8 +383,0 @@
+-.platform-ios .commerce--giveaway .hero-title {
+-  line-height: calc(36.005 / 28);
+-}
+-
+-.commerce--giveaway .section {
+-  margin-bottom: var(--space-16);
+-}
+-
+@@ -415,0 +401,4 @@
++.commerce--giveaway .section--cards .section-body:has(> .cell--plan) {
++  gap: var(--space-24);
++}
++
+@@ -487,0 +477,6 @@
++@supports not selector(:has(*)) {
++  .commerce--giveaway .section-footer.pm-gw-quiet.pm-gw-quiet {
++    display: none;
++  }
++}
++
+@@ -497,0 +493,6 @@
++@supports not selector(:has(*)) {
++  .commerce--giveaway .section.pm-before-footed.pm-before-footed.pm-before-footed {
++    margin-bottom: 0;
++  }
++}
++
+@@ -530,0 +532,6 @@
++@supports not selector(:has(*)) {
++  .commerce--giveaway.pm-sheet-bar.pm-sheet-bar {
++    --gw-foot: 0px;
++  }
++}
++
+
+diff --git a/l-/premiumbot-screens-subscription.css b/l-/premiumbot-screens-subscription.css
+@@ -43,14 +42,0 @@
+-.platform-ios .features .screen-title {
+-  line-height: calc(36.005 / 28);
+-}
+-
+-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+-  .features .screen-title {
+-    background: var(--title-gradient);
+-    -webkit-background-clip: text;
+-    background-clip: text;
+-    -webkit-text-fill-color: transparent;
+-    filter: var(--title-glow);
+-  }
+-}
+-
+@@ -85,1 +71,2 @@
+-  padding: 0 0 var(--space-24);
++  padding: 0 0 var(--space-12);
++  letter-spacing: 0;
+@@ -146,0 +134,6 @@
++@supports not selector(:has(*)) {
++  .screen.pm-stage-fill {
++    padding-bottom: 0;
++  }
++}
++
+@@ -150,0 +144,6 @@
++@supports not selector(:has(*)) {
++  .screen.pm-bar-shown.pm-bar-shown {
++    padding-bottom: 0;
++  }
++}
++
+@@ -187,0 +187,8 @@
++@supports not selector(:has(*)) {
++  .cta-bar.pm-legal {
++    --cta-floor: var(--space-12);
++    --cta-head: var(--space-12);
++    --cta-over: 0px;
++  }
++}
++
+@@ -206,1 +213,1 @@
+-  font-weight: 700;
++  font-weight: 600;
+@@ -249,4 +255,0 @@
+-.cta-button--premium > .cta-spinner {
+-  top: 14px;
+-}
+-
+@@ -270,0 +274,1 @@
++    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+@@ -281,5 +285,1 @@
+-    0 0 0 1px rgba(138, 128, 255, 0.4),
+-    -8px 0 14px -8px var(--premium-glow-1),
+-    8px 0 14px -8px var(--premium-glow-3),
+-    0 0 12px var(--premium-glow-2),
+-    0 3px 14px -3px var(--premium-glow-2);
++    0 4px 16px -4px var(--premium-glow-soft);
+@@ -288,0 +289,9 @@
++@supports not selector(:has(*)) {
++  :is(.home--paywall, .subscription--paywall, .subscription--upgrade, .commerce--gift).pm-strong-picked.pm-strong-picked.pm-strong-picked .cta-button--premium:not([aria-disabled='true']) {
++    box-shadow:
++      inset 0 1px 0 rgba(255, 255, 255, 0.1),
++      0 4px 16px -4px var(--premium-glow-soft);
++    outline-color: var(--premium-3);
++  }
++}
++
+@@ -293,0 +303,7 @@
++@supports not selector(:has(*)) {
++  :is(.home--paywall, .subscription--paywall, .subscription--upgrade, .commerce--gift).pm-strong-picked.pm-strong-picked.pm-strong-picked .cta-button--premium:not([aria-disabled='true'])::before,
++  :is(.home--paywall, .subscription--paywall, .subscription--upgrade, .commerce--gift).pm-strong-picked.pm-strong-picked.pm-strong-picked .cta-button--premium:not([aria-disabled='true']) > .fx-flow {
++    opacity: 1;
++  }
++}
++
+@@ -295,1 +311,1 @@
+-:is(.subscription, .commerce--gift) .cta-button--premium.is-pressed > :is(.fx-flow, .fx-liquid) {
++:is(.subscription, .commerce--gift) .cta-button--premium.is-pressed > .fx-flow {
+
+diff --git a/l-/premiumbot-tokens.css b/l-/premiumbot-tokens.css
+@@ -15,1 +14,0 @@
+-  --thumb: rgba(255, 255, 255, 0.2);
+@@ -17,1 +15,0 @@
+-  --skeleton: rgba(235, 235, 245, 0.12);
+@@ -21,1 +19,1 @@
+-  --hint: #7e8aa0;
++  --hint: #838fa5;
+@@ -23,1 +21,1 @@
+-  --strike: #ff453a;
++  --strike: var(--struck);
+@@ -26,1 +23,0 @@
+-  --tone-tint: rgba(77, 163, 255, 0.16);
+@@ -31,0 +29,1 @@
++  --gold-label-ink: #f7f2ea;
+@@ -32,0 +31,1 @@
++  --gold-glow-soft: rgba(249, 176, 4, 0.32);
+@@ -42,5 +40,0 @@
+-
+-  --destructive-ink: #f1887d;
+-
+-  --title-gradient: linear-gradient(100deg, #6cc0ff, #55a5ff 30%, #8a80ff 68%, #a767ff);
+-  --title-glow: drop-shadow(0 0 10px rgba(110, 130, 255, 0.42));
+@@ -50,6 +43,0 @@
+-.tone-stars,
+-.commerce--giveaway-stars {
+-  --title-gradient: linear-gradient(100deg, #ffe58a, #fec846 36%, #f0971b);
+-  --title-glow: drop-shadow(0 0 10px rgba(255, 196, 61, 0.3));
+-}
+-
+@@ -65,2 +52,0 @@
+-  --tone-deep: #1a6fe8;
+-  --button: var(--tone-deep);
+@@ -69,3 +54,0 @@
+-  --section-header: var(--secondary-text);
+-
+-  --success: #34c759;
+@@ -81,2 +63,0 @@
+-  --space-48: 48px;
+-  --space-64: 64px;
+@@ -92,8 +73,8 @@
+-  --premium-1: #6cc0ff;
+-  --premium-2: #55a5ff;
+-  --premium-3: #8a80ff;
+-  --premium-4: #a767ff;
+-  --premium-deep-1: #0073c9;
+-  --premium-deep-2: #006ce6;
+-  --premium-deep-3: #6355ff;
+-  --premium-deep-4: #8f3dff;
++  --premium-1: #0077ff;
++  --premium-2: #6b93ff;
++  --premium-3: #8878ff;
++  --premium-4: #e46ace;
++  --premium-deep-1: #016be7;
++  --premium-deep-2: #476ad3;
++  --premium-deep-3: #6f5ce0;
++  --premium-deep-4: #b740a4;
+@@ -105,10 +86,1 @@
+-  --premium-glow-1: rgba(85, 165, 255, 0.7);
+-  --premium-glow-2: rgba(138, 128, 255, 0.6);
+-  --premium-glow-3: rgba(167, 103, 255, 0.7);
+-
+-  --stars-gold: #f9b004;
+-  --gold-tint: rgba(249, 176, 4, 0.12);
+-  --blue-violet: #5b79ff;
+-
+-  --tone: var(--accent-fill);
+-  --tone-ink: var(--accent);
++  --premium-glow-soft: rgba(136, 120, 255, 0.32);
+@@ -124,1 +95,0 @@
+-  --tile-support: #ff9f0a;
+@@ -126,1 +96,0 @@
+-  --tile-gray: #8e8e93;
+@@ -159,1 +128,0 @@
+-  --section-radius: var(--island-radius);
+@@ -161,1 +130,3 @@
+-  --section-gap: var(--space-32);
++
++  --section-gap: var(--space-24);
++  --group-gap: var(--space-16);
+@@ -181,1 +152,1 @@
+-  --lh-hero: calc(34.005 / 28);
++  --lh-hero: calc(36.005 / 28);
+@@ -186,1 +156,0 @@
+-  --lh-body-wrap: calc(22.005 / 17);
+@@ -193,4 +163,1 @@
+-  --lh-small-wrap: calc(18.005 / 13);
+-
+-  --fs-caption: calc(13rem / 17);
+-  --lh-caption: calc(16.005 / 13);
++  --lh-small-wrap: calc(16.005 / 13);
+@@ -203,3 +169,0 @@
+-  --fs-segment: calc(14rem / 17);
+-  --lh-segment: calc(18.005 / 14);
+-
+@@ -208,2 +171,0 @@
+-  --fs-num-l: calc(28rem / 17);
+-  --lh-num-l: calc(32.005 / 28);
+@@ -213,3 +174,0 @@
+-  --fs-section-header: var(--fs-small);
+-  --lh-section-header: var(--lh-small);
+-  --fw-section-header: 400;
+@@ -217,5 +175,0 @@
+-  --motion-fade: 120ms;
+-}
+-
+-html:not(.platform-ios) :is(.tone-premium, .tone-stars, .tone-giveaway) {
+-  --section-header: var(--tone-ink);
+@@ -227,0 +182,6 @@
++@media (any-pointer: coarse) {
++  html.platform-ios {
++    font: -apple-system-body;
++  }
++}
++
+@@ -229,1 +188,0 @@
+-  font-size: 16px;
+@@ -234,37 +193,1 @@
+-
+-  --fw-title: 500;
+-  --fw-strong: 500;
+-  --fw-medium: 500;
+-  --fw-caption: 400;
+-
+-  --fw-tab: 700;
+-  --fw-badge: 700;
+-
+-  --fs-hero: calc(22rem / 16);
+-  --lh-hero: calc(28.005 / 22);
+-  --fs-title: calc(20rem / 16);
+-  --lh-title: calc(28.005 / 20);
+-  --lh-body: calc(20.005 / 16);
+-  --lh-body-wrap: calc(20.005 / 16);
+-  --fs-sub: calc(14rem / 16);
+-  --lh-sub: calc(20.005 / 14);
+-  --fs-small: calc(14rem / 16);
+-  --lh-small: calc(20.005 / 14);
+-  --lh-small-wrap: calc(20.005 / 14);
+-  --fs-caption: calc(12rem / 16);
+-  --lh-caption: calc(16.005 / 12);
+-  --fs-badge: calc(13rem / 16);
+-  --lh-pill: calc(24.005 / 13);
+-  --fs-tab: calc(13rem / 16);
+-  --fs-segment: calc(14rem / 16);
+-  --fs-big: calc(32rem / 16);
+-  --lh-big: calc(40.005 / 32);
+-  --fs-num-l: calc(24rem / 16);
+-  --lh-num-l: calc(32.005 / 24);
+-
+-  --fs-value: calc(20rem / 16);
+-  --lh-value: calc(28.005 / 20);
+-  --fs-section-header: calc(15rem / 16);
+-  --lh-section-header: calc(20.005 / 15);
+-  --fw-section-header: 500;
+-  --cell-min: calc(48rem / 16);
++  --cell-min: 48px;
+@@ -274,1 +196,0 @@
+-  font-size: 14px;
+@@ -278,4 +199,0 @@
+-  --fw-title: 600;
+-  --fw-strong: 600;
+-  --fw-medium: 600;
+-  --fw-caption: 400;
+@@ -284,28 +202,1 @@
+-  --fs-hero: calc(24rem / 14);
+-  --lh-hero: calc(32.005 / 24);
+-  --fs-title: calc(20rem / 14);
+-  --lh-title: calc(28.005 / 20);
+-  --lh-body: calc(20.005 / 14);
+-  --lh-body-wrap: calc(20.005 / 14);
+-  --fs-sub: calc(13rem / 14);
+-  --lh-sub: calc(20.005 / 13);
+-  --fs-small: calc(12rem / 14);
+-  --lh-small: calc(16.005 / 12);
+-  --lh-small-wrap: calc(16.005 / 12);
+-  --fs-caption: calc(12rem / 14);
+-  --lh-caption: calc(16.005 / 12);
+-  --fs-badge: calc(13rem / 14);
+-  --lh-pill: calc(24.005 / 13);
+-  --fs-tab: calc(13rem / 14);
+-  --fs-segment: var(--fs-sub);
+-  --lh-segment: calc(18.005 / 13);
+-  --fs-big: calc(40rem / 14);
+-  --lh-big: calc(48.005 / 40);
+-  --fs-num-l: calc(24rem / 14);
+-  --lh-num-l: calc(32.005 / 24);
+-  --fs-value: calc(20rem / 14);
+-  --lh-value: calc(28.005 / 20);
+-  --fs-section-header: calc(13rem / 14);
+-  --lh-section-header: calc(16.005 / 13);
+-  --fw-section-header: 600;
+-  --cell-min: calc(40rem / 14);
++  --cell-min: 40px;
+
+diff --git a/l-/premiumbot.css b/l-/premiumbot.css
+@@ -114,1 +114,1 @@
+-  margin-inline-end: 2px;
++  margin-inline-end: var(--space-4);
+@@ -187,0 +188,6 @@
++@supports not selector(:has(*)) {
++  .commerce--gift .section-footer.pm-status-empty.pm-status-empty {
++    display: none;
++  }
++}
++
+@@ -221,14 +226,0 @@
+-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+-  .subscription > .screen-title {
+-    background: var(--title-gradient);
+-    -webkit-background-clip: text;
+-    background-clip: text;
+-    -webkit-text-fill-color: transparent;
+-    filter: var(--title-glow);
+-  }
+-}
+-
+-.platform-ios .subscription :is(.screen-title, .hero-title) {
+-  line-height: calc(36.005 / 28);
+-}
+-
+@@ -264,0 +257,7 @@
++@supports not selector(:has(*)) {
++  .result-screen.pm-unlocked {
++    position: relative;
++    --result-top: clamp(140px, 54vw, 230px);
++  }
++}
++
+@@ -268,0 +268,6 @@
++@supports not selector(:has(*)) {
++  .result-screen .fx-stage--result.pm-unlocked {
++    --fx-mark: 120px;
++  }
++}
++
+@@ -272,0 +278,6 @@
++@supports not selector(:has(*)) {
++  .result-screen.pm-unlocked .pm-mark {
++    margin-bottom: var(--space-16);
++  }
++}
++
+@@ -282,4 +292,0 @@
+-.platform-ios .result-screen .hero-title {
+-  line-height: calc(36.005 / 28);
+-}
+-
+@@ -327,44 +334,1 @@
+-  background:
+-    radial-gradient(circle 28px at 44px 44px, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0)),
+-    conic-gradient(from -22.5deg, #ff8273 0 12.5%, #e2382d 0 25%, #8f1510 0 37.5%, #3a0403 0 50%, #5f0a07 0 62.5%, #b01f18 0 75%, #ff6f61 0 87.5%, #ffd2ca 0);
+-  clip-path: path('M47.18 0H96.82Q101.82 0 105.36 3.54L140.46 38.64Q144 42.18 144 47.18V96.82Q144 101.82 140.46 105.36L105.36 140.46Q101.82 144 96.82 144H47.18Q42.18 144 38.64 140.46L3.54 105.36Q0 101.82 0 96.82V47.18Q0 42.18 3.54 38.64L38.64 3.54Q42.18 0 47.18 0Z');
+-}
+-
+-.result-screen .hero-media:has(> .lottie--error)::before {
+-  --cast: radial-gradient(closest-side, #000, rgb(0 0 0 / 0.82) 20%, rgb(0 0 0 / 0.5) 45%, rgb(0 0 0 / 0.2) 70%, rgb(0 0 0 / 0.05) 88%, transparent);
+-  content: '';
+-  position: absolute;
+-  inset: -40px -96px;
+-  z-index: -1;
+-  background: var(--strike);
+-  opacity: 0.3;
+-  -webkit-mask-image: var(--cast);
+-  mask-image: var(--cast);
+-  pointer-events: none;
+-}
+-
+-.result-screen .lottie--error::before {
+-  content: '';
+-  position: absolute;
+-  inset: var(--space-32);
+-  background:
+-    radial-gradient(circle 28px at 12px 12px, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0)),
+-    linear-gradient(90deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 72%) 0 0 / 100% 1.5px no-repeat,
+-    radial-gradient(72% 72% at 30% 24%, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0)),
+-    linear-gradient(135deg, #ff6658, #cf2a21 60%, #a81c16);
+-  clip-path: polygon(29.29% 0, 70.71% 0, 100% 29.29%, 100% 70.71%, 70.71% 100%, 29.29% 100%, 0 70.71%, 0 29.29%);
+-}
+-
+-.result-screen .lottie--error::after {
+-  content: '';
+-  position: absolute;
+-  top: 28px;
+-  left: 28px;
+-  width: var(--space-32);
+-  height: var(--space-32);
+-  background: #fff;
+-  clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+-}
+-
+-.result-screen .lottie--error > :is(canvas, .lottie-fallback) {
+-  filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.3)) drop-shadow(0 -1px 1px rgb(96 6 3 / 0.7));
++  background: radial-gradient(circle 48px, var(--destructive) 47.5px, transparent 48px);
+@@ -414,4 +377,0 @@
+-.platform-ios .home--paywall .hero-title {
+-  line-height: calc(36.005 / 28);
+-}
+-
+@@ -423,4 +382,0 @@
+-.platform-ios .home--subscriber .hero-title {
+-  line-height: calc(36.005 / 28);
+-}
+-
+@@ -428,1 +384,1 @@
+-  margin-bottom: var(--space-16);
++  margin-bottom: var(--group-gap);
+@@ -435,0 +392,32 @@
++.section--tiles .cell.is-stacked {
++  display: grid;
++  grid-template-columns: auto minmax(0, 1fr) auto;
++  grid-template-areas: 'lead main end' 'lead value end';
++  row-gap: 0;
++}
++
++.section--tiles > .section-body > .cell.cell.is-stacked.is-stacked.is-stacked {
++  padding-block: var(--space-12);
++}
++
++.section--tiles .cell.is-stacked > .cell-lead {
++  grid-area: lead;
++}
++
++.section--tiles .cell.is-stacked > .cell-main {
++  grid-area: main;
++}
++
++.section--tiles .cell.is-stacked > .cell-trail {
++  display: contents;
++}
++
++.section--tiles .cell.is-stacked > .cell-trail > .cell-value {
++  grid-area: value;
++  text-align: start;
++}
++
++.section--tiles .cell.is-stacked > .cell-trail > .cell-chevron {
++  grid-area: end;
++}
++
+@@ -445,1 +433,1 @@
+-.home--subscriber:has(> .cta-bar) {
++:is(.home--subscriber, .home--paywall):has(> .cta-bar) {
+@@ -451,1 +439,9 @@
+-.home--subscriber > .cta-bar {
++@supports not selector(:has(*)) {
++  :is(.home--subscriber, .home--paywall).pm-bar-child {
++    display: flex;
++    flex-direction: column;
++    min-height: calc(var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px) - var(--space-16));
++  }
++}
++
++:is(.home--subscriber, .home--paywall) > .cta-bar {
+@@ -456,6 +452,2 @@
+-  box-shadow:
+-    inset 0 0 0 1px rgb(235 85 69 / 0.7),
+-    inset 0 0 20px rgb(235 85 69 / 0.1),
+-    0 0 0 1px rgb(235 85 69 / 0.2),
+-    0 0 20px rgb(235 85 69 / 0.46),
+-    0 0 56px rgb(235 85 69 / 0.26);
++  background-image: linear-gradient(rgb(235 85 69 / 0.08), rgb(235 85 69 / 0.08));
++  box-shadow: inset 0 0 0 1px rgb(235 85 69 / 0.55);
+@@ -486,1 +477,0 @@
+-  margin-block: -2px;
+@@ -752,1 +743,1 @@
+-  margin-top: 2px;
++  margin-top: var(--space-4);
+@@ -893,0 +885,6 @@
++@supports not selector(:has(*)) {
++  :is(.section--actions, .section--purchases) .cell.pm-tile-lead.pm-tile-lead:not(.pm-subtitled.pm-subtitled.pm-subtitled) {
++    padding-block: var(--space-8);
++  }
++}
++
+@@ -960,4 +956,0 @@
+-.section--tiles .cell.island.has-tile:not(:has(> .cell-main > .cell-subtitle:not(:empty))) {
+-  padding-inline-start: calc((52px - var(--tile-box)) / 2);
+-}
+-
+@@ -977,0 +971,8 @@
++@supports not selector(:has(*)) {
++  .subscription--plan.pm-bar-child {
++    display: flex;
++    flex-direction: column;
++    min-height: calc(var(--tg-viewport-stable-height, 100vh) - var(--tg-safe-area-inset-top, 0px) - var(--tg-content-safe-area-inset-top, 0px) - var(--space-16));
++  }
++}
++
+@@ -1121,0 +1123,4 @@
++html[data-pm-launch='out']:has(.home--paywall)::after {
++  animation-duration: 120ms;
++}
++
+@@ -1151,0 +1157,23 @@
++
++  html:not(.fx-reduce):not(.pm-launched) .home--paywall .fx-stage .pm-mark[data-icon3d]:not(.is-kept) {
++    animation-duration: 500ms;
++  }
++
++  html:not(.fx-reduce):not(.pm-launched) .home--paywall .fx-stage:has(.pm-mark[data-icon3d]) .hero-title {
++    animation-delay: 310ms;
++    animation-duration: 200ms;
++  }
++
++  html:not(.fx-reduce):not(.pm-launched) .home--paywall .fx-stage:has(.pm-mark[data-icon3d]) .hero-subtitle {
++    animation-delay: 330ms;
++    animation-duration: 190ms;
++  }
++
++  html:not(.fx-reduce):not(.pm-launched) .home--paywall:has(.fx-stage .pm-mark[data-icon3d]) > .fx-sheet,
++  html:not(.fx-reduce):not(.pm-launched) .home--paywall:has(.fx-stage .pm-mark[data-icon3d]) > .cta-bar {
++    animation: fx-in-fade 280ms var(--fx-in-out) 220ms backwards;
++  }
++
++  html:not(.fx-reduce):not(.pm-launched) .home--paywall:has(.fx-stage .pm-mark[data-icon3d]) > .cta-bar .cta-button {
++    animation-delay: 220ms;
++  }
+
+diff --git a/l-/premiumbot.js b/l-/premiumbot.js
+@@ -306,1 +306,1 @@
+-    line.className = 'banner-text grid-snap';
++    line.className = 'banner-text';
+@@ -810,1 +810,1 @@
+-    var lang = document.documentElement.lang || (user && user.language_code);
++    var lang = document.documentElement.lang || (user && user.language_code) || 'en';
+@@ -924,0 +925,1 @@
++    titlesFit();
+@@ -1450,1 +1451,6 @@
+-    var ink = getComputedStyle(document.documentElement).getPropertyValue('--tone-solid-ink').trim();
++    var inks = getComputedStyle(document.documentElement);
++    var ink = inks.getPropertyValue('--tone-solid-ink').trim();
++
++    var gold = inks.getPropertyValue('--gold-label-ink').trim() || ink;
++    var leave = stars ? gold : ink;
++    var arrive = stars ? ink : gold;
+@@ -1461,2 +1467,2 @@
+-    if (ink) {
+-      thumb.style.setProperty('--thumb-ink', ink);
++    if (arrive) {
++      thumb.style.setProperty('--thumb-ink', arrive);
+@@ -1474,0 +1481,3 @@
++    if (leave !== arrive) {
++      thumb.animate([{'--thumb-ink': leave}, {'--thumb-ink': arrive}], timing);
++    }
+@@ -1743,1 +1752,1 @@
+-  function pieceSign(el) {
++  function pieceSign(el, box) {
+@@ -1748,1 +1757,1 @@
+-    var line = el.tagName + '|' + (el.classList[0] || '') + '|' + text.slice(0, 80) + '|' + text.length + '|' + pieceBox(el);
++    var line = el.tagName + '|' + (el.classList[0] || '') + '|' + text.slice(0, 80) + '|' + text.length + '|' + (box ? box(el) : pieceBox(el));
+@@ -1755,0 +1765,11 @@
++  function pieceChain(node, memo) {
++    var sum = memo.get(node);
++    if (!sum) {
++      var up = node.offsetParent ? pieceChain(node.offsetParent, memo) : null;
++      sum = up ? [node.offsetLeft + node.clientLeft + up[0], node.offsetTop + node.clientTop + up[1], up[2]] :
++        [node.offsetLeft + node.clientLeft, node.offsetTop + node.clientTop, node];
++      memo.set(node, sum);
++    }
++    return sum;
++  }
++
+@@ -1758,1 +1778,19 @@
+-    var all = document.querySelectorAll('.screen *');
++    var memo = new Map();
++    var box = function(el) {
++      var up = el.offsetParent ? pieceChain(el.offsetParent, memo) : null;
++      var x = el.offsetLeft + (up ? up[0] : 0);
++      var y = el.offsetTop + (up ? up[1] : 0);
++      var last = up ? up[2] : el;
++      if (last === document.body || last === document.documentElement) {
++        x -= window.pageXOffset;
++        y -= window.pageYOffset;
++      }
++      return x + ',' + y + ',' + el.offsetWidth + ',' + el.offsetHeight;
++    };
++
++    var worded = {
++      acceptNode: function(node) {
++        return /\S/.test(node.textContent || '') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
++      }
++    };
++    var screens = document.querySelectorAll('.screen');
+@@ -1760,4 +1798,7 @@
+-    for (var i = 0; i < all.length; i++) {
+-      var sign = typeof all[i].offsetWidth === 'number' ? pieceSign(all[i]) : '';
+-      if (sign) {
+-        set[sign] = 1;
++    for (var s = 0; s < screens.length; s++) {
++      var walk = document.createTreeWalker(screens[s], NodeFilter.SHOW_ELEMENT, worded);
++      for (var node = walk.nextNode(); node; node = walk.nextNode()) {
++        var sign = typeof node.offsetWidth === 'number' ? pieceSign(node, box) : '';
++        if (sign) {
++          set[sign] = 1;
++        }
+@@ -2127,0 +2169,127 @@
++  var TILE_FLOOR = 15;
++
++  var TILE_BARE_FLOOR = 14;
++  var tileWordsWidth = 0;
++
++  function tileTitles() {
++    var all = document.querySelectorAll('.section--actions .cell-title, .section--purchases .cell-title, ' +
++      '.section--tiles .cell-title');
++    var fitted = titlesFound().titles;
++    var titles = [];
++    for (var i = 0; i < all.length; i++) {
++      if (fitted.indexOf(all[i]) < 0 && !all[i].closest('.pm-ghost')) {
++        titles.push(all[i]);
++      }
++    }
++    return titles;
++  }
++
++  function tileSplits(title) {
++    var walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT, null, false);
++    var range = document.createRange();
++    var node;
++    while ((node = walker.nextNode())) {
++      var words = /\S+/g;
++      var word;
++      while ((word = words.exec(node.data))) {
++        range.setStart(node, word.index);
++        range.setEnd(node, word.index + word[0].length);
++        var rects = range.getClientRects();
++        var first = null;
++        for (var i = 0; i < rects.length; i++) {
++          if (rects[i].width < 0.5) {
++            continue;
++          }
++          if (!first) {
++            first = rects[i];
++          } else if (Math.abs(rects[i].top - first.top) > first.height / 2) {
++            return true;
++          }
++        }
++      }
++    }
++    return false;
++  }
++
++  function tilesShape(event) {
++    var width = document.documentElement.clientWidth;
++    if (event && event.type === 'resize' && width === tileWordsWidth) {
++      return;
++    }
++    tileWordsWidth = width;
++    var titles = tileTitles();
++    var i;
++    for (i = 0; i < titles.length; i++) {
++      titleReset(titles[i]);
++      var cell = titles[i].closest('.cell');
++      if (cell) {
++        cell.classList.remove('is-stacked');
++      }
++    }
++    tilesFit();
++    var split = [];
++    for (i = 0; i < titles.length; i++) {
++      if (tileSplits(titles[i])) {
++        split.push(titles[i]);
++      }
++    }
++    for (i = 0; i < split.length; i++) {
++      var el = split[i];
++      if (tileStep(el, TILE_FLOOR)) {
++        continue;
++      }
++      var row = el.closest('.section--tiles .cell');
++      var value = row ? row.querySelector('.cell-value') : null;
++      titleReset(el);
++      if (value && value.getClientRects().length) {
++        row.classList.add('is-stacked');
++        if (tileSplits(el)) {
++          tileStep(el, TILE_FLOOR);
++        }
++      } else {
++        tileStep(el, TILE_BARE_FLOOR);
++      }
++    }
++  }
++
++  function tileStep(el, floor) {
++    var style = getComputedStyle(el);
++    var full = {
++      size: parseFloat(style.fontSize),
++      line: parseFloat(style.lineHeight) || 0,
++      spacing: parseFloat(style.letterSpacing) || 0
++    };
++    var size = Math.min(Math.round(floor * rootScale * 10) / 10, full.size);
++    titleSize(el, full, size);
++    if (tileSplits(el)) {
++      return false;
++    }
++    var high = full.size;
++    while (high - size > 0.15) {
++      var mid = Math.round((size + high) * 5) / 10;
++      titleSize(el, full, mid);
++      if (tileSplits(el)) {
++        high = mid;
++      } else {
++        size = mid;
++      }
++    }
++    titleSize(el, full, size);
++    return true;
++  }
++
++  function planPercentInline() {
++    var badges = document.querySelectorAll('.cell--plan > .plan-tab > .badge');
++    for (var i = 0; i < badges.length; i++) {
++      var tab = badges[i].parentNode;
++      var title = tab.parentNode.querySelector('.plan-title');
++      if (!title) {
++        continue;
++      }
++      title.appendChild(badges[i]);
++      if (!tab.firstElementChild && !tab.textContent.trim()) {
++        tab.parentNode.removeChild(tab);
++      }
++    }
++  }
++
+@@ -2136,4 +2304,1 @@
+-      was.hidden = false;
+-      was.style.fontSize = 'var(--fs-caption)';
+-      var floor = parseFloat(getComputedStyle(was).fontSize);
+-      was.style.fontSize = '';
++      lines[i].classList.remove('pm-was-under');
+@@ -2144,8 +2309,113 @@
+-      var left = room - rate.getBoundingClientRect().width - (parseFloat(getComputedStyle(lines[i]).columnGap) || 0) - pad;
+-      if (room && width > 0 && width > left + 0.25) {
+-
+-        var size = Math.max(Math.floor(parseFloat(style.fontSize) * Math.max(left, 0) / width * 10) / 10, floor);
+-        was.style.fontSize = size + 'px';
+-        while (size > floor && was.getBoundingClientRect().top >= rate.getBoundingClientRect().bottom) {
+-          size = Math.max(Math.round(size * 10 - 2) / 10, floor);
+-          was.style.fontSize = size + 'px';
++      var place = rate.getBoundingClientRect().width;
++      var left = room - place - (parseFloat(getComputedStyle(lines[i]).columnGap) || 0) - pad;
++
++      var wrapped = was.getBoundingClientRect().top >= rate.getBoundingClientRect().bottom;
++      if (room && width > 0 && (width > left + 0.25 || wrapped)) {
++        lines[i].classList.add('pm-was-under');
++      }
++    }
++  }
++
++  var TITLE_FLOORS = [
++
++    ['.hero-title, .result-title', 21.5, 19],
++    ['.screen-title', 20],
++
++    ['.sub-facts .cell--value .cell-title', 11],
++    ['.cell--value .cell-title', 15],
++    ['.section--perks .cell-title', 15]
++  ];
++  var TITLE_TILES = '.section--actions, .section--purchases';
++
++  var ROOT_CAP = 17;
++  var rootScale = 1;
++
++  function rootFit() {
++    var root = document.documentElement;
++    root.style.fontSize = '';
++    var size = parseFloat(getComputedStyle(root).fontSize) || 17;
++    if (size > ROOT_CAP) {
++      root.style.fontSize = ROOT_CAP + 'px';
++      size = ROOT_CAP;
++    }
++    rootScale = size / 17;
++  }
++  var titlesWatch = null;
++  var titlesWidth = 0;
++
++  function titlesFound() {
++    var titles = [];
++    var floors = [];
++    for (var g = 0; g < TITLE_FLOORS.length; g++) {
++      var found = document.querySelectorAll(TITLE_FLOORS[g][0]);
++
++      var floor = TITLE_FLOORS[g][2] && window.innerWidth < 360 ? TITLE_FLOORS[g][2] : TITLE_FLOORS[g][1];
++      for (var i = 0; i < found.length; i++) {
++
++        if (titles.indexOf(found[i]) < 0 && !found[i].closest(TITLE_TILES + ', .pm-ghost')) {
++          titles.push(found[i]);
++          floors.push(Math.round(floor * rootScale * 10) / 10);
++        }
++      }
++    }
++    return {titles: titles, floors: floors};
++  }
++
++  function titleLines(el, style) {
++    var line = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.2;
++    return Math.round((el.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)) / line);
++  }
++
++  function titleReset(el) {
++    el.style.fontSize = '';
++    el.style.lineHeight = '';
++    el.style.letterSpacing = '';
++  }
++
++  function titleSize(el, full, size) {
++    var ratio = size / full.size;
++    el.style.fontSize = size + 'px';
++    if (full.line) {
++      el.style.lineHeight = full.line * ratio + 'px';
++    }
++    if (full.spacing) {
++      el.style.letterSpacing = full.spacing * ratio + 'px';
++    }
++  }
++
++  function titlesFit(event) {
++    var width = document.documentElement.clientWidth;
++    if (event && event.type === 'resize' && width === titlesWidth) {
++      return;
++    }
++    titlesWidth = width;
++
++    var desktop = document.documentElement.classList.contains('platform-desktop');
++    var gutter = desktop ? Math.max(window.innerWidth - width, 0) : 0;
++    var set = titlesFound();
++    var i;
++    for (i = 0; i < set.titles.length; i++) {
++      titleReset(set.titles[i]);
++      var cell = set.titles[i].closest('.cell--value');
++      if (cell) {
++        cell.classList.remove('is-stacked');
++      }
++      titleWatch(set.titles[i]);
++    }
++
++    var wide = [];
++    for (i = 0; i < set.titles.length; i++) {
++      if (titleLines(set.titles[i], getComputedStyle(set.titles[i])) > 1) {
++        wide.push(i);
++      }
++    }
++    for (var w = 0; w < wide.length; w++) {
++      var el = set.titles[wide[w]];
++      titleStep(el, set.floors[wide[w]], gutter);
++
++      var row = el.closest('.cell--value');
++      if (row && row.firstElementChild === el.parentNode && titleLines(el, getComputedStyle(el)) > 1) {
++        row.classList.add('is-stacked');
++        titleReset(el);
++        if (titleLines(el, getComputedStyle(el)) > 1) {
++          titleStep(el, set.floors[wide[w]], gutter);
+@@ -2153,1 +2422,0 @@
+-        was.hidden = was.getBoundingClientRect().top >= rate.getBoundingClientRect().bottom;
+@@ -2155,0 +2425,104 @@
++
++    var rows = [];
++    for (i = 0; i < set.titles.length; i++) {
++      var lead = set.titles[i].closest('.cell--value');
++      if (lead && lead.firstElementChild === set.titles[i].parentNode && !lead.classList.contains('is-stacked')) {
++        rows.push(lead);
++      }
++    }
++    var kept = [];
++    for (i = 0; i < rows.length; i++) {
++      kept.push(rows[i].style.width);
++      rows[i].style.width = 'min-content';
++    }
++    var over = [];
++    for (i = 0; i < rows.length; i++) {
++      var body = rows[i].parentNode;
++      var bodyStyle = getComputedStyle(body);
++      var room = body.clientWidth - parseFloat(bodyStyle.paddingLeft) - parseFloat(bodyStyle.paddingRight);
++      over.push(rows[i].offsetWidth > room + 0.5);
++    }
++    for (i = 0; i < rows.length; i++) {
++      rows[i].style.width = kept[i];
++    }
++    for (i = 0; i < rows.length; i++) {
++      if (over[i]) {
++        var at = set.titles.indexOf(rows[i].querySelector(':scope > :first-child > .cell-title'));
++        rows[i].classList.add('is-stacked');
++        if (at >= 0) {
++          titleReset(set.titles[at]);
++          if (titleLines(set.titles[at], getComputedStyle(set.titles[at])) > 1) {
++            titleStep(set.titles[at], set.floors[at], gutter);
++          }
++        }
++      }
++    }
++  }
++
++  function titleStep(el, base, gutter) {
++    var style = getComputedStyle(el);
++    var full = {
++      size: parseFloat(style.fontSize),
++      line: parseFloat(style.lineHeight) || 0,
++      spacing: parseFloat(style.letterSpacing) || 0
++    };
++    var floor = Math.min(base, full.size);
++    var room = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
++    if (gutter > 0 && room > 0) {
++      floor = Math.floor(floor * room / (room + gutter) * 10) / 10;
++    }
++    el.style.whiteSpace = 'nowrap';
++    var range = document.createRange();
++    range.selectNodeContents(el);
++    var words = range.getBoundingClientRect().width / (el.getBoundingClientRect().width / el.offsetWidth || 1);
++    el.style.whiteSpace = '';
++
++    if (!(room > 0) || words < room - 2) {
++      return;
++    }
++    var size = Math.max(Math.min(Math.floor(full.size * room / words * 10), Math.round(full.size * 10) - 1) / 10, floor);
++    titleSize(el, full, size);
++
++    if (size > floor && titleLines(el, style) > 1) {
++      var high = size;
++      size = floor;
++      titleSize(el, full, floor);
++      if (titleLines(el, style) <= 1) {
++        while (high - size > 0.15) {
++          var mid = Math.round((size + high) * 5) / 10;
++          titleSize(el, full, mid);
++          if (titleLines(el, style) > 1) {
++            high = mid;
++          } else {
++            size = mid;
++          }
++        }
++        titleSize(el, full, size);
++      }
++    }
++  }
++
++  function titleWatch(el) {
++    if (!titlesWatch) {
++      return;
++    }
++    var options = {childList: true, characterData: true, subtree: true};
++    titlesWatch.observe(el, options);
++    var row = el.closest('.cell--value');
++    var trail = row ? row.querySelector('.cell-trail') : null;
++    if (trail) {
++      titlesWatch.observe(trail, options);
++    }
++  }
++
++  function titlesWatchStart() {
++    if (typeof MutationObserver !== 'function') {
++      return;
++    }
++    titlesWatch = new MutationObserver(function() {
++      titlesFit();
++    });
++    var titles = titlesFound().titles;
++    for (var i = 0; i < titles.length; i++) {
++      titleWatch(titles[i]);
++    }
+@@ -2159,1 +2532,1 @@
+-    var titles = document.querySelectorAll('.section--actions .cell-title, .section--purchases .cell-title');
++    var titles = tileTitles();
+@@ -2164,1 +2537,1 @@
+-      tilesFit();
++      tilesShape();
+@@ -2173,1 +2546,1 @@
+-    tilesFit();
++    tilesShape();
+@@ -2174,0 +2548,1 @@
++    titlesFit();
+@@ -2315,0 +2690,149 @@
++  var HAS_MARKS = [
++    ['pm-strong-picked', '.home--paywall, .subscription--paywall, .subscription--upgrade, .commerce--gift', function(el) {
++      return !!el.querySelector('.plan-emphasis--strong .cell-input:checked');
++    }],
++    ['pm-tab-lead', '.plans .section-body', function(el) {
++      var first = el.firstElementChild;
++      return !!first && first.classList.contains('cell--plan') && !!hasKid(first, '.plan-tab');
++    }],
++    ['pm-joined', '.cell--plan', function(el) {
++      return hasNext(el, '.plan-lines--one:not(.plan-emphasis--strong)');
++    }],
++    ['pm-popular', '.pack-grid', function(el) {
++      return !!hasKid(el, '.plan-emphasis--strong');
++    }],
++    ['pm-before-perks', '.section', function(el) {
++      return hasNext(el, '.section--perks');
++    }],
++    ['pm-bar-child', '.home--subscriber, .home--paywall, .subscription--plan', function(el) {
++      return !!hasKid(el, '.cta-bar');
++    }],
++    ['pm-sheet-bar', '.commerce--giveaway', function(el) {
++      var sheet = hasKid(el, '.commerce-sheet');
++      return !!sheet && !!hasKid(sheet, '.cta-bar');
++    }],
++    ['pm-bar-shown', '.screen', function(el) {
++      return !!el.querySelector('.cta-bar:not([hidden])');
++    }],
++    ['pm-stage-fill', '.screen', function(el) {
++      return !!el.querySelector('.fx-stage--fill');
++    }],
++    ['pm-legal', '.cta-bar', function(el) {
++      return !!hasKid(el, '.cta-legal');
++    }],
++    ['pm-status-empty', '.commerce--gift .section-footer', function(el) {
++      return !!hasKid(el, '.pm-picker-status:empty');
++    }],
++    ['pm-gw-quiet', '.commerce--giveaway .section-footer', function(el) {
++      return !!hasKid(el, '.js-gw-footer[hidden]');
++    }],
++    ['pm-one-segment', '.segmented', function(el) {
++      return !!hasKid(el, '.segment:only-child');
++    }],
++    ['pm-before-bar', '.commerce--gift.tone-premium .section', function(el) {
++      return hasNext(el, '.cta-bar');
++    }],
++    ['pm-before-footed', '.commerce--giveaway .section', function(el) {
++      var next = el.nextElementSibling;
++      return !!next && next.matches('.section') && !!next.firstElementChild && next.firstElementChild.matches('.section-footer');
++    }],
++    ['pm-tile-lead', '.cell', function(el) {
++      var lead = hasKid(el, '.cell-lead');
++      return !!lead && !!hasKid(lead, '.icon-tile');
++    }],
++    ['pm-subtitled', '.cell', function(el) {
++      var main = hasKid(el, '.cell-main');
++      return !!main && !!hasKid(main, '.cell-subtitle:not(:empty)');
++    }],
++    ['pm-star-lead', '.cell--radio', function(el) {
++      var lead = hasKid(el, '.cell-lead');
++      return !!lead && !!hasKid(lead, '.star-cluster');
++    }],
++    ['pm-value-trail', '.cell-trail', function(el) {
++      return !!el.querySelector('.value-amount');
++    }],
++    ['pm-unlocked', '.result-screen, .result-screen .fx-stage--result', function(el) {
++      return !!el.querySelector('.section--unlocked');
++    }],
++    ['pm-before-total', '.screen > *', function(el) {
++      return hasNext(el, '.main-total');
++    }],
++    ['pm-shown-after', '.screen > * > *, .screen > * > * > .section', function(el) {
++      for (var next = el.nextElementSibling; next; next = next.nextElementSibling) {
++        if (!next.matches('[hidden], .fx-ghost')) {
++          return true;
++        }
++      }
++      return false;
++    }]
++  ];
++  var hasObserver = null;
++
++  function hasKid(el, sel) {
++    for (var kid = el.firstElementChild; kid; kid = kid.nextElementSibling) {
++      if (kid.matches(sel)) {
++        return kid;
++      }
++    }
++    return null;
++  }
++
++  function hasNext(el, sel) {
++    var next = el.nextElementSibling;
++    return !!next && next.matches(sel);
++  }
++
++  function hasMark() {
++    for (var i = 0; i < HAS_MARKS.length; i++) {
++      var cls = HAS_MARKS[i][0];
++      var all = document.querySelectorAll(HAS_MARKS[i][1]);
++      var on = [];
++      var j;
++      for (j = 0; j < all.length; j++) {
++        if (HAS_MARKS[i][2](all[j])) {
++          on.push(all[j]);
++        }
++      }
++      var marked = document.querySelectorAll('.' + cls);
++      for (j = 0; j < marked.length; j++) {
++        if (on.indexOf(marked[j]) < 0) {
++          marked[j].classList.remove(cls);
++        }
++      }
++      for (j = 0; j < on.length; j++) {
++        if (!on[j].classList.contains(cls)) {
++          on[j].classList.add(cls);
++        }
++      }
++    }
++  }
++
++  function hasWatch() {
++    hasUnwatch();
++    if (window.CSS && CSS.supports && CSS.supports('selector(:has(*))')) {
++      return;
++    }
++    hasMark();
++    window.addEventListener('change', hasMark);
++    window.addEventListener('click', hasMark);
++    if (typeof MutationObserver === 'function') {
++      hasObserver = new MutationObserver(hasMark);
++      hasObserver.observe(document.documentElement, {
++        childList: true,
++        subtree: true,
++        characterData: true,
++        attributes: true,
++        attributeFilter: ['hidden', 'class']
++      });
++    }
++  }
++
++  function hasUnwatch() {
++    window.removeEventListener('change', hasMark);
++    window.removeEventListener('click', hasMark);
++    if (hasObserver) {
++      hasObserver.disconnect();
++      hasObserver = null;
++    }
++  }
++
+@@ -2337,0 +2861,1 @@
++    hasWatch();
+@@ -2454,0 +2979,6 @@
++  function launchStand() {
++    var mark = document.querySelector('.fx-stage .pm-mark[data-icon3d]');
++    var ms = mark ? parseFloat(getComputedStyle(mark).animationDuration) * 260 : 0;
++    return ms > 0 ? Math.min(ms, LAUNCH_STAND_MS) : LAUNCH_STAND_MS;
++  }
++
+@@ -2655,1 +3185,1 @@
+-    var go = Math.min(state.shown && !state.away ? Math.max(state.shown + LAUNCH_FADE_MS, state.settle - LAUNCH_STAND_MS) : Infinity, state.start + LAUNCH_MAX_MS);
++    var go = Math.min(state.shown && !state.away ? Math.max(state.shown + LAUNCH_FADE_MS, state.settle - launchStand()) : Infinity, state.start + LAUNCH_MAX_MS);
+@@ -2733,0 +3264,1 @@
++    hasUnwatch();
+@@ -2742,0 +3274,4 @@
++    if (titlesWatch) {
++      titlesWatch.disconnect();
++      titlesWatch = null;
++    }
+@@ -2784,0 +3320,2 @@
++    rootFit();
++    planPercentInline();
+@@ -2826,0 +3364,1 @@
++    titlesWatchStart();
+@@ -2847,1 +3385,1 @@
+-    on(window, 'resize', tilesFit);
++    on(window, 'resize', tilesShape);
+@@ -2848,0 +3387,4 @@
++    on(window, 'resize', titlesFit);
++
++    on(document.fonts, 'loadingdone', titlesFit);
++    on(document.fonts, 'loadingdone', tilesShape);
+
+diff --git a/l-/promote.css b/l-/promote.css
+@@ -6884,0 +6885,4 @@
++.js-fiat-payment-form .form-group > .pr-form-control-hint {
++  padding-left: 0;
++  text-align: left;
++}
+diff --git a/l-/promote.js b/l-/promote.js
+@@ -3306,1 +3306,1 @@
+-        Account.fiatText(result.error);
++        Account.fiatText('Something went wrong. Please try again.');
+@@ -3358,0 +3359,4 @@
++      $('.js-header_owner_budget').html(result.header_owner_budget);
++      $('.js-owner_budget').html(result.owner_budget);
++      $('.js-owner-budget-history').html(result.budget_history);
++      $('.js-owner-budget-pagination').html(result.budget_pagination);
+@@ -3368,1 +3372,1 @@
+-      Account.fiatText(result.error);
++      Account.fiatText('Something went wrong. Please try again.');
+@@ -3419,1 +3423,4 @@
+-    if (method) Account.fiatOpenFrame(method.checkout_url);
++    if (method && Account.fiatOpenFrame(method.checkout_url)) {
++      $('.js-fiat-payment-methods', Aj.layer).empty();
++      Account.fiatText('Complete the secure checkout.');
++    }
+@@ -3426,1 +3433,1 @@
+-      if (parsed.protocol !== 'https:') return;
++      if (parsed.protocol !== 'https:') return false;
+@@ -3428,1 +3435,1 @@
+-      return;
++      return false;
+@@ -3430,1 +3437,1 @@
+-    if (payment.frame && payment.frame.attr('src') === url) return;
++    if (payment.frame && payment.frame.attr('src') === url) return true;
+@@ -3439,0 +3447,1 @@
++    return true;
+

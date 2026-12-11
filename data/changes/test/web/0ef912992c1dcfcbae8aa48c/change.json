@@ -1,0 +1,81 @@
+{
+  "category": "web",
+  "change_date": "2026-12-11T22:08:25Z",
+  "change_id": "0ef912992c1dcfcbae8aa48c",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 168,
+      "deletions": 7,
+      "filename": "l-/premiumbot-3d.js",
+      "status": "modified"
+    },
+    {
+      "additions": 14,
+      "deletions": 2,
+      "filename": "l-/premiumbot-base.css",
+      "status": "modified"
+    },
+    {
+      "additions": 138,
+      "deletions": 85,
+      "filename": "l-/premiumbot-components.css",
+      "status": "modified"
+    },
+    {
+      "additions": 109,
+      "deletions": 280,
+      "filename": "l-/premiumbot-fx.css",
+      "status": "modified"
+    },
+    {
+      "additions": 198,
+      "deletions": 325,
+      "filename": "l-/premiumbot-fx.js",
+      "status": "modified"
+    },
+    {
+      "additions": 45,
+      "deletions": 38,
+      "filename": "l-/premiumbot-screens-commerce.css",
+      "status": "modified"
+    },
+    {
+      "additions": 42,
+      "deletions": 26,
+      "filename": "l-/premiumbot-screens-subscription.css",
+      "status": "modified"
+    },
+    {
+      "additions": 26,
+      "deletions": 135,
+      "filename": "l-/premiumbot-tokens.css",
+      "status": "modified"
+    },
+    {
+      "additions": 114,
+      "deletions": 86,
+      "filename": "l-/premiumbot.css",
+      "status": "modified"
+    },
+    {
+      "additions": 572,
+      "deletions": 30,
+      "filename": "l-/premiumbot.js",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 0,
+      "filename": "l-/promote.css",
+      "status": "modified"
+    },
+    {
+      "additions": 14,
+      "deletions": 6,
+      "filename": "l-/promote.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
