@@ -1,0 +1,25 @@
+diff --git a/y-/promote.css b/y-/promote.css
+@@ -6884,0 +6885,4 @@
++.js-fiat-payment-form .form-group > .pr-form-control-hint {
++  padding-left: 0;
++  text-align: left;
++}
+diff --git a/y-/promote.js b/y-/promote.js
+@@ -3423,1 +3423,4 @@
+-    if (method) Account.fiatOpenFrame(method.checkout_url);
++    if (method && Account.fiatOpenFrame(method.checkout_url)) {
++      $('.js-fiat-payment-methods', Aj.layer).empty();
++      Account.fiatText('Complete the secure checkout.');
++    }
+@@ -3430,1 +3433,1 @@
+-      if (parsed.protocol !== 'https:') return;
++      if (parsed.protocol !== 'https:') return false;
+@@ -3432,1 +3435,1 @@
+-      return;
++      return false;
+@@ -3434,1 +3437,1 @@
+-    if (payment.frame && payment.frame.attr('src') === url) return;
++    if (payment.frame && payment.frame.attr('src') === url) return true;
+@@ -3443,0 +3447,1 @@
++    return true;
+
