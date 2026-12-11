@@ -1,0 +1,15 @@
+{
+  "category": "web",
+  "change_date": "2026-12-11T22:14:50Z",
+  "change_id": "0952d02ade3fd1f838d24633",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 11,
+      "deletions": 11,
+      "filename": "l-/premiumbot.html",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
