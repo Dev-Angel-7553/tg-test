@@ -1,0 +1,13 @@
+diff --git a/a-/promote.css b/a-/promote.css
+@@ -5012,1 +5011,0 @@
+-.pr-info-block .pr-btn,
+@@ -5029,1 +5027,0 @@
+-.pr-info-block .pr-btn,
+@@ -5262,0 +5261,6 @@
++.pr-info-block .pr-btn {
++  font-size: 12px;
++  line-height: 16px;
++  padding: 6px 8px;
++  margin: 7px 0 2px;
++}
+
