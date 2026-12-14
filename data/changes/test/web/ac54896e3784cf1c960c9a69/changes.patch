@@ -1,0 +1,15 @@
+diff --git a/a-/promote.js b/a-/promote.js
+@@ -3271,0 +3272,2 @@
++      layerState.$fiatForm = $('.js-fiat-payment-form', cont);
++      Ads.formInit(layerState.$fiatForm);
+@@ -3284,1 +3286,1 @@
+-        ownerId: $('.js-fiat-payment-form', cont).field('owner_id').value()
++        ownerId: layerState.$fiatForm.field('owner_id').value()
+@@ -3314,0 +3317,1 @@
++      Ads.formDestroy(layerState.$fiatForm);
+@@ -3566,2 +3569,2 @@
+-    var amount = Number(form.field('amount_usd').value());
+-    if (!isFinite(amount) || amount < 0.1 || amount > 10000) {
++    var amount = Ads.amountFieldValue(form, 'amount_usd');
++    if (amount === false || amount < 0.1 || amount > 10000) {
+
