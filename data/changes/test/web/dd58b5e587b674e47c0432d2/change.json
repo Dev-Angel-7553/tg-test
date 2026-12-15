@@ -1,0 +1,147 @@
+{
+  "category": "web",
+  "change_date": "2026-12-15T07:56:39Z",
+  "change_id": "dd58b5e587b674e47c0432d2",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 22,
+      "deletions": 1,
+      "filename": "a-/auction.js",
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "deletions": 59,
+      "filename": "a-/botfather.css",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 4,
+      "filename": "a-/botfather.html",
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "deletions": 315,
+      "filename": "a-/botfather.js",
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "a-/dsareport.css",
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "deletions": 50,
+      "filename": "a-/health.js",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 4,
+      "filename": "a-/main-aj.js",
+      "status": "modified"
+    },
+    {
+      "additions": 136,
+      "deletions": 472,
+      "filename": "a-/premiumbot-3d.js",
+      "status": "modified"
+    },
+    {
+      "additions": 25,
+      "deletions": 30,
+      "filename": "a-/premiumbot-base.css",
+      "status": "modified"
+    },
+    {
+      "additions": 186,
+      "deletions": 266,
+      "filename": "a-/premiumbot-components.css",
+      "status": "modified"
+    },
+    {
+      "additions": 538,
+      "deletions": 311,
+      "filename": "a-/premiumbot-fx.css",
+      "status": "modified"
+    },
+    {
+      "additions": 729,
+      "deletions": 700,
+      "filename": "a-/premiumbot-fx.js",
+      "status": "modified"
+    },
+    {
+      "additions": 15,
+      "deletions": 4,
+      "filename": "a-/premiumbot-lottie.js",
+      "status": "modified"
+    },
+    {
+      "additions": 147,
+      "deletions": 73,
+      "filename": "a-/premiumbot-screens-commerce.css",
+      "status": "modified"
+    },
+    {
+      "additions": 99,
+      "deletions": 59,
+      "filename": "a-/premiumbot-screens-subscription.css",
+      "status": "modified"
+    },
+    {
+      "additions": 202,
+      "deletions": 63,
+      "filename": "a-/premiumbot-tokens.css",
+      "status": "modified"
+    },
+    {
+      "additions": 384,
+      "deletions": 304,
+      "filename": "a-/premiumbot.css",
+      "status": "modified"
+    },
+    {
+      "additions": 13,
+      "deletions": 13,
+      "filename": "a-/premiumbot.html",
+      "status": "modified"
+    },
+    {
+      "additions": 376,
+      "deletions": 1431,
+      "filename": "a-/premiumbot.js",
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "deletions": 30,
+      "filename": "a-/promote.css",
+      "status": "modified"
+    },
+    {
+      "additions": 21,
+      "deletions": 561,
+      "filename": "a-/promote.js",
+      "status": "modified"
+    },
+    {
+      "additions": 3,
+      "deletions": 3,
+      "filename": "a-/stickers.html",
+      "status": "modified"
+    },
+    {
+      "additions": 447,
+      "deletions": 631,
+      "filename": "a-/tonconnect-ui.min.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
