@@ -1,0 +1,71 @@
+diff --git a/a-/promote-dark.css b/a-/promote-dark.css
+@@ -401,1 +401,1 @@
+-html[data-theme="dark"] .login-link,
++html[data-theme="dark"] .login-link:not(.pr-btn),
+@@ -407,0 +408,3 @@
++html[data-theme="dark"] .pr-main-features {
++  background: var(--pr-dark-surface);
++}
+@@ -409,1 +412,1 @@
+-  background: var(--pr-dark-border);
++  background-image: url('data:image/svg+xml,%3Csvg%20height%3D%2210%22%20viewBox%3D%220%200%2027%2010%22%20width%3D%2227%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22m0%2010h2.1c.71%200%201.38-.3%201.85-.82l6.08-6.71c.63-.69%201.48-1.08%202.35-1.14s1.77.2%202.49.8l8.75%207.29c.45.38%201.01%20.58%201.6.58h1.78%22%20fill%3D%22%23212A33%22%20stroke%3D%22%233A4756%22%2F%3E%3C%2Fsvg%3E');
+@@ -411,3 +414,7 @@
+-html[data-theme="dark"] .pr-main-feature {
+-  background: var(--pr-dark-surface);
+-  border-color: var(--pr-dark-border);
++html[data-theme="dark"] .pr-main-feature:before {
++  filter: invert(1);
++}
++@media screen and (min-width: 992px) {
++  html[data-theme="dark"] .pr-main-features:before {
++    background-image: url('data:image/svg+xml,%3Csvg%20height%3D%2227%22%20viewBox%3D%220%200%2010%2027%22%20width%3D%2210%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22m10%2027v-2.1c0-.71-.3-1.38-.82-1.85l-6.71-6.08c-.69-.63-1.08-1.48-1.14-2.35s.2-1.77.8-2.49l7.29-8.75c.38-.45.58-1.01.58-1.6v-1.78%22%20fill%3D%22%23212A33%22%20stroke%3D%22%233A4756%22%2F%3E%3C%2Fsvg%3E');
++  }
+
+diff --git a/a-/promote.css b/a-/promote.css
+@@ -5260,0 +5261,6 @@
++.pr-info-block .pr-btn {
++  font-size: 12px;
++  line-height: 16px;
++  padding: 6px 8px;
++  margin: 7px 0 2px;
++}
+
+diff --git a/a-/promote.js b/a-/promote.js
+@@ -1238,0 +1239,1 @@
++        $fieldEl.data('prevval', '');
+@@ -3233,0 +3235,34 @@
++  initMigratePopup: function() {
++    var cont = Aj.layer;
++    Aj.onLayerLoad(function(layerState) {
++      layerState.$form = $('.js-migrate-form', cont);
++      layerState.$form.on('submit', Account.eSubmitMigratePopupForm);
++      cont.on('click.curLayer', '.js-migrate-form .submit-form-btn', Account.eSubmitMigratePopupForm);
++    });
++    Aj.onLayerUnload(function(layerState) {
++      layerState.$form.off('submit', Account.eSubmitMigratePopupForm);
++      cont.off('click.curLayer', '.js-migrate-form .submit-form-btn', Account.eSubmitMigratePopupForm);
++    });
++  },
++  eSubmitMigratePopupForm: function(e) {
++    e.preventDefault();
++    var $form = Aj.layerState.$form;
++    if ($form.data('disabled')) {
++      return false;
++    }
++    $form.data('disabled', true);
++    Aj.apiRequest('migrateTonAccount', {
++      owner_id: $form.field('owner_id').value(),
++      confirm_hash: $form.field('confirm_hash').value()
++    }, function(result) {
++      $form.data('disabled', false);
++      if (result.error) {
++        return showAlert(result.error);
++      }
++      closePopup(Aj.layer);
++      if (result.redirect_to) {
++        Aj.location(result.redirect_to);
++      }
++    });
++    return false;
++  },
+
