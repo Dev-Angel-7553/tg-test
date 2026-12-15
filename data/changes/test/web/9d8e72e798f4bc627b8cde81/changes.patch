@@ -1,0 +1,13 @@
+diff --git a/a-/promote.js b/a-/promote.js
+@@ -3284,1 +3284,2 @@
+-        ownerId: $('.js-fiat-payment-form', cont).field('owner_id').value()
++        ownerId: $('.js-fiat-payment-form', cont).field('owner_id').value(),
++        creditCurrency: $('.js-fiat-payment-form', cont).attr('data-currency')
+@@ -3363,0 +3365,3 @@
++    if (typeof result.credit_currency !== 'undefined') {
++      payment.creditCurrency = result.credit_currency;
++    }
+@@ -3392,1 +3396,1 @@
+-      Account.fiatText('Payment completed. Gram has been credited to your balance.');
++      Account.fiatText(payment.creditCurrency == 3 ? 'Payment completed. USD has been credited to your balance.' : 'Payment completed. Gram has been credited to your balance.');
+
