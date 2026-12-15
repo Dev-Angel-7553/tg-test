@@ -1,0 +1,21 @@
+{
+  "category": "web",
+  "change_date": "2026-12-15T11:44:05Z",
+  "change_id": "5468def63c7edfed2eea3374",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "a-/botfather.html",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "a-/stickers.html",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}

@@ -1,0 +1,16 @@
+diff --git a/a-/botfather.html b/a-/botfather.html
+@@ -38,1 +38,1 @@
+-    <script src="//a-telegram.stel.com/js/main-aj.js?77"></script>
++    <script src="//a-telegram.stel.com/js/main-aj.js?76"></script>
+@@ -57,1 +57,1 @@
+-    <script>ajInit({"version":581,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":580,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+
+diff --git a/a-/stickers.html b/a-/stickers.html
+@@ -36,1 +36,1 @@
+-    <script src="//a-telegram.stel.com/js/main-aj.js?77"></script>
++    <script src="//a-telegram.stel.com/js/main-aj.js?76"></script>
+@@ -48,1 +48,1 @@
+-    <script>ajInit({"version":654,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":653,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+
