@@ -1,0 +1,12 @@
+diff --git a/help.getPromoData.json b/help.getPromoData.json
+@@ -29,1 +29,1 @@
+-    "url": "https://t.me/izpremiumbot?start=upgrade"
++    "url": "https://t.me/izpremiumbot?start=24"
+@@ -31,2 +31,4 @@
+-  "dismissed_suggestions": [],
+-  "expires": 1794692183,
++  "dismissed_suggestions": [
++    "BIRTHDAY_CONTACTS_TODAY"
++  ],
++  "expires": 1797341291,
+
