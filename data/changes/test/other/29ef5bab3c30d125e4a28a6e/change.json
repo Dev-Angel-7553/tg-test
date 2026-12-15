@@ -1,0 +1,15 @@
+{
+  "category": "other",
+  "change_date": "2026-12-15T08:14:57Z",
+  "change_id": "29ef5bab3c30d125e4a28a6e",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "a-/tonconnect-ui.min.js.map",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
