@@ -1,0 +1,46 @@
+diff --git a/l-/promote.css b/l-/promote.css
+@@ -5260,0 +5261,6 @@
++.pr-info-block .pr-btn {
++  font-size: 12px;
++  line-height: 16px;
++  padding: 6px 8px;
++  margin: 7px 0 2px;
++}
+
+diff --git a/l-/promote.js b/l-/promote.js
+@@ -3234,0 +3235,34 @@
++  initMigratePopup: function() {
++    var cont = Aj.layer;
++    Aj.onLayerLoad(function(layerState) {
++      layerState.$form = $('.js-migrate-form', cont);
++      layerState.$form.on('submit', Account.eSubmitMigratePopupForm);
++      cont.on('click.curLayer', '.js-migrate-form .submit-form-btn', Account.eSubmitMigratePopupForm);
++    });
++    Aj.onLayerUnload(function(layerState) {
++      layerState.$form.off('submit', Account.eSubmitMigratePopupForm);
++      cont.off('click.curLayer', '.js-migrate-form .submit-form-btn', Account.eSubmitMigratePopupForm);
++    });
++  },
++  eSubmitMigratePopupForm: function(e) {
++    e.preventDefault();
++    var $form = Aj.layerState.$form;
++    if ($form.data('disabled')) {
++      return false;
++    }
++    $form.data('disabled', true);
++    Aj.apiRequest('migrateTonAccount', {
++      owner_id: $form.field('owner_id').value(),
++      confirm_hash: $form.field('confirm_hash').value()
++    }, function(result) {
++      $form.data('disabled', false);
++      if (result.error) {
++        return showAlert(result.error);
++      }
++      closePopup(Aj.layer);
++      if (result.redirect_to) {
++        Aj.location(result.redirect_to);
++      }
++    });
++    return false;
++  },
+
