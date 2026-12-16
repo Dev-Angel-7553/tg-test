@@ -1,0 +1,59 @@
+diff --git a/a-/promote.css b/a-/promote.css
+@@ -5261,6 +5260,0 @@
+-.pr-info-block .pr-btn {
+-  font-size: 12px;
+-  line-height: 16px;
+-  padding: 6px 8px;
+-  margin: 7px 0 2px;
+-}
+
+diff --git a/a-/promote.js b/a-/promote.js
+@@ -1239,1 +1238,0 @@
+-        $fieldEl.data('prevval', '');
+@@ -3235,34 +3233,0 @@
+-  initMigratePopup: function() {
+-    var cont = Aj.layer;
+-    Aj.onLayerLoad(function(layerState) {
+-      layerState.$form = $('.js-migrate-form', cont);
+-      layerState.$form.on('submit', Account.eSubmitMigratePopupForm);
+-      cont.on('click.curLayer', '.js-migrate-form .submit-form-btn', Account.eSubmitMigratePopupForm);
+-    });
+-    Aj.onLayerUnload(function(layerState) {
+-      layerState.$form.off('submit', Account.eSubmitMigratePopupForm);
+-      cont.off('click.curLayer', '.js-migrate-form .submit-form-btn', Account.eSubmitMigratePopupForm);
+-    });
+-  },
+-  eSubmitMigratePopupForm: function(e) {
+-    e.preventDefault();
+-    var $form = Aj.layerState.$form;
+-    if ($form.data('disabled')) {
+-      return false;
+-    }
+-    $form.data('disabled', true);
+-    Aj.apiRequest('migrateTonAccount', {
+-      owner_id: $form.field('owner_id').value(),
+-      confirm_hash: $form.field('confirm_hash').value()
+-    }, function(result) {
+-      $form.data('disabled', false);
+-      if (result.error) {
+-        return showAlert(result.error);
+-      }
+-      closePopup(Aj.layer);
+-      if (result.redirect_to) {
+-        Aj.location(result.redirect_to);
+-      }
+-    });
+-    return false;
+-  },
+@@ -3284,2 +3249,1 @@
+-        ownerId: $('.js-fiat-payment-form', cont).field('owner_id').value(),
+-        creditCurrency: $('.js-fiat-payment-form', cont).attr('data-currency')
++        ownerId: $('.js-fiat-payment-form', cont).field('owner_id').value()
+@@ -3365,3 +3328,0 @@
+-    if (typeof result.credit_currency !== 'undefined') {
+-      payment.creditCurrency = result.credit_currency;
+-    }
+@@ -3396,1 +3357,1 @@
+-      Account.fiatText(payment.creditCurrency == 3 ? 'Payment completed. USD has been credited to your balance.' : 'Payment completed. Gram has been credited to your balance.');
++      Account.fiatText('Payment completed. Gram has been credited to your balance.');
+
