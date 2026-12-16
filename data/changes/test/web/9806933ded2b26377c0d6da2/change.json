@@ -1,0 +1,15 @@
+{
+  "category": "web",
+  "change_date": "2026-12-16T09:49:22Z",
+  "change_id": "9806933ded2b26377c0d6da2",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 5,
+      "deletions": 12,
+      "filename": "a-/promote-dark.css",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
