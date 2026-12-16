@@ -1,0 +1,15 @@
+{
+  "category": "server",
+  "change_date": "2026-12-16T13:09:38Z",
+  "change_id": "0ef8c57c0b1598a80ee97040",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 2,
+      "deletions": 4,
+      "filename": "help.getPromoData.json",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}

@@ -1,0 +1,9 @@
+diff --git a/help.getPromoData.json b/help.getPromoData.json
+@@ -31,4 +31,2 @@
+-  "dismissed_suggestions": [
+-    "BIRTHDAY_CONTACTS_TODAY"
+-  ],
+-  "expires": 1797341291,
++  "dismissed_suggestions": [],
++  "expires": 1797427477,
+
