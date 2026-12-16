@@ -1,0 +1,27 @@
+{
+  "category": "web",
+  "change_date": "2026-12-16T18:17:24Z",
+  "change_id": "4512626ac37d003c5628c119",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 6,
+      "deletions": 6,
+      "filename": "a-/ads-guidelines.html",
+      "status": "modified"
+    },
+    {
+      "additions": 6,
+      "deletions": 6,
+      "filename": "a-/ads_tos.html",
+      "status": "modified"
+    },
+    {
+      "additions": 6,
+      "deletions": 6,
+      "filename": "a-/tpromote.html",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}

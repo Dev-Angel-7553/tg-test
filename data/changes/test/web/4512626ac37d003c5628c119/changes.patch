@@ -1,0 +1,57 @@
+diff --git a/a-/ads-guidelines.html b/a-/ads-guidelines.html
+@@ -27,2 +27,1 @@
+-<link href="/css/promote.css?123" rel="stylesheet">
+-<link href="/css/jquery-ui.min.css?1" rel="stylesheet">
++<link href="/css/promote.css?139" rel="stylesheet">
+@@ -229,1 +228,1 @@
+-    <script src="//a-telegram.stel.com/js/main-aj.js?76"></script>
++    <script src="//a-telegram.stel.com/js/main-aj.js?77"></script>
+@@ -232,1 +231,2 @@
+-<script src="/js/promote.js?114"></script>
++<script src="/js/promote.js?127"></script>
++<script src="/js/jquery-ui.min.css?1"></script>
+@@ -236,1 +236,1 @@
+-<script src="/js/health.js?37"></script>
++<script src="/js/health.js?38"></script>
+@@ -240,1 +240,1 @@
+-    <script>ajInit({"version":1163,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"themeCookie":"stel_pr_theme"}});</script>
++    <script>ajInit({"version":1194,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"themeCookie":"stel_pr_theme"}});</script>
+
+diff --git a/a-/ads_tos.html b/a-/ads_tos.html
+@@ -28,2 +28,1 @@
+-<link href="/css/promote.css?123" rel="stylesheet">
+-<link href="/css/jquery-ui.min.css?1" rel="stylesheet">
++<link href="/css/promote.css?139" rel="stylesheet">
+@@ -164,1 +163,1 @@
+-    <script src="//a-telegram.stel.com/js/main-aj.js?76"></script>
++    <script src="//a-telegram.stel.com/js/main-aj.js?77"></script>
+@@ -167,1 +166,2 @@
+-<script src="/js/promote.js?114"></script>
++<script src="/js/promote.js?127"></script>
++<script src="/js/jquery-ui.min.css?1"></script>
+@@ -171,1 +171,1 @@
+-<script src="/js/health.js?37"></script>
++<script src="/js/health.js?38"></script>
+@@ -175,1 +175,1 @@
+-    <script>ajInit({"version":1163,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"themeCookie":"stel_pr_theme"}});</script>
++    <script>ajInit({"version":1194,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"themeCookie":"stel_pr_theme"}});</script>
+
+diff --git a/a-/tpromote.html b/a-/tpromote.html
+@@ -29,2 +29,1 @@
+-<link href="/css/promote.css?123" rel="stylesheet">
+-<link href="/css/jquery-ui.min.css?1" rel="stylesheet">
++<link href="/css/promote.css?139" rel="stylesheet">
+@@ -132,1 +131,1 @@
+-    <script src="//a-telegram.stel.com/js/main-aj.js?76"></script>
++    <script src="//a-telegram.stel.com/js/main-aj.js?77"></script>
+@@ -135,1 +134,2 @@
+-<script src="/js/promote.js?114"></script>
++<script src="/js/promote.js?127"></script>
++<script src="/js/jquery-ui.min.css?1"></script>
+@@ -139,1 +139,1 @@
+-<script src="/js/health.js?37"></script>
++<script src="/js/health.js?38"></script>
+@@ -143,1 +143,1 @@
+-    <script>ajInit({"version":1163,"apiUrl":"\/api?hash=xieworld_vf","unauth":true,"state":{"themeCookie":"stel_pr_theme"}});</script>
++    <script>ajInit({"version":1194,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"themeCookie":"stel_pr_theme"}});</script>
+
