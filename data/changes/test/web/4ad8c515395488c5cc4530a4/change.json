@@ -1,0 +1,123 @@
+{
+  "category": "web",
+  "change_date": "2026-12-17T20:20:38Z",
+  "change_id": "4ad8c515395488c5cc4530a4",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 23,
+      "deletions": 1,
+      "filename": "a-/auction.js",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "a-/botfather.html",
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "deletions": 224,
+      "filename": "a-/forms.css",
+      "status": "modified"
+    },
+    {
+      "additions": 9,
+      "deletions": 144,
+      "filename": "a-/forms.js",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 4,
+      "filename": "a-/main-aj.js",
+      "status": "modified"
+    },
+    {
+      "additions": 7,
+      "deletions": 168,
+      "filename": "a-/premiumbot-3d.js",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 14,
+      "filename": "a-/premiumbot-base.css",
+      "status": "modified"
+    },
+    {
+      "additions": 85,
+      "deletions": 138,
+      "filename": "a-/premiumbot-components.css",
+      "status": "modified"
+    },
+    {
+      "additions": 280,
+      "deletions": 109,
+      "filename": "a-/premiumbot-fx.css",
+      "status": "modified"
+    },
+    {
+      "additions": 325,
+      "deletions": 198,
+      "filename": "a-/premiumbot-fx.js",
+      "status": "modified"
+    },
+    {
+      "additions": 38,
+      "deletions": 45,
+      "filename": "a-/premiumbot-screens-commerce.css",
+      "status": "modified"
+    },
+    {
+      "additions": 26,
+      "deletions": 42,
+      "filename": "a-/premiumbot-screens-subscription.css",
+      "status": "modified"
+    },
+    {
+      "additions": 135,
+      "deletions": 26,
+      "filename": "a-/premiumbot-tokens.css",
+      "status": "modified"
+    },
+    {
+      "additions": 86,
+      "deletions": 114,
+      "filename": "a-/premiumbot.css",
+      "status": "modified"
+    },
+    {
+      "additions": 12,
+      "deletions": 12,
+      "filename": "a-/premiumbot.html",
+      "status": "modified"
+    },
+    {
+      "additions": 30,
+      "deletions": 640,
+      "filename": "a-/premiumbot.js",
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "deletions": 24,
+      "filename": "a-/promote.css",
+      "status": "modified"
+    },
+    {
+      "additions": 18,
+      "deletions": 522,
+      "filename": "a-/promote.js",
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "a-/stickers.html",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
