@@ -1,0 +1,247 @@
+diff --git a/a-/promote-dark.css b/a-/promote-dark.css
+@@ -401,1 +401,1 @@
+-html[data-theme="dark"] .login-link,
++html[data-theme="dark"] .login-link:not(.pr-btn),
+@@ -407,0 +408,3 @@
++html[data-theme="dark"] .pr-main-features {
++  background: var(--pr-dark-surface);
++}
+@@ -409,1 +412,1 @@
+-  background: var(--pr-dark-border);
++  background-image: url('data:image/svg+xml,%3Csvg%20height%3D%2210%22%20viewBox%3D%220%200%2027%2010%22%20width%3D%2227%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22m0%2010h2.1c.71%200%201.38-.3%201.85-.82l6.08-6.71c.63-.69%201.48-1.08%202.35-1.14s1.77.2%202.49.8l8.75%207.29c.45.38%201.01%20.58%201.6.58h1.78%22%20fill%3D%22%23212A33%22%20stroke%3D%22%233A4756%22%2F%3E%3C%2Fsvg%3E');
+@@ -411,3 +414,7 @@
+-html[data-theme="dark"] .pr-main-feature {
+-  background: var(--pr-dark-surface);
+-  border-color: var(--pr-dark-border);
++html[data-theme="dark"] .pr-main-feature:before {
++  filter: invert(1);
++}
++@media screen and (min-width: 992px) {
++  html[data-theme="dark"] .pr-main-features:before {
++    background-image: url('data:image/svg+xml,%3Csvg%20height%3D%2227%22%20viewBox%3D%220%200%2010%2027%22%20width%3D%2210%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22m10%2027v-2.1c0-.71-.3-1.38-.82-1.85l-6.71-6.08c-.69-.63-1.08-1.48-1.14-2.35s.2-1.77.8-2.49l7.29-8.75c.38-.45.58-1.01.58-1.6v-1.78%22%20fill%3D%22%23212A33%22%20stroke%3D%22%233A4756%22%2F%3E%3C%2Fsvg%3E');
++  }
+
+diff --git a/a-/promote.css b/a-/promote.css
+@@ -5260,0 +5261,6 @@
++.pr-info-block .pr-btn {
++  font-size: 12px;
++  line-height: 16px;
++  padding: 6px 8px;
++  margin: 7px 0 2px;
++}
+@@ -6884,0 +6891,6 @@
++.js-fiat-payment-recovery {
++  margin-top: 8px;
++  font-size: 13px;
++  line-height: 20px;
++  color: var(--text-secondary-color);
++}
+
+diff --git a/a-/promote.js b/a-/promote.js
+@@ -638,0 +639,4 @@
++      state.countrySourceRadio = state.$form.field('country_source');
++      if (state.countrySourceRadio.length) {
++        state.countrySourceRadio.fieldEl().on('change.curPage', NewAd.onCountrySourceChange);
++      }
+@@ -644,0 +649,1 @@
++      NewAd.updateCountrySourceVisibility(state.$form);
+@@ -684,0 +690,3 @@
++      if (state.countrySourceRadio.length) {
++        state.countrySourceRadio.fieldEl().off('.curPage');
++      }
+@@ -815,0 +824,18 @@
++  onCountrySourceChange: function() {
++    NewAd.updateCountrySourceVisibility(Aj.state.$form);
++    NewAd.updateAdTargetOverview();
++    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
++  },
++  updateCountrySourceVisibility: function($form) {
++    var $countrySourceField = $form.field('country_source');
++    if (!$countrySourceField.length) {
++      return;
++    }
++    var is_phone = $countrySourceField.value() == 'phone';
++    var $locationsField = $form.field('locations');
++    if (is_phone &&
++        ($locationsField.data('value') || []).length) {
++      $locationsField.trigger('reset');
++    }
++    $('.js-field-locations-wrap', $form).toggleClass('shide', is_phone);
++  },
+@@ -1046,0 +1073,3 @@
++      if ($form.field('country_source').length) {
++        params.country_source = $form.field('country_source').value();
++      }
+@@ -1055,1 +1084,1 @@
+-      'countries', 'locations', 'user_langs', 'user_topics', 'exclude_user_topics',
++      'countries', 'locations', 'exclude_countries', 'exclude_phone_countries', 'user_langs', 'user_topics', 'exclude_user_topics',
+@@ -1238,0 +1268,1 @@
++        $fieldEl.data('prevval', '');
+@@ -2186,0 +2217,10 @@
++  hasSharedValue: function(values1, values2) {
++    values1 = values1 || [];
++    values2 = values2 || [];
++    for (var i = 0; i < values1.length; i++) {
++      if (values2.indexOf(values1[i]) !== -1) {
++        return true;
++      }
++    }
++    return false;
++  },
+@@ -2192,0 +2233,2 @@
++        !len.exclude_countries &&
++        !len.exclude_phone_countries &&
+@@ -2342,2 +2384,7 @@
+-      if (!len.locations && !len.countries && !(NewAd.isAudienceTargetOnly(len) &&
+-         Aj.state.audienceTargetOnlyAvailable)) {
++      var country_source = Aj.state.$form.field('country_source').length
++        ? Aj.state.$form.field('country_source').value()
++        : 'ip';
++      if (!len.locations && !len.countries &&
++          !Aj.state.globalUserTargetAvailable &&
++          !(NewAd.isAudienceTargetOnly(len) &&
++            Aj.state.audienceTargetOnlyAvailable)) {
+@@ -2350,0 +2398,7 @@
++          if (country_source == 'phone') {
++            user_targets.push(l('WEB_AD_TARGET_USER_PHONE_LOCATIONS', lang_params));
++          } else {
++            user_targets.push(l('WEB_AD_TARGET_USER_LOCATIONS', lang_params));
++          }
++        } else if (Aj.state.globalUserTargetAvailable) {
++          lang_params.locations = l('WEB_AD_TARGET_ALL_COUNTRIES');
+@@ -2352,0 +2407,11 @@
++        if (country_source == 'phone' &&
++            len.countries &&
++            len.exclude_phone_countries &&
++            NewAd.hasSharedValue(Aj.state.$form.field('countries').data('value'), Aj.state.$form.field('exclude_phone_countries').data('value'))) {
++          Ads.showFieldError(Aj.state.$form.field('countries'), l('ADS_ERROR_TARGET_COUNTRY_CONFLICT'));
++        } else if (country_source == 'ip' &&
++            len.countries &&
++            len.exclude_countries &&
++            NewAd.hasSharedValue(Aj.state.$form.field('countries').data('value'), Aj.state.$form.field('exclude_countries').data('value'))) {
++          Ads.showFieldError(Aj.state.$form.field('countries'), l('ADS_ERROR_TARGET_COUNTRY_CONFLICT'));
++        }
+@@ -2391,0 +2457,6 @@
++        if (len.exclude_countries > 0) {
++          overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_COUNTRIES', lang_params) + '</div>';
++        }
++        if (len.exclude_phone_countries > 0) {
++          overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_PHONE_COUNTRIES', lang_params) + '</div>';
++        }
+@@ -2448,0 +2520,1 @@
++      $form.field('country_source').length ? $form.field('country_source').value() : '',
+@@ -2524,0 +2597,3 @@
++    var country_source = $form.field('country_source').length
++      ? $form.field('country_source').value()
++      : '';
+@@ -2565,0 +2641,4 @@
++    if (country_source &&
++        target_type == 'users') {
++      params.country_source = country_source;
++    }
+@@ -2663,0 +2743,3 @@
++    var country_source = $form.field('country_source').length
++      ? $form.field('country_source').value()
++      : '';
+@@ -2688,0 +2771,4 @@
++    if (country_source &&
++        target_type == 'users') {
++      params.country_source = country_source;
++    }
+@@ -2754,0 +2841,4 @@
++    if ($form.field('country_source').length) {
++      $form.field('country_source').value('ip');
++      NewAd.updateCountrySourceVisibility($form);
++    }
+@@ -3233,0 +3324,34 @@
++  initMigratePopup: function() {
++    var cont = Aj.layer;
++    Aj.onLayerLoad(function(layerState) {
++      layerState.$form = $('.js-migrate-form', cont);
++      layerState.$form.on('submit', Account.eSubmitMigratePopupForm);
++      cont.on('click.curLayer', '.js-migrate-form .submit-form-btn', Account.eSubmitMigratePopupForm);
++    });
++    Aj.onLayerUnload(function(layerState) {
++      layerState.$form.off('submit', Account.eSubmitMigratePopupForm);
++      cont.off('click.curLayer', '.js-migrate-form .submit-form-btn', Account.eSubmitMigratePopupForm);
++    });
++  },
++  eSubmitMigratePopupForm: function(e) {
++    e.preventDefault();
++    var $form = Aj.layerState.$form;
++    if ($form.data('disabled')) {
++      return false;
++    }
++    $form.data('disabled', true);
++    Aj.apiRequest('migrateTonAccount', {
++      owner_id: $form.field('owner_id').value(),
++      confirm_hash: $form.field('confirm_hash').value()
++    }, function(result) {
++      $form.data('disabled', false);
++      if (result.error) {
++        return showAlert(result.error);
++      }
++      closePopup(Aj.layer);
++      if (result.redirect_to) {
++        Aj.location(result.redirect_to);
++      }
++    });
++    return false;
++  },
+@@ -3239,0 +3364,1 @@
++        requestGeneration: 0,
+@@ -3246,0 +3372,1 @@
++        restoredAttemptId: '',
+@@ -3249,1 +3375,2 @@
+-        ownerId: $('.js-fiat-payment-form', cont).field('owner_id').value()
++        ownerId: $('.js-fiat-payment-form', cont).field('owner_id').value(),
++        creditCurrency: $('.js-fiat-payment-form', cont).attr('data-currency')
+@@ -3256,0 +3384,2 @@
++      $('<div class="js-fiat-payment-recovery" hidden>Having trouble with this payment? <a href="#" class="js-fiat-payment-method" data-method="new_payment">Start a new payment</a></div>')
++        .insertBefore($('.js-fiat-payment-frame', cont));
+@@ -3265,0 +3395,1 @@
++          payment.restoredAttemptId = saved.attemptId;
+@@ -3300,0 +3431,1 @@
++    var requestGeneration = payment.requestGeneration;
+@@ -3302,0 +3434,1 @@
++      if (payment.stopped || payment.requestGeneration !== requestGeneration) return;
+@@ -3304,1 +3435,0 @@
+-      if (payment.stopped) return;
+@@ -3328,0 +3460,3 @@
++    if (typeof result.credit_currency !== 'undefined') {
++      payment.creditCurrency = result.credit_currency;
++    }
+@@ -3357,1 +3491,1 @@
+-      Account.fiatText('Payment completed. Gram has been credited to your balance.');
++      Account.fiatText(payment.creditCurrency == 3 ? 'Payment completed. USD has been credited to your balance.' : 'Payment completed. Gram has been credited to your balance.');
+@@ -3370,0 +3505,5 @@
++    var showRecovery = payment.restoredAttemptId &&
++      payment.restoredAttemptId === payment.attemptId &&
++      result.status === 'verification_required' &&
++      !payment.verificationFinished;
++    $('.js-fiat-payment-recovery', Aj.layer).prop('hidden', !showRecovery);
+@@ -3396,1 +3535,6 @@
+-    if (payment.busy) return;
++    if (key === 'new_payment') {
++      showConfirm('Starting a new payment does not cancel the current one. If the current payment completes later, its amount will also be credited.', function() {
++        Account.fiatOpenMethod('new_order');
++      }, 'Start new payment', false, 'Keep current payment');
++      return;
++    }
+@@ -3397,0 +3542,4 @@
++      payment.requestGeneration++;
++      payment.busy = false;
++      clearTimeout(payment.timer);
++      payment.timer = false;
+@@ -3399,0 +3548,4 @@
++      payment.restoredAttemptId = '';
++      payment.verificationFinished = false;
++      payment.status = '';
++      payment.methods = [];
+@@ -3400,0 +3553,1 @@
++      Account.fiatText('');
+@@ -3408,0 +3562,1 @@
++    if (payment.busy) return;
+@@ -3478,0 +3633,1 @@
++      $('.js-fiat-payment-recovery', Aj.layer).prop('hidden', true);
+
