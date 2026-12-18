@@ -1,0 +1,25 @@
+diff --git a/a-/promote.js b/a-/promote.js
+@@ -2232,10 +2231,0 @@
+-  hasSharedValue: function(values1, values2) {
+-    values1 = values1 || [];
+-    values2 = values2 || [];
+-    for (var i = 0; i < values1.length; i++) {
+-      if (values2.indexOf(values1[i]) !== -1) {
+-        return true;
+-      }
+-    }
+-    return false;
+-  },
+@@ -2417,11 +2406,0 @@
+-        if (use_phone_country &&
+-            len.countries &&
+-            len.exclude_phone_countries &&
+-            NewAd.hasSharedValue(Aj.state.$form.field('countries').data('value'), Aj.state.$form.field('exclude_phone_countries').data('value'))) {
+-          Ads.showFieldError(Aj.state.$form.field('countries'), l('ADS_ERROR_TARGET_COUNTRY_CONFLICT'));
+-        } else if (!use_phone_country &&
+-            len.countries &&
+-            len.exclude_countries &&
+-            NewAd.hasSharedValue(Aj.state.$form.field('countries').data('value'), Aj.state.$form.field('exclude_countries').data('value'))) {
+-          Ads.showFieldError(Aj.state.$form.field('countries'), l('ADS_ERROR_TARGET_COUNTRY_CONFLICT'));
+-        }
+
