@@ -1,0 +1,25 @@
+diff --git a/help.getAppConfig.json b/help.getAppConfig.json
+@@ -1907,1 +1907,1 @@
+-          "value": 0.7444880146261147
++          "value": 0.7473180463513008
+@@ -3043,0 +3044,16 @@
++      },
++      {
++        "_": "types.JsonObjectValue",
++        "key": "sim_bind_enabled",
++        "value": {
++          "_": "types.JsonBool",
++          "value": false
++        }
++      },
++      {
++        "_": "types.JsonObjectValue",
++        "key": "sim_bind_native",
++        "value": {
++          "_": "types.JsonBool",
++          "value": false
++        }
+@@ -3047,1 +3063,1 @@
+-  "hash": 527746024
++  "hash": 1653027525
+
