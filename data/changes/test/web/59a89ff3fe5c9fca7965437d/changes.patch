@@ -1,0 +1,83 @@
+diff --git a/a-/promote.js b/a-/promote.js
+@@ -649,1 +649,1 @@
+-      NewAd.updatePhoneCountryVisibility(state.$form, false);
++      NewAd.updateLocationsVisibility(state.$form, false);
+@@ -825,1 +825,1 @@
+-    NewAd.updatePhoneCountryVisibility(Aj.state.$form, true);
++    NewAd.updateLocationsVisibility(Aj.state.$form, true);
+@@ -829,1 +829,1 @@
+-  countrySourceValue: function($form) {
++  usePhoneCountryValue: function($form) {
+@@ -832,1 +832,1 @@
+-      return '';
++      return null;
+@@ -834,1 +834,1 @@
+-    return $usePhoneCountryField.prop('checked') ? 'phone' : 'ip';
++    return $usePhoneCountryField.prop('checked');
+@@ -836,1 +836,1 @@
+-  updatePhoneCountryVisibility: function($form, animate) {
++  updateLocationsVisibility: function($form, animate) {
+@@ -838,4 +838,3 @@
+-    if (!$usePhoneCountryField.length) {
+-      return;
+-    }
+-    var is_phone = $usePhoneCountryField.prop('checked');
++    var is_phone = $usePhoneCountryField.length && $usePhoneCountryField.prop('checked');
++    var country_values = $form.field('countries').data('value') || [];
++    var visible = !is_phone && country_values.length > 0;
+@@ -843,1 +842,1 @@
+-    if (is_phone &&
++    if (!visible &&
+@@ -849,1 +848,1 @@
+-      $locationsWrap.slideToggle(!is_phone);
++      $locationsWrap.slideToggle(visible);
+@@ -851,1 +850,1 @@
+-      $locationsWrap.toggleClass('shide', is_phone);
++      $locationsWrap.toggleClass('shide', !visible);
+@@ -1085,2 +1084,3 @@
+-      if (NewAd.countrySourceValue($form)) {
+-        params.country_source = NewAd.countrySourceValue($form);
++      var use_phone_country = NewAd.usePhoneCountryValue($form);
++      if (use_phone_country !== null) {
++        params.use_phone_country = use_phone_country ? 1 : 0;
+@@ -1521,0 +1522,3 @@
++    if (field == 'countries') {
++      NewAd.updateLocationsVisibility(Aj.state.$form, true);
++    }
+@@ -2396,1 +2399,1 @@
+-      var country_source = NewAd.countrySourceValue(Aj.state.$form) || 'ip';
++      var use_phone_country = NewAd.usePhoneCountryValue(Aj.state.$form) === true;
+@@ -2408,1 +2411,1 @@
+-          if (country_source == 'phone') {
++          if (use_phone_country) {
+@@ -2417,1 +2420,1 @@
+-        if (country_source == 'phone' &&
++        if (use_phone_country &&
+@@ -2422,1 +2425,1 @@
+-        } else if (country_source == 'ip' &&
++        } else if (!use_phone_country &&
+@@ -2530,1 +2533,1 @@
+-      NewAd.countrySourceValue($form),
++      NewAd.usePhoneCountryValue($form) === null ? '' : (NewAd.usePhoneCountryValue($form) ? 1 : 0),
+@@ -2607,1 +2610,1 @@
+-    var country_source = NewAd.countrySourceValue($form);
++    var use_phone_country = NewAd.usePhoneCountryValue($form);
+@@ -2649,1 +2652,1 @@
+-    if (country_source &&
++    if (use_phone_country !== null &&
+@@ -2651,1 +2654,1 @@
+-      params.country_source = country_source;
++      params.use_phone_country = use_phone_country ? 1 : 0;
+@@ -2751,1 +2754,1 @@
+-    var country_source = NewAd.countrySourceValue($form);
++    var use_phone_country = NewAd.usePhoneCountryValue($form);
+@@ -2777,1 +2780,1 @@
+-    if (country_source &&
++    if (use_phone_country !== null &&
+@@ -2779,1 +2782,1 @@
+-      params.country_source = country_source;
++      params.use_phone_country = use_phone_country ? 1 : 0;
+@@ -2849,1 +2852,1 @@
+-      NewAd.updatePhoneCountryVisibility($form, false);
++      NewAd.updateLocationsVisibility($form, false);
+
