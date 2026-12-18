@@ -1,0 +1,98 @@
+diff --git a/i-/promote.css b/i-/promote.css
+@@ -5260,0 +5261,6 @@
++.pr-info-block .pr-btn {
++  font-size: 12px;
++  line-height: 16px;
++  padding: 6px 8px;
++  margin: 7px 0 2px;
++}
+@@ -6884,0 +6891,6 @@
++.js-fiat-payment-recovery {
++  margin-top: 8px;
++  font-size: 13px;
++  line-height: 20px;
++  color: var(--text-secondary-color);
++}
+
+diff --git a/i-/promote.js b/i-/promote.js
+@@ -3234,0 +3235,34 @@
++  initMigratePopup: function() {
++    var cont = Aj.layer;
++    Aj.onLayerLoad(function(layerState) {
++      layerState.$form = $('.js-migrate-form', cont);
++      layerState.$form.on('submit', Account.eSubmitMigratePopupForm);
++      cont.on('click.curLayer', '.js-migrate-form .submit-form-btn', Account.eSubmitMigratePopupForm);
++    });
++    Aj.onLayerUnload(function(layerState) {
++      layerState.$form.off('submit', Account.eSubmitMigratePopupForm);
++      cont.off('click.curLayer', '.js-migrate-form .submit-form-btn', Account.eSubmitMigratePopupForm);
++    });
++  },
++  eSubmitMigratePopupForm: function(e) {
++    e.preventDefault();
++    var $form = Aj.layerState.$form;
++    if ($form.data('disabled')) {
++      return false;
++    }
++    $form.data('disabled', true);
++    Aj.apiRequest('migrateTonAccount', {
++      owner_id: $form.field('owner_id').value(),
++      confirm_hash: $form.field('confirm_hash').value()
++    }, function(result) {
++      $form.data('disabled', false);
++      if (result.error) {
++        return showAlert(result.error);
++      }
++      closePopup(Aj.layer);
++      if (result.redirect_to) {
++        Aj.location(result.redirect_to);
++      }
++    });
++    return false;
++  },
+@@ -3240,0 +3275,1 @@
++        requestGeneration: 0,
+@@ -3247,0 +3283,1 @@
++        restoredAttemptId: '',
+@@ -3258,0 +3295,2 @@
++      $('<div class="js-fiat-payment-recovery" hidden>Having trouble with this payment? <a href="#" class="js-fiat-payment-method" data-method="new_payment">Start a new payment</a></div>')
++        .insertBefore($('.js-fiat-payment-frame', cont));
+@@ -3267,0 +3306,1 @@
++          payment.restoredAttemptId = saved.attemptId;
+@@ -3302,0 +3342,1 @@
++    var requestGeneration = payment.requestGeneration;
+@@ -3304,0 +3345,1 @@
++      if (payment.stopped || payment.requestGeneration !== requestGeneration) return;
+@@ -3306,1 +3346,0 @@
+-      if (payment.stopped) return;
+@@ -3375,0 +3416,5 @@
++    var showRecovery = payment.restoredAttemptId &&
++      payment.restoredAttemptId === payment.attemptId &&
++      result.status === 'verification_required' &&
++      !payment.verificationFinished;
++    $('.js-fiat-payment-recovery', Aj.layer).prop('hidden', !showRecovery);
+@@ -3401,1 +3446,6 @@
+-    if (payment.busy) return;
++    if (key === 'new_payment') {
++      showConfirm('Starting a new payment does not cancel the current one. If the current payment completes later, its amount will also be credited.', function() {
++        Account.fiatOpenMethod('new_order');
++      }, 'Start new payment', false, 'Keep current payment');
++      return;
++    }
+@@ -3402,0 +3453,4 @@
++      payment.requestGeneration++;
++      payment.busy = false;
++      clearTimeout(payment.timer);
++      payment.timer = false;
+@@ -3404,0 +3459,4 @@
++      payment.restoredAttemptId = '';
++      payment.verificationFinished = false;
++      payment.status = '';
++      payment.methods = [];
+@@ -3405,0 +3464,1 @@
++      Account.fiatText('');
+@@ -3413,0 +3473,1 @@
++    if (payment.busy) return;
+@@ -3483,0 +3544,1 @@
++      $('.js-fiat-payment-recovery', Aj.layer).prop('hidden', true);
+
