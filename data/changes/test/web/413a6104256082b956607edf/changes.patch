@@ -1,0 +1,15 @@
+diff --git a/a-/promote.js b/a-/promote.js
+@@ -841,5 +840,0 @@
+-    var $locationsField = $form.field('locations');
+-    if (!visible &&
+-        ($locationsField.data('value') || []).length) {
+-      $locationsField.trigger('reset');
+-    }
+@@ -2390,1 +2385,2 @@
+-      if (!len.locations && !len.countries &&
++      var len_locations = use_phone_country ? 0 : len.locations;
++      if (!len_locations && !len.countries &&
+@@ -2397,1 +2393,1 @@
+-        if (len.locations > 0) {
++        if (len_locations > 0) {
+
