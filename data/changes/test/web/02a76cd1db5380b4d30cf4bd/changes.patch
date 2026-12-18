@@ -1,0 +1,89 @@
+diff --git a/a-/promote.js b/a-/promote.js
+@@ -639,3 +639,3 @@
+-      state.countrySourceRadio = state.$form.field('country_source');
+-      if (state.countrySourceRadio.length) {
+-        state.countrySourceRadio.fieldEl().on('change.curPage', NewAd.onCountrySourceChange);
++      state.usePhoneCountryCheckbox = state.$form.field('use_phone_country');
++      if (state.usePhoneCountryCheckbox.length) {
++        state.usePhoneCountryCheckbox.on('change.curPage', NewAd.onUsePhoneCountryChange);
+@@ -649,1 +649,1 @@
+-      NewAd.updateCountrySourceVisibility(state.$form);
++      NewAd.updatePhoneCountryVisibility(state.$form, false);
+@@ -690,2 +690,2 @@
+-      if (state.countrySourceRadio.length) {
+-        state.countrySourceRadio.fieldEl().off('.curPage');
++      if (state.usePhoneCountryCheckbox.length) {
++        state.usePhoneCountryCheckbox.off('.curPage');
+@@ -824,2 +824,2 @@
+-  onCountrySourceChange: function() {
+-    NewAd.updateCountrySourceVisibility(Aj.state.$form);
++  onUsePhoneCountryChange: function() {
++    NewAd.updatePhoneCountryVisibility(Aj.state.$form, true);
+@@ -829,3 +829,10 @@
+-  updateCountrySourceVisibility: function($form) {
+-    var $countrySourceField = $form.field('country_source');
+-    if (!$countrySourceField.length) {
++  countrySourceValue: function($form) {
++    var $usePhoneCountryField = $form.field('use_phone_country');
++    if (!$usePhoneCountryField.length) {
++      return '';
++    }
++    return $usePhoneCountryField.prop('checked') ? 'phone' : 'ip';
++  },
++  updatePhoneCountryVisibility: function($form, animate) {
++    var $usePhoneCountryField = $form.field('use_phone_country');
++    if (!$usePhoneCountryField.length) {
+@@ -834,1 +841,1 @@
+-    var is_phone = $countrySourceField.value() == 'phone';
++    var is_phone = $usePhoneCountryField.prop('checked');
+@@ -840,1 +847,6 @@
+-    $('.js-field-locations-wrap', $form).toggleClass('shide', is_phone);
++    var $locationsWrap = $('.js-field-locations-wrap', $form);
++    if (animate) {
++      $locationsWrap.slideToggle(!is_phone);
++    } else {
++      $locationsWrap.toggleClass('shide', is_phone);
++    }
+@@ -1073,2 +1085,2 @@
+-      if ($form.field('country_source').length) {
+-        params.country_source = $form.field('country_source').value();
++      if (NewAd.countrySourceValue($form)) {
++        params.country_source = NewAd.countrySourceValue($form);
+@@ -1084,2 +1096,2 @@
+-      'countries', 'locations', 'exclude_countries', 'exclude_phone_countries', 'user_langs', 'user_topics', 'exclude_user_topics',
+-      'user_chats', 'exclude_user_chats', 'audiences', 'exclude_audiences',
++      'countries', 'locations', 'user_langs', 'user_topics', 'user_chats', 'audiences',
++      'exclude_countries', 'exclude_phone_countries', 'exclude_user_topics', 'exclude_user_chats', 'exclude_audiences',
+@@ -2384,3 +2396,1 @@
+-      var country_source = Aj.state.$form.field('country_source').length
+-        ? Aj.state.$form.field('country_source').value()
+-        : 'ip';
++      var country_source = NewAd.countrySourceValue(Aj.state.$form) || 'ip';
+@@ -2445,0 +2456,6 @@
++        if (len.exclude_countries > 0) {
++          overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_COUNTRIES', lang_params) + '</div>';
++        }
++        if (len.exclude_phone_countries > 0) {
++          overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_PHONE_COUNTRIES', lang_params) + '</div>';
++        }
+@@ -2457,6 +2472,0 @@
+-        if (len.exclude_countries > 0) {
+-          overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_COUNTRIES', lang_params) + '</div>';
+-        }
+-        if (len.exclude_phone_countries > 0) {
+-          overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_PHONE_COUNTRIES', lang_params) + '</div>';
+-        }
+@@ -2520,1 +2530,1 @@
+-      $form.field('country_source').length ? $form.field('country_source').value() : '',
++      NewAd.countrySourceValue($form),
+@@ -2597,3 +2607,1 @@
+-    var country_source = $form.field('country_source').length
+-      ? $form.field('country_source').value()
+-      : '';
++    var country_source = NewAd.countrySourceValue($form);
+@@ -2743,3 +2751,1 @@
+-    var country_source = $form.field('country_source').length
+-      ? $form.field('country_source').value()
+-      : '';
++    var country_source = NewAd.countrySourceValue($form);
+
