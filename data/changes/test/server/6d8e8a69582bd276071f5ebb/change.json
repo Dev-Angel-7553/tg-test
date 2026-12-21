@@ -1,0 +1,15 @@
+{
+  "category": "server",
+  "change_date": "2026-12-21T16:43:15Z",
+  "change_id": "6d8e8a69582bd276071f5ebb",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 1,
+      "deletions": 1,
+      "filename": "help.getPremiumPromo.json",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}

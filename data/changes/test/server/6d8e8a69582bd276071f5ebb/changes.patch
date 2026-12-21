@@ -1,0 +1,5 @@
+diff --git a/help.getPremiumPromo.json b/help.getPremiumPromo.json
+@@ -36,1 +36,1 @@
+-  "status_text": "[не отслеживается чекером в целях безопасности]",
++  "status_text": "[not tracked by the checker for security reasons]",
+
