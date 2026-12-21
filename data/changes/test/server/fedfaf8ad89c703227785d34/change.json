@@ -1,0 +1,15 @@
+{
+  "category": "server",
+  "change_date": "2026-12-21T13:44:26Z",
+  "change_id": "fedfaf8ad89c703227785d34",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 24,
+      "deletions": 1,
+      "filename": "messages.getVoipModels.json",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
