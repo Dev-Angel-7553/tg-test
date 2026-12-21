@@ -1,0 +1,35 @@
+diff --git a/help.getAppConfig.json b/help.getAppConfig.json
+--- 
++++ 
+@@ -1728,24 +1727,0 @@
+-        "key": "freeze_since_date",
+-        "value": {
+-          "_": "types.JsonNumber",
+-          "value": 1797889656.0
+-        }
+-      },
+-      {
+-        "_": "types.JsonObjectValue",
+-        "key": "freeze_until_date",
+-        "value": {
+-          "_": "types.JsonNumber",
+-          "value": 1800568056.0
+-        }
+-      },
+-      {
+-        "_": "types.JsonObjectValue",
+-        "key": "freeze_appeal_url",
+-        "value": {
+-          "_": "types.JsonString",
+-          "value": "https://t.me/SpamBot"
+-        }
+-      },
+-      {
+-        "_": "types.JsonObjectValue",
+@@ -1931,1 +1907,1 @@
+-          "value": 0.7218668293918282
++          "value": 0.7473180463513008
+@@ -3087,1 +3063,1 @@
+-  "hash": 1278574966
++  "hash": 1653027525
+
