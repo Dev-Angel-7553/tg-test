@@ -1,0 +1,1269 @@
+{
+  "category": "other",
+  "change_date": "2026-12-23T17:04:04Z",
+  "change_id": "06306da09653b69a2e33d657",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/Burger_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/Cake_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/Coke_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/Cookie_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/Donut_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/Flan_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/Fries_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/Hotdog_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/Icecream_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/Pizza_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/Popcorn_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/ProductSansBold.ttf",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/ProductSansRegular.ttf",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/SiteAndroid.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/SiteAndroid_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/SiteDesktop.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/SiteDesktop_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/SiteTDesktop.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/SiteTDesktop_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/SiteiOS.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/SiteiOS_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/Tako_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/bt_favicon.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/cd_favicon.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/dropdown.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/emoji0.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/emoji1.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/emoji2.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/emoji3.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/emoji4.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/emoji5.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/emoji6.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/emoji7.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/face.jpg",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/favicon.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/fragment.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/grain.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/mark-golden.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/mark-star.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/themeMoon.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/themeSun.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/tile-backdrop.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/Burger_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/Cake_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/Coke_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/Cookie_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/Donut_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/Flan_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/Fries_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/Hotdog_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/Icecream_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/Pizza_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/Popcorn_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/ProductSansBold.ttf",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/ProductSansRegular.ttf",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/SiteAndroid.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/SiteAndroid_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/SiteDesktop.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/SiteDesktop_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/SiteTDesktop.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/SiteTDesktop_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/SiteiOS.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/SiteiOS_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/Tako_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/bt_favicon.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/cd_favicon.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/dropdown.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/emoji0.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/emoji1.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/emoji2.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/emoji3.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/emoji4.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/emoji5.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/emoji6.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/emoji7.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/face.jpg",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/favicon.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/fragment.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/grain.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/mark-golden.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/mark-star.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/themeMoon.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/themeSun.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/tile-backdrop.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/Burger_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/Cake_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/Coke_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/Cookie_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/Donut_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/Flan_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/Fries_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/Hotdog_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/Icecream_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/Pizza_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/Popcorn_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/ProductSansBold.ttf",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/ProductSansRegular.ttf",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/SiteAndroid.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/SiteAndroid_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/SiteDesktop.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/SiteDesktop_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/SiteTDesktop.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/SiteTDesktop_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/SiteiOS.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/SiteiOS_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/Tako_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/bt_favicon.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/cd_favicon.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/dropdown.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/emoji0.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/emoji1.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/emoji2.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/emoji3.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/emoji4.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/emoji5.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/emoji6.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/emoji7.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/face.jpg",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/favicon.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/fragment.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/grain.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/mark-golden.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/mark-star.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/themeMoon.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/themeSun.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/tile-backdrop.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/Burger_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/Cake_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/Coke_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/Cookie_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/Donut_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/Flan_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/Fries_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/Hotdog_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/Icecream_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/Pizza_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/Popcorn_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/ProductSansBold.ttf",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/ProductSansRegular.ttf",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/SiteAndroid.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/SiteAndroid_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/SiteDesktop.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/SiteDesktop_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/SiteTDesktop.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/SiteTDesktop_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/SiteiOS.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/SiteiOS_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/Tako_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/bt_favicon.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/cd_favicon.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/dropdown.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/emoji0.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/emoji1.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/emoji2.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/emoji3.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/emoji4.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/emoji5.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/emoji6.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/emoji7.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/face.jpg",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/favicon.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/fragment.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/grain.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/mark-golden.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/mark-star.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/themeMoon.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/themeSun.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/tile-backdrop.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/Burger_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/Cake_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/Coke_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/Cookie_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/Donut_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/Flan_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/Fries_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/Hotdog_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/Icecream_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/Pizza_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/Popcorn_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/ProductSansBold.ttf",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/ProductSansRegular.ttf",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/SiteAndroid.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/SiteAndroid_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/SiteDesktop.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/SiteDesktop_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/SiteTDesktop.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/SiteTDesktop_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/SiteiOS.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/SiteiOS_2x.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/Tako_148.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/bt_favicon.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/cd_favicon.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/dropdown.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/emoji0.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/emoji1.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/emoji2.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/emoji3.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/emoji4.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/emoji5.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/emoji6.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/emoji7.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/face.jpg",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/favicon.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/fragment.ico",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/grain.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/mark-golden.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/mark-star.png",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/themeMoon.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/themeSun.webp",
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/tile-backdrop.png",
+      "status": "removed"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
