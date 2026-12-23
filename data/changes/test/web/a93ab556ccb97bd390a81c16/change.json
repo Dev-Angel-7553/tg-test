@@ -1,0 +1,309 @@
+{
+  "category": "web",
+  "change_date": "2026-12-23T16:55:09Z",
+  "change_id": "a93ab556ccb97bd390a81c16",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 24,
+      "deletions": 0,
+      "filename": "a-/browser-theme.js",
+      "status": "added"
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "filename": "a-/bt_icon.svg",
+      "status": "added"
+    },
+    {
+      "additions": 573,
+      "deletions": 0,
+      "filename": "a-/bugtracker-board.css",
+      "status": "added"
+    },
+    {
+      "additions": 966,
+      "deletions": 0,
+      "filename": "a-/bugtracker-board.js",
+      "status": "added"
+    },
+    {
+      "additions": 340,
+      "deletions": 0,
+      "filename": "a-/bugtracker-theme.js",
+      "status": "added"
+    },
+    {
+      "additions": 154,
+      "deletions": 0,
+      "filename": "a-/bugtracker-view.js",
+      "status": "added"
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "filename": "a-/fragment_icon.svg",
+      "status": "added"
+    },
+    {
+      "additions": 549,
+      "deletions": 0,
+      "filename": "a-/translations-dark.css",
+      "status": "added"
+    },
+    {
+      "additions": 383,
+      "deletions": 0,
+      "filename": "a-/translations-theme.js",
+      "status": "added"
+    },
+    {
+      "additions": 3,
+      "deletions": 0,
+      "filename": "a-/xLogo.svg",
+      "status": "added"
+    },
+    {
+      "additions": 24,
+      "deletions": 0,
+      "filename": "b-/browser-theme.js",
+      "status": "added"
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "filename": "b-/bt_icon.svg",
+      "status": "added"
+    },
+    {
+      "additions": 573,
+      "deletions": 0,
+      "filename": "b-/bugtracker-board.css",
+      "status": "added"
+    },
+    {
+      "additions": 966,
+      "deletions": 0,
+      "filename": "b-/bugtracker-board.js",
+      "status": "added"
+    },
+    {
+      "additions": 340,
+      "deletions": 0,
+      "filename": "b-/bugtracker-theme.js",
+      "status": "added"
+    },
+    {
+      "additions": 154,
+      "deletions": 0,
+      "filename": "b-/bugtracker-view.js",
+      "status": "added"
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "filename": "b-/fragment_icon.svg",
+      "status": "added"
+    },
+    {
+      "additions": 549,
+      "deletions": 0,
+      "filename": "b-/translations-dark.css",
+      "status": "added"
+    },
+    {
+      "additions": 383,
+      "deletions": 0,
+      "filename": "b-/translations-theme.js",
+      "status": "added"
+    },
+    {
+      "additions": 3,
+      "deletions": 0,
+      "filename": "b-/xLogo.svg",
+      "status": "added"
+    },
+    {
+      "additions": 24,
+      "deletions": 0,
+      "filename": "i-/browser-theme.js",
+      "status": "added"
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "filename": "i-/bt_icon.svg",
+      "status": "added"
+    },
+    {
+      "additions": 573,
+      "deletions": 0,
+      "filename": "i-/bugtracker-board.css",
+      "status": "added"
+    },
+    {
+      "additions": 966,
+      "deletions": 0,
+      "filename": "i-/bugtracker-board.js",
+      "status": "added"
+    },
+    {
+      "additions": 340,
+      "deletions": 0,
+      "filename": "i-/bugtracker-theme.js",
+      "status": "added"
+    },
+    {
+      "additions": 154,
+      "deletions": 0,
+      "filename": "i-/bugtracker-view.js",
+      "status": "added"
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "filename": "i-/fragment_icon.svg",
+      "status": "added"
+    },
+    {
+      "additions": 549,
+      "deletions": 0,
+      "filename": "i-/translations-dark.css",
+      "status": "added"
+    },
+    {
+      "additions": 383,
+      "deletions": 0,
+      "filename": "i-/translations-theme.js",
+      "status": "added"
+    },
+    {
+      "additions": 3,
+      "deletions": 0,
+      "filename": "i-/xLogo.svg",
+      "status": "added"
+    },
+    {
+      "additions": 24,
+      "deletions": 0,
+      "filename": "l-/browser-theme.js",
+      "status": "added"
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "filename": "l-/bt_icon.svg",
+      "status": "added"
+    },
+    {
+      "additions": 573,
+      "deletions": 0,
+      "filename": "l-/bugtracker-board.css",
+      "status": "added"
+    },
+    {
+      "additions": 966,
+      "deletions": 0,
+      "filename": "l-/bugtracker-board.js",
+      "status": "added"
+    },
+    {
+      "additions": 340,
+      "deletions": 0,
+      "filename": "l-/bugtracker-theme.js",
+      "status": "added"
+    },
+    {
+      "additions": 154,
+      "deletions": 0,
+      "filename": "l-/bugtracker-view.js",
+      "status": "added"
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "filename": "l-/fragment_icon.svg",
+      "status": "added"
+    },
+    {
+      "additions": 549,
+      "deletions": 0,
+      "filename": "l-/translations-dark.css",
+      "status": "added"
+    },
+    {
+      "additions": 383,
+      "deletions": 0,
+      "filename": "l-/translations-theme.js",
+      "status": "added"
+    },
+    {
+      "additions": 3,
+      "deletions": 0,
+      "filename": "l-/xLogo.svg",
+      "status": "added"
+    },
+    {
+      "additions": 24,
+      "deletions": 0,
+      "filename": "y-/browser-theme.js",
+      "status": "added"
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "filename": "y-/bt_icon.svg",
+      "status": "added"
+    },
+    {
+      "additions": 573,
+      "deletions": 0,
+      "filename": "y-/bugtracker-board.css",
+      "status": "added"
+    },
+    {
+      "additions": 966,
+      "deletions": 0,
+      "filename": "y-/bugtracker-board.js",
+      "status": "added"
+    },
+    {
+      "additions": 340,
+      "deletions": 0,
+      "filename": "y-/bugtracker-theme.js",
+      "status": "added"
+    },
+    {
+      "additions": 154,
+      "deletions": 0,
+      "filename": "y-/bugtracker-view.js",
+      "status": "added"
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "filename": "y-/fragment_icon.svg",
+      "status": "added"
+    },
+    {
+      "additions": 549,
+      "deletions": 0,
+      "filename": "y-/translations-dark.css",
+      "status": "added"
+    },
+    {
+      "additions": 383,
+      "deletions": 0,
+      "filename": "y-/translations-theme.js",
+      "status": "added"
+    },
+    {
+      "additions": 3,
+      "deletions": 0,
+      "filename": "y-/xLogo.svg",
+      "status": "added"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
