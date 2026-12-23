@@ -1,0 +1,99 @@
+{
+  "category": "other",
+  "change_date": "2026-12-23T16:55:09Z",
+  "change_id": "d4445d06e413b61e75d2cb1f",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 24,
+      "deletions": 0,
+      "filename": "a-/bugtracker-manifest.json",
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/mark-golden.png",
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "a-/mark-star.png",
+      "status": "added"
+    },
+    {
+      "additions": 24,
+      "deletions": 0,
+      "filename": "b-/bugtracker-manifest.json",
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/mark-golden.png",
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "b-/mark-star.png",
+      "status": "added"
+    },
+    {
+      "additions": 24,
+      "deletions": 0,
+      "filename": "i-/bugtracker-manifest.json",
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/mark-golden.png",
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "i-/mark-star.png",
+      "status": "added"
+    },
+    {
+      "additions": 24,
+      "deletions": 0,
+      "filename": "l-/bugtracker-manifest.json",
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/mark-golden.png",
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "l-/mark-star.png",
+      "status": "added"
+    },
+    {
+      "additions": 24,
+      "deletions": 0,
+      "filename": "y-/bugtracker-manifest.json",
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/mark-golden.png",
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "filename": "y-/mark-star.png",
+      "status": "added"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}

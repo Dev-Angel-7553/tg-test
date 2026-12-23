@@ -1,0 +1,160 @@
+diff --git a/a-/bugtracker-manifest.json b/a-/bugtracker-manifest.json
+@@ -0,0 +1,24 @@
++{
++  "name": "Telegram Bug Tracker",
++  "short_name": "Bugs",
++  "display": "standalone",
++  "background_color": "#ffffff",
++  "theme_color": "#238fe1",
++  "icons": [
++    {
++      "src": "/img/bt_apple-touch-icon.png",
++      "sizes": "180x180",
++      "type": "image/png"
++    },
++    {
++      "src": "/img/bt_favicon-32x32.png",
++      "sizes": "32x32",
++      "type": "image/png"
++    },
++    {
++      "src": "/img/bt_favicon-16x16.png",
++      "sizes": "16x16",
++      "type": "image/png"
++    }
++  ]
++}
+diff --git a/a-/mark-golden.png b/a-/mark-golden.png
+# Patch unavailable; see change.json for status.
+
+diff --git a/a-/mark-star.png b/a-/mark-star.png
+# Patch unavailable; see change.json for status.
+
+diff --git a/b-/bugtracker-manifest.json b/b-/bugtracker-manifest.json
+@@ -0,0 +1,24 @@
++{
++  "name": "Telegram Bug Tracker",
++  "short_name": "Bugs",
++  "display": "standalone",
++  "background_color": "#ffffff",
++  "theme_color": "#238fe1",
++  "icons": [
++    {
++      "src": "/img/bt_apple-touch-icon.png",
++      "sizes": "180x180",
++      "type": "image/png"
++    },
++    {
++      "src": "/img/bt_favicon-32x32.png",
++      "sizes": "32x32",
++      "type": "image/png"
++    },
++    {
++      "src": "/img/bt_favicon-16x16.png",
++      "sizes": "16x16",
++      "type": "image/png"
++    }
++  ]
++}
+diff --git a/b-/mark-golden.png b/b-/mark-golden.png
+# Patch unavailable; see change.json for status.
+
+diff --git a/b-/mark-star.png b/b-/mark-star.png
+# Patch unavailable; see change.json for status.
+
+diff --git a/i-/bugtracker-manifest.json b/i-/bugtracker-manifest.json
+@@ -0,0 +1,24 @@
++{
++  "name": "Telegram Bug Tracker",
++  "short_name": "Bugs",
++  "display": "standalone",
++  "background_color": "#ffffff",
++  "theme_color": "#238fe1",
++  "icons": [
++    {
++      "src": "/img/bt_apple-touch-icon.png",
++      "sizes": "180x180",
++      "type": "image/png"
++    },
++    {
++      "src": "/img/bt_favicon-32x32.png",
++      "sizes": "32x32",
++      "type": "image/png"
++    },
++    {
++      "src": "/img/bt_favicon-16x16.png",
++      "sizes": "16x16",
++      "type": "image/png"
++    }
++  ]
++}
+diff --git a/i-/mark-golden.png b/i-/mark-golden.png
+# Patch unavailable; see change.json for status.
+
+diff --git a/i-/mark-star.png b/i-/mark-star.png
+# Patch unavailable; see change.json for status.
+
+diff --git a/l-/bugtracker-manifest.json b/l-/bugtracker-manifest.json
+@@ -0,0 +1,24 @@
++{
++  "name": "Telegram Bug Tracker",
++  "short_name": "Bugs",
++  "display": "standalone",
++  "background_color": "#ffffff",
++  "theme_color": "#238fe1",
++  "icons": [
++    {
++      "src": "/img/bt_apple-touch-icon.png",
++      "sizes": "180x180",
++      "type": "image/png"
++    },
++    {
++      "src": "/img/bt_favicon-32x32.png",
++      "sizes": "32x32",
++      "type": "image/png"
++    },
++    {
++      "src": "/img/bt_favicon-16x16.png",
++      "sizes": "16x16",
++      "type": "image/png"
++    }
++  ]
++}
+diff --git a/l-/mark-golden.png b/l-/mark-golden.png
+# Patch unavailable; see change.json for status.
+
+diff --git a/l-/mark-star.png b/l-/mark-star.png
+# Patch unavailable; see change.json for status.
+
+diff --git a/y-/bugtracker-manifest.json b/y-/bugtracker-manifest.json
+@@ -0,0 +1,24 @@
++{
++  "name": "Telegram Bug Tracker",
++  "short_name": "Bugs",
++  "display": "standalone",
++  "background_color": "#ffffff",
++  "theme_color": "#238fe1",
++  "icons": [
++    {
++      "src": "/img/bt_apple-touch-icon.png",
++      "sizes": "180x180",
++      "type": "image/png"
++    },
++    {
++      "src": "/img/bt_favicon-32x32.png",
++      "sizes": "32x32",
++      "type": "image/png"
++    },
++    {
++      "src": "/img/bt_favicon-16x16.png",
++      "sizes": "16x16",
++      "type": "image/png"
++    }
++  ]
++}
+diff --git a/y-/mark-golden.png b/y-/mark-golden.png
+# Patch unavailable; see change.json for status.
+
+diff --git a/y-/mark-star.png b/y-/mark-star.png
+# Patch unavailable; see change.json for status.
+
