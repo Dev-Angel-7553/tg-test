@@ -1,0 +1,141 @@
+{
+  "category": "web",
+  "change_date": "2026-12-23T17:24:26Z",
+  "change_id": "9f268d0e0f0eb2703514b90f",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 190,
+      "deletions": 0,
+      "filename": "a-/captchafox.js",
+      "status": "added"
+    },
+    {
+      "additions": 298,
+      "deletions": 0,
+      "filename": "a-/dashboard.css",
+      "status": "added"
+    },
+    {
+      "additions": 190,
+      "deletions": 0,
+      "filename": "b-/captchafox.js",
+      "status": "added"
+    },
+    {
+      "additions": 298,
+      "deletions": 0,
+      "filename": "b-/dashboard.css",
+      "status": "added"
+    },
+    {
+      "additions": 1739,
+      "deletions": 0,
+      "filename": "b-/premiumbot-web-3d.js",
+      "status": "added"
+    },
+    {
+      "additions": 263,
+      "deletions": 0,
+      "filename": "b-/premiumbot-web-host.js",
+      "status": "added"
+    },
+    {
+      "additions": 1088,
+      "deletions": 0,
+      "filename": "b-/premiumbot-web.css",
+      "status": "added"
+    },
+    {
+      "additions": 3685,
+      "deletions": 0,
+      "filename": "b-/premiumbot-web.js",
+      "status": "added"
+    },
+    {
+      "additions": 190,
+      "deletions": 0,
+      "filename": "i-/captchafox.js",
+      "status": "added"
+    },
+    {
+      "additions": 298,
+      "deletions": 0,
+      "filename": "i-/dashboard.css",
+      "status": "added"
+    },
+    {
+      "additions": 190,
+      "deletions": 0,
+      "filename": "l-/captchafox.js",
+      "status": "added"
+    },
+    {
+      "additions": 298,
+      "deletions": 0,
+      "filename": "l-/dashboard.css",
+      "status": "added"
+    },
+    {
+      "additions": 1739,
+      "deletions": 0,
+      "filename": "l-/premiumbot-web-3d.js",
+      "status": "added"
+    },
+    {
+      "additions": 263,
+      "deletions": 0,
+      "filename": "l-/premiumbot-web-host.js",
+      "status": "added"
+    },
+    {
+      "additions": 1088,
+      "deletions": 0,
+      "filename": "l-/premiumbot-web.css",
+      "status": "added"
+    },
+    {
+      "additions": 3685,
+      "deletions": 0,
+      "filename": "l-/premiumbot-web.js",
+      "status": "added"
+    },
+    {
+      "additions": 190,
+      "deletions": 0,
+      "filename": "y-/captchafox.js",
+      "status": "added"
+    },
+    {
+      "additions": 298,
+      "deletions": 0,
+      "filename": "y-/dashboard.css",
+      "status": "added"
+    },
+    {
+      "additions": 1739,
+      "deletions": 0,
+      "filename": "y-/premiumbot-web-3d.js",
+      "status": "added"
+    },
+    {
+      "additions": 263,
+      "deletions": 0,
+      "filename": "y-/premiumbot-web-host.js",
+      "status": "added"
+    },
+    {
+      "additions": 1088,
+      "deletions": 0,
+      "filename": "y-/premiumbot-web.css",
+      "status": "added"
+    },
+    {
+      "additions": 3685,
+      "deletions": 0,
+      "filename": "y-/premiumbot-web.js",
+      "status": "added"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
