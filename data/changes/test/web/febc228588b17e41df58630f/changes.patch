@@ -1,0 +1,141 @@
+diff --git a/a-/promote.js b/a-/promote.js
+@@ -639,4 +638,0 @@
+-      state.usePhoneCountryCheckbox = state.$form.field('use_phone_country');
+-      if (state.usePhoneCountryCheckbox.length) {
+-        state.usePhoneCountryCheckbox.on('change.curPage', NewAd.onUsePhoneCountryChange);
+-      }
+@@ -649,1 +644,0 @@
+-      NewAd.updateLocationsVisibility(state.$form, false);
+@@ -690,3 +684,0 @@
+-      if (state.usePhoneCountryCheckbox.length) {
+-        state.usePhoneCountryCheckbox.off('.curPage');
+-      }
+@@ -824,24 +815,0 @@
+-  onUsePhoneCountryChange: function() {
+-    NewAd.updateLocationsVisibility(Aj.state.$form, true);
+-    NewAd.updateAdTargetOverview();
+-    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
+-  },
+-  usePhoneCountryValue: function($form) {
+-    var $usePhoneCountryField = $form.field('use_phone_country');
+-    if (!$usePhoneCountryField.length) {
+-      return null;
+-    }
+-    return $usePhoneCountryField.prop('checked');
+-  },
+-  updateLocationsVisibility: function($form, animate) {
+-    var $usePhoneCountryField = $form.field('use_phone_country');
+-    var is_phone = $usePhoneCountryField.length && $usePhoneCountryField.prop('checked');
+-    var country_values = $form.field('countries').data('value') || [];
+-    var visible = !is_phone && country_values.length > 0;
+-    var $locationsWrap = $('.js-field-locations-wrap', $form);
+-    if (animate) {
+-      $locationsWrap.slideToggle(visible);
+-    } else {
+-      $locationsWrap.toggleClass('shide', !visible);
+-    }
+-  },
+@@ -1079,4 +1046,0 @@
+-      var use_phone_country = NewAd.usePhoneCountryValue($form);
+-      if (use_phone_country !== null) {
+-        params.use_phone_country = use_phone_country ? 1 : 0;
+-      }
+@@ -1091,3 +1055,3 @@
+-      'countries', 'locations', 'user_langs', 'user_topics', 'user_chats', 'audiences',
+-      'exclude_countries', 'exclude_phone_countries', 'exclude_user_topics', 'exclude_user_chats', 'exclude_audiences',
+-      'exclude_langs', 'bots', 'search_queries', 'search_countries'];
++      'countries', 'locations', 'user_langs', 'user_topics', 'exclude_user_topics',
++      'user_chats', 'exclude_user_chats', 'audiences', 'exclude_audiences',
++      'bots', 'search_queries', 'search_countries'];
+@@ -1517,3 +1480,0 @@
+-    if (field == 'countries') {
+-      NewAd.updateLocationsVisibility(Aj.state.$form, true);
+-    }
+@@ -2233,2 +2193,0 @@
+-        !len.exclude_countries &&
+-        !len.exclude_phone_countries &&
+@@ -2358,1 +2317,1 @@
+-      } else if (!len.langs && len.topics && !Aj.state.anyLanguageAvailable) {
++      } else if (!len.langs && len.topics) {
+@@ -2361,1 +2320,1 @@
+-      if (!len.langs && !len.topics && !len.channels && !global_only_exclusions ||
++      if (!len.langs && !len.topics && !len.channels ||
+@@ -2363,1 +2322,1 @@
+-          !len.langs && len.topics && !Aj.state.anyLanguageAvailable) {
++          !len.langs && len.topics) {
+@@ -2366,5 +2325,1 @@
+-        var global_only_exclusions = !len.langs && !len.topics && !len.channels && Aj.state.anyLanguageAvailable &&
+-          (len.exclude_langs || len.exclude_topics || len.exclude_channels);
+-        if (global_only_exclusions) {
+-          overview += '<div class="pr-form-info-block plus">' + l('WEB_AD_TARGET_ALL_CHANNELS', lang_params) + '</div>';
+-        } else if (len.langs > 0) {
++        if (len.langs > 0) {
+@@ -2376,2 +2330,0 @@
+-        } else if (len.topics > 0) {
+-          overview += '<div class="pr-form-info-block plus">' + l('WEB_AD_TARGET_TOPICS_ANY_LANGUAGE', lang_params) + '</div>';
+@@ -2382,3 +2334,0 @@
+-        if (len.exclude_langs > 0) {
+-          overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_EXCLUDE_LANGS', lang_params) + '</div>';
+-        }
+@@ -2393,9 +2343,2 @@
+-      var use_phone_country = NewAd.usePhoneCountryValue(Aj.state.$form) === true;
+-      var len_locations = use_phone_country ? 0 : len.locations;
+-      if (!len_locations && !len.countries &&
+-          !Aj.state.globalUserTargetAvailable &&
+-          !(NewAd.isAudienceTargetOnly(len) &&
+-            Aj.state.audienceTargetOnlyAvailable)) {
+-        overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_NOTHING') + '</div>';
+-      }
+-      if (!global_only_exclusions) {
++      if (!len.locations && !len.countries && !(NewAd.isAudienceTargetOnly(len) &&
++         Aj.state.audienceTargetOnlyAvailable)) {
+@@ -2404,6 +2346,0 @@
+-        var global_only_exclusions = !len_locations && !len.countries && !len.user_langs && !len.user_topics && !len.user_chats && !len.audiences && !len.device && Aj.state.globalUserTargetAvailable &&
+-          (len.exclude_user_topics || len.exclude_user_chats || len.exclude_countries || len.exclude_phone_countries || len.exclude_audiences ||
+-           Aj.state.excludePoliticCheckbox.prop('checked') || Aj.state.excludeCryptoCheckbox.prop('checked'));
+-        if (global_only_exclusions) {
+-          overview += '<div class="pr-form-info-block plus">' + l('WEB_AD_TARGET_ALL_USERS', lang_params) + '</div>';
+-        }
+@@ -2411,1 +2348,1 @@
+-        if (len_locations > 0) {
++        if (len.locations > 0) {
+@@ -2415,5 +2352,1 @@
+-          if (use_phone_country) {
+-            user_targets.push(l('WEB_AD_TARGET_USER_PHONE_LOCATIONS', lang_params));
+-          } else {
+-            user_targets.push(l('WEB_AD_TARGET_USER_LOCATIONS', lang_params));
+-          }
++          user_targets.push(l('WEB_AD_TARGET_USER_LOCATIONS', lang_params));
+@@ -2442,1 +2375,1 @@
+-        if (!global_only_exclusions && Aj.state.onlyPoliticCheckbox.prop('checked')) {
++        if (Aj.state.onlyPoliticCheckbox.prop('checked')) {
+@@ -2446,1 +2379,1 @@
+-        } else if (!global_only_exclusions) {
++        } else {
+@@ -2449,6 +2381,0 @@
+-        if (len.exclude_countries > 0) {
+-          overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_COUNTRIES', lang_params) + '</div>';
+-        }
+-        if (len.exclude_phone_countries > 0) {
+-          overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_PHONE_COUNTRIES', lang_params) + '</div>';
+-        }
+@@ -2523,1 +2449,0 @@
+-      NewAd.usePhoneCountryValue($form) === null ? '' : (NewAd.usePhoneCountryValue($form) ? 1 : 0),
+@@ -2600,1 +2525,0 @@
+-    var use_phone_country = NewAd.usePhoneCountryValue($form);
+@@ -2642,3 +2566,0 @@
+-    if (use_phone_country !== null) {
+-      params.use_phone_country = use_phone_country ? 1 : 0;
+-    }
+@@ -2743,1 +2664,0 @@
+-    var use_phone_country = NewAd.usePhoneCountryValue($form);
+@@ -2769,3 +2689,0 @@
+-    if (use_phone_country !== null) {
+-      params.use_phone_country = use_phone_country ? 1 : 0;
+-    }
+@@ -2838,4 +2755,0 @@
+-    if ($form.field('use_phone_country').length) {
+-      $form.field('use_phone_country').prop('checked', false);
+-      NewAd.updateLocationsVisibility($form, false);
+-    }
+
