@@ -1,0 +1,33 @@
+{
+  "category": "web",
+  "change_date": "2026-12-24T13:49:35Z",
+  "change_id": "8eef2a92756c5b7d2d21dc4d",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 1739,
+      "deletions": 0,
+      "filename": "i-/premiumbot-web-3d.js",
+      "status": "added"
+    },
+    {
+      "additions": 263,
+      "deletions": 0,
+      "filename": "i-/premiumbot-web-host.js",
+      "status": "added"
+    },
+    {
+      "additions": 1088,
+      "deletions": 0,
+      "filename": "i-/premiumbot-web.css",
+      "status": "added"
+    },
+    {
+      "additions": 3685,
+      "deletions": 0,
+      "filename": "i-/premiumbot-web.js",
+      "status": "added"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
