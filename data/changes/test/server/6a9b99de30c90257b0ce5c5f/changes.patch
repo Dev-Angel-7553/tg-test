@@ -1,0 +1,27 @@
+diff --git a/help.getAppConfig.json b/help.getAppConfig.json
+@@ -1907,1 +1907,1 @@
+-          "value": 0.7473180463513008
++          "value": 0.7327157361633047
+@@ -3034,1 +3034,17 @@
+-          "value": "premium"
++          "value": "enabled"
++        }
++      },
++      {
++        "_": "types.JsonObjectValue",
++        "key": "feed_translations_mode_nopremium",
++        "value": {
++          "_": "types.JsonBool",
++          "value": true
++        }
++      },
++      {
++        "_": "types.JsonObjectValue",
++        "key": "feed_translations_neighbors_nopremium",
++        "value": {
++          "_": "types.JsonBool",
++          "value": true
+@@ -3063,1 +3079,1 @@
+-  "hash": 1653027525
++  "hash": 1077980874
+
