@@ -1,0 +1,45 @@
+diff --git a/a-/promote.js b/a-/promote.js
+@@ -601,0 +602,1 @@
++      NewAd.updateCountryPairFields(state.$form);
+@@ -824,0 +826,1 @@
++    NewAd.updateCountryPairFields(Aj.state.$form);
+@@ -835,0 +838,36 @@
++  updateCountryPairFields: function($form) {
++    var is_phone = NewAd.usePhoneCountryValue($form) === true;
++    var active_exclude_field = is_phone ? 'exclude_phone_countries' : 'exclude_countries';
++    var country_fields = ['countries', 'exclude_countries', 'exclude_phone_countries'];
++    for (var i = 0; i < country_fields.length; i++) {
++      var field = country_fields[i];
++      var $fieldEl = $form.field(field);
++      if (!$fieldEl.length) {
++        continue;
++      }
++      var selOpts = $fieldEl.data('selOpts') || {};
++      if (field == 'countries') {
++        selOpts.pairedField = active_exclude_field;
++      } else {
++        selOpts.pairedField = field == active_exclude_field ? 'countries' : false;
++      }
++      $fieldEl.data('selOpts', selOpts);
++    }
++    NewAd.removePairedCountryValues($form, 'countries', active_exclude_field);
++  },
++  removePairedCountryValues: function($form, include_field, exclude_field) {
++    var $includeField = $form.field(include_field);
++    var $excludeField = $form.field(exclude_field);
++    if (!$includeField.length ||
++        !$excludeField.length) {
++      return;
++    }
++    var include_values = $includeField.data('value') || [];
++    var exclude_values = $excludeField.data('value') || [];
++    for (var i = 0; i < include_values.length; i++) {
++      if (exclude_values.indexOf(include_values[i]) !== -1) {
++        $includeField.trigger('deselectval', [include_values[i]]);
++        $includeField.data('prevval', '');
++      }
++    }
++  },
+@@ -2850,0 +2889,1 @@
++      NewAd.updateCountryPairFields($form);
+
