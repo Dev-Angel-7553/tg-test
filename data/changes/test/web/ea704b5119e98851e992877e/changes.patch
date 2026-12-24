@@ -1,0 +1,3301 @@
+diff --git a/a-/premiumbot-web-3d.js b/a-/premiumbot-web-3d.js
+@@ -0,0 +1,1739 @@
++window.Premium3D = window.Premium3D || (function() {
++  'use strict';
++
++  var ASSETS_BASE = window.PMA_ASSETS_BASE || '/resources/premiumbot/3d/';
++  var instances = [];
++
++  var parked = [];
++
++  var assetCache = null;
++
++  function clamp(value) {
++    return Math.min(Math.max(value, 0), 1);
++  }
++
++  function smoothstep(t) {
++    return t * t * (3 - 2 * t);
++  }
++
++  function parseHex(hex) {
++    var s = hex.charAt(0) === '#' ? hex.slice(1) : hex;
++    if (s.length === 3) {
++      s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
++    }
++    var value = parseInt(s, 16);
++    if (isNaN(value) || s.length !== 6) {
++      return null;
++    }
++    return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
++  }
++
++  function luminance(hex) {
++    var rgb = parseHex(hex) || [0, 0, 0];
++    return (rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114) / 255000;
++  }
++
++  function mixHex(a, b, k) {
++    var ca = parseHex(a) || [0, 0, 0];
++    var cb = parseHex(b) || [0, 0, 0];
++    var out = [0, 0, 0];
++    for (var i = 0; i < 3; i++) {
++      out[i] = Math.round(ca[i] + (cb[i] - ca[i]) * k);
++    }
++    return '#' + out.map(function(v) {
++      return ('0' + Math.max(0, Math.min(255, v)).toString(16)).slice(-2);
++    }).join('');
++  }
++
++  function cubicBezier(x1, y1, x2, y2) {
++    var cx = 3 * x1;
++    var cy = 3 * y1;
++    var bx = 3 * (x2 - x1) - cx;
++    var by = 3 * (y2 - y1) - cy;
++    var ax = 1 - cx - bx;
++    var ay = 1 - cy - by;
++    return function(time) {
++      var x = time;
++      for (var i = 1; i < 14; i++) {
++        var z = x * (cx + x * (bx + x * ax)) - time;
++        if (Math.abs(z) < 1e-3) {
++          break;
++        }
++        x -= z / (cx + x * (2 * bx + 3 * ax * x));
++      }
++      return x * (cy + x * (by + x * ay));
++    };
++  }
++
++  var EASE_OUT_QUINT = cubicBezier(0.23, 1, 0.32, 1);
++  var EASE_DEFAULT = cubicBezier(0.25, 0.1, 0.25, 1);
++  var EASE_OUT = cubicBezier(0, 0, 0.58, 1);
++  var EASE_IN = cubicBezier(0.42, 0, 1, 1);
++  var overshoot = function(t) {
++    return (t - 1) * (t - 1) * (3 * t - 1) + 1;
++  };
++  var linear = function(t) {
++    return t;
++  };
++
++  function shineAt(seconds) {
++    var cycle = seconds < 1 ? 0 : (seconds - 1) % 4;
++    return 2 * (0.87 - 1 + 1.6 * EASE_OUT(Math.min(Math.max((cycle - 1.1) / 0.9, 0), 1)));
++  }
++
++  var MESH_MAGIC = 0x4853454d;
++  var MESH_PLANES = 1;
++  var MESH_WIDE = 2;
++
++  function parseMesh(data) {
++    var view = new DataView(data);
++    if (data.byteLength < 16 || view.getUint32(0, true) !== MESH_MAGIC) {
++      throw new Error('not a mesh');
++    }
++    var vertices = view.getUint32(4, true);
++    var count = view.getUint32(8, true);
++    var flags = view.getUint32(12, true);
++    if (flags & ~(MESH_PLANES | MESH_WIDE)) {
++      throw new Error('unknown mesh flags');
++    }
++    var at = 16;
++    function take(n, size) {
++      var bytes = new Uint8Array(data, at, n * size);
++      at += n * size;
++      if (!(flags & MESH_PLANES)) {
++        return bytes.slice().buffer;
++      }
++      var out = new Uint8Array(n * size);
++      for (var b = 0; b < size; b++) {
++        for (var i = 0; i < n; i++) {
++          out[i * size + b] = bytes[b * n + i];
++        }
++      }
++      return out.buffer;
++    }
++    var positions = new Float32Array(take(vertices * 3, 4));
++    var uvs = new Float32Array(take(vertices * 2, 4));
++    var normals = new Float32Array(take(vertices * 3, 4));
++    var indices = flags & MESH_WIDE ? new Uint32Array(take(count, 4)) : new Uint16Array(take(count, 2));
++    var next = 0;
++    for (var i = 0; i < count; i++) {
++      var back = indices[i];
++      if (back > next) {
++        throw new Error('corrupt mesh');
++      }
++      indices[i] = next - back;
++      if (back === 0) {
++        next++;
++      }
++    }
++    if (next !== vertices || at !== data.byteLength) {
++      throw new Error('corrupt mesh');
++    }
++    return { positions: positions, uvs: uvs, normals: normals, indices: indices };
++  }
++
++  function around(d) {
++    return (((d % 360) + 540) % 360) - 180;
++  }
++
++  var SCROLL_DEG = 1;
++  var SCROLL_TOP = 720;
++  var SCROLL_ON = 48;
++  var SCROLL_PACE_MS = 50;
++  var SCROLL_GRIP_MS = 90;
++  var SCROLL_COAST_MS = 220;
++  var SCROLL_REST_MS = 64;
++
++  var LAND = { slow: 900, least: 450, most: 800 };
++  var FLING = { slow: 1250, least: 450, most: 1600, top: 2000, pace: 80 };
++
++  function landing(angle, speed, by) {
++    var reach = Math.min((speed * speed) / (2 * by.slow), (Math.abs(speed) * by.most) / 2000) * (speed < 0 ? -1 : 1);
++    var span = 360 * Math.round((angle + reach) / 360) - angle;
++    var ease = by.least + ((LAND.most - by.least) * Math.min(Math.abs(span), 180)) / 180;
++    var steady = speed * span > 0 ? (2000 * span) / speed : Infinity;
++    var ms = steady > by.most ? ease + ((by.most - ease) * by.most) / steady : Math.max(steady, by.least);
++    var lead = (speed * ms) / 1000;
++    return {
++      ms: ms,
++      path: function(t) {
++        return angle + lead * t * (1 - t) * (1 - t) + span * t * t * (3 - 2 * t);
++      },
++      speed: function(t) {
++        return ((lead * (1 - t) * (1 - 3 * t) + 6 * span * t * (1 - t)) * 1000) / ms;
++      }
++    };
++  }
++
++  var medal = function(t) {
++    var u = Math.pow(t, 1.25);
++    var over = Math.exp(-4.5 * u) * (Math.cos(3.83 * u) + 1.174 * Math.sin(3.83 * u));
++    return 1 - over * (u < 0.82 ? 1 : 1 - smoothstep((u - 0.82) / 0.18));
++  };
++
++  function iconMotion(kind, now) {
++
++    var m = { angleX: 0, angleY: 0, angleX2: 0, angleS: 0 };
++    var set = null;
++    var back = null;
++
++    var roll = null;
++
++    var scroll = { top: NaN, at: 0, pace: 0, speed: 0, still: 0, held: false };
++
++    var pace = { angle: 0, at: 0, rate: 0 };
++
++    var gone = false;
++    var idleAt = now + 2000;
++    var pointer = 0;
++    var order = kind === 'coin' ? [0] : [0, 1, 2, 3, 4];
++    var int = function(bound) {
++      return Math.floor(Math.random() * bound);
++    };
++    var shuffle = function() {
++      for (var i = order.length - 1; i > 0; i--) {
++        var j = int(i + 1);
++        var tmp = order[i];
++        order[i] = order[j];
++        order[j] = tmp;
++      }
++    };
++    shuffle();
++    var play = function(start, tracks) {
++      set = {
++        start: start,
++        tracks: tracks,
++        done: function(end) {
++          m.angleX = 0;
++          idleAt = end + 2000;
++        }
++      };
++    };
++    var startBack = function(start) {
++      set = null;
++      back = {
++        start: start,
++        tracks: [['angleX', [m.angleX, 0], 600, overshoot], ['angleX2', [m.angleX2, 0], 600, overshoot], ['angleY', [m.angleY, 0], 600, overshoot]]
++      };
++      idleAt = start + 2000;
++    };
++    var advance = function(run, now) {
++      var ended = true;
++      for (var t = 0; t < run.tracks.length; t++) {
++        var track = run.tracks[t];
++        var prop = track[0];
++        var v = track[1];
++        var duration = track[2];
++        var ease = track[3];
++        var delay = track[4] || 0;
++        var elapsed = now - run.start - delay;
++        if (elapsed < duration) {
++          ended = false;
++        }
++        if (elapsed < 0) {
++          continue;
++        }
++        var f = ease(Math.min(elapsed / duration, 1));
++        if (typeof v === 'function') {
++
++          m[prop] = v(f);
++          continue;
++        }
++        var n = v.length - 1;
++        var i = Math.min(Math.floor(Math.min(Math.max(f, 0), 1) * n), n - 1);
++        m[prop] = v[i] + (v[i + 1] - v[i]) * (f * n - i);
++      }
++      return ended;
++    };
++
++    var letGo = function(now) {
++      var run = landing(m.angleS, scroll.speed, LAND);
++      scroll.held = false;
++      scroll.pace = scroll.speed = 0;
++      roll = { start: now, run: run, tracks: [['angleS', run.path, run.ms, linear]] };
++    };
++    var startIdle = function(start) {
++      var i = order[pointer++];
++      if (pointer === order.length) {
++        shuffle();
++        pointer = 0;
++      }
++      var pull = int(4);
++      var turn = (kind === 'coin' ? 360 : 485) * (pull === 2 ? -1 : 1);
++      var x = m.angleX;
++      var y = m.angleY;
++      if (i === 0 && pull === 0 && kind !== 'coin') {
++        play(start, [['angleY', [y, 48], 2300, EASE_OUT_QUINT], ['angleY', [48, 0], 500, overshoot, 2300]]);
++      } else if (i === 0) {
++
++        play(start, [['angleX', [y, turn], 3000, EASE_OUT_QUINT], ['angleX', [turn, 0], 1000, overshoot, 3000]]);
++      } else if (i === 1) {
++        play(start, [['angleX', [x, 360], 8000, EASE_DEFAULT]]);
++      } else if (i === 2) {
++        play(start, [
++          ['angleX', [x, 184], 600, EASE_OUT],
++          ['angleY', [y, 50], 600, EASE_OUT],
++          ['angleX', [180, 0], 800, overshoot, 10000],
++          ['angleY', [60, 0], 800, overshoot, 10000],
++          ['angleX2', [0, 2, -3, 2, -1, 2, -3, 2, -1, 0], 10000, linear]
++        ]);
++      } else {
++        play(start, [['angleX', [x, 180], 600, EASE_DEFAULT], ['angleX', [180, 360], 600, EASE_DEFAULT, 2000]]);
++      }
++    };
++
++    return {
++      get angleX() { return m.angleX + m.angleS; },
++      get angleY() { return m.angleY; },
++      get angleX2() { return m.angleX2; },
++      tick: function(now) {
++        var dead = true;
++        var active;
++        if (roll && advance(roll, now)) {
++
++          roll = null;
++          m.angleS = 0;
++          if (idleAt !== null) {
++            idleAt = Math.max(idleAt, now + 2000);
++          }
++        }
++        if (set) {
++          active = set;
++          dead = advance(active, now);
++          if (dead && active.done) {
++            active.done(now);
++          }
++          if (dead) {
++            set = null;
++          }
++        } else if (back) {
++          dead = advance(back, now);
++          if (dead) {
++            back = null;
++          }
++        }
++        if (dead && idleAt !== null && now >= idleAt && !roll && !scroll.held) {
++          idleAt = null;
++          startIdle(now);
++        }
++        var dt = now - pace.at;
++        if (dt > 0) {
++
++          pace.rate += ((around(m.angleX - pace.angle) * 1000) / dt - pace.rate) * (1 - Math.exp(-dt / FLING.pace));
++        }
++        pace.angle = m.angleX;
++        pace.at = now;
++      },
++
++      scroll: function(now, top) {
++        var s = scroll;
++        var dt = now - s.at;
++        var moved = top - s.top;
++        s.at = now;
++        s.top = top;
++
++        if (gone || !(dt > 0) || moved !== moved) {
++          return;
++        }
++        s.pace += ((moved * 1000) / dt - s.pace) * (1 - Math.exp(-dt / SCROLL_PACE_MS));
++        var drive = SCROLL_TOP * Math.tanh((SCROLL_DEG * s.pace) / SCROLL_TOP);
++        s.still = moved && Math.abs(drive) >= SCROLL_ON / 2 ? 0 : s.still + dt;
++        if (!s.held) {
++          if (!moved || Math.abs(drive) < SCROLL_ON) {
++            return;
++          }
++
++          s.held = true;
++          s.speed = roll ? roll.run.speed(Math.min((now - roll.start) / roll.run.ms, 1)) : 0;
++          roll = null;
++        }
++        if (s.still >= SCROLL_REST_MS) {
++
++          letGo(now - dt);
++          return;
++        }
++        var slows = drive * s.speed >= 0 && Math.abs(drive) < Math.abs(s.speed);
++        s.speed += (drive - s.speed) * (1 - Math.exp(-dt / (slows ? SCROLL_COAST_MS : SCROLL_GRIP_MS)));
++        m.angleS += (s.speed * dt) / 1000;
++      },
++
++      settle: function(now, carry) {
++        scroll.top = NaN;
++        if (scroll.held) {
++          if (!carry) {
++            scroll.speed = 0;
++          }
++          letGo(now);
++        }
++      },
++      down: function() {
++
++        set = null;
++        back = null;
++        idleAt = null;
++        pace.rate = 0;
++      },
++
++      drag: function(distanceX, distanceY) {
++        m.angleX += distanceX * 0.5;
++        m.angleY += distanceY * 0.05;
++      },
++
++      up: function(now, carry) {
++        if (!carry) {
++          startBack(now);
++          return;
++        }
++        var run = landing(m.angleX, Math.max(-FLING.top, Math.min(FLING.top, pace.rate)), FLING);
++        back = null;
++        play(now, [['angleX', run.path, run.ms, linear], ['angleX2', [m.angleX2, 0], 600, overshoot], ['angleY', [m.angleY, 0], 600, overshoot]]);
++      },
++
++      flight: function(now, ms) {
++        var from = around(m.angleX);
++        var back360 = Math.abs(pace.rate) > 180 ? pace.rate < 0 : from < -90;
++        var span = (back360 ? -360 : 360) - from;
++        var lead = (pace.rate * ms) / 1000;
++        set = back = null;
++        idleAt = null;
++        m.angleX = from;
++        play(now + 16, [
++          ['angleX', function(t) { return from + span * medal(t) + lead * t * (1 - t) * (1 - t); }, ms, linear],
++          ['angleY', [m.angleY, 0], 400, EASE_OUT],
++          ['angleX2', [m.angleX2, 0], 400, EASE_OUT]
++        ]);
++      },
++
++      turn: function(now, way) {
++        set = back = null;
++        idleAt = null;
++        play(now + 16, [['angleX', [m.angleX, 360 * way], 760, EASE_DEFAULT], ['angleY', [m.angleY, 0], 400, EASE_OUT]]);
++      },
++
++      away: function(now, way, ms) {
++        back = null;
++        idleAt = null;
++
++        var turned = around(m.angleS);
++        var to = m.angleX + 90 * way + (90 - turned * way < 45 ? 180 * way : 0);
++        m.angleX += turned;
++        m.angleS = 0;
++        roll = null;
++        scroll.held = false;
++        gone = true;
++        set = {
++          start: now + 16,
++          tracks: [['angleX', [m.angleX, to], ms, EASE_IN], ['angleY', [m.angleY, 0], ms, EASE_OUT]],
++          done: null
++        };
++      },
++      come: function(now, way, ms, wait) {
++        set = back = roll = null;
++        idleAt = null;
++        scroll.held = false;
++        scroll.top = NaN;
++        m.angleS = 0;
++        m.angleX = -90 * way;
++        m.angleY = 0;
++        play(now + 16, [['angleX', [-90 * way, 0], ms, EASE_OUT, wait]]);
++      },
++      tap: function(now, fx, fy) {
++        set = back = null;
++        if (Math.abs(m.angleX) > 10) {
++          startBack(now);
++          return;
++        }
++        idleAt = null;
++        var x = (40 + int(30)) * fx;
++        var y = (40 + int(30)) * fy;
++        play(now + 16, [
++          ['angleX', [m.angleX, x], 220, EASE_OUT_QUINT],
++          ['angleX', [x, 0], 600, overshoot, 220],
++          ['angleY', [m.angleY, y], 220, EASE_OUT_QUINT],
++          ['angleY', [y, 0], 600, overshoot, 220]
++        ]);
++      }
++    };
++  }
++
++  var BEHIND = '#8878ff';
++  var GRADIENT = { star: '#e46ace #6b93ff', golden: '#fec846 #ec920a' };
++  var LIGHT_STAR = { gradient: '#476ad3 #b740a4', rest: 0.1, turn: 2.2, glint: '#bfdeff', behind: '#6f5ce0', page: 0.1 };
++  var ACCENT = { star: '#6f5ce0', golden: '#f9b004' };
++
++  function getAsset(name, binary) {
++    var url = ASSETS_BASE + name;
++    return fetch(url).then(function(response) {
++      if (!response.ok) {
++        throw new Error(name + ' ' + response.status);
++      }
++      return binary ? response.arrayBuffer() : response.text();
++    });
++  }
++
++  function getImage(name) {
++    return new Promise(function(resolve, reject) {
++      var img = new Image();
++      img.onload = function() { resolve(img); };
++      img.onerror = reject;
++      img.src = ASSETS_BASE + name;
++    });
++  }
++
++  function starTexture() {
++    return getAsset('start_texture.svg').then(function(svg) {
++      var canvas = document.createElement('canvas');
++      canvas.width = canvas.height = 240;
++      var ctx = canvas.getContext('2d');
++      ctx.scale(240 / 1024, 240 / 1024);
++      ctx.fillStyle = '#fff';
++      var match = /\sd="([^"]+)"/.exec(svg);
++      ctx.fill(new Path2D(match[1]));
++      return canvas;
++    });
++  }
++
++  var FRAG_COLOR = 'gl_FragColor = mix(premium_star(), golden_star(), golden);';
++
++  function withShine(fragment) {
++    return fragment
++      .replace('pow(specComp3, max(1., 30.))', 'pow(specComp3, max(1., 20.))')
++      .replace('void main() {', 'uniform float u_shine;\nuniform float u_rest;\nuniform float u_turn;\nuniform vec3 u_glint;\n\nvoid main() {')
++      .replace(
++        FRAG_COLOR,
++        FRAG_COLOR + '\n    float shine = (vUV.x + vUV.y - u_shine) / 0.144;\n    gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(gl_FragColor.a), 0.5 * exp(-shine * shine));' +
++          '\n    vec3 worldNormal = normalize(vec3(world * vec4(vNormal, 0.0)));' +
++          '\n    float rest = pow(max(dot(worldNormal, normalize(vec3(-0.265, 0.265, 0.927))), 0.0), 16.0);' +
++          '\n    gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(gl_FragColor.a), u_rest * rest * (1.0 - golden));' +
++          '\n    float side = pow(max(dot(worldNormal, normalize(vec3(-0.77, 0.17, 0.62))), 0.0), 14.0) + pow(max(dot(worldNormal, normalize(vec3(0.77, 0.17, 0.62))), 0.0), 14.0);' +
++          '\n    float turn = u_turn * (1.0 - smoothstep(0.94, 0.985, abs(world[2].z))) * side;' +
++          // The glint lights the edges in full and the front face by a third: the face keeps its gradient at any turn.
++          '\n    float front = smoothstep(0.8, 0.95, abs(vNormal.z));' +
++          '\n    gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(u_glint, vec3(1.0), 0.7 * clamp(turn - 1.0, 0.0, 1.0)) * gl_FragColor.a, clamp(turn, 0.0, 1.0) * (1.0 - 0.7 * front) * (1.0 - golden));'
++      );
++  }
++
++  function loadIcon() {
++    if (!assetCache) {
++      assetCache = Promise.all([
++        getAsset('star.mesh', true).then(parseMesh),
++        getAsset('vertex2.glsl'),
++        getAsset('fragment4.glsl').then(function(fragment) { return withShine(fragment); }),
++        starTexture(),
++        getImage('flecks.png')
++      ]).then(function(values) {
++        return { mesh: values[0], vertex: values[1], fragment: values[2], texture: values[3], flecks: values[4] };
++      });
++      assetCache.catch(function() {
++        assetCache = null;
++      });
++    }
++    return assetCache;
++  }
++
++  function getIconGL(canvas) {
++    try {
++      return canvas.getContext('webgl', {
++        powerPreference: 'low-power',
++        failIfMajorPerformanceCaveat: true,
++        preserveDrawingBuffer: false
++      });
++    } catch (error) {
++      return null;
++    }
++  }
++
++  function multiply(out, a, b) {
++    for (var i = 0; i < 16; i++) {
++      out[i] = 0;
++      for (var k = 0; k < 4; k++) {
++        out[i] = out[i] + a[k * 4 + (i % 4)] * b[(i & ~3) + k];
++      }
++    }
++    return out;
++  }
++
++  function startProgram(gl, assets) {
++    gl.getExtension('KHR_parallel_shader_compile');
++    var program = gl.createProgram();
++    [[gl.VERTEX_SHADER, assets.vertex], [gl.FRAGMENT_SHADER, assets.fragment]].forEach(function(pair) {
++      var shader = gl.createShader(pair[0]);
++      gl.shaderSource(shader, pair[1]);
++      gl.compileShader(shader);
++      gl.attachShader(program, shader);
++    });
++    gl.linkProgram(program);
++    return program;
++  }
++
++  function programDone(gl, program) {
++    var parallel = gl.getExtension('KHR_parallel_shader_compile');
++    return !parallel || !!gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR);
++  }
++
++  function createIcon(gl, program, kind, assets, shown) {
++    if (gl.isContextLost()) {
++      return null;
++    }
++    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
++      if (!gl.isContextLost()) {
++        console.warn('premium3d:', gl.getProgramInfoLog(program));
++      }
++      return null;
++    }
++    gl.useProgram(program);
++    gl.enable(gl.DEPTH_TEST);
++    var at = {};
++    var u = function(name) {
++      if (!(name in at)) {
++        at[name] = gl.getUniformLocation(program, name);
++      }
++      return at[name];
++    };
++    var attributes = ['a_TexCoordinate', 'a_Normal', 'vPosition'].map(function(name) {
++      var location = gl.getAttribLocation(program, name);
++      if (location >= 0) {
++        gl.enableVertexAttribArray(location);
++      }
++      return location;
++    });
++    var mesh = assets.mesh;
++    if (mesh.indices instanceof Uint32Array && !gl.getExtension('OES_element_index_uint')) {
++      return null;
++    }
++    var indexBuffer = gl.createBuffer();
++    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
++    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.indices, gl.STATIC_DRAW);
++    var model = {
++      count: mesh.indices.length,
++      type: mesh.indices instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT,
++      indices: indexBuffer,
++      buffers: [mesh.uvs, mesh.normals, mesh.positions].map(function(data) {
++        var buffer = gl.createBuffer();
++        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
++        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
++        return buffer;
++      })
++    };
++
++    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
++    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
++    var texture = function(unit, source, clamp, existing) {
++      var t = existing || gl.createTexture();
++      gl.activeTexture(gl.TEXTURE0 + unit);
++      gl.bindTexture(gl.TEXTURE_2D, t);
++      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
++      if (clamp) {
++        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
++        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
++      }
++      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
++      return t;
++    };
++    texture(0, assets.texture, kind !== 'coin');
++    texture(1, assets.flecks, false);
++    ['u_Texture', 'u_NormalMap', 'u_BackgroundTexture'].forEach(function(name, i) {
++      gl.uniform1i(u(name), i);
++    });
++    gl.uniform1i(u('type'), 0);
++    gl.uniform1f(u('golden'), kind === 'golden' ? 1 : 0);
++    gl.uniform1f(u('u_diffuse'), 1);
++    gl.uniform1f(u('normalSpec'), 0.2);
++    gl.uniform3f(u('normalSpecColor'), 1, 1, 1);
++    gl.uniform3f(u('specColor'), 1, 1, 1);
++    GRADIENT[kind].split(' ').forEach(function(hex, i) {
++      gl.uniform3fv(u('gradientColor' + (i + 1)), parseHex(hex).map(function(v) { return v / 255; }));
++    });
++    gl.uniform1f(u('u_rest'), 0.9);
++    gl.uniform3fv(u('u_glint'), parseHex(LIGHT_STAR.glint).map(function(v) { return v / 255; }));
++
++    var background = null;
++    var backgroundTexture = null;
++
++    var p = 1 / Math.tan((53.13 * Math.PI) / 360);
++    var pv = new Float32Array([0, 0, 0, 0, 0, p, 0, 0, 0, 0, -201 / 199, -1, 0, 0, (201 * 100 - 400) / 199, 100]);
++    var world = new Float32Array(16);
++    var mvp = new Float32Array(16);
++    world[15] = 1;
++    var enterAlpha = shown ? 1 : 0;
++    var xOffset = 0;
++    var time = 0;
++
++    return {
++
++      tint: function(from, to, mix) {
++        var a = GRADIENT[from].split(' ');
++        var b = GRADIENT[to].split(' ');
++        gl.uniform1f(u('golden'), (from === 'golden' ? 1 - mix : 0) + (to === 'golden' ? mix : 0));
++        for (var i = 0; i < a.length; i++) {
++          gl.uniform3fv(u('gradientColor' + (i + 1)), parseHex(mixHex(a[i], b[i], mix)).map(function(v) { return v / 255; }));
++        }
++        if (mix >= 1) {
++          kind = to;
++        }
++      },
++      setBackground: function(hex) {
++        background = document.createElement('canvas');
++        background.width = background.height = 50;
++        var ctx = background.getContext('2d');
++        var dark = luminance(hex) < 0.5;
++        var light = !dark && kind === 'star';
++        ctx.fillStyle = light ? mixHex(LIGHT_STAR.behind, hex, LIGHT_STAR.page) : mixHex(BEHIND, hex, 0.5);
++        ctx.fillRect(0, 0, 50, 50);
++        gl.uniform1i(u('night'), dark ? 1 : 0);
++        var gradient = light ? LIGHT_STAR.gradient : GRADIENT[kind];
++        gradient.split(' ').forEach(function(c, i) {
++          gl.uniform3fv(u('gradientColor' + (i + 1)), parseHex(c).map(function(v) { return v / 255; }));
++        });
++        gl.uniform1f(u('u_rest'), light ? LIGHT_STAR.rest : 0.9);
++        gl.uniform1f(u('u_turn'), light ? LIGHT_STAR.turn : 0);
++
++        gl.uniform1f(u('spec1'), dark ? 1 : 2);
++        gl.uniform1f(u('spec2'), 0.3);
++      },
++      draw: function(f, still) {
++        var w = gl.drawingBufferWidth;
++        var h = gl.drawingBufferHeight;
++        gl.viewport(0, 0, w, h);
++        gl.clearColor(0, 0, 0, 0);
++        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
++        if (background) {
++          backgroundTexture = texture(2, background, true, backgroundTexture);
++          background = null;
++        }
++        pv[0] = p / (w / h);
++
++        var a = (-(f.angleY + f.pitch) * Math.PI) / 180;
++        var b = (-(f.angleX + f.yaw) * Math.PI) / 180;
++        var ca = Math.cos(a);
++        var sa = Math.sin(a);
++        var cb = Math.cos(b);
++        var sb = Math.sin(b);
++        world[0] = cb;
++        world[1] = sa * sb;
++        world[2] = -ca * sb;
++        world[5] = ca;
++        world[6] = sa;
++        world[8] = sb;
++        world[9] = -sa * cb;
++        world[10] = ca * cb;
++        world[13] = f.angleX2;
++        if (still) {
++          enterAlpha = 1;
++        }
++        time += f.dt;
++        gl.uniformMatrix4fv(u('uMVPMatrix'), false, multiply(mvp, pv, world));
++        gl.uniformMatrix4fv(u('world'), false, world);
++        gl.uniform1f(u('f_xOffset'), xOffset);
++        gl.uniform1f(u('f_alpha'), enterAlpha);
++        gl.uniform2f(u('resolution'), w, h);
++        gl.uniform1f(u('time'), time);
++        gl.uniform1f(u('u_shine'), still ? shineAt(0) : shineAt(time));
++        for (var k = 0; k < model.buffers.length; k++) {
++          gl.bindBuffer(gl.ARRAY_BUFFER, model.buffers[k]);
++          gl.vertexAttribPointer(attributes[k], k ? 3 : 2, gl.FLOAT, false, 0, 0);
++        }
++        gl.uniform1i(u('modelIndex'), 0);
++        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, model.indices);
++        gl.drawElements(gl.TRIANGLES, model.count, model.type, 0);
++
++        enterAlpha = Math.min(1, enterAlpha + 16 / 220);
++        xOffset = (xOffset + 0.0005) % 1;
++      }
++    };
++  }
++
++  var motionQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
++
++  var pageTop = 0;
++  function readScroll() {
++    pageTop = window.pageYOffset;
++  }
++
++  var active = true;
++
++  function prefersReducedMotion() {
++    return !!motionQuery && motionQuery.matches;
++  }
++
++  function webApp() {
++    return window.Telegram && window.Telegram.WebApp;
++  }
++
++  var STAR_LEAN = true;
++  var LEAN_MS = 40;
++  var LEAN_REST_S = 4;
++
++  var LEAN_CAP_S = 0.1;
++  var LEAN_G = 0.2;
++
++  var LEAN_GRACE_MS = 500;
++
++  var leanReaders = [];
++  var leanAllowed = null;
++  var leanOn = false;
++  var leanTimer = 0;
++  var leanBound = false;
++
++  var lean = { x: 0, y: 0, rest: null, at: 0, can: leanCan, want: leanWant };
++
++  function leanCount(beta, gamma, angle) {
++    var x = Math.cos(beta) * Math.sin(gamma);
++    var y = -Math.sin(beta);
++    var c = Math.cos(angle);
++    var s = Math.sin(angle);
++    return [x * c - y * s, x * s + y * c];
++  }
++
++  function leanSample(state, beta, gamma, angle, now) {
++    var pose = leanCount(beta, gamma, angle);
++    if (!state.rest) {
++      state.rest = pose.slice();
++    } else {
++      var settle = 1 - Math.exp(-Math.min(Math.max(now - state.at, 0) / 1000, LEAN_CAP_S) / LEAN_REST_S);
++      state.rest[0] += (pose[0] - state.rest[0]) * settle;
++      state.rest[1] += (pose[1] - state.rest[1]) * settle;
++    }
++    state.at = now;
++    state.x = pose[0] - state.rest[0];
++    state.y = pose[1] - state.rest[1];
++  }
++
++  function screenAngle() {
++    var turn = window.screen && window.screen.orientation ? window.screen.orientation.angle : window.orientation;
++    return (typeof turn === 'number' ? turn : 0) * Math.PI / 180;
++  }
++
++  function leanCan() {
++    if (leanAllowed === null) {
++      var app = webApp();
++      leanAllowed = !!app && !!app.DeviceOrientation && (app.platform === 'ios' || app.platform === 'android') &&
++        typeof app.isVersionAtLeast === 'function' && app.isVersionAtLeast('8.0');
++    }
++    return leanAllowed;
++  }
++
++  function leanWant(who, on) {
++    var at = leanReaders.indexOf(who);
++    if (on && at < 0 && leanCan()) {
++      leanReaders.push(who);
++      clearTimeout(leanTimer);
++      leanTimer = 0;
++      if (!leanOn) {
++        leanStart();
++      }
++    } else if (!on && at >= 0) {
++      leanReaders.splice(at, 1);
++      if (!leanReaders.length && leanOn) {
++        if (document.visibilityState === 'hidden' || !active || prefersReducedMotion()) {
++          leanStop();
++        } else {
++          leanTimer = setTimeout(leanStop, LEAN_GRACE_MS);
++        }
++      }
++    }
++  }
++
++  function leanStart() {
++    var app = webApp();
++    leanOn = true;
++    lean.rest = null;
++    app.onEvent('deviceOrientationChanged', leanRead);
++    app.onEvent('deviceOrientationFailed', leanFail);
++    app.DeviceOrientation.start({ refresh_rate: LEAN_MS }, function(started) {
++      if (!started) {
++        leanFail();
++      }
++    });
++    if (!leanBound) {
++      leanBound = true;
++      document.addEventListener('visibilitychange', leanHush);
++      window.addEventListener('pagehide', leanHide);
++      window.addEventListener('pageshow', leanShow);
++      app.onEvent('deactivated', leanHush);
++    }
++  }
++
++  function leanStop() {
++    var app = webApp();
++    clearTimeout(leanTimer);
++    leanTimer = 0;
++    leanOn = false;
++    app.offEvent('deviceOrientationChanged', leanRead);
++    app.offEvent('deviceOrientationFailed', leanFail);
++    app.DeviceOrientation.stop();
++    lean.x = lean.y = 0;
++    lean.rest = null;
++  }
++
++  function leanRead() {
++    var orientation = webApp().DeviceOrientation;
++    var beta = orientation.beta;
++    var gamma = orientation.gamma;
++    if (typeof beta === 'number' && typeof gamma === 'number' && isFinite(beta + gamma)) {
++      leanSample(lean, beta, gamma, screenAngle(), performance.now());
++    }
++  }
++
++  function leanFail() {
++    if (!leanAllowed) {
++      return;
++    }
++    var app = webApp();
++    leanAllowed = false;
++    leanOn = false;
++    clearTimeout(leanTimer);
++    leanTimer = 0;
++    app.offEvent('deviceOrientationChanged', leanRead);
++    app.offEvent('deviceOrientationFailed', leanFail);
++    lean.x = lean.y = 0;
++    lean.rest = null;
++  }
++
++  function leanHush() {
++    if (leanOn && !leanReaders.length) {
++      leanStop();
++    }
++  }
++
++  function leanHide() {
++    if (leanOn) {
++      leanStop();
++    }
++  }
++
++  function leanShow(event) {
++    if (event.persisted && !leanOn && leanReaders.length && leanCan()) {
++      leanStart();
++    }
++  }
++
++  function frameGate() {
++    var step = 1000 / 60;
++    var next = 0;
++    return function(now) {
++      if (now < next - 2) {
++        return false;
++      }
++      next = (now - next > step ? now : next) + step;
++      return true;
++    };
++  }
++
++  function isDark() {
++    return document.documentElement.classList.contains('theme-dark');
++  }
++
++  function pageHex() {
++    var value = getComputedStyle(document.documentElement).getPropertyValue('--page').trim();
++    return parseHex(value) ? value : '#0a101c';
++  }
++
++  function behindColor(kind) {
++    return mixHex(pageHex(), ACCENT[kind] || ACCENT.star, 0.58);
++  }
++
++  function place(el, percent) {
++    var s = el.style;
++    s.top = s.left = '50%';
++    s.right = s.bottom = 'auto';
++    s.width = s.height = percent + '%';
++    s.transform = 'translate(-50%, -50%)';
++  }
++
++  function bloomTurn(f, unit) {
++    return 'translate(-50%, -50%) perspective(' + (100 * unit).toFixed(1) + 'px) translateY(' + (-f.angleX2 * unit).toFixed(2) +
++      'px) rotateX(' + (f.angleY + f.pitch).toFixed(2) + 'deg) rotateY(' + (-(f.angleX + f.yaw)).toFixed(2) + 'deg)';
++  }
++
++  function turnBloom(instance, f) {
++    if (!instance.bloom || !instance.unit || !instance.dark) {
++      return;
++    }
++    var turn = bloomTurn(f, instance.unit);
++    if (turn !== instance.turned) {
++      instance.turned = turn;
++      instance.bloom.style.transform = turn;
++    }
++  }
++
++  function setFlat(instance, flat) {
++    instance.box.classList.toggle('is-flat', flat);
++    if (flat) {
++      instance.box.classList.remove('is-3d');
++    }
++    instance.canvas.style.visibility = flat ? 'hidden' : '';
++  }
++
++  function kindOf(box) {
++    return box.getAttribute('data-icon3d') === 'golden' ? 'golden' : 'star';
++  }
++
++  function bloomOf(box, kind) {
++    var bloom = kind === 'golden' ? box.querySelector('.pm-mark-bloom') : null;
++    if (bloom) {
++      place(bloom, 148.8);
++
++      bloom.style.willChange = 'transform';
++    }
++    return bloom;
++  }
++
++  function keepRect(instance) {
++    if (instance.box.isConnected) {
++      var r = instance.box.getBoundingClientRect();
++      if (r.width) {
++        instance.rect = { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width };
++      }
++    }
++  }
++
++  var GLIDE_MS = 420;
++
++  function glide(box, from) {
++    box.classList.add('is-kept');
++    if (!from || !from.w || !box.animate || prefersReducedMotion()) {
++      return;
++    }
++    if (from.y - from.w / 2 < 0 || from.y + from.w / 2 > window.innerHeight) {
++      return;
++    }
++    var r = box.getBoundingClientRect();
++    if (!r.width) {
++      return;
++    }
++    var dx = from.x - (r.left + r.width / 2);
++    var dy = from.y - (r.top + r.height / 2);
++    var scale = from.w / r.width;
++    if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(scale - 1) < 0.02) {
++      return;
++    }
++    box.animate([
++      { transform: 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')' },
++      { transform: 'none' }
++    ], { duration: GLIDE_MS, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
++  }
++
++  var FLIGHT_MS = 900;
++  var FLIGHT_NEAR = 1.14;
++  var FLIGHT_AT = 0.7;
++
++  function flies(box) {
++    var screen = box.closest('.result-screen');
++    return !!screen && kindOf(box) === 'star' && !!screen.querySelector('.js-celebrate');
++  }
++
++  function fly(instance, from) {
++    var box = instance.box;
++    if (!box.animate || prefersReducedMotion()) {
++      return false;
++    }
++    var style = getComputedStyle(box);
++    var grown = /^matrix(?:3d)?\(([^,]+)/.exec(style.transform);
++    var size = grown ? parseFloat(grown[1]) : 1;
++    var alpha = parseFloat(style.opacity);
++    box.classList.add('is-kept');
++    var r = box.getBoundingClientRect();
++    if (!r.width) {
++      return true;
++    }
++    var start = 'translate(0px, 0px) scale(' + size.toFixed(3) + ')';
++    if (from && from.w && from.y - from.w / 2 >= 0 && from.y + from.w / 2 <= window.innerHeight) {
++      start = 'translate(' + (from.x - (r.left + r.width / 2)).toFixed(1) + 'px, ' + (from.y - (r.top + r.height / 2)).toFixed(1) +
++        'px) scale(' + (from.w / r.width).toFixed(3) + ')';
++      alpha = 1;
++    }
++    instance.flight = box.animate([
++      { transform: start, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
++      { transform: 'translate(0px, 0px) scale(' + FLIGHT_NEAR + ')', offset: FLIGHT_AT, easing: 'cubic-bezier(0.4, 0, 0.6, 1)' },
++      { transform: 'translate(0px, 0px) scale(1)' }
++    ], { duration: FLIGHT_MS });
++    if (alpha < 1) {
++      box.animate([{ opacity: alpha }, { opacity: 1 }], { duration: 300, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
++    }
++    spin(instance);
++    return true;
++  }
++
++  function spin(instance) {
++    var flight = instance.flight;
++    if (!flight || !instance.icon) {
++      return;
++    }
++    instance.flight = null;
++    var left = FLIGHT_MS - (flight.currentTime || 0);
++    if (left >= FLIGHT_MS * 0.6) {
++      instance.motion.flight(instance.clockMs, left);
++    }
++  }
++
++  function spawn(box) {
++    var kind = kindOf(box);
++    var canvas = document.createElement('canvas');
++    canvas.className = 'pm-mark-gl';
++
++    place(canvas, 150);
++
++    canvas.style.touchAction = 'pan-y';
++    box.appendChild(canvas);
++    var dark = isDark();
++    var instance = {
++      box: box,
++      kind: kind,
++      canvas: canvas,
++      bloom: bloomOf(box, kind),
++      gl: null,
++      icon: null,
++      failed: false,
++
++      instant: true,
++      motion: iconMotion(kind, 0),
++
++      medal: flies(box),
++      flight: null,
++      rect: null,
++      beat: 0,
++      gate: frameGate(),
++      last: 0,
++      raf: 0,
++
++      clockMs: 0,
++
++      spunUntil: -Infinity,
++      angle: 0,
++      spin: 0,
++
++      unit: 0,
++      turned: '',
++      dark: dark,
++      behind: behindColor(kind),
++      seen: typeof IntersectionObserver !== 'function',
++      tilt: { x: 0, y: 0 },
++      target: { x: 0, y: 0 },
++      leans: STAR_LEAN && lean.can(),
++      press: null,
++      drag: false,
++      lx: 0,
++      ly: 0,
++      dead: false,
++      ready: false
++    };
++    instances.push(instance);
++    loadIcon().then(function(assets) {
++      if (instance.dead) {
++        return;
++      }
++      instance.assets = assets;
++      tryDraw(instance);
++    }).catch(function() {
++      if (!instance.dead) {
++        instance.failed = true;
++        setFlat(instance, true);
++      }
++    });
++    bindStage(instance);
++    layout(instance);
++    return instance;
++  }
++
++  function stageOf(box) {
++    return box.closest('.fx-stage') || box;
++  }
++
++  function bindStage(instance) {
++    var zone = stageOf(instance.box);
++    var canvas = instance.canvas;
++    instance.zone = zone;
++
++    instance.onPointerDown = function(e) {
++      if (!instance.raf || instance.press) {
++        return;
++      }
++      instance.press = e;
++      instance.drag = false;
++      instance.lx = e.clientX;
++      instance.ly = e.clientY;
++
++      try {
++        canvas.setPointerCapture(e.pointerId);
++      } catch (error) {}
++      instance.motion.down();
++      instance.spunUntil = Infinity;
++    };
++    instance.onPointerMove = function(e) {
++      var press = instance.press;
++      if (!press || e.pointerId !== press.pointerId) {
++        return;
++      }
++      if (!instance.drag && Math.hypot(e.clientX - press.clientX, e.clientY - press.clientY) > 8) {
++        instance.drag = true;
++      }
++      if (instance.drag) {
++        var px = window.devicePixelRatio || 1;
++        instance.motion.drag((instance.lx - e.clientX) * px, (instance.ly - e.clientY) * px);
++        instance.lx = e.clientX;
++        instance.ly = e.clientY;
++      }
++    };
++    instance.onPointerUp = function(e) {
++      var press = instance.press;
++      if (!press || e.pointerId !== press.pointerId) {
++        return;
++      }
++      instance.press = null;
++      instance.target.x = 0;
++      instance.target.y = 0;
++
++      instance.motion.up(instance.clockMs, instance.medal);
++      instance.spunUntil = instance.clockMs + 1500;
++      var r = canvas.getBoundingClientRect();
++      var half = r.width / 2;
++      if (e.type === 'pointerup' && !instance.drag && half > 0 && e.timeStamp - press.timeStamp < 400) {
++        instance.motion.tap(instance.clockMs, (half - e.clientX + r.left) / half, (half - e.clientY + r.top) / half);
++      }
++      instance.drag = false;
++    };
++
++    instance.onLean = function(e) {
++      var r = zone.getBoundingClientRect();
++      var half = Math.max(1, r.width / 2);
++      instance.target.x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / half));
++      instance.target.y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / half));
++    };
++    instance.onPointerLeave = function() {
++      if (!instance.press) {
++        instance.target.x = 0;
++        instance.target.y = 0;
++      }
++    };
++
++    instance.onContextLost = function(e) {
++      e.preventDefault();
++      instance.icon = null;
++      instance.program = null;
++      instance.ready = false;
++      update(instance);
++      instance.box.classList.remove('is-3d');
++    };
++    instance.onContextRestored = function() {
++      tryDraw(instance);
++    };
++    canvas.addEventListener('pointerdown', instance.onPointerDown);
++    canvas.addEventListener('pointermove', instance.onPointerMove);
++    canvas.addEventListener('pointerup', instance.onPointerUp);
++    canvas.addEventListener('pointercancel', instance.onPointerUp);
++    canvas.addEventListener('webglcontextlost', instance.onContextLost);
++    canvas.addEventListener('webglcontextrestored', instance.onContextRestored);
++    zone.addEventListener('pointermove', instance.onLean);
++    zone.addEventListener('pointerleave', instance.onPointerLeave);
++
++    if (typeof IntersectionObserver === 'function') {
++      instance.observer = new IntersectionObserver(function(entries) {
++        instance.seen = entries[entries.length - 1].isIntersecting;
++        update(instance);
++      });
++      instance.observer.observe(canvas);
++    }
++  }
++
++  function unbindStage(instance) {
++    var zone = instance.zone;
++    var canvas = instance.canvas;
++    if (!zone) {
++      return;
++    }
++    canvas.removeEventListener('pointerdown', instance.onPointerDown);
++    canvas.removeEventListener('pointermove', instance.onPointerMove);
++    canvas.removeEventListener('pointerup', instance.onPointerUp);
++    canvas.removeEventListener('pointercancel', instance.onPointerUp);
++    canvas.removeEventListener('webglcontextlost', instance.onContextLost);
++    canvas.removeEventListener('webglcontextrestored', instance.onContextRestored);
++    zone.removeEventListener('pointermove', instance.onLean);
++    zone.removeEventListener('pointerleave', instance.onPointerLeave);
++    if (instance.observer) {
++      instance.observer.disconnect();
++    }
++  }
++
++  function layout(instance) {
++    var canvas = instance.canvas;
++
++    var size = canvas.offsetWidth || 180;
++    var dpr = Math.min(window.devicePixelRatio || 1, 2);
++    var pixels = Math.round(size * dpr);
++    instance.unit = size / 100;
++    if (canvas.width !== pixels || canvas.height !== pixels) {
++      canvas.width = pixels;
++      canvas.height = pixels;
++    }
++  }
++
++  function tryDraw(instance) {
++    if (instance.icon || instance.failed || !instance.assets || instance.dead) {
++      return !!instance.icon;
++    }
++    if (!instance.gl) {
++      instance.gl = getIconGL(instance.canvas);
++    }
++    if (instance.gl && !instance.gl.isContextLost()) {
++      if (!instance.program) {
++        instance.program = startProgram(instance.gl, instance.assets);
++      }
++      if (!programDone(instance.gl, instance.program)) {
++        if (!instance.linking) {
++          instance.linking = requestAnimationFrame(function() {
++            instance.linking = 0;
++            tryDraw(instance);
++          });
++        }
++        return false;
++      }
++      instance.icon = createIcon(instance.gl, instance.program, instance.kind, instance.assets, instance.instant);
++      instance.program = null;
++
++      instance.instant = false;
++      instance.failed = !instance.icon;
++      if (instance.icon) {
++        instance.icon.setBackground(instance.behind);
++        instance.ready = true;
++        setFlat(instance, false);
++        instance.box.classList.add('is-3d');
++        layout(instance);
++        spin(instance);
++
++        frame(instance, performance.now());
++      }
++      update(instance);
++    } else if (instance.gl && instance.gl.isContextLost()) {
++
++      return false;
++    } else {
++      instance.failed = true;
++    }
++    if (instance.failed) {
++      setFlat(instance, true);
++    }
++    return !!instance.icon;
++  }
++
++  var frameSeed = { angleX: 0, angleY: 0, angleX2: 0, yaw: 0, pitch: 0, dt: 0 };
++
++  function frame(instance, now) {
++    if (!instance.icon) {
++      return;
++    }
++    var still = prefersReducedMotion();
++    var dt = instance.last ? Math.min(Math.max(now - instance.last, 0), 100) : 16;
++    instance.last = now;
++    var f = frameSeed;
++    var spin = 0;
++    if (still) {
++      instance.tilt.x = instance.tilt.y = 0;
++      f.angleX = f.angleY = f.angleX2 = 0;
++      f.dt = 0;
++    } else {
++      instance.clockMs += dt;
++
++      instance.motion.scroll(instance.clockMs, pageTop);
++      instance.motion.tick(instance.clockMs);
++      var k = 1 - Math.exp(-dt / 200);
++      var goalX = instance.target.x;
++      var goalY = instance.target.y;
++
++      if (instance.leans) {
++        goalX = Math.max(-1, Math.min(1, goalX - lean.x / LEAN_G));
++        goalY = Math.max(-1, Math.min(1, goalY + lean.y / LEAN_G));
++      }
++      instance.tilt.x += (goalX - instance.tilt.x) * k;
++      instance.tilt.y += (goalY - instance.tilt.y) * k;
++      f.angleX = instance.motion.angleX;
++      f.angleY = instance.motion.angleY;
++      f.angleX2 = instance.motion.angleX2;
++      f.dt = dt / 1000;
++
++      if (instance.clockMs < instance.spunUntil && dt > 0) {
++
++        spin = Math.round((around(f.angleX - instance.angle) * 1000) / dt);
++      }
++    }
++    instance.angle = instance.motion.angleX;
++    f.yaw = -instance.tilt.x * 14;
++    f.pitch = -instance.tilt.y * 10;
++    if (spin !== instance.spin) {
++      instance.spin = spin;
++      instance.box.setAttribute('data-spin', String(spin));
++    }
++    if (instance.tint) {
++      stepTint(instance, now);
++    }
++    turnBloom(instance, f);
++    instance.icon.draw(f, still);
++  }
++
++  var TINT_MS = 520;
++
++  function stepTint(instance, now) {
++    var tint = instance.tint;
++    if (!tint.start) {
++      tint.start = now;
++    }
++    var t = prefersReducedMotion() ? 1 : Math.min(Math.max((now - tint.start) / TINT_MS, 0), 1);
++    var mix = t * t * (3 - 2 * t);
++    instance.icon.setBackground(mixHex(tint.behind, instance.behind, mix));
++    instance.icon.tint(tint.from, instance.kind, mix);
++    if (t >= 1) {
++      instance.tint = null;
++      instance.icon.setBackground(instance.behind);
++    }
++  }
++
++  function update(instance) {
++    var running = !instance.dead && instance.ready && instance.seen && active && document.visibilityState !== 'hidden' && !prefersReducedMotion();
++    if (running && !instance.raf) {
++      instance.last = performance.now();
++      readScroll();
++      instance.motion.settle(instance.clockMs, false);
++      var loop = function(now) {
++        instance.raf = requestAnimationFrame(loop);
++        if (instance.gate(now)) {
++          frame(instance, now);
++          if (++instance.beat % 12 === 0) {
++            keepRect(instance);
++          }
++        }
++      };
++      instance.raf = requestAnimationFrame(loop);
++    } else if (!running && instance.raf) {
++      cancelAnimationFrame(instance.raf);
++      instance.raf = 0;
++    }
++    lean.want(instance, instance.leans && !!instance.raf && !instance.dead);
++    if (instance.dead) {
++      if (instance.raf) {
++        cancelAnimationFrame(instance.raf);
++        instance.raf = 0;
++      }
++      return;
++    }
++  }
++
++  function retheme(instance) {
++    var dark = isDark();
++    var behind = behindColor(instance.kind);
++    if (dark === instance.dark && behind === instance.behind) {
++      return;
++    }
++    instance.dark = dark;
++    instance.behind = behind;
++    if (instance.icon) {
++      instance.icon.setBackground(behind);
++      if (!instance.raf) {
++        frame(instance, performance.now());
++      }
++    }
++  }
++
++  function setActive(on) {
++    active = on;
++    for (var i = 0; i < instances.length; i++) {
++      update(instances[i]);
++    }
++  }
++
++  var PARK_MS = 2000;
++
++  function release(instance) {
++    lean.want(instance, false);
++    instance.dead = true;
++    if (instance.canvas.parentNode) {
++      instance.canvas.parentNode.removeChild(instance.canvas);
++    }
++    if (instance.gl) {
++      var lose = instance.gl.getExtension('WEBGL_lose_context');
++      if (lose) {
++        lose.loseContext();
++      }
++    }
++  }
++
++  function park(instance) {
++    if (instance.raf) {
++      cancelAnimationFrame(instance.raf);
++      instance.raf = 0;
++    }
++    lean.want(instance, false);
++
++    if (instance.press) {
++      instance.onPointerUp({ type: 'pointercancel', pointerId: instance.press.pointerId });
++    }
++    unbindStage(instance);
++    instance.box.removeAttribute('data-spin');
++    if (!instance.icon || instance.gl.isContextLost()) {
++      release(instance);
++      return;
++    }
++    instance.spin = 0;
++    instance.target.x = instance.target.y = 0;
++
++    instance.handed = performance.now();
++    parked.push(instance);
++    instance.parking = setTimeout(function() {
++      parked.splice(parked.indexOf(instance), 1);
++      release(instance);
++    }, PARK_MS);
++  }
++
++  function adopt(box) {
++    var kind = kindOf(box);
++    var found = -1;
++    for (var i = 0; i < parked.length; i++) {
++      if (parked[i].kind === kind) {
++        found = i;
++        break;
++      }
++      if (found < 0) {
++        found = i;
++      }
++    }
++    if (found < 0) {
++      return null;
++    }
++    var instance = parked[found];
++    parked.splice(found, 1);
++    clearTimeout(instance.parking);
++    if (instance.gl.isContextLost()) {
++      release(instance);
++      return null;
++    }
++    var turning = instance.kind !== kind;
++    if (turning) {
++      instance.tint = { from: instance.kind, behind: instance.behind, start: 0 };
++      instance.kind = kind;
++      instance.behind = behindColor(kind);
++    }
++    instance.box = box;
++    instance.bloom = bloomOf(box, kind);
++    if (turning && instance.bloom && instance.bloom.animate && !prefersReducedMotion()) {
++      instance.bloom.animate([{ opacity: 0, offset: 0 }], { duration: TINT_MS, easing: 'ease-in-out' });
++    }
++    if (turning) {
++      instance.motion.turn(instance.clockMs, kind === 'golden' ? 1 : -1);
++    }
++
++    readScroll();
++    instance.motion.settle(instance.clockMs, true);
++    instance.medal = flies(box);
++    instance.turned = '';
++    instance.seen = true;
++    box.appendChild(instance.canvas);
++    box.classList.add('is-3d');
++    instances.push(instance);
++    bindStage(instance);
++
++    var kept = performance.now() - instance.handed < 100;
++    if (!(instance.medal && fly(instance, kept ? instance.rect : null)) && kept) {
++      glide(box, instance.rect);
++    }
++    instance.rect = null;
++    layout(instance);
++    retheme(instance);
++
++    frame(instance, instance.last);
++    update(instance);
++    instance.last = 0;
++    return instance;
++  }
++
++  var LEAVE_MS = 200;
++  var ARRIVE_MS = 340;
++
++  function leave(way) {
++    var instance = null;
++    for (var i = 0; i < parked.length; i++) {
++      if (performance.now() - parked[i].handed < 100 && parked[i].rect) {
++        instance = parked[i];
++        break;
++      }
++    }
++    if (!instance || !instance.canvas.animate || prefersReducedMotion()) {
++      return false;
++    }
++    parked.splice(parked.indexOf(instance), 1);
++    clearTimeout(instance.parking);
++    var at = instance.rect;
++    var holder = document.createElement('div');
++    holder.setAttribute('aria-hidden', 'true');
++    holder.style.cssText = 'position: fixed; z-index: 3; pointer-events: none; left: ' + (at.x - at.w / 2).toFixed(1) + 'px; top: ' +
++      (at.y - at.w / 2).toFixed(1) + 'px; width: ' + at.w + 'px; height: ' + at.w + 'px;';
++    holder.appendChild(instance.canvas);
++    document.body.appendChild(holder);
++    instance.box = holder;
++    instance.bloom = null;
++    instance.rect = null;
++    instance.last = 0;
++    instance.motion.away(instance.clockMs, way, LEAVE_MS);
++    holder.animate([{ transform: 'none' }, { transform: 'scale(0.9)' }], { duration: LEAVE_MS, easing: 'cubic-bezier(0.42, 0, 1, 1)', fill: 'forwards' });
++
++    var end = instance.clockMs + 16 + LEAVE_MS + 16;
++    var step = function(now) {
++      if (instance.clockMs < end && !instance.gl.isContextLost()) {
++        frame(instance, now);
++        requestAnimationFrame(step);
++        return;
++      }
++      release(instance);
++      if (holder.parentNode) {
++        holder.parentNode.removeChild(holder);
++      }
++    };
++    requestAnimationFrame(step);
++    return true;
++  }
++
++  function arrive(box, way, wait) {
++    for (var i = 0; i < instances.length; i++) {
++      if (instances[i].box === box) {
++        if (!prefersReducedMotion()) {
++          instances[i].motion.come(instances[i].clockMs, way, ARRIVE_MS, wait);
++        }
++        return true;
++      }
++    }
++    return false;
++  }
++
++  var visibilityHandler = null;
++  var resizeHandler = null;
++  var motionHandler = null;
++  var themeHandler = null;
++  var themeObserver = null;
++  var activatedHandler = null;
++  var deactivatedHandler = null;
++
++  function note() {
++    for (var i = 0; i < instances.length; i++) {
++      keepRect(instances[i]);
++    }
++  }
++
++  function mount(root, continued) {
++    destroy();
++    var app = webApp();
++
++    active = !app || app.isActive !== false;
++    var boxes = root.querySelectorAll('[data-icon3d]');
++    for (var i = 0; i < boxes.length; i++) {
++
++      if (!boxes[i].getClientRects().length) {
++        continue;
++      }
++      if (!adopt(boxes[i])) {
++        var fresh = spawn(boxes[i]);
++        if (continued) {
++          boxes[i].classList.add('is-kept');
++        }
++        if (fresh.medal) {
++          fly(fresh, null);
++        }
++      }
++    }
++    if (!instances.length) {
++      return false;
++    }
++    if (!visibilityHandler) {
++      visibilityHandler = function() {
++        for (var i = 0; i < instances.length; i++) {
++          update(instances[i]);
++        }
++      };
++      document.addEventListener('visibilitychange', visibilityHandler);
++      window.addEventListener('scroll', readScroll, { passive: true });
++
++      resizeHandler = function() {
++        for (var i = 0; i < instances.length; i++) {
++          layout(instances[i]);
++          if (!instances[i].raf) {
++            frame(instances[i], performance.now());
++          }
++        }
++      };
++      window.addEventListener('resize', resizeHandler);
++      motionHandler = function() {
++        for (var i = 0; i < instances.length; i++) {
++          update(instances[i]);
++          if (!instances[i].raf) {
++            frame(instances[i], performance.now());
++          }
++        }
++      };
++      if (motionQuery && motionQuery.addEventListener) {
++        motionQuery.addEventListener('change', motionHandler);
++      }
++      themeHandler = function() {
++        for (var i = 0; i < instances.length; i++) {
++          retheme(instances[i]);
++        }
++      };
++      activatedHandler = function() {
++        setActive(true);
++      };
++      deactivatedHandler = function() {
++        setActive(false);
++      };
++      if (app && app.onEvent) {
++        app.onEvent('themeChanged', themeHandler);
++        app.onEvent('activated', activatedHandler);
++        app.onEvent('deactivated', deactivatedHandler);
++      }
++
++      if (typeof MutationObserver === 'function') {
++        themeObserver = new MutationObserver(themeHandler);
++        themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
++      }
++    }
++    for (var j = 0; j < instances.length; j++) {
++      update(instances[j]);
++    }
++    return true;
++  }
++
++  function destroy() {
++    for (var i = 0; i < instances.length; i++) {
++      park(instances[i]);
++    }
++    instances = [];
++    if (visibilityHandler) {
++      document.removeEventListener('visibilitychange', visibilityHandler);
++      window.removeEventListener('scroll', readScroll);
++      window.removeEventListener('resize', resizeHandler);
++      if (motionQuery && motionQuery.removeEventListener) {
++        motionQuery.removeEventListener('change', motionHandler);
++      }
++      var app = webApp();
++      if (app && app.offEvent) {
++        app.offEvent('themeChanged', themeHandler);
++        app.offEvent('activated', activatedHandler);
++        app.offEvent('deactivated', deactivatedHandler);
++      }
++      if (themeObserver) {
++        themeObserver.disconnect();
++      }
++      visibilityHandler = null;
++      resizeHandler = null;
++      motionHandler = null;
++      themeHandler = null;
++      themeObserver = null;
++      activatedHandler = null;
++      deactivatedHandler = null;
++    }
++  }
++
++  return {
++    mount: mount,
++    destroy: destroy,
++    note: note,
++    leave: leave,
++    arrive: arrive,
++    lean: lean
++  };
++})();
+diff --git a/a-/premiumbot-web-host.js b/a-/premiumbot-web-host.js
+@@ -0,0 +1,263 @@
++/*
++ * Parent glue for the embedded Telegram Premium page.
++ * Usage: PremiumHost.attach(document.getElementById('tg-premium-frame'), options)
++ * Messages are JSON strings {event, ...}, see docs/EMBED.md.
++ */
++(function () {
++  'use strict';
++
++  // The longest wait for the frame's theme_applied before a theme change goes on without it.
++  var THEME_WAIT_MS = 300;
++  // The page's step-change easing, so the frame's edge moves with its content.
++  var RESIZE_EASING = 'cubic-bezier(0.25, 1, 0.5, 1)';
++
++  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
++
++  function themeFromPage() {
++    return document.documentElement.getAttribute('data-theme') === 'dark';
++  }
++
++  function attach(frame, opts) {
++    opts = opts || {};
++    var origin = opts.origin || new URL(frame.getAttribute('src'), location.href).origin;
++    var headerOffset = typeof opts.headerOffset === 'number' ? opts.headerOffset : 50;
++    var isDark = opts.dark || themeFromPage;
++    var ready = false, queue = [], lastDark = null, themeWait = null, visible = null, observers = [];
++    // The address the frame was last given.
++    var address = new URL(frame.getAttribute('src'), location.href).href;
++
++    function log(dir, d) { if (opts.log) opts.log(dir, d); }
++
++    function post(d) {
++      log('out', d);
++      var text = JSON.stringify(d);
++      if (d.event === 'set_options' && deliverNow(text)) return;
++      frame.contentWindow.postMessage(text, origin);
++    }
++
++    // A same-origin frame takes set_options synchronously, through its own message handler, so a theme set inside
++    // a view transition's update callback is in the new view's first frame even when that callback does not wait
++    // for the frame (telegram.org's main-theme.js does not). A cross-origin frame needs the callback to wait.
++    function deliverNow(text) {
++      if (origin !== location.origin) return false;
++      var w = frame.contentWindow;
++      w.dispatchEvent(new w.MessageEvent('message', { data: text, origin: origin, source: window }));
++      return true;
++    }
++
++    function message(event, data) {
++      var d = { event: event };
++      if (data) for (var k in data) if (has(data, k)) d[k] = data[k];
++      return d;
++    }
++
++    // State messages are not queued: the full state is sent again on every ready.
++    function send(event, data, isState) {
++      if (event === 'login_config') updateLoginConfig(data);
++      var d = message(event, data);
++      if (ready) post(d);
++      else if (!isState) queue.push(d);
++    }
++
++    function updateLoginConfig(data) {
++      if (!data || !/^\d+$/.test(String(data.client_id)) || typeof data.nonce !== 'string') return;
++      opts.loginConfig = opts.loginConfig || {};
++      opts.loginConfig.client_id = Number(data.client_id);
++      opts.loginConfig.nonce = data.nonce;
++      if (typeof data.lang === 'string') opts.loginConfig.lang = data.lang;
++    }
++
++    // Resolves once the frame has painted the theme, or after THEME_WAIT_MS.
++    // A host returns it from its view transition's update callback.
++    function syncTheme(force) {
++      var dark = !!isDark();
++      if (!force && dark === lastDark) {
++        return themeWait && themeWait.dark === dark ? themeWait.promise : Promise.resolve();
++      }
++      lastDark = dark;
++      if (themeWait) themeWait.done();
++      if (!ready) return Promise.resolve();
++      var wait = { dark: dark };
++      wait.promise = new Promise(function (resolve) {
++        var timer = setTimeout(done, THEME_WAIT_MS);
++        function done() {
++          clearTimeout(timer);
++          if (themeWait === wait) themeWait = null;
++          resolve();
++        }
++        wait.done = done;
++      });
++      themeWait = wait;
++      send('set_options', { options: { dark: dark } }, true);
++      return wait.promise;
++    }
++
++    // A resize during a running transition starts from the current height.
++    var sizeRun = 0, userScrolled = false;
++    function onUserScroll() { userScrolled = true; }
++    window.addEventListener('wheel', onUserScroll, { passive: true });
++    window.addEventListener('touchstart', onUserScroll, { passive: true });
++
++    function jumpTo(y) {
++      try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); }
++    }
++
++    // With scrollY the frame's height and the page's scroll move on one clock, frame by frame: up when the frame
++    // shrinks, so what is under it keeps its place on the screen, and down when a block opens under the fold.
++    // A CSS transition and a separate scroll would drift apart, and a frame that only shrinks lets the browser
++    // drag the page under the fixed header.
++    function resize(h, ms, scrollY) {
++      if (!(h > 0) || !isFinite(h)) return;
++      ms = Math.min(Math.max(Math.round(ms), 0), 2000);
++      h = Math.ceil(h);
++      var run = ++sizeRun;
++      var scrolls = typeof scrollY === 'number' && isFinite(scrollY) && Math.round(scrollY) !== Math.round(window.pageYOffset);
++      var toY = scrolls ? Math.max(0, Math.round(scrollY)) : 0;
++      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
++      if (!scrolls || !(ms > 0) || reduce || !window.requestAnimationFrame) {
++        // 0 ms, not none: a running transition is then cancelled at once.
++        frame.style.transition = 'height ' + (scrolls ? 0 : ms) + 'ms ' + RESIZE_EASING;
++        frame.style.height = h + 'px';
++        if (scrolls) jumpTo(toY);
++        return;
++      }
++      var fromH = frame.getBoundingClientRect().height, fromY = window.pageYOffset, start = 0, done = false;
++      userScrolled = false;
++      frame.style.transition = 'height 0ms';
++      function apply(p) {
++        var e = 1 - Math.pow(1 - p, 4);
++        frame.style.height = (p < 1 ? Math.round(fromH + (h - fromH) * e) : h) + 'px';
++        // The person's own scroll wins over ours.
++        if (!userScrolled) jumpTo(Math.round(fromY + (toY - fromY) * e));
++      }
++      function step(now) {
++        if (run !== sizeRun || done) return;
++        if (!start) start = now;
++        var p = Math.min(1, (now - start) / ms);
++        apply(p);
++        if (p < 1) window.requestAnimationFrame(step); else done = true;
++      }
++      window.requestAnimationFrame(step);
++      // A hidden tab runs no frames: the end state must not wait for one.
++      setTimeout(function() {
++        if (run === sizeRun && !done) { done = true; apply(1); }
++      }, ms + 250);
++    }
++
++    function sendVisible() {
++      if (visible !== null) send('visible', { frame: frame.id, visible: visible }, true);
++    }
++
++    // Telegram's own widget values; headerHeight lets the frame keep its content clear of the fixed header.
++    function coords() {
++      var r = frame.getBoundingClientRect(), de = document.documentElement;
++      return {
++        frameTop: Math.round(r.top),
++        frameHeight: Math.round(r.height),
++        scrollTop: Math.round(window.pageYOffset),
++        clientWidth: de.clientWidth,
++        clientHeight: de.clientHeight,
++        scrollHeight: Math.max(de.scrollHeight, document.body ? document.body.scrollHeight : 0),
++        headerHeight: headerOffset
++      };
++    }
++
++    function scrollToY(y) {
++      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
++      window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: reduce ? 'auto' : 'smooth' });
++    }
++
++    function onReady() {
++      ready = true;
++      var q = queue;
++      queue = [];
++      syncTheme(true);
++      sendVisible();
++      if (opts.loginConfig) send('login_config', opts.loginConfig);
++      for (var i = 0; i < q.length; i++) post(q[i]);
++    }
++
++    function onLogin(d) {
++      if (!d.id_token || !opts.verify) return;
++      opts.verify(String(d.id_token), function (ok, user) {
++        send('verified', { ok: !!ok, user: ok && user ? user : null });
++      });
++    }
++
++    function onMessage(ev) {
++      if (ev.source !== frame.contentWindow || ev.origin !== origin || typeof ev.data !== 'string') return;
++      var d;
++      try { d = JSON.parse(ev.data); } catch (e) { return; }
++      if (!d || typeof d.event !== 'string') return;
++      if (d.event === 'login_config') updateLoginConfig(d);
++      log('in', d);
++      switch (d.event) {
++        case 'ready': onReady(); break;
++        case 'resize': resize(Number(d.height), Number(d.animate) || 0, typeof d.scroll === 'number' ? d.scroll : null); break;
++        case 'theme_applied':
++          if (themeWait && d.dark === themeWait.dark) themeWait.done();
++          break;
++        case 'get_coords': post({ event: 'callback', _cb: d._cb, value: coords() }); break;
++        case 'scroll_to': scrollToY(Number(d.y) || 0); break;
++        case 'login': onLogin(d); break;
++      }
++      if (opts.onEvent) opts.onEvent(d.event, d);
++    }
++
++    function onDarkmode() { syncTheme(false); }
++
++    window.addEventListener('message', onMessage);
++    if (!opts.dark) {
++      document.addEventListener('darkmode', onDarkmode);
++      if (window.MutationObserver) {
++        var mo = new MutationObserver(onDarkmode);
++        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
++        observers.push(mo);
++      }
++    }
++    if (window.IntersectionObserver) {
++      var io = new IntersectionObserver(function (entries) {
++        var v = entries[entries.length - 1].isIntersecting;
++        if (v === visible) return;
++        visible = v;
++        sendVisible();
++      }, { rootMargin: '-' + headerOffset + 'px 0px 0px 0px' });
++      io.observe(frame);
++      observers.push(io);
++    } else {
++      visible = true;
++    }
++
++    return {
++      send: function (event, data) { send(event, data, false); },
++      syncTheme: function () { return syncTheme(false); },
++      setSrc: function (src) {
++        var url = new URL(src, location.href);
++        // An address with a hash that differs from the last one only by it moves the page without loading it:
++        // the page stays ready.
++        if (url.href.indexOf('#') < 0 || url.href.split('#')[0] !== address.split('#')[0]) {
++          ready = false;
++          queue = [];
++        }
++        address = url.href;
++        origin = opts.origin || url.origin;
++        // The new address replaces the old one in the tab's history: it is not a step to go back from.
++        // The frame's src attribute keeps the address it was created with.
++        try {
++          frame.contentWindow.location.replace(url.href);
++        } catch (e) {
++          frame.src = src;
++        }
++      },
++      destroy: function () {
++        window.removeEventListener('message', onMessage);
++        window.removeEventListener('wheel', onUserScroll);
++        window.removeEventListener('touchstart', onUserScroll);
++        document.removeEventListener('darkmode', onDarkmode);
++        for (var i = 0; i < observers.length; i++) observers[i].disconnect();
++      }
++    };
++  }
++
++  window.PremiumHost = { attach: attach };
++})();
+diff --git a/a-/premiumbot-web.css b/a-/premiumbot-web.css
+@@ -0,0 +1,1088 @@
++/* Inter, the typeface of the site's new pages. One variable file holds every weight. The page preloads it and
++   shows its text in it from the first frame, as those pages do. */
++@font-face {
++  font-family: "Inter Variable";
++  src: url("../fonts/Inter-Variable.ttf") format("truetype");
++  font-weight: 100 900;
++  font-display: block;
++}
++
++.premiumbot-web {
++  --page: #ffffff;
++  --cell: #f3f3f3;
++  --cell-hover: #e7e7e7;
++  --cell-pressed: #dddddd;
++  /* Text takes the colours of the site's home page: its wordmark, and its tagline for the line under the title. */
++  --text: #4d4d4d;
++  --head-lead: #8c8c8c;
++  --text-secondary: #676c71;
++  --text-small: #676c71;
++  --separator: rgba(0, 0, 0, 0.075);
++  /* Two blues: one for fills, one for text. */
++  --accent: #0c95ef;
++  --accent-text: #0885d9;
++  --destructive: #c9302c;
++  --check-ring: rgba(0, 0, 0, 0.3);
++  --premium-button: linear-gradient(90deg, #0077ff, #6b93ff, #8878ff, #e46ace, #8878ff, #6b93ff, #0077ff);
++  --premium-button-base: #8878ff;
++  --premium: linear-gradient(90deg, #6b93ff, #8878ff, #e46ace);
++  --perk-1: #ef6922; --perk-2: #e95a2c; --perk-3: #e74e33; --perk-4: #e74e33;
++  --perk-5: #e54937; --perk-6: #e3433c; --perk-7: #db374b; --perk-8: #cb3e6d;
++  --perk-9: #bc4395; --perk-10: #bc4395; --perk-11: #ab4ac4; --perk-12: #ab4ac4;
++  --perk-13: #a34cd7; --perk-14: #9b4fed; --perk-15: #8958ff; --perk-16: #8958ff;
++  --perk-17: #676bff; --perk-18: #676bff; --perk-19: #6172ff; --perk-20: #5b79ff;
++  --perk-21: #5b79ff; --perk-22: #4492ff; --perk-23: #429bd5; --perk-24: #41a6a5;
++  --perk-25: #3eb26d; --perk-26: #3dbd4a;
++  --biz-1: #ef6922; --biz-2: #e54937; --biz-3: #db374b; --biz-4: #bc4395;
++  --biz-5: #9b4fed; --biz-6: #8958ff; --biz-7: #676bff; --biz-8: #0088ff;
++  --glow-a: rgba(71, 106, 211, 0.42);
++  --glow-b: rgba(183, 64, 164, 0.22);
++  --gutter: 16px;
++  /* The star stands as tall as the logo on the site's home page: 89 px here, 128 px in wider windows. */
++  --mark: 96px;
++  --mark-top: 32px;
++  --column: 400px;
++  --pay-frame-height: 532px;
++  --wide: 720px;
++  color-scheme: light;
++  background: var(--page);
++  color: var(--text);
++  --font: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
++  /* The same weights in both themes: a theme change never moves a line. */
++  --weight-regular: 440;
++  --weight-semibold: 610;
++  --weight-bold: 700;
++  font-family: var(--font);
++  font-size: 17px;
++  line-height: 24px;
++  font-weight: var(--weight-regular);
++  font-feature-settings: "cv11", "ss01";
++  text-rendering: optimizeLegibility;
++  -webkit-text-size-adjust: 100%;
++  -webkit-font-smoothing: antialiased;
++  -moz-osx-font-smoothing: grayscale;
++}
++.premiumbot-web.theme-dark {
++  --page: #17212b;
++  --cell: #232e3c;
++  --cell-hover: #2c3744;
++  --cell-pressed: #333e4b;
++  --text: #e9edf1;
++  --head-lead: #828d99;
++  --text-secondary: #8a9bae;
++  --text-small: #8a9bae;
++  --separator: rgba(255, 255, 255, 0.08);
++  --accent: #3390ec;
++  --accent-text: #5eb0f3;
++  --destructive: #ff6b6b;
++  --check-ring: rgba(255, 255, 255, 0.28);
++  --glow-a: rgba(107, 147, 255, 0.5);
++  --glow-b: rgba(228, 106, 206, 0.26);
++  color-scheme: dark;
++}
++@media (min-width: 481px) {
++  .premiumbot-web { --mark: 136px; }
++}
++@media (min-width: 768px) {
++  .premiumbot-web { --gutter: 20px; }
++}
++.premiumbot-web body {
++  margin: 0;
++}
++.premiumbot-web.is-embed,
++.premiumbot-web.is-embed body {
++  overflow: hidden;
++}
++.premiumbot-web.is-theming *,
++.premiumbot-web.is-theming *::before,
++.premiumbot-web.is-theming *::after {
++  transition: none !important;
++}
++.premiumbot-web *,
++.premiumbot-web *::before,
++.premiumbot-web *::after {
++  box-sizing: border-box;
++}
++
++/* Theme wipe of ads.telegram.org (promote-dark.css): only the old view animates and stays on top. */
++@property --wipe-hole {
++  syntax: '<length>';
++  inherits: false;
++  initial-value: 0px;
++}
++.premiumbot-web::view-transition-group(root) {
++  isolation: isolate;
++  overflow: hidden;
++}
++.premiumbot-web::view-transition-image-pair(root) {
++  isolation: auto;
++  overflow: hidden;
++}
++.premiumbot-web::view-transition-old(root),
++.premiumbot-web::view-transition-new(root) {
++  animation: none;
++  mix-blend-mode: normal;
++}
++.premiumbot-web::view-transition-old(root) {
++  z-index: 2;
++  will-change: clip-path;
++  transform: translateZ(0);
++}
++.premiumbot-web::view-transition-new(root) {
++  z-index: 1;
++}
++.premiumbot-web.is-reveal::view-transition-old(root) {
++  transform: none;
++  will-change: auto;
++  -webkit-mask-image: radial-gradient(circle at var(--wipe-x) var(--wipe-y), transparent 0, transparent var(--wipe-hole), #000 calc(var(--wipe-hole) + 1px));
++  mask-image: radial-gradient(circle at var(--wipe-x) var(--wipe-y), transparent 0, transparent var(--wipe-hole), #000 calc(var(--wipe-hole) + 1px));
++  -webkit-mask-repeat: no-repeat;
++  mask-repeat: no-repeat;
++  mask-mode: alpha;
++}
++.premiumbot-web [hidden] {
++  display: none !important;
++}
++.premiumbot-web button {
++  font: inherit;
++  color: inherit;
++  -webkit-tap-highlight-color: transparent;
++}
++.premiumbot-web a {
++  color: var(--accent-text);
++  text-decoration: none;
++}
++.premiumbot-web a:hover {
++  text-decoration: underline;
++}
++.premiumbot-web :focus {
++  outline: none;
++}
++.premiumbot-web :focus-visible {
++  outline: 2px solid var(--accent);
++  outline-offset: 2px;
++}
++/* A line that takes the focus by script is not a control: it shows no ring. */
++.premiumbot-web [tabindex='-1']:focus-visible {
++  outline: none;
++}
++.premiumbot-web .sr-only {
++  position: absolute;
++  width: 1px;
++  height: 1px;
++  margin: -1px;
++  padding: 0;
++  overflow: hidden;
++  clip: rect(0 0 0 0);
++  white-space: nowrap;
++  border: 0;
++}
++
++.premiumbot-web .pw-page {
++  position: relative;
++  display: flow-root;
++  padding: 0 var(--gutter) 40px;
++}
++
++/* Head: never changes between steps. */
++.premiumbot-web .pw-head {
++  position: relative;
++  margin: 0 calc(-1 * var(--gutter));
++  padding: var(--mark-top) var(--gutter) 0;
++  overflow: hidden;
++  text-align: center;
++}
++.premiumbot-web .pw-field {
++  position: absolute;
++  top: 0;
++  left: 0;
++  width: 100%;
++  height: 200px;
++  pointer-events: none;
++}
++.premiumbot-web .pm-mark {
++  position: relative;
++  display: block;
++  width: var(--mark);
++  height: var(--mark);
++  margin: 0 auto 16px;
++  /* A long press holds the star; the browser must not draw its tap highlight, a selection or its callout over it. */
++  -webkit-tap-highlight-color: transparent;
++  -webkit-user-select: none;
++  user-select: none;
++  -webkit-touch-callout: none;
++}
++.premiumbot-web .pw-glow {
++  position: absolute;
++  top: var(--mark-top);
++  left: 50%;
++  width: var(--mark);
++  height: var(--mark);
++  margin-left: calc(var(--mark) / -2);
++  border-radius: 50%;
++  background: radial-gradient(closest-side, var(--glow-a), var(--glow-b) 60%, transparent);
++  transform: scale(1.9);
++  opacity: 0;
++  pointer-events: none;
++}
++.premiumbot-web .pm-mark-gl {
++  position: absolute;
++}
++.premiumbot-web .pm-mark::after {
++  content: '';
++  position: absolute;
++  inset: -25%;
++  background: url(../img/premiumbot/mark-star.png) center / contain no-repeat;
++  pointer-events: none;
++}
++.premiumbot-web .pm-mark.is-3d::after {
++  content: none;
++}
++.premiumbot-web .pw-title {
++  position: relative;
++  margin: 0;
++  font-size: 28px;
++  line-height: 36px;
++  font-weight: var(--weight-bold);
++  letter-spacing: -0.02em;
++}
++.premiumbot-web .pw-back,
++.premiumbot-web .pw-theme {
++  position: absolute;
++  z-index: 2;
++  top: 16px;
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  width: 40px;
++  height: 40px;
++  padding: 0;
++  border: 0;
++  border-radius: 50%;
++  color: var(--text-secondary);
++  cursor: pointer;
++}
++.premiumbot-web .pw-back {
++  inset-inline-start: max(var(--gutter), calc(50% - var(--column) / 2));
++  background: none;
++  transition: background-color 0.15s ease;
++}
++.premiumbot-web .pw-back svg {
++  flex: none;
++}
++.premiumbot-web[dir='rtl'] .pw-back svg {
++  transform: scaleX(-1);
++}
++@media (hover: hover) {
++  .premiumbot-web .pw-back:hover {
++    background: var(--cell);
++  }
++}
++.premiumbot-web .pw-back:active {
++  background: var(--cell-pressed);
++}
++.premiumbot-web .pw-theme {
++  inset-inline-end: var(--gutter);
++  background: var(--cell);
++}
++.premiumbot-web .pw-theme .pw-sun,
++.premiumbot-web.theme-dark .pw-theme .pw-moon {
++  display: none;
++}
++.premiumbot-web.theme-dark .pw-theme .pw-sun {
++  display: block;
++}
++.premiumbot-web.is-embed .pw-theme {
++  display: none;
++}
++
++/* Steps */
++/* A flow root keeps the first margins inside, so a leaving body taken out of flow stays in place. */
++.premiumbot-web .pw-steps {
++  position: relative;
++  display: flow-root;
++}
++.premiumbot-web .pw-step {
++  position: relative;
++}
++.premiumbot-web .pw-step.is-leaving {
++  position: absolute;
++  top: 0;
++  left: 0;
++  right: 0;
++  pointer-events: none;
++}
++/* An arriving body takes no press until it has faded in. */
++.premiumbot-web .pw-step.is-arriving {
++  pointer-events: none;
++}
++.premiumbot-web .pw-col {
++  max-width: var(--column);
++  margin: 0 auto;
++}
++.premiumbot-web .pw-lead {
++  max-width: var(--column);
++  margin: 8px auto 0;
++  font-size: 16px;
++  line-height: 24px;
++  font-weight: var(--weight-regular);
++  text-align: center;
++  /* Lines of even length: no single word left on the last line. */
++  text-wrap: balance;
++  color: var(--text);
++}
++.premiumbot-web .pw-lead b {
++  font-weight: var(--weight-semibold);
++}
++.premiumbot-web .pw-step[data-step='premium'] > .pw-lead {
++  color: var(--head-lead);
++}
++.premiumbot-web .pw-step[data-step='premium'] > .pw-lead b {
++  color: var(--text);
++}
++.premiumbot-web .pw-small {
++  font-size: 13px;
++  line-height: 20px;
++  color: var(--text-small);
++}
++
++/* Main button */
++.premiumbot-web .cta-button {
++  position: relative;
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  width: 100%;
++  max-width: var(--column);
++  height: 52px;
++  margin: 24px auto 0;
++  padding: 0 16px;
++  border: 0;
++  border-radius: 26px;
++  background-color: var(--premium-button-base);
++  background-image: var(--premium-button);
++  background-size: 300% 100%;
++  background-position: 0 0;
++  color: #ffffff;
++  font-size: 17px;
++  line-height: 24px;
++  font-weight: var(--weight-semibold);
++  cursor: pointer;
++  animation: pw-shimmer 4.5s ease-in-out infinite alternate;
++}
++.premiumbot-web .cta-button:active {
++  opacity: 0.88;
++}
++/* A button that waits for the server: its label dims, as on the site's new pages. */
++.premiumbot-web .cta-button[aria-disabled='true'] {
++  color: rgba(255, 255, 255, 0.6);
++  cursor: default;
++}
++.premiumbot-web .cta-button[aria-disabled='true']:active {
++  opacity: 1;
++}
++/* The second action of a step: the main button's box on the ground of a cell. */
++.premiumbot-web .cta-button--plain {
++  margin-top: 12px;
++  background: var(--cell);
++  color: var(--text);
++  animation: none;
++}
++.premiumbot-web .cta-button--plain:active {
++  background: var(--cell-pressed);
++  opacity: 1;
++}
++/* A glyph before a button's label, in the label's colour. The file's box is 30 px and holds the glyph a little
++   above its middle: drawn at its own size, the glyph is 18 px wide and 19 px high and fills this box's width. */
++.premiumbot-web .cta-icon {
++  flex: none;
++  width: 18px;
++  height: 24px;
++  margin-inline-end: 8px;
++  background: currentColor;
++  -webkit-mask-position: -6px -2px;
++  mask-position: -6px -2px;
++  -webkit-mask-size: 30px 30px;
++  mask-size: 30px 30px;
++  -webkit-mask-repeat: no-repeat;
++  mask-repeat: no-repeat;
++}
++.premiumbot-web .cta-icon--gift {
++  -webkit-mask-image: url(../img/premiumbot/ui-gift.svg);
++  mask-image: url(../img/premiumbot/ui-gift.svg);
++}
++@keyframes pw-shimmer {
++  to { background-position: 100% 0; }
++}
++
++/* Premium step */
++.premiumbot-web .pw-chips {
++  display: grid;
++  grid-template-columns: minmax(0, 1fr);
++  gap: 8px;
++  max-width: var(--column);
++  margin: 32px auto 0;
++  padding: 0;
++  list-style: none;
++}
++@media (min-width: 720px) {
++  .premiumbot-web .pw-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: var(--wide); }
++  /* Two columns: every row as tall as a card with two lines of text, so the rows keep one step. */
++  .premiumbot-web .pw-chip { min-height: 88px; }
++}
++.premiumbot-web .pw-chips:not(.is-open) .is-extra {
++  display: none;
++}
++.premiumbot-web .pw-chip {
++  display: flex;
++  align-items: flex-start;
++  gap: 12px;
++  min-width: 0;
++  padding: 12px 16px;
++  border-radius: 16px;
++  background: var(--cell);
++  text-align: start;
++}
++.premiumbot-web .pw-tile {
++  flex: none;
++  width: 32px;
++  height: 32px;
++  margin-top: 4px;
++  border-radius: 8px;
++  background: var(--tile, var(--perk-26));
++}
++.premiumbot-web .pw-tile .icon {
++  display: block;
++  width: 100%;
++  height: 100%;
++  background: #ffffff;
++  -webkit-mask-position: center;
++  mask-position: center;
++  -webkit-mask-size: contain;
++  mask-size: contain;
++  -webkit-mask-repeat: no-repeat;
++  mask-repeat: no-repeat;
++}
++.premiumbot-web .pw-chip-body {
++  min-width: 0;
++}
++.premiumbot-web .pw-chip-title {
++  display: block;
++  font-size: 17px;
++  line-height: 24px;
++  font-weight: var(--weight-semibold);
++}
++.premiumbot-web .pw-chip-text {
++  display: block;
++  font-size: 13px;
++  line-height: 20px;
++  color: var(--text-secondary);
++}
++.premiumbot-web .pw-group {
++  grid-column: 1 / -1;
++  margin: 24px 0 4px;
++  text-align: center;
++}
++.premiumbot-web .pw-group-title {
++  margin: 0;
++  font-size: 20px;
++  line-height: 24px;
++  font-weight: var(--weight-semibold);
++}
++.premiumbot-web .pw-group-text {
++  margin: 4px auto 0;
++  max-width: var(--column);
++  font-size: 15px;
++  line-height: 20px;
++  color: var(--text-secondary);
++}
++.premiumbot-web .pw-quiet {
++  display: block;
++  width: 100%;
++  max-width: var(--column);
++  min-height: 44px;
++  margin: 16px auto 0;
++  padding: 0 16px;
++  border: 0;
++  border-radius: 22px;
++  background: none;
++  color: var(--accent-text);
++  cursor: pointer;
++}
++
++/* Plans */
++.premiumbot-web .section {
++  margin: 24px 0 0;
++}
++.premiumbot-web .section-body {
++  /* A column, not a grid: WebKit keeps a grid row at its old height when the frame narrows and the text wraps. */
++  display: flex;
++  flex-direction: column;
++  gap: 8px;
++}
++.premiumbot-web .cell {
++  position: relative;
++  display: flex;
++  align-items: center;
++  gap: 12px;
++  min-height: 64px;
++  padding: 12px 16px;
++  border-radius: 16px;
++  background: var(--cell);
++  text-align: start;
++}
++.premiumbot-web .cell--plan {
++  /* Keeps the ring, which lies under the cell's content, above the cell's own fill. */
++  isolation: isolate;
++  cursor: pointer;
++  -webkit-tap-highlight-color: transparent;
++}
++.premiumbot-web .cell--plan:active {
++  background: var(--cell-pressed);
++}
++.premiumbot-web .cell-input {
++  position: absolute;
++  top: 50%;
++  left: 50%;
++  width: 1px;
++  height: 1px;
++  margin: 0;
++  opacity: 0;
++  pointer-events: none;
++}
++.premiumbot-web .cell-ring {
++  position: absolute;
++  z-index: -1;
++  inset: 0;
++  border: 2px solid transparent;
++  border-radius: inherit;
++  pointer-events: none;
++}
++/* The chosen plan carries a 2 px ring; the best offer wears it, its check and its discount in the Premium colours. */
++.premiumbot-web .cell-input:checked ~ .cell-ring {
++  border-color: var(--accent);
++}
++.premiumbot-web .is-best .cell-input:checked ~ .cell-ring {
++  border-color: transparent;
++  background: linear-gradient(var(--cell), var(--cell)) padding-box, var(--premium) border-box;
++}
++.premiumbot-web .is-best:active .cell-input:checked ~ .cell-ring {
++  background: linear-gradient(var(--cell-pressed), var(--cell-pressed)) padding-box, var(--premium) border-box;
++}
++.premiumbot-web .cell-input:focus-visible ~ .cell-ring {
++  outline: 2px solid var(--accent);
++  outline-offset: 2px;
++}
++.premiumbot-web .cell-check {
++  position: relative;
++  flex: none;
++  width: 24px;
++  height: 24px;
++  border: 2px solid var(--check-ring);
++  border-radius: 50%;
++}
++.premiumbot-web .cell-input:checked ~ .cell-check {
++  border-color: var(--accent);
++  background: var(--accent);
++}
++.premiumbot-web .is-best .cell-input:checked ~ .cell-check {
++  border-color: transparent;
++  background: var(--premium) border-box;
++}
++.premiumbot-web .cell-input:checked ~ .cell-check::after {
++  content: '';
++  position: absolute;
++  top: 45%;
++  left: 50%;
++  width: 5px;
++  height: 10px;
++  border: solid #ffffff;
++  border-width: 0 2px 2px 0;
++  transform: translate(-50%, -50%) rotate(45deg);
++}
++.premiumbot-web .cell-main {
++  display: flex;
++  flex: 1;
++  flex-direction: column;
++  /* Two lines stand 48 px high, so a 72 px cell holds them, a single line and the check circle on the 4 px grid. */
++  gap: 4px;
++  min-width: 0;
++  /* A word longer than the column breaks instead of running under the price. */
++  overflow-wrap: anywhere;
++}
++.premiumbot-web .cell-title {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  gap: 4px 8px;
++  font-size: 17px;
++  line-height: 24px;
++}
++.premiumbot-web .cell-subtitle {
++  font-size: 13px;
++  line-height: 20px;
++  color: var(--text-secondary);
++}
++.premiumbot-web .badge {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  min-width: 48px;
++  height: 20px;
++  padding: 0 4px;
++  border-radius: 6px;
++  background: var(--accent);
++  color: #ffffff;
++  font-size: 13px;
++  line-height: 20px;
++  font-weight: var(--weight-semibold);
++}
++.premiumbot-web .is-best .badge {
++  background: var(--premium);
++}
++/* The price per month leads the right column, bold at the body size; the billed total sits small under the name. */
++.premiumbot-web .plan-amounts {
++  display: flex;
++  flex: none;
++  flex-direction: column;
++  align-items: flex-end;
++  gap: 4px;
++}
++.premiumbot-web .plan-month {
++  font-size: 17px;
++  line-height: 24px;
++  font-weight: var(--weight-semibold);
++  /* The prices stand one under another: figures of one width keep their signs and points in a column. */
++  font-variant-numeric: tabular-nums;
++  color: var(--text);
++}
++.premiumbot-web .pw-note {
++  margin: 12px 0 0;
++  text-align: center;
++}
++.premiumbot-web .pw-plans-line {
++  margin-top: 8px;
++}
++.premiumbot-web .pw-terms {
++  margin: 16px 0 0;
++  text-align: center;
++}
++/* The link's words stay on one line. */
++.premiumbot-web .pw-terms a {
++  white-space: nowrap;
++}
++.premiumbot-web .pw-terms + .cta-button {
++  margin-top: 12px;
++}
++
++/* Login */
++.premiumbot-web .pw-link {
++  flex: none;
++  min-height: 44px;
++  padding: 0 4px;
++  border: 0;
++  border-radius: 8px;
++  background: none;
++  color: var(--accent-text);
++  cursor: pointer;
++}
++/* In a cell the link stands 48 px high, 12 px clear of the cell's top and bottom. */
++.premiumbot-web .cell .pw-link {
++  min-height: 48px;
++}
++.premiumbot-web .pw-login {
++  display: flex;
++  flex-direction: column;
++  align-items: center;
++  margin-top: 24px;
++  text-align: center;
++}
++.premiumbot-web .pw-demo {
++  display: flex;
++  align-items: center;
++  gap: 8px;
++  margin: 0 0 16px;
++}
++.premiumbot-web .pw-pill {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  min-width: 56px;
++  height: 20px;
++  padding: 0 8px;
++  border-radius: 10px;
++  background: var(--cell);
++  color: var(--text-secondary);
++  font-weight: var(--weight-semibold);
++}
++.premiumbot-web .tg-auth-button {
++  position: relative;
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  width: 100%;
++  max-width: var(--column);
++  height: 44px;
++  padding: 0 28px;
++  border: 0;
++  border-radius: 22px;
++  background: #119af5;
++  color: #ffffff;
++  font-family: -apple-system, system-ui, Roboto, Arial, sans-serif;
++  font-size: 16px;
++  line-height: 20px;
++  font-weight: 600;
++  text-transform: none;
++  white-space: nowrap;
++  overflow: hidden;
++  cursor: pointer;
++  user-select: none;
++  -webkit-user-select: none;
++}
++.premiumbot-web .tg-auth-button:hover {
++  background: #1090e5;
++}
++.premiumbot-web .tg-auth-button::before {
++  content: '';
++  display: block;
++  flex: none;
++  width: 22px;
++  height: 22px;
++  margin: 0;
++  margin-inline-end: 4px;
++  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath fill='white' d='M2.81376 10.5943C7.36914 8.61002 10.406 7.30175 11.9245 6.66971C16.265 4.86489 17.1658 4.55143 17.7542 4.54094C17.8836 4.53874 18.1716 4.57072 18.3596 4.72281C18.5158 4.85097 18.5598 5.0243 18.5818 5.14588C18.6013 5.26745 18.6282 5.54454 18.6062 5.76083C18.3719 8.23138 17.3539 14.2266 16.8363 16.9938C16.619 18.1647 16.1869 18.5572 15.7695 18.5955C14.8613 18.679 14.1728 17.996 13.294 17.42C11.9196 16.5185 11.1433 15.9575 9.80793 15.0779C8.26505 14.0613 9.26594 13.5025 10.1448 12.5895C10.3743 12.3505 14.373 8.71426 14.4487 8.38445C14.4585 8.34319 14.4683 8.18939 14.3755 8.10834C14.2852 8.02705 14.1508 8.05488 14.0532 8.07685C13.914 8.1081 11.7193 9.56015 7.4618 12.4328C6.83928 12.861 6.27536 13.0697 5.76758 13.0587C5.21097 13.0468 4.13689 12.7433 3.3386 12.484C2.3621 12.166 1.5833 11.9977 1.65166 11.4575C1.68583 11.1763 2.07406 10.8884 2.81376 10.5943Z'/%3E%3C/svg%3E") center / 22px no-repeat;
++}
++.premiumbot-web .tg-auth-button:disabled {
++  opacity: 0.6;
++  cursor: default;
++}
++.premiumbot-web .tg-auth-button:disabled:hover {
++  background: #119af5;
++}
++.premiumbot-web .pw-status {
++  margin: 12px 0 0;
++}
++.premiumbot-web .pw-status.is-error {
++  color: var(--destructive);
++}
++.premiumbot-web .pw-retry {
++  margin-top: 4px;
++}
++.premiumbot-web .pw-user {
++  width: 100%;
++}
++/* A cell with one line stays 64 px high: the button's box is 40 px, its touch area 44 px. */
++.premiumbot-web .pw-user .pw-link {
++  position: relative;
++  min-height: 40px;
++}
++.premiumbot-web .pw-user .pw-link::after {
++  content: '';
++  position: absolute;
++  inset: -2px 0;
++}
++.premiumbot-web .pw-avatar {
++  display: flex;
++  flex: none;
++  align-items: center;
++  justify-content: center;
++  width: 40px;
++  height: 40px;
++  overflow: hidden;
++  border-radius: 50%;
++  background: var(--accent);
++  color: #ffffff;
++  font-size: 16px;
++  font-weight: var(--weight-semibold);
++}
++.premiumbot-web .pw-avatar img {
++  display: block;
++  width: 100%;
++  height: 100%;
++  object-fit: cover;
++}
++.premiumbot-web .pw-login .cta-button {
++  margin-top: 16px;
++}
++.premiumbot-web .pw-blocked {
++  width: 100%;
++  margin-top: 16px;
++}
++.premiumbot-web .pw-blocked-text {
++  margin: 0;
++  font-size: 15px;
++  line-height: 20px;
++  color: var(--text);
++}
++.premiumbot-web .pw-blocked-link,
++.premiumbot-web .pw-blocked-link:hover {
++  color: #ffffff;
++  text-decoration: none;
++}
++
++/* Gift recipient */
++.premiumbot-web .pw-recipient {
++  margin: 24px 0 0;
++}
++.premiumbot-web .pw-recipient .pw-demo {
++  justify-content: center;
++}
++/* A cell that is typed into. 16 px type and larger keeps iOS from zooming the page on focus. */
++.premiumbot-web .pw-input {
++  display: block;
++  width: 100%;
++  height: 56px;
++  margin: 0;
++  padding: 0 16px;
++  border: 0;
++  border-radius: 16px;
++  background: var(--cell);
++  color: var(--text);
++  font: inherit;
++  font-size: 17px;
++  line-height: 24px;
++  text-align: start;
++  -webkit-appearance: none;
++  appearance: none;
++}
++.premiumbot-web .pw-input::placeholder {
++  color: var(--text-secondary);
++  opacity: 1;
++}
++/* The ring stands inside the field, so the field keeps the column's edge. */
++.premiumbot-web .pw-input:focus-visible {
++  outline-offset: -2px;
++}
++.premiumbot-web .pw-input[aria-invalid='true'] {
++  outline: 2px solid var(--destructive);
++  outline-offset: -2px;
++}
++/* The line under the field says where a username is found; a refusal takes its place, so nothing moves. */
++.premiumbot-web .pw-recipient .pw-status {
++  min-height: 20px;
++  margin-top: 8px;
++  text-align: center;
++}
++.premiumbot-web .pw-recipient .cta-button {
++  margin-top: 16px;
++}
++
++/* Payment */
++.premiumbot-web .pw-sum {
++  overflow: hidden;
++  border-radius: 16px;
++  background: var(--cell);
++}
++.premiumbot-web .pw-sum .cell {
++  border-radius: 0;
++  background: none;
++}
++.premiumbot-web .pw-sum .cell + .cell::before {
++  content: '';
++  position: absolute;
++  top: 0;
++  inset-inline-start: 16px;
++  inset-inline-end: 0;
++  height: 1px;
++  background: var(--separator);
++}
++.premiumbot-web .pw-pay {
++  display: flex;
++  flex-direction: column;
++  margin-top: 24px;
++  text-align: center;
++}
++.premiumbot-web .pw-pay .pw-demo {
++  justify-content: center;
++}
++.premiumbot-web .pw-pay > .cta-button {
++  margin-top: 0;
++}
++.premiumbot-web .pw-pay-status {
++  margin: 0;
++  font-size: 15px;
++  line-height: 20px;
++}
++/* The waiting ring of telegram.org's pages. */
++.premiumbot-web .pw-spinner {
++  display: block;
++  width: 20px;
++  height: 20px;
++  border: 2px solid var(--accent);
++  border-right-color: transparent;
++  border-radius: 50%;
++  animation: pw-spin 0.7s linear infinite;
++}
++@keyframes pw-spin {
++  to { transform: rotate(360deg); }
++}
++.premiumbot-web .pw-pay-status .pw-spinner {
++  display: none;
++  margin: 12px auto 0;
++}
++.premiumbot-web .pw-pay-status.is-waiting .pw-spinner {
++  display: block;
++}
++.premiumbot-web .pw-pay-methods .cta-button {
++  margin-top: 16px;
++}
++.premiumbot-web .pw-pay-recovery {
++  margin: 16px 0 0;
++}
++.premiumbot-web .pw-confirm {
++  margin-top: 16px;
++  padding: 16px 16px 4px;
++  border-radius: 16px;
++  background: var(--cell);
++}
++.premiumbot-web .pw-confirm-text {
++  margin: 0 0 4px;
++  font-size: 15px;
++  line-height: 20px;
++}
++.premiumbot-web .pw-confirm .pw-link {
++  display: block;
++  width: 100%;
++}
++.premiumbot-web .pw-confirm .pw-confirm-yes {
++  color: var(--destructive);
++}
++.premiumbot-web .pw-pay-frame:not(:empty) {
++  margin-top: 16px;
++}
++/* The room of a form that has closed: what stands above it keeps its place. */
++.premiumbot-web .pw-pay-frame.is-held {
++  height: var(--pay-frame-height);
++  margin-top: 16px;
++}
++.premiumbot-web .pw-pay-frame iframe {
++  display: block;
++  width: 100%;
++  height: var(--pay-frame-height);
++  border: 0;
++  border-radius: 16px;
++  background: var(--cell);
++}
++/* Stands in the form's box on the form's ground: nothing moves when one takes the other's place. */
++.premiumbot-web .pw-pay-wait {
++  display: flex;
++  flex-direction: column;
++  align-items: center;
++  justify-content: center;
++  gap: 16px;
++  height: var(--pay-frame-height);
++  margin-top: 16px;
++  padding: 0 16px;
++  border-radius: 16px;
++  background: var(--cell);
++  text-align: center;
++}
++.premiumbot-web .pw-pay-wait .pw-spinner {
++  animation: pw-spin 0.7s linear infinite, pw-fade-in 0.22s ease both;
++}
++/* Room for two lines at every width: the ring keeps one place, and the pair stands on the 4 px grid. */
++.premiumbot-web .pw-pay-wait .pw-small {
++  min-height: 40px;
++  margin: 0;
++  text-wrap: balance;
++  animation: pw-fade-in 0.22s ease both;
++}
++@keyframes pw-fade-in {
++  from { opacity: 0; }
++}
++.premiumbot-web .pw-confetti {
++  position: fixed;
++  z-index: 4;
++  top: 0;
++  left: 0;
++  width: 100%;
++  pointer-events: none;
++}
++
++/* The title takes its large size from 768 px, as on the site's new pages. */
++@media (min-width: 768px) {
++  .premiumbot-web .pw-title {
++    font-size: 34px;
++    line-height: 40px;
++  }
++}
++/* Wide windows: a button as wide as its text, the features in three columns. */
++@media (min-width: 960px) {
++  .premiumbot-web {
++    --mark-top: 40px;
++    /* The page is its own column here: 920 px, 20 px clear of a 960 px window, nothing inset inside it. */
++    --gutter: 0px;
++  }
++  .premiumbot-web .pw-page {
++    max-width: min(920px, calc(100% - 40px));
++    margin: 0 auto;
++  }
++  /* The head clips what it holds: 4 px at each side leave room for the focus ring of a button at its edge. */
++  .premiumbot-web .pw-head {
++    margin: 0 -4px;
++    padding-inline: 4px;
++  }
++  .premiumbot-web .pw-theme {
++    inset-inline-end: 4px;
++  }
++  .premiumbot-web .pm-mark {
++    margin-bottom: 24px;
++  }
++  .premiumbot-web .pw-lead {
++    max-width: 472px;
++    margin-top: 12px;
++  }
++  .premiumbot-web .pw-step[data-step='premium'] > .cta-button {
++    width: auto;
++    min-width: 240px;
++    margin-top: 28px;
++    padding: 0 40px;
++  }
++  .premiumbot-web .pw-chips {
++    grid-template-columns: repeat(3, minmax(0, 1fr));
++    gap: 16px;
++    max-width: none;
++    margin-top: 48px;
++  }
++  .premiumbot-web .pw-quiet {
++    width: auto;
++    /* Both labels fit, so the button keeps one width when the list opens. */
++    min-width: 168px;
++    min-height: 48px;
++    margin-top: 24px;
++    padding: 0 24px;
++    border-radius: 24px;
++    background: var(--cell);
++    color: var(--text);
++    font-size: 16px;
++    font-weight: var(--weight-semibold);
++  }
++  .premiumbot-web .pw-quiet:active {
++    background: var(--cell-pressed);
++  }
++}
++@media (min-width: 960px) and (hover: hover) {
++  .premiumbot-web .cta-button--plain:hover {
++    background: var(--cell-hover);
++  }
++  .premiumbot-web .cta-button--plain:active {
++    background: var(--cell-pressed);
++  }
++  .premiumbot-web .pw-quiet:hover {
++    background: var(--cell-hover);
++  }
++  .premiumbot-web .pw-quiet:active {
++    background: var(--cell-pressed);
++  }
++}
++
++@media (prefers-reduced-motion: reduce) {
++  .premiumbot-web .cta-button {
++    animation: none;
++  }
++  .premiumbot-web .pw-spinner,
++  .premiumbot-web .pw-pay-wait .pw-spinner,
++  .premiumbot-web .pw-pay-wait .pw-small {
++    animation: none;
++  }
++}
+diff --git a/a-/premiumbot-web.js b/a-/premiumbot-web.js
+# Patch unavailable; see change.json for status.
+
+diff --git a/a-/promote.js b/a-/promote.js
+@@ -602,1 +601,0 @@
+-      NewAd.updateCountryPairFields(state.$form);
+@@ -640,4 +638,0 @@
+-      state.usePhoneCountryCheckbox = state.$form.field('use_phone_country');
+-      if (state.usePhoneCountryCheckbox.length) {
+-        state.usePhoneCountryCheckbox.on('change.curPage', NewAd.onUsePhoneCountryChange);
+-      }
+@@ -650,1 +644,0 @@
+-      NewAd.updateLocationsVisibility(state.$form, false);
+@@ -691,3 +684,0 @@
+-      if (state.usePhoneCountryCheckbox.length) {
+-        state.usePhoneCountryCheckbox.off('.curPage');
+-      }
+@@ -825,61 +815,0 @@
+-  onUsePhoneCountryChange: function() {
+-    NewAd.updateCountryPairFields(Aj.state.$form);
+-    NewAd.updateLocationsVisibility(Aj.state.$form, true);
+-    NewAd.updateAdTargetOverview();
+-    NewAd.cpmRecommendationCheckDelayed(Aj.state.$form);
+-  },
+-  usePhoneCountryValue: function($form) {
+-    var $usePhoneCountryField = $form.field('use_phone_country');
+-    if (!$usePhoneCountryField.length) {
+-      return null;
+-    }
+-    return $usePhoneCountryField.prop('checked');
+-  },
+-  updateCountryPairFields: function($form) {
+-    var is_phone = NewAd.usePhoneCountryValue($form) === true;
+-    var active_exclude_field = is_phone ? 'exclude_phone_countries' : 'exclude_countries';
+-    var country_fields = ['countries', 'exclude_countries', 'exclude_phone_countries'];
+-    for (var i = 0; i < country_fields.length; i++) {
+-      var field = country_fields[i];
+-      var $fieldEl = $form.field(field);
+-      if (!$fieldEl.length) {
+-        continue;
+-      }
+-      var selOpts = $fieldEl.data('selOpts') || {};
+-      if (field == 'countries') {
+-        selOpts.pairedField = active_exclude_field;
+-      } else {
+-        selOpts.pairedField = field == active_exclude_field ? 'countries' : false;
+-      }
+-      $fieldEl.data('selOpts', selOpts);
+-    }
+-    NewAd.removePairedCountryValues($form, 'countries', active_exclude_field);
+-  },
+-  removePairedCountryValues: function($form, include_field, exclude_field) {
+-    var $includeField = $form.field(include_field);
+-    var $excludeField = $form.field(exclude_field);
+-    if (!$includeField.length ||
+-        !$excludeField.length) {
+-      return;
+-    }
+-    var include_values = $includeField.data('value') || [];
+-    var exclude_values = $excludeField.data('value') || [];
+-    for (var i = 0; i < include_values.length; i++) {
+-      if (exclude_values.indexOf(include_values[i]) !== -1) {
+-        $includeField.trigger('deselectval', [include_values[i]]);
+-        $includeField.data('prevval', '');
+-      }
+-    }
+-  },
+-  updateLocationsVisibility: function($form, animate) {
+-    var $usePhoneCountryField = $form.field('use_phone_country');
+-    var is_phone = $usePhoneCountryField.length && $usePhoneCountryField.prop('checked');
+-    var country_values = $form.field('countries').data('value') || [];
+-    var visible = !is_phone && country_values.length > 0;
+-    var $locationsWrap = $('.js-field-locations-wrap', $form);
+-    if (animate) {
+-      $locationsWrap.slideToggle(visible);
+-    } else {
+-      $locationsWrap.toggleClass('shide', !visible);
+-    }
+-  },
+@@ -1117,4 +1046,0 @@
+-      var use_phone_country = NewAd.usePhoneCountryValue($form);
+-      if (use_phone_country !== null) {
+-        params.use_phone_country = use_phone_country ? 1 : 0;
+-      }
+@@ -1129,3 +1055,3 @@
+-      'countries', 'locations', 'user_langs', 'user_topics', 'user_chats', 'audiences',
+-      'exclude_countries', 'exclude_phone_countries', 'exclude_user_topics', 'exclude_user_chats', 'exclude_audiences',
+-      'exclude_langs', 'bots', 'search_queries', 'search_countries'];
++      'countries', 'locations', 'user_langs', 'user_topics', 'exclude_user_topics',
++      'user_chats', 'exclude_user_chats', 'audiences', 'exclude_audiences',
++      'bots', 'search_queries', 'search_countries'];
+@@ -1555,3 +1480,0 @@
+-    if (field == 'countries') {
+-      NewAd.updateLocationsVisibility(Aj.state.$form, true);
+-    }
+@@ -2270,1 +2192,0 @@
+-        !len.user_chats &&
+@@ -2272,4 +2193,0 @@
+-        !len.exclude_user_chats &&
+-        !len.exclude_countries &&
+-        !len.exclude_phone_countries &&
+-        !len.device &&
+@@ -2391,1 +2309,1 @@
+-    var overview = '', global_only_exclusions = false;
++    var overview = '';
+@@ -2399,1 +2317,1 @@
+-      } else if (!len.langs && len.topics && !Aj.state.anyLanguageAvailable) {
++      } else if (!len.langs && len.topics) {
+@@ -2402,3 +2320,1 @@
+-      global_only_exclusions = !len.langs && !len.topics && !len.channels && Aj.state.anyLanguageAvailable &&
+-        (len.exclude_langs || len.exclude_topics || len.exclude_channels);
+-      if (!len.langs && !len.topics && !len.channels && !global_only_exclusions ||
++      if (!len.langs && !len.topics && !len.channels ||
+@@ -2406,1 +2322,1 @@
+-          !len.langs && len.topics && !Aj.state.anyLanguageAvailable) {
++          !len.langs && len.topics) {
+@@ -2409,3 +2325,1 @@
+-        if (global_only_exclusions) {
+-          overview += '<div class="pr-form-info-block plus">' + l('WEB_AD_TARGET_ALL_CHANNELS', lang_params) + '</div>';
+-        } else if (len.langs > 0) {
++        if (len.langs > 0) {
+@@ -2417,2 +2330,0 @@
+-        } else if (len.topics > 0) {
+-          overview += '<div class="pr-form-info-block plus">' + l('WEB_AD_TARGET_TOPICS_ANY_LANGUAGE', lang_params) + '</div>';
+@@ -2423,3 +2334,0 @@
+-        if (len.exclude_langs > 0) {
+-          overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_EXCLUDE_LANGS', lang_params) + '</div>';
+-        }
+@@ -2434,12 +2343,2 @@
+-      var use_phone_country = NewAd.usePhoneCountryValue(Aj.state.$form) === true;
+-      var len_locations = use_phone_country ? 0 : len.locations;
+-      len.locations = len_locations;
+-      var has_user_target = len_locations > 0 || len.countries > 0 || len.user_langs > 0 || len.user_topics > 0 ||
+-        len.user_chats > 0 || len.audiences > 0 || len.device;
+-      var has_user_exclusions = len.exclude_user_topics > 0 || len.exclude_user_chats > 0 ||
+-        len.exclude_countries > 0 || len.exclude_phone_countries > 0 || len.exclude_audiences > 0;
+-      global_only_exclusions = !has_user_target && has_user_exclusions && Aj.state.globalUserTargetAvailable;
+-      var audience_only_target = NewAd.isAudienceTargetOnly(len) && Aj.state.audienceTargetOnlyAvailable;
+-      var countryless_target_unavailable = !len_locations && !len.countries &&
+-        !Aj.state.globalUserTargetAvailable && !audience_only_target;
+-      if ((!has_user_target && !global_only_exclusions) || countryless_target_unavailable) {
++      if (!len.locations && !len.countries && !(NewAd.isAudienceTargetOnly(len) &&
++         Aj.state.audienceTargetOnlyAvailable)) {
+@@ -2448,9 +2346,0 @@
+-        if (global_only_exclusions) {
+-          if (Aj.state.onlyPoliticCheckbox.prop('checked')) {
+-            overview += '<div class="pr-form-info-block plus">' + l('WEB_AD_TARGET_USERS_ONLY_POLITIC', {target: ''}) + '</div>';
+-          } else if (Aj.state.onlyCryptoCheckbox.prop('checked')) {
+-            overview += '<div class="pr-form-info-block plus">' + l('WEB_AD_TARGET_USERS_ONLY_CRYPTO', {target: ''}) + '</div>';
+-          } else {
+-            overview += '<div class="pr-form-info-block plus">' + l('WEB_AD_TARGET_ALL_USERS', lang_params) + '</div>';
+-          }
+-        }
+@@ -2458,1 +2348,1 @@
+-        if (len_locations > 0) {
++        if (len.locations > 0) {
+@@ -2462,5 +2352,1 @@
+-          if (use_phone_country) {
+-            user_targets.push(l('WEB_AD_TARGET_USER_PHONE_LOCATIONS', lang_params));
+-          } else {
+-            user_targets.push(l('WEB_AD_TARGET_USER_LOCATIONS', lang_params));
+-          }
++          user_targets.push(l('WEB_AD_TARGET_USER_LOCATIONS', lang_params));
+@@ -2489,14 +2375,6 @@
+-        if (!global_only_exclusions) {
+-          if (Aj.state.onlyPoliticCheckbox.prop('checked')) {
+-            overview += '<div class="pr-form-info-block plus">' + l('WEB_AD_TARGET_USERS_ONLY_POLITIC', {target: user_targets}) + '</div>';
+-          } else if (Aj.state.onlyCryptoCheckbox.prop('checked')) {
+-            overview += '<div class="pr-form-info-block plus">' + l('WEB_AD_TARGET_USERS_ONLY_CRYPTO', {target: user_targets}) + '</div>';
+-          } else {
+-            overview += '<div class="pr-form-info-block plus">' + l('WEB_AD_TARGET_USERS', {target: user_targets}) + '</div>';
+-          }
+-        }
+-        if (len.exclude_countries > 0) {
+-          overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_COUNTRIES', lang_params) + '</div>';
+-        }
+-        if (len.exclude_phone_countries > 0) {
+-          overview += '<div class="pr-form-info-block minus">' + l('WEB_AD_TARGET_USER_EXCLUDE_PHONE_COUNTRIES', lang_params) + '</div>';
++        if (Aj.state.onlyPoliticCheckbox.prop('checked')) {
++          overview += '<div class="pr-form-info-block plus">' + l('WEB_AD_TARGET_USERS_ONLY_POLITIC', {target: user_targets}) + '</div>';
++        } else if (Aj.state.onlyCryptoCheckbox.prop('checked')) {
++          overview += '<div class="pr-form-info-block plus">' + l('WEB_AD_TARGET_USERS_ONLY_CRYPTO', {target: user_targets}) + '</div>';
++        } else {
++          overview += '<div class="pr-form-info-block plus">' + l('WEB_AD_TARGET_USERS', {target: user_targets}) + '</div>';
+@@ -2572,1 +2449,0 @@
+-      NewAd.usePhoneCountryValue($form) === null ? '' : (NewAd.usePhoneCountryValue($form) ? 1 : 0),
+@@ -2649,1 +2525,0 @@
+-    var use_phone_country = NewAd.usePhoneCountryValue($form);
+@@ -2691,3 +2566,0 @@
+-    if (use_phone_country !== null) {
+-      params.use_phone_country = use_phone_country ? 1 : 0;
+-    }
+@@ -2792,1 +2664,0 @@
+-    var use_phone_country = NewAd.usePhoneCountryValue($form);
+@@ -2818,3 +2689,0 @@
+-    if (use_phone_country !== null) {
+-      params.use_phone_country = use_phone_country ? 1 : 0;
+-    }
+@@ -2887,5 +2755,0 @@
+-    if ($form.field('use_phone_country').length) {
+-      $form.field('use_phone_country').prop('checked', false);
+-      NewAd.updateCountryPairFields($form);
+-      NewAd.updateLocationsVisibility($form, false);
+-    }
+
