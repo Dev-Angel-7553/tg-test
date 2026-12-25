@@ -1,0 +1,25 @@
+diff --git a/a-/promote.js b/a-/promote.js
+@@ -603,1 +603,1 @@
+-      NewAd.updateCountryExclusionsVisibility(state.$form, false);
++      NewAd.updateCountryExclusionsVisibility(state.$form);
+@@ -828,1 +828,1 @@
+-    NewAd.updateCountryExclusionsVisibility(Aj.state.$form, true);
++    NewAd.updateCountryExclusionsVisibility(Aj.state.$form);
+@@ -860,1 +860,1 @@
+-  updateCountryExclusionsVisibility: function($form, animate) {
++  updateCountryExclusionsVisibility: function($form) {
+@@ -868,1 +868,1 @@
+-      var $fieldEl = $form.field(field);
++      var $fieldEl = $('.js-field-'+field+'-wrap', $form);
+@@ -872,6 +872,1 @@
+-      var visible = visible_fields[field];
+-      if (animate) {
+-        $fieldEl.slideToggle(visible);
+-      } else {
+-        $fieldEl.toggleClass('shide', !visible);
+-      }
++      $fieldEl.removeClass('sanim').toggleClass('shide', !visible_fields[field]);
+@@ -2912,1 +2907,1 @@
+-      NewAd.updateCountryExclusionsVisibility($form, false);
++      NewAd.updateCountryExclusionsVisibility($form);
+
