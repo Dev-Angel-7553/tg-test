@@ -1,0 +1,75 @@
+{
+  "category": "server",
+  "change_date": "2026-12-25T17:19:06Z",
+  "change_id": "3ca3366aa3419b1b85701db2",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 4,
+      "deletions": 57,
+      "filename": "feed.getInterestCategories.json",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 18,
+      "filename": "help.getCdnConfig.json",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 2,
+      "filename": "help.getInviteText.json",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 6,
+      "filename": "help.getPassportConfig.json",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 38,
+      "filename": "help.getPremiumPromo.json",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 36,
+      "filename": "help.getPromoData.json",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 2518,
+      "filename": "help.getTimezonesList.json",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 724,
+      "filename": "messages.getShareThemeBackdrops.json",
+      "status": "modified"
+    },
+    {
+      "additions": 6,
+      "deletions": 14,
+      "filename": "payments.getOnrampProviders.json",
+      "status": "modified"
+    },
+    {
+      "additions": 6,
+      "deletions": 17,
+      "filename": "wallet.getBackupHolderDcs.json",
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "deletions": 473,
+      "filename": "wallet.getCurrencyRates.json",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
