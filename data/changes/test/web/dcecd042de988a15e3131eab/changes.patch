@@ -1,0 +1,24 @@
+diff --git a/a-/promote.js b/a-/promote.js
+@@ -603,1 +602,0 @@
+-      NewAd.updateCountryExclusionsVisibility(state.$form);
+@@ -828,1 +826,0 @@
+-    NewAd.updateCountryExclusionsVisibility(Aj.state.$form);
+@@ -860,15 +857,0 @@
+-  updateCountryExclusionsVisibility: function($form) {
+-    var global_target = Aj.state.globalUserTargetAvailable;
+-    var is_phone = NewAd.usePhoneCountryValue($form) === true;
+-    var visible_fields = {
+-      exclude_countries: global_target || is_phone,
+-      exclude_phone_countries: global_target || !is_phone
+-    };
+-    for (var field in visible_fields) {
+-      var $fieldEl = $('.js-field-'+field+'-wrap', $form);
+-      if (!$fieldEl.length) {
+-        continue;
+-      }
+-      $fieldEl.removeClass('sanim').toggleClass('shide', !visible_fields[field]);
+-    }
+-  },
+@@ -2907,1 +2889,0 @@
+-      NewAd.updateCountryExclusionsVisibility($form);
+
