@@ -1,0 +1,25 @@
+diff --git a/help.getAppConfig.json b/help.getAppConfig.json
+@@ -1907,1 +1907,1 @@
+-          "value": 0.7253535392631653
++          "value": 0.7020565245949943
+@@ -3083,0 +3084,16 @@
++      },
++      {
++        "_": "types.JsonObjectValue",
++        "key": "round_video_rectangle_allowed",
++        "value": {
++          "_": "types.JsonBool",
++          "value": false
++        }
++      },
++      {
++        "_": "types.JsonObjectValue",
++        "key": "translations_manual_default",
++        "value": {
++          "_": "types.JsonBool",
++          "value": false
++        }
+@@ -3087,1 +3103,1 @@
+-  "hash": -244297540
++  "hash": -1939964560
+
