@@ -1,0 +1,31 @@
+diff --git a/a-/botfather.html b/a-/botfather.html
+@@ -55,1 +55,1 @@
+-<script src="/js/botfather.js?72"></script>
++<script src="/js/botfather.js?71"></script>
+@@ -57,1 +57,1 @@
+-    <script>ajInit({"version":582,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
++    <script>ajInit({"version":581,"apiUrl":"\/api?hash=xieworld_vf2","unauth":true,"state":{"authPage":true}});</script>
+
+diff --git a/a-/botfather.js b/a-/botfather.js
+@@ -4,6 +3,0 @@
+-    $('input[name=query]').on('keydown', function (e) {
+-      if (e.key === 'Enter' && Aj.state.dashboardAdmin) {
+-        e.preventDefault();
+-        BotList.openDashboard();
+-      }
+-    });
+@@ -14,13 +7,0 @@
+-  openDashboard() {
+-    var username = ($('input[name=query]').val() || '').trim();
+-    if (!username) {
+-      return;
+-    }
+-    Aj.apiRequest('openBotDashboard', { username: username }, res => {
+-      if (res.error) {
+-        TWebApp.showErrorToast(res.error);
+-      } else {
+-        Aj.setLocation('/botfather/bot/' + res.bid + '/cloud/dashboard');
+-      }
+-    });
+-  },
+
