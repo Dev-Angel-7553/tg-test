@@ -1,0 +1,15 @@
+{
+  "category": "server",
+  "change_date": "2026-12-29T11:32:23Z",
+  "change_id": "bc8211a1ac4045aa3c223b4c",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 10,
+      "deletions": 2,
+      "filename": "help.getAppConfig.json",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}

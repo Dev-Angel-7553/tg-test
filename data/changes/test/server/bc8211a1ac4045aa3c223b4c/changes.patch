@@ -1,0 +1,17 @@
+diff --git a/help.getAppConfig.json b/help.getAppConfig.json
+@@ -1079,0 +1080,8 @@
++      {
++        "_": "types.JsonObjectValue",
++        "key": "stories_stealth_stars_amount",
++        "value": {
++          "_": "types.JsonNumber",
++          "value": 100.0
++        }
++      },
+@@ -1907,1 +1915,1 @@
+-          "value": 0.7020565245949943
++          "value": 0.6926342340799017
+@@ -3103,1 +3111,1 @@
+-  "hash": -1939964560
++  "hash": -344408010
+
