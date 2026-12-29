@@ -1,0 +1,15 @@
+{
+  "category": "web",
+  "change_date": "2026-12-29T09:43:04Z",
+  "change_id": "c8b1733fdb17c1c1d585f943",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 0,
+      "deletions": 18,
+      "filename": "a-/promote.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
