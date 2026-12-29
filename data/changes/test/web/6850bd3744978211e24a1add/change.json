@@ -1,0 +1,21 @@
+{
+  "category": "web",
+  "change_date": "2026-12-29T09:20:18Z",
+  "change_id": "6850bd3744978211e24a1add",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 2,
+      "deletions": 2,
+      "filename": "a-/botfather.html",
+      "status": "modified"
+    },
+    {
+      "additions": 19,
+      "deletions": 0,
+      "filename": "a-/botfather.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
