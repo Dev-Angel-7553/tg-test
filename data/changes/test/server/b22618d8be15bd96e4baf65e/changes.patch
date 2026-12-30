@@ -1,0 +1,17 @@
+diff --git a/help.getAppConfig.json b/help.getAppConfig.json
+@@ -1087,0 +1088,8 @@
++      {
++        "_": "types.JsonObjectValue",
++        "key": "stories_paid_enabled",
++        "value": {
++          "_": "types.JsonBool",
++          "value": true
++        }
++      },
+@@ -1915,1 +1923,1 @@
+-          "value": 0.6926342340799017
++          "value": 0.6905269855910174
+@@ -3111,1 +3119,1 @@
+-  "hash": -344408010
++  "hash": -505389435
+
