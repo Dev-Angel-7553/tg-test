@@ -1,0 +1,5 @@
+diff --git a/a-/giftstudio.js b/a-/giftstudio.js
+@@ -285,0 +286,2 @@
++      // Keep the picker focused in Safari until the click is delivered.
++      $('.gs-sticker-picker').on('mousedown', 'button[data-doc-id]', preventDefault);
+
