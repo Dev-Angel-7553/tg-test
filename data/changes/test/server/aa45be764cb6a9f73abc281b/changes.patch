@@ -1,0 +1,37 @@
+diff --git a/help.getAppConfig.json b/help.getAppConfig.json
+@@ -965,1 +965,1 @@
+-          "value": false
++          "value": true
+@@ -1923,1 +1923,1 @@
+-          "value": 0.6905269855910174
++          "value": 0.6974198663435001
+@@ -3119,1 +3119,1 @@
+-  "hash": -505389435
++  "hash": 503937403
+
+diff --git a/help.getPromoData.json b/help.getPromoData.json
+@@ -9,1 +9,1 @@
+-      "text": "Сегодня — последняя возможность оплатить Telegram Premium."
++      "text": "Here's to a brighter 2027!"
+@@ -11,1 +11,1 @@
+-    "suggestion": "CUSTOM_SUGGESTION__PREMIUM2Y",
++    "suggestion": "CUSTOM_SUGGESTION__CHRISTMAS",
+@@ -17,1 +17,1 @@
+-          "document_id": 5242628160297641831,
++          "document_id": 5307647045966804140,
+@@ -20,5 +19,0 @@
+-        },
+-        {
+-          "_": "types.MessageEntityBold",
+-          "length": 14,
+-          "offset": 3
+@@ -27,1 +22,1 @@
+-      "text": "🔔 Последний день"
++      "text": "🧸 Send a New Year's gift"
+@@ -29,1 +24,1 @@
+-    "url": "https://t.me/izpremiumbot?start=24"
++    "url": "tg://premium_multigift?ref=promo"
+@@ -32,1 +27,1 @@
+-  "expires": 1798220422,
++  "expires": 1798709155,
+
