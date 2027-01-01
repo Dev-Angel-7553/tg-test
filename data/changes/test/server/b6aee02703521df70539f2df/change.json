@@ -1,0 +1,21 @@
+{
+  "category": "server",
+  "change_date": "2027-01-01T19:04:08Z",
+  "change_id": "b6aee02703521df70539f2df",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 3,
+      "deletions": 3,
+      "filename": "help.getAppConfig.json",
+      "status": "modified"
+    },
+    {
+      "additions": 11,
+      "deletions": 6,
+      "filename": "help.getPromoData.json",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
