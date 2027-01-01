@@ -1,0 +1,11 @@
+diff --git a/help.getAppConfig.json b/help.getAppConfig.json
+@@ -1923,1 +1923,1 @@
+-          "value": 0.6974198663435001
++          "value": 0.69522666586252
+@@ -3106,1 +3106,1 @@
+-          "value": false
++          "value": true
+@@ -3119,1 +3119,1 @@
+-  "hash": 503937403
++  "hash": 806804009
+
