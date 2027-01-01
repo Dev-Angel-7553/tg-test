@@ -1,0 +1,15 @@
+{
+  "category": "gifts",
+  "change_date": "2027-01-01T11:30:44Z",
+  "change_id": "e6fb5e3a0b1c91e5dba8b685",
+  "environment": "test",
+  "files": [
+    {
+      "additions": 0,
+      "deletions": 2,
+      "filename": "a-/giftstudio.js",
+      "status": "modified"
+    }
+  ],
+  "scope": "Changed lines only; unchanged context omitted. Copyright and licence notices in changed lines are preserved."
+}
